@@ -209,14 +209,26 @@ export default async function Home() {
         </div>
       </header>
 
-      <AdSlot
-        width={728}
-        height={90}
-        adClass="yefb7afed5c"
-        domain="//data527.click"
-        affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
-        scriptSrc="//data527.click/js/responsive.js"
-      />
+      <div className="hidden sm:block">
+        <AdSlot
+          width={728}
+          height={90}
+          adClass="yefb7afed5c"
+          domain="//data527.click"
+          affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
+          scriptSrc="//data527.click/js/responsive.js"
+        />
+      </div>
+      <div className="sm:hidden">
+        <AdSlot
+          width={320}
+          height={50}
+          adClass="o259781eb8d"
+          domain="//data527.click"
+          affQuery="/73fa1944f787693ea642/259781eb8d/?placementName=clickbaixo"
+          scriptSrc="//data527.click/js/responsive.js"
+        />
+      </div>
 
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
         {offers.length === 0 ? (
@@ -253,14 +265,26 @@ export default async function Home() {
                 )}
               </Fragment>
             ))}
-            <AdSlot
-              width={728}
-              height={90}
-              adClass="yefb7afed5c"
-              domain="//data527.click"
-              affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
-              scriptSrc="//data527.click/js/responsive.js"
-            />
+            <div className="hidden sm:block">
+              <AdSlot
+                width={728}
+                height={90}
+                adClass="yefb7afed5c"
+                domain="//data527.click"
+                affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
+                scriptSrc="//data527.click/js/responsive.js"
+              />
+            </div>
+            <div className="sm:hidden">
+              <AdSlot
+                width={320}
+                height={50}
+                adClass="o259781eb8d"
+                domain="//data527.click"
+                affQuery="/73fa1944f787693ea642/259781eb8d/?placementName=clickbaixo"
+                scriptSrc="//data527.click/js/responsive.js"
+              />
+            </div>
           </>
         )}
       </main>
