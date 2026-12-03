@@ -288,5 +288,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51HQDvBwH2L._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0GWK565PQ?tag=valterviagens-20",
     "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-30",
+    "title": "JBL Endurance Run 3 Fone de Ouvido Esportivo com Fio P2 Preto",
+    "category": "outro",
+    "priceOld": 118.97,
+    "priceNew": 95.0,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51o9sLBNz4L._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FV9WPPHD?tag=valterviagens-20",
+    "createdAt": "2026-12-03T22:54:00.000Z"
   }
 ]
