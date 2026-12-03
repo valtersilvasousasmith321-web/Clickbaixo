@@ -138,7 +138,7 @@ export default function SeasonalEffect({ effect }: { effect: Effect }) {
 
       {effect === "natal" && (
         <div className="sleigh-fly">
-          <SleighIcon className="w-16 h-7 text-white/90" />
+          <SleighIcon className="w-24 h-11 text-white/90" />
         </div>
       )}
     </div>

@@ -106,13 +106,31 @@ export function OrnamentIcon({ className }: IconProps) {
 }
 
 export function SleighIcon({ className }: IconProps) {
+  // Rena puxando o trenó do Papai Noel com os presentes (silhueta sólida,
+  // pensada pra ficar legível mesmo pequena, cruzando a tela).
   return (
-    <svg viewBox="0 0 64 28" fill={base} className={className} stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 22c6-10 14-14 22-14 10 0 10 8 18 8h8" />
-      <path d="M44 16c4-8 10-8 14-4" />
-      <circle cx="14" cy="22" r="2.2" fill="currentColor" stroke="none" />
-      <circle cx="30" cy="22" r="2.2" fill="currentColor" stroke="none" />
-      <path d="M8 8c4-3 9-4 14-3M24 4c3 0 5 1 6 3" />
+    <svg viewBox="0 0 150 66" fill="currentColor" className={className}>
+      <ellipse cx="25" cy="36" rx="17" ry="9.5" />
+      <circle cx="46" cy="25" r="7" />
+      <path d="M43,19 L46,9 L49,18 Z" />
+      <path
+        d="M45,17 L40,5 M45,17 L43,2 M45,17 L49,6"
+        stroke="currentColor"
+        strokeWidth={1.8}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path d="M8,30 Q2,27 5,35" stroke="currentColor" strokeWidth={2.2} fill="none" strokeLinecap="round" />
+      <path d="M35,44 L41,56 M41,56 L36,60" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
+      <path d="M27,45 L31,58 M31,58 L26,61" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
+      <path d="M18,45 L12,56 M12,56 L17,60" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
+      <path d="M12,43 L4,52 M4,52 L9,57" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
+      <path d="M7,32 L63,36" stroke="currentColor" strokeWidth={1.5} fill="none" />
+      <path d="M68,58 Q63,43 72,39 L108,39 Q115,39 115,47 L115,54 Q115,58 111,58 Z" />
+      <path d="M68,58 Q61,56 61,49 Q61,44 66,42" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
+      <circle cx="82" cy="34" r="7" />
+      <circle cx="94" cy="30" r="6" />
+      <circle cx="104" cy="35" r="5" />
     </svg>
   );
 }
