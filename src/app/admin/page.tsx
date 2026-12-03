@@ -8,6 +8,7 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "celular", label: "Celular" },
   { value: "notebook", label: "Notebook" },
   { value: "eletrodomestico", label: "Eletrodoméstico" },
+  { value: "casa", label: "Casa, Cama e Banho" },
   { value: "outro", label: "Outro" },
 ];
 

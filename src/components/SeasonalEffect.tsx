@@ -2,32 +2,114 @@
 
 import { useMemo } from "react";
 import type { SeasonalTheme } from "@/lib/themes";
+import {
+  SnowflakeIcon,
+  OrnamentIcon,
+  SleighIcon,
+  HeartIcon,
+  SparkleIcon,
+  EggIcon,
+} from "@/components/icons";
 
-const GLYPH: Record<string, string> = {
-  snow: "❄",
-  hearts: "💖",
-  confetti: "🎊",
-  sparks: "✨",
+type Effect = SeasonalTheme["effect"];
+
+type Particle = {
+  id: number;
+  left: number;
+  size: number;
+  duration: number;
+  delay: number;
+  color: string;
+  kind: "snowflake" | "ornament" | "heart" | "egg" | "sparkle" | "rect";
 };
 
-/**
- * Overlay visual leve do tema ativo (neve, corações, confete, faíscas).
- * Puramente decorativo — pointer-events: none, não atrapalha cliques.
- */
-export default function SeasonalEffect({ effect }: { effect: SeasonalTheme["effect"] }) {
-  const items = useMemo(() => {
-    if (effect === "none") return [];
-    const glyph = GLYPH[effect];
-    const count = 22;
-    return Array.from({ length: count }, (_, i) => ({
+const CONFETTI_COLORS = ["#ffd166", "#06d6a0", "#ef476f", "#4cc9f0", "#ffffff"];
+const PASCOA_COLORS = ["#ffd6e0", "#fff3b0", "#c7f0d8", "#bde0fe", "#ffe8cc"];
+
+function buildParticles(effect: Effect): Particle[] {
+  if (effect === "none") return [];
+
+  const count = effect === "natal" ? 28 : 22;
+
+  return Array.from({ length: count }, (_, i) => {
+    let kind: Particle["kind"] = "rect";
+    let color = "#ffffff";
+    let size = 8;
+
+    switch (effect) {
+      case "natal":
+        // mistura flocos de neve pequenos com bolinhas de Natal coloridas
+        if (i % 4 === 0) {
+          kind = "ornament";
+          color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 4) % 4];
+          size = 14 + Math.random() * 6;
+        } else {
+          kind = "snowflake";
+          color = "#ffffff";
+          size = 10 + Math.random() * 8;
+        }
+        break;
+      case "pascoa":
+        kind = "egg";
+        color = PASCOA_COLORS[i % PASCOA_COLORS.length];
+        size = 14 + Math.random() * 6;
+        break;
+      case "hearts":
+        kind = "heart";
+        color = i % 2 === 0 ? "#ff8fab" : "#ffb3c6";
+        size = 12 + Math.random() * 6;
+        break;
+      case "sparks":
+        kind = "sparkle";
+        color = i % 2 === 0 ? "#ffd700" : "#ffb000";
+        size = 10 + Math.random() * 6;
+        break;
+      case "confetti":
+      default:
+        kind = "rect";
+        color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+        size = 6 + Math.random() * 6;
+        break;
+    }
+
+    return {
       id: i,
       left: Math.random() * 100,
-      size: 12 + Math.random() * 16,
-      duration: 8 + Math.random() * 10,
-      delay: -(Math.random() * 15),
-      glyph,
-    }));
-  }, [effect]);
+      size,
+      duration: 9 + Math.random() * 10,
+      delay: -(Math.random() * 16),
+      color,
+      kind,
+    };
+  });
+}
+
+function ParticleIcon({ kind, size, color }: { kind: Particle["kind"]; size: number; color: string }) {
+  const style = { width: size, height: size, color };
+  switch (kind) {
+    case "snowflake":
+      return <SnowflakeIcon className="block" />;
+    case "ornament":
+      return <OrnamentIcon className="block" />;
+    case "heart":
+      return <HeartIcon className="block" />;
+    case "egg":
+      return <EggIcon className="block" />;
+    case "sparkle":
+      return <SparkleIcon className="block" />;
+    case "rect":
+    default:
+      return <span className="block w-full h-full rounded-[2px]" style={{ background: color }} />;
+  }
+}
+
+/**
+ * Overlay visual leve do tema ativo — partículas caindo (neve, bolinhas de
+ * Natal, corações, ovos de Páscoa, confete, faíscas) + o trenó do Papai
+ * Noel cruzando a tela no Natal. Puramente decorativo (pointer-events: none).
+ */
+export default function SeasonalEffect({ effect }: { effect: Effect }) {
+  const items = useMemo(() => buildParticles(effect), [effect]);
 
   if (effect === "none" || items.length === 0) return null;
 
@@ -39,14 +121,23 @@ export default function SeasonalEffect({ effect }: { effect: SeasonalTheme["effe
           className="fx-item"
           style={{
             left: `${it.left}%`,
-            fontSize: `${it.size}px`,
+            width: `${it.size}px`,
+            height: `${it.size}px`,
+            color: it.color,
+            opacity: 0.8,
             animationDuration: `${it.duration}s`,
             animationDelay: `${it.delay}s`,
           }}
         >
-          {it.glyph}
+          <ParticleIcon kind={it.kind} size={it.size} color={it.color} />
         </span>
       ))}
+
+      {effect === "natal" && (
+        <div className="sleigh-fly">
+          <SleighIcon className="w-16 h-7 text-white/90" />
+        </div>
+      )}
     </div>
   );
 }

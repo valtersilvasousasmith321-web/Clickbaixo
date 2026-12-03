@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Offer } from "@/lib/offers";
+import { FlameIcon, ArrowRightIcon } from "@/components/icons";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -11,47 +12,68 @@ export default function OfferCard({ offer }: { offer: Offer }) {
       ? Math.round(100 - (offer.priceNew / offer.priceOld) * 100)
       : null;
 
+  const isHot = discount !== null && discount >= 35;
+
   return (
     <a
       href={offer.affiliateUrl}
       target="_blank"
       rel="noopener noreferrer sponsored"
-      className="offer-card rounded-xl overflow-hidden flex flex-col"
+      className="offer-card group rounded-2xl overflow-hidden flex flex-col"
     >
-      <div className="relative aspect-square bg-black/20">
+      <span className="offer-glow" aria-hidden="true" />
+
+      <div className="offer-img-wrap relative aspect-square overflow-hidden">
         {offer.imageUrl ? (
           <Image
             src={offer.imageUrl}
             alt={offer.title}
             fill
-            className="object-contain p-4"
+            className="offer-img object-contain p-4"
             unoptimized
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-white/30 text-sm">
+          <div className="w-full h-full flex items-center justify-center text-black/30 text-sm">
             sem imagem
           </div>
         )}
+
+        {isHot && (
+          <span className="hot-badge absolute top-2 left-2 text-[10px] font-extrabold uppercase tracking-wide rounded-full pl-1.5 pr-2.5 py-1 flex items-center gap-1">
+            <FlameIcon className="w-3 h-3" />
+            Top oferta
+          </span>
+        )}
+
         {discount !== null && (
-          <span className="absolute top-2 right-2 btn-primary text-xs font-bold rounded-full px-2 py-1">
+          <span className="discount-ribbon absolute top-2 right-2 text-xs font-extrabold rounded-full px-2.5 py-1">
             -{discount}%
           </span>
         )}
       </div>
-      <div className="p-4 flex flex-col gap-1 flex-1">
-        <h3 className="text-white font-medium line-clamp-2">{offer.title}</h3>
-        <div className="mt-auto flex items-baseline gap-2">
+
+      <div className="p-4 flex flex-col gap-2 flex-1">
+        <h3 className="text-white font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">
+          {offer.title}
+        </h3>
+
+        <div className="mt-auto flex flex-col gap-0.5">
           {offer.priceOld && (
-            <span className="text-white/40 text-sm line-through">
+            <span className="text-white/40 text-xs line-through">
               {formatBRL(offer.priceOld)}
             </span>
           )}
-          <span className="text-accent text-lg font-bold">
+          <span className="text-accent text-xl font-extrabold tracking-tight">
             {formatBRL(offer.priceNew)}
           </span>
+          <span className="text-white/35 text-[11px]">
+            à vista ou em parcelas · Amazon
+          </span>
         </div>
-        <span className="mt-2 btn-primary text-center rounded-lg py-2 text-sm font-medium">
+
+        <span className="btn-primary mt-1 flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-bold">
           Ver oferta na Amazon
+          <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
     </a>

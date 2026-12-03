@@ -23,34 +23,215 @@
 
 body {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(160deg, var(--theme-bg-from), var(--theme-bg-to));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--theme-primary) 28%, transparent) 0%, transparent 42%),
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--theme-accent) 22%, transparent) 0%, transparent 45%),
+    linear-gradient(165deg, var(--theme-bg-from), var(--theme-bg-to));
+  background-attachment: fixed;
   min-height: 100vh;
 }
 
+/* ---- Cabeçalho fixo ---- */
+
+.site-nav {
+  background: color-mix(in srgb, var(--theme-bg-from) 78%, black 10%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-card-border) 70%, transparent);
+}
+
+.nav-pill {
+  border: 1px solid color-mix(in srgb, var(--theme-card-border) 80%, transparent);
+  background: color-mix(in srgb, var(--theme-card-bg) 70%, transparent);
+  color: color-mix(in srgb, white 85%, transparent);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-pill:hover {
+  background: var(--theme-primary);
+  border-color: var(--theme-primary);
+  color: var(--theme-text-on-primary);
+  transform: translateY(-1px);
+}
+
+/* ---- Hero ---- */
+
+.hero-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.brand-gradient {
+  background: linear-gradient(95deg, var(--theme-accent), color-mix(in srgb, var(--theme-accent) 40%, white 60%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 18px color-mix(in srgb, var(--theme-accent) 55%, transparent));
+}
+
+.hero-badge {
+  background: color-mix(in srgb, var(--theme-primary) 85%, black 5%);
+  color: var(--theme-text-on-primary);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--theme-primary) 45%, transparent);
+}
+
+.trust-chip {
+  background: color-mix(in srgb, var(--theme-card-bg) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-card-border) 70%, transparent);
+  color: color-mix(in srgb, white 80%, transparent);
+}
+
+/* ---- Cabeçalhos de seção ---- */
+
+.section-icon {
+  background: color-mix(in srgb, var(--theme-primary) 90%, black 0%);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--theme-primary) 50%, transparent);
+}
+
+.section-underline {
+  background: linear-gradient(90deg, var(--theme-accent), transparent);
+}
+
+/* ---- Cards de oferta ---- */
+
 .offer-card {
-  background: var(--theme-card-bg);
+  position: relative;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--theme-card-bg) 96%, white 4%), var(--theme-card-bg));
   border: 1px solid var(--theme-card-border);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 1px 0 color-mix(in srgb, white 6%, transparent) inset, 0 10px 20px -14px rgba(0, 0, 0, 0.6);
+  transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .offer-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-  border-color: var(--theme-primary);
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 40px -12px color-mix(in srgb, var(--theme-primary) 45%, black 20%), 0 0 0 1px color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  border-color: color-mix(in srgb, var(--theme-accent) 60%, var(--theme-primary) 40%);
+}
+
+.offer-card .offer-img {
+  transition: transform 0.35s ease;
+}
+
+.offer-card:hover .offer-img {
+  transform: scale(1.08);
+}
+
+.offer-card .offer-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 70%, transparent), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.offer-card:hover .offer-glow {
+  opacity: 1;
+}
+
+.discount-ribbon {
+  background: linear-gradient(135deg, #ff5a5a, #c62828);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(198, 40, 40, 0.5);
+}
+
+.hot-badge {
+  background: linear-gradient(135deg, #ff9f1c, #f4511e);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(244, 81, 30, 0.45);
+}
+
+.offer-img-wrap {
+  background: linear-gradient(165deg, #f3f4f6, #e5e7eb);
+}
+
+/* ---- Cores por categoria (independentes do tema sazonal) ---- */
+
+.cat-promocoes { --cat-color: #ef4444; }
+.cat-tv { --cat-color: #3b82f6; }
+.cat-celular { --cat-color: #a855f7; }
+.cat-notebook { --cat-color: #06b6d4; }
+.cat-eletrodomestico { --cat-color: #f97316; }
+.cat-casa { --cat-color: #ec4899; }
+.cat-outro { --cat-color: #14b8a6; }
+
+.section-icon-colored {
+  background: color-mix(in srgb, var(--cat-color) 92%, black 0%);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--cat-color) 55%, transparent);
+}
+
+.section-underline-colored {
+  background: linear-gradient(90deg, var(--cat-color), transparent);
+}
+
+.nav-pill-colored {
+  border-color: color-mix(in srgb, var(--cat-color) 55%, transparent);
+}
+
+.nav-pill-colored:hover {
+  background: var(--cat-color);
+  border-color: var(--cat-color);
+  color: #fff;
+}
+
+.nav-pill-colored .pill-dot {
+  background: var(--cat-color);
+}
+
+.section-panel {
+  position: relative;
+  border-radius: 20px;
+  padding: 1.75rem 1.5rem;
+  background:
+    radial-gradient(ellipse 120% 100% at 0% 0%, color-mix(in srgb, var(--cat-color) 16%, transparent), transparent 60%),
+    color-mix(in srgb, var(--cat-color) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat-color) 22%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
+}
+
+@media (max-width: 640px) {
+  .section-panel {
+    padding: 1.25rem 0.9rem;
+    border-radius: 16px;
+  }
 }
 
 .btn-primary {
-  background: var(--theme-primary);
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-hover));
   color: var(--theme-text-on-primary);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--theme-primary) 70%, transparent);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-primary:hover {
-  background: var(--theme-primary-hover);
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -4px color-mix(in srgb, var(--theme-primary) 80%, transparent);
 }
 
 .text-accent {
   color: var(--theme-accent);
+}
+
+/* ---- Rodapé ---- */
+
+.site-footer {
+  background: color-mix(in srgb, var(--theme-bg-from) 85%, black 15%);
+  border-top: 1px solid color-mix(in srgb, var(--theme-card-border) 60%, transparent);
 }
 
 /* ---- Efeitos sazonais (overlay fixo, pointer-events: none) ---- */
@@ -78,5 +259,35 @@ body {
   100% {
     transform: translateY(110vh) rotate(360deg);
     opacity: 0.4;
+  }
+}
+
+/* ---- Trenó do Papai Noel cruzando a tela (só no tema de Natal) ---- */
+
+.sleigh-fly {
+  position: absolute;
+  top: 8%;
+  left: -12%;
+  animation: sleigh-cross 16s linear infinite;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes sleigh-cross {
+  0% {
+    left: -15%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
   }
 }

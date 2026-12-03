@@ -4,7 +4,13 @@ import path from "path";
 export interface Offer {
   id: string;
   title: string;
-  category: "tv" | "celular" | "notebook" | "eletrodomestico" | "outro";
+  category:
+    | "tv"
+    | "celular"
+    | "notebook"
+    | "eletrodomestico"
+    | "casa"
+    | "outro";
   priceOld: number | null;
   priceNew: number;
   imageUrl: string;
