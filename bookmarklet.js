@@ -18,7 +18,7 @@ javascript:(function(){
   var m = location.href.match(/\/dp\/([A-Z0-9]{10})/) || location.href.match(/\/gp\/product\/([A-Z0-9]{10})/);
   var asin = m ? m[1] : '';
   var affiliateUrl = asin ? ('https://www.amazon.com.br/dp/' + asin + '?tag=valterviagens-20') : location.href;
-  var base = 'https://SEU-SITE-NA-VERCEL.vercel.app/admin';
+  var base = 'https://clickbaixo.vercel.app/admin';
   var qs = new URLSearchParams({ prefill: '1', title: title, imageUrl: image, priceNew: priceNew, priceOld: priceOld, affiliateUrl: affiliateUrl });
   window.open(base + '?' + qs.toString(), '_blank');
 })();

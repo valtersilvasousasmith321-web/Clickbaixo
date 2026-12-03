@@ -3,10 +3,43 @@ import { getActiveTheme } from "@/lib/themes";
 import SeasonalEffect from "@/components/SeasonalEffect";
 import "./globals.css";
 
+const SITE_URL = "https://clickbaixo.vercel.app";
+const TITLE = "Clickbaixo — Ofertas de verdade";
+const DESCRIPTION =
+  "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon Brasil.";
+
 export const metadata: Metadata = {
-  title: "Clickbaixo — Ofertas de verdade",
-  description:
-    "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | Clickbaixo",
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "ofertas amazon",
+    "promoções amazon brasil",
+    "achadinhos",
+    "eletrônicos em oferta",
+    "celulares baratos",
+    "eletrodomésticos em promoção",
+  ],
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Clickbaixo",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
