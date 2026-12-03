@@ -111,27 +111,31 @@ export function SleighIcon({ className }: IconProps) {
   // legível e com acabamento profissional mesmo pequeno, cruzando a tela.
   return (
     <svg viewBox="0 0 170 72" className={className}>
-      {/* patas */}
-      <polygon points="32,46 40,46 44,61 38,64 34,63 30,48" fill="#6b4226" />
-      <polygon points="24,47 31,47 33,63 27,65 23,64 20,49" fill="#6b4226" />
-      <polygon points="15,47 21,47 19,62 13,64 9,62 11,49" fill="#6b4226" />
-      <polygon points="9,45 14,45 10,58 4,59 2,56 6,47" fill="#6b4226" />
-      {/* cauda */}
-      <path d="M8,34 Q2,31 5,39" stroke="#6b4226" strokeWidth={2.6} fill="none" strokeLinecap="round" />
-      {/* corpo e cabeça */}
-      <ellipse cx="27" cy="40" rx="18" ry="10" fill="#8a5a34" />
-      <circle cx="49" cy="27" r="7.5" fill="#8a5a34" />
-      <ellipse cx="55.5" cy="29.5" rx="3.2" ry="2.6" fill="#6b4226" />
-      <circle cx="58.3" cy="29.3" r="1.6" fill="#e6433e" />
-      <path d="M46,20 L49,8 L53,19 Z" fill="#6b4226" />
-      {/* galhada */}
-      <path
-        d="M48,19 L41,6 M48,19 L44,2 M48,19 L50,4 M44,10 L39,6 M44,10 L41,12"
-        stroke="#4a3220"
-        strokeWidth={2.1}
-        fill="none"
-        strokeLinecap="round"
-      />
+      {/* rena: espelhada em torno do próprio corpo para a cabeça ficar virada
+          pra longe do trenó (sentido em que ela corre), não olhando pra trás */}
+      <g transform="translate(62,0) scale(-1,1)">
+        {/* patas */}
+        <polygon points="32,46 40,46 44,61 38,64 34,63 30,48" fill="#6b4226" />
+        <polygon points="24,47 31,47 33,63 27,65 23,64 20,49" fill="#6b4226" />
+        <polygon points="15,47 21,47 19,62 13,64 9,62 11,49" fill="#6b4226" />
+        <polygon points="9,45 14,45 10,58 4,59 2,56 6,47" fill="#6b4226" />
+        {/* cauda */}
+        <path d="M8,34 Q2,31 5,39" stroke="#6b4226" strokeWidth={2.6} fill="none" strokeLinecap="round" />
+        {/* corpo e cabeça */}
+        <ellipse cx="27" cy="40" rx="18" ry="10" fill="#8a5a34" />
+        <circle cx="49" cy="27" r="7.5" fill="#8a5a34" />
+        <ellipse cx="55.5" cy="29.5" rx="3.2" ry="2.6" fill="#6b4226" />
+        <circle cx="58.3" cy="29.3" r="1.6" fill="#e6433e" />
+        <path d="M46,20 L49,8 L53,19 Z" fill="#6b4226" />
+        {/* galhada */}
+        <path
+          d="M48,19 L41,6 M48,19 L44,2 M48,19 L50,4 M44,10 L39,6 M44,10 L41,12"
+          stroke="#4a3220"
+          strokeWidth={2.1}
+          fill="none"
+          strokeLinecap="round"
+        />
+      </g>
       {/* rédea */}
       <path d="M8,36 L70,38" stroke="#4a3220" strokeWidth={1.6} fill="none" />
       {/* patim e caixa do trenó */}
