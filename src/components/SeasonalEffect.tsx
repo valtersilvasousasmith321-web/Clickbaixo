@@ -42,11 +42,11 @@ function buildParticles(effect: Effect): Particle[] {
         if (i % 4 === 0) {
           kind = "ornament";
           color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 4) % 4];
-          size = 14 + Math.random() * 6;
+          size = 26 + Math.random() * 12; // bolinhas de Natal bem maiores e visíveis
         } else {
           kind = "snowflake";
           color = "#ffffff";
-          size = 10 + Math.random() * 8;
+          size = 20 + Math.random() * 12; // flocos de neve maiores
         }
         break;
       case "pascoa":
@@ -84,19 +84,22 @@ function buildParticles(effect: Effect): Particle[] {
   });
 }
 
-function ParticleIcon({ kind, size, color }: { kind: Particle["kind"]; size: number; color: string }) {
-  const style = { width: size, height: size, color };
+function ParticleIcon({ kind, color }: { kind: Particle["kind"]; size: number; color: string }) {
+  // w-full/h-full faz o ícone preencher o <span> pai (que já tem o tamanho
+  // calculado em buildParticles via width/height inline) — sem isso, o SVG
+  // ficava no tamanho padrão do navegador, sempre pequeno, ignorando "size".
+  const iconClass = "block w-full h-full";
   switch (kind) {
     case "snowflake":
-      return <SnowflakeIcon className="block" />;
+      return <SnowflakeIcon className={iconClass} />;
     case "ornament":
-      return <OrnamentIcon className="block" />;
+      return <OrnamentIcon className={iconClass} />;
     case "heart":
-      return <HeartIcon className="block" />;
+      return <HeartIcon className={iconClass} />;
     case "egg":
-      return <EggIcon className="block" />;
+      return <EggIcon className={iconClass} />;
     case "sparkle":
-      return <SparkleIcon className="block" />;
+      return <SparkleIcon className={iconClass} />;
     case "rect":
     default:
       return <span className="block w-full h-full rounded-[2px]" style={{ background: color }} />;
