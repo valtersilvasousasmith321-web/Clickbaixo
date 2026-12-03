@@ -138,7 +138,8 @@ export default function SeasonalEffect({ effect }: { effect: Effect }) {
 
       {effect === "natal" && (
         <div className="sleigh-fly">
-          <SleighIcon className="w-24 h-11 text-white/90" />
+          {/* espelhado: a rena fica na frente (lado pro qual o trenó anda) em vez de atrás sendo "empurrada" */}
+          <SleighIcon className="w-24 h-11 text-white/90 -scale-x-100" />
         </div>
       )}
     </div>

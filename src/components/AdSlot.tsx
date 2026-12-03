@@ -42,6 +42,9 @@ export default function AdSlot({
     const ins = document.createElement("ins");
     ins.style.width = `${width}px`;
     ins.style.height = `${height}px`;
+    ins.style.maxWidth = "100%";
+    ins.style.overflow = "hidden";
+    ins.style.display = "block";
     ins.setAttribute("data-width", String(width));
     ins.setAttribute("data-height", String(height));
     ins.className = adClass;
@@ -62,7 +65,7 @@ export default function AdSlot({
   return (
     <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: height }}>
       <span className="ad-slot-label">Publicidade</span>
-      <div ref={ref} style={{ width, height, maxWidth: "100%" }} />
+      <div ref={ref} style={{ width, height, maxWidth: "100%", overflow: "hidden" }} />
     </div>
   );
 }
