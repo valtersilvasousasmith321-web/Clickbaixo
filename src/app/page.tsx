@@ -16,6 +16,7 @@ import {
   BoltIcon,
 } from "@/components/icons";
 import { Fragment, type ComponentType } from "react";
+import ViewTracker from "@/components/ViewTracker";
 
 export const dynamic = "force-dynamic";
 
@@ -140,6 +141,7 @@ export default async function Home() {
 
   return (
     <div className="flex-1 flex flex-col">
+      <ViewTracker />
       {/* Navbar fixa */}
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4 overflow-x-auto">

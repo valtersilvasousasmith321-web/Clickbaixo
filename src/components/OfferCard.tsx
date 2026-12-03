@@ -14,11 +14,34 @@ export default function OfferCard({ offer }: { offer: Offer }) {
 
   const isHot = discount !== null && discount >= 35;
 
+  function handleClick() {
+    // Conta o clique no painel /admin — não bloqueia o link, roda em paralelo.
+    try {
+      const data = JSON.stringify({ offerId: offer.id, offerTitle: offer.title });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(
+          "/api/track/click",
+          new Blob([data], { type: "application/json" })
+        );
+      } else {
+        fetch("/api/track/click", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: data,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch {
+      // nunca deve impedir o clique de abrir a oferta
+    }
+  }
+
   return (
     <a
       href={offer.affiliateUrl}
       target="_blank"
       rel="noopener noreferrer sponsored"
+      onClick={handleClick}
       className="offer-card group rounded-2xl overflow-hidden flex flex-col"
     >
       <span className="offer-glow" aria-hidden="true" />

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Offer } from "@/lib/offers";
+import type { StatsSummary } from "@/lib/stats";
 
 const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "tv", label: "TV" },
@@ -33,6 +34,7 @@ export default function AdminPage() {
   const [bulkSaving, setBulkSaving] = useState(false);
   const [bulkError, setBulkError] = useState<string | null>(null);
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
+  const [stats, setStats] = useState<StatsSummary | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -56,8 +58,17 @@ export default function AdminPage() {
     setOffers(data);
   }
 
+  async function loadStats() {
+    const res = await fetch("/api/stats");
+    const data = await res.json();
+    setStats(data);
+  }
+
   useEffect(() => {
-    if (unlocked) loadOffers();
+    if (unlocked) {
+      loadOffers();
+      loadStats();
+    }
   }, [unlocked]);
 
   function handleUnlock(e: React.FormEvent) {
@@ -160,6 +171,93 @@ export default function AdminPage() {
   return (
     <div className="flex-1 p-6 max-w-4xl mx-auto w-full flex flex-col gap-8">
       <h1 className="text-2xl font-semibold text-white">Painel de ofertas</h1>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-white font-semibold">Estatísticas do site</h2>
+          <button
+            onClick={loadStats}
+            className="text-xs text-white/50 hover:text-white/80"
+          >
+            Atualizar
+          </button>
+        </div>
+
+        {!stats && <p className="text-white/50 text-sm">Carregando...</p>}
+
+        {stats && !stats.configured && (
+          <p className="text-sm text-amber-300/90 leading-relaxed">
+            O banco de estatísticas ainda não está conectado — por isso os números
+            abaixo estão zerados. Peça pro Claude te guiar em como conectar (é só
+            instalar o Upstash Redis pelo Marketplace da Vercel, rapidinho).
+          </p>
+        )}
+
+        {stats && (
+          <>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="rounded-lg bg-black/25 p-3">
+                <p className="text-white/50 text-xs">Visitas (hoje)</p>
+                <p className="text-white text-xl font-bold">{stats.viewsToday}</p>
+              </div>
+              <div className="rounded-lg bg-black/25 p-3">
+                <p className="text-white/50 text-xs">Visitas (total)</p>
+                <p className="text-white text-xl font-bold">{stats.totalViews}</p>
+              </div>
+              <div className="rounded-lg bg-black/25 p-3">
+                <p className="text-white/50 text-xs">Cliques em ofertas (hoje)</p>
+                <p className="text-white text-xl font-bold">{stats.clicksToday}</p>
+              </div>
+              <div className="rounded-lg bg-black/25 p-3">
+                <p className="text-white/50 text-xs">Cliques em ofertas (total)</p>
+                <p className="text-white text-xl font-bold">{stats.totalClicks}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <h3 className="text-white/70 text-sm font-semibold mb-2">
+                  De onde vieram os visitantes
+                </h3>
+                {stats.topReferrers.length === 0 && (
+                  <p className="text-white/40 text-sm">Sem dados ainda.</p>
+                )}
+                <ul className="flex flex-col gap-1">
+                  {stats.topReferrers.map((r) => (
+                    <li
+                      key={r.label}
+                      className="flex items-center justify-between text-sm text-white/80"
+                    >
+                      <span>{r.label}</span>
+                      <span className="text-white/50">{r.count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-white/70 text-sm font-semibold mb-2">
+                  Ofertas mais clicadas
+                </h3>
+                {stats.topOffers.length === 0 && (
+                  <p className="text-white/40 text-sm">Sem dados ainda.</p>
+                )}
+                <ul className="flex flex-col gap-1">
+                  {stats.topOffers.map((o) => (
+                    <li
+                      key={o.id}
+                      className="flex items-center justify-between gap-3 text-sm text-white/80"
+                    >
+                      <span className="truncate">{o.title}</span>
+                      <span className="text-white/50 shrink-0">{o.count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
 
       {prefilled && (
         <p className="text-sm text-accent -mt-4">
