@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import type { Offer } from "@/lib/offers";
 import { FlameIcon, ArrowRightIcon } from "@/components/icons";
