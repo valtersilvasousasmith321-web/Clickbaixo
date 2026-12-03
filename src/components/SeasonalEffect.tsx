@@ -46,7 +46,7 @@ function buildParticles(effect: Effect): Particle[] {
         } else {
           kind = "snowflake";
           color = "#ffffff";
-          size = 20 + Math.random() * 12; // flocos de neve maiores
+          size = 13 + Math.random() * 7; // floco de neve um pouco maior, sem perder a forma
         }
         break;
       case "pascoa":
