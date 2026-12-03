@@ -1,0 +1,22 @@
+[
+  {
+    "id": "seed-1",
+    "title": "Smart TV 50\" 4K",
+    "category": "tv",
+    "priceOld": 2899.0,
+    "priceNew": 1999.0,
+    "imageUrl": "https://m.media-amazon.com/images/I/placeholder-tv.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/?tag=SEU_TAG_AQUI",
+    "createdAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "Celular 128GB 5G",
+    "category": "celular",
+    "priceOld": 1699.0,
+    "priceNew": 1249.0,
+    "imageUrl": "https://m.media-amazon.com/images/I/placeholder-celular.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/?tag=SEU_TAG_AQUI",
+    "createdAt": "2026-12-03T00:00:00.000Z"
+  }
+]
