@@ -27,6 +27,27 @@ export default function AdminPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [prefilled, setPrefilled] = useState(false);
+  const [bulkText, setBulkText] = useState("");
+  const [bulkSaving, setBulkSaving] = useState(false);
+  const [bulkError, setBulkError] = useState<string | null>(null);
+  const [bulkMsg, setBulkMsg] = useState<string | null>(null);
+
+  // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
+  // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("prefill") !== "1") return;
+    setForm({
+      title: params.get("title") ?? "",
+      category: "outro",
+      priceOld: params.get("priceOld") ?? "",
+      priceNew: params.get("priceNew") ?? "",
+      imageUrl: params.get("imageUrl") ?? "",
+      affiliateUrl: params.get("affiliateUrl") ?? "",
+    });
+    setPrefilled(true);
+  }, []);
 
   async function loadOffers() {
     const res = await fetch("/api/offers");
@@ -76,6 +97,36 @@ export default function AdminPage() {
     }
   }
 
+  async function handleBulkImport() {
+    setBulkSaving(true);
+    setBulkError(null);
+    setBulkMsg(null);
+    try {
+      const parsed = JSON.parse(bulkText);
+      const res = await fetch("/api/offers/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error ?? "Erro ao importar");
+      }
+      const created = await res.json();
+      setBulkMsg(`${created.length} oferta(s) importada(s) com sucesso.`);
+      setBulkText("");
+      await loadOffers();
+    } catch (err) {
+      setBulkError(
+        err instanceof Error
+          ? err.message
+          : "Bloco inválido — confira se é um JSON de lista"
+      );
+    } finally {
+      setBulkSaving(false);
+    }
+  }
+
   async function handleDelete(id: string) {
     await fetch(`/api/offers/${id}`, { method: "DELETE" });
     await loadOffers();
@@ -108,6 +159,12 @@ export default function AdminPage() {
   return (
     <div className="flex-1 p-6 max-w-4xl mx-auto w-full flex flex-col gap-8">
       <h1 className="text-2xl font-semibold text-white">Painel de ofertas</h1>
+
+      {prefilled && (
+        <p className="text-sm text-accent -mt-4">
+          Dados preenchidos automaticamente pelo atalho — confira antes de salvar.
+        </p>
+      )}
 
       <form
         onSubmit={handleSubmit}
@@ -172,6 +229,30 @@ export default function AdminPage() {
           {saving ? "Salvando..." : "Adicionar oferta"}
         </button>
       </form>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <h2 className="text-white font-semibold">Importar vários de uma vez</h2>
+        <p className="text-sm text-white/60">
+          Cola aqui o bloco que o Claude te mandar no chat (uma lista de
+          ofertas em JSON) e clica em Importar.
+        </p>
+        <textarea
+          rows={6}
+          placeholder='[{"title": "...", "priceNew": 199.9, "affiliateUrl": "...", "imageUrl": "..."}]'
+          value={bulkText}
+          onChange={(e) => setBulkText(e.target.value)}
+          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white font-mono text-xs"
+        />
+        {bulkError && <p className="text-red-400 text-sm">{bulkError}</p>}
+        {bulkMsg && <p className="text-accent text-sm">{bulkMsg}</p>}
+        <button
+          onClick={handleBulkImport}
+          disabled={bulkSaving || !bulkText.trim()}
+          className="btn-primary rounded-lg px-4 py-2 font-medium disabled:opacity-60 self-start"
+        >
+          {bulkSaving ? "Importando..." : "Importar"}
+        </button>
+      </div>
 
       <div className="flex flex-col gap-3">
         {offers.map((o) => (

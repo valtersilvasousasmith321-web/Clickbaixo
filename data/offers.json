@@ -1,22 +1,292 @@
 [
   {
-    "id": "seed-1",
-    "title": "Smart TV 50\" 4K",
-    "category": "tv",
-    "priceOld": 2899.0,
-    "priceNew": 1999.0,
-    "imageUrl": "https://m.media-amazon.com/images/I/placeholder-tv.jpg",
-    "affiliateUrl": "https://www.amazon.com.br/?tag=SEU_TAG_AQUI",
-    "createdAt": "2026-12-03T00:00:00.000Z"
+    "id": "offer-1",
+    "title": "Amazon Echo Dot (geração mais recente) - Smart speaker compacto, cor Verde Agave",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 819.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71FtnI+aA1L._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GMKRHV4N?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
   },
   {
-    "id": "seed-2",
-    "title": "Celular 128GB 5G",
+    "id": "offer-2",
+    "title": "Kit Potes Herméticos Electrolux, 12 unidades, cinza",
+    "category": "eletrodomestico",
+    "priceOld": 129.90,
+    "priceNew": 92.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51uccv-jBiL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B09XJL4B9H?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-3",
+    "title": "Conjunto de Bowls Tigelas de Inox com Tampa Plástica Electrolux, 3 peças",
+    "category": "eletrodomestico",
+    "priceOld": 159.90,
+    "priceNew": 89.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mDXbMLe4L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0C2ZNDWK6?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-4",
+    "title": "Filtro/Refil Original de Água Acqua Pure para Purificador Electrolux PE12A/PE12B/PE12G/PE12V/PE12P",
+    "category": "eletrodomestico",
+    "priceOld": 80.99,
+    "priceNew": 64.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Wa-avvnwL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0F256HPZJ?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-5",
+    "title": "MONDIAL Liquidificador Turbo Power, Preto, 550W, 2.2L - L-99 FB",
+    "category": "eletrodomestico",
+    "priceOld": 159.90,
+    "priceNew": 110.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71KFAoTV+hL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B07QK91PTZ?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-6",
+    "title": "Mixer Power Inox 3 em 1, 600W, Elgin Lunar, 110V - mixer, triturador e batedor",
+    "category": "eletrodomestico",
+    "priceOld": null,
+    "priceNew": 119.87,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51pdYg3ULPL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0DCKBMVH9?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-7",
+    "title": "Philips Walita Fritadeira Airfryer Série 1000 XL 6,2L, Preta, 110V - Tecnologia RapidAir",
+    "category": "eletrodomestico",
+    "priceOld": 549.90,
+    "priceNew": 349.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/510Uj5C7LdL._AC_SL1334_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0D98VK8PP?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-8",
+    "title": "Stanley Garrafa Térmica Quick Flip Black 710ml",
+    "category": "outro",
+    "priceOld": 269.00,
+    "priceNew": 141.65,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51pimE-7XRL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HF1LQFDD?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-9",
+    "title": "Air Fryer Oven Philco 12L, 1800W, 4 em 1, PFR2200P, 127V",
+    "category": "eletrodomestico",
+    "priceOld": null,
+    "priceNew": 419.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/612gXC9waVL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B08R93TVRG?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-10",
+    "title": "Kit com 5 Potes de Vidro Gato Panda, 640ml, Retangular, com Tampa Hermética, Azul",
+    "category": "eletrodomestico",
+    "priceOld": 99.00,
+    "priceNew": 61.99,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/814oRtHfLLL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B08CPW5BR2?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-11",
+    "title": "Liquidificador Oster 1400 Full, Preto, 3,2L, 110V",
+    "category": "eletrodomestico",
+    "priceOld": 319.90,
+    "priceNew": 184.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51N3Xi4JJML._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B08DFCF9HW?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-12",
+    "title": "Sanduicheira Elétrica Cadence Click, 750W, 220V",
+    "category": "eletrodomestico",
+    "priceOld": 159.90,
+    "priceNew": 99.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51UxR8FHe-L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0CDJ5DQ7M?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-13",
+    "title": "Micro-ondas Philco 20L, Branco, Pintura Limpa Fácil, PMO24B, 127V",
+    "category": "eletrodomestico",
+    "priceOld": 612.00,
+    "priceNew": 459.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51Eq-KbImRL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0H5LWHFMZ?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-14",
+    "title": "Smart TV LG 55\" 4K UHD NanoCell, NANO AI, 55UN85CBPSA.BWZ",
+    "category": "tv",
+    "priceOld": null,
+    "priceNew": 2399.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71JvlwEntGL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HCRPPXB1?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-15",
+    "title": "Smart TV LG 43\" 4K UHD NanoCell, NANO AI, 43UN85CBPSA.AWZ",
+    "category": "tv",
+    "priceOld": null,
+    "priceNew": 1869.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71JvlwEntGL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HCR619M3?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-16",
+    "title": "Samsung Smart TV 65\" Crystal UHD 4K U8000H, Vision AI Companion, Modo Estádio",
+    "category": "tv",
+    "priceOld": 4499.00,
+    "priceNew": 3949.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51Sg1BAA14L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HBYBB54N?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-17",
+    "title": "Smart TV Philco 32\" HD, Roku TV, HDR10, Dolby Áudio, P32CRB",
+    "category": "tv",
+    "priceOld": 1099.00,
+    "priceNew": 949.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zLY1z0j4L._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GH34KFLR?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-18",
+    "title": "Smart TV LG 86\" 4K NanoCell 86NANO75, Nvidia GeForce Now, ThinQ AI, Smart Magic",
+    "category": "tv",
+    "priceOld": null,
+    "priceNew": 11999.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51cSisF3LBL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0B5HHQWWC?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-19",
+    "title": "Café Orfeu Orgânico Drip Coffee, Contém 10 saches",
+    "category": "outro",
+    "priceOld": 55.00,
+    "priceNew": 41.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51XuoC7JP2L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B099ZDLLMT?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-20",
+    "title": "Apple iPhone 16e 128 GB - Branco",
     "category": "celular",
-    "priceOld": 1699.0,
-    "priceNew": 1249.0,
-    "imageUrl": "https://m.media-amazon.com/images/I/placeholder-celular.jpg",
-    "affiliateUrl": "https://www.amazon.com.br/?tag=SEU_TAG_AQUI",
-    "createdAt": "2026-12-03T00:00:00.000Z"
+    "priceOld": 5799.00,
+    "priceNew": 3299.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41Zguc9CziL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0DXR6MKR8?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-21",
+    "title": "Samsung Galaxy Z Fold8 256GB, 12GB RAM, Tela 7.6\" - Lavanda",
+    "category": "celular",
+    "priceOld": 12599.00,
+    "priceNew": 10499.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51xlKvfKBEL._AC_SL1080_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HCX8S4R4?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-22",
+    "title": "Samsung Galaxy A07 128GB, 4GB RAM, Câm. 50MP, Tela 6.7\" - Preto",
+    "category": "celular",
+    "priceOld": 843.33,
+    "priceNew": 797.78,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61AYtRHD0SL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FPJ52LSR?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-23",
+    "title": "Smartphone Xiaomi Redmi 15C Midnight Black (Preto) 8GB RAM 256GB ROM",
+    "category": "celular",
+    "priceOld": null,
+    "priceNew": 1279.48,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51xB8ylT59L._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FZDM7GT4?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-24",
+    "title": "Smartphone Xiaomi Redmi Note 15 Preto 8GB RAM 256GB ROM",
+    "category": "celular",
+    "priceOld": null,
+    "priceNew": 1799.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61XgofTTv1L._AC_SL1254_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GL9QPQYL?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-25",
+    "title": "Fone de Ouvido Intra-Auricular com Microfone ELG STR05RB, Graves Marcantes, Preto/Vermelho",
+    "category": "outro",
+    "priceOld": 39.90,
+    "priceNew": 24.02,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/515A40+OETL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0BM52GQPC?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-26",
+    "title": "Colchão Casal Emma Original 25cm - 138x188cm, Espuma Viscoelástica 3 Camadas",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 2559.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Q-eFimUIL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B081NL5R39?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-27",
+    "title": "Estrutura de Cama de Metal Suspensa Casal com LED e Tomada, Suporta até 400kg, 190x140cm, Preto",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 399.99,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61OfC00Ts7L._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GGBCT3RK?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-28",
+    "title": "Fogão 5 Bocas de Piso Brastemp Mesa de Vidro Bivolt Preto BFS5VCE",
+    "category": "eletrodomestico",
+    "priceOld": null,
+    "priceNew": 2489.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/513SBLVXUHL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B087ZPNG6K?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "offer-29",
+    "title": "Fogão 5 Bocas Atlas Mônaco Plus Mesa de Inox Bivolt",
+    "category": "eletrodomestico",
+    "priceOld": 1409.00,
+    "priceNew": 1059.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51HQDvBwH2L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GWK565PQ?tag=valterviagens-20",
+    "createdAt": "2026-12-03T09:00:00.000Z"
   }
 ]

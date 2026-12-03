@@ -59,6 +59,21 @@ export async function addOffer(
   return offer;
 }
 
+export async function addOffersBulk(
+  inputs: Omit<Offer, "id" | "createdAt">[]
+): Promise<Offer[]> {
+  const offers = await readAll();
+  const now = new Date().toISOString();
+  const created = inputs.map((input) => ({
+    ...input,
+    id: crypto.randomUUID(),
+    createdAt: now,
+  }));
+  offers.push(...created);
+  await writeAll(offers);
+  return created;
+}
+
 export async function updateOffer(
   id: string,
   patch: Partial<Omit<Offer, "id" | "createdAt">>
