@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getActiveTheme } from "@/lib/themes";
 import SeasonalEffect from "@/components/SeasonalEffect";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const SITE_URL = "https://clickbaixo.vercel.app";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SeasonalEffect effect={theme.effect} />
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );
