@@ -100,7 +100,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "natal",
-    banner: "🎄 Ofertas de Natal — aproveite antes que acabe!",
+    banner: "Ofertas de Natal — aproveite antes que acabe!",
   },
   {
     id: "ano-novo",
@@ -117,7 +117,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "confetti",
-    banner: "🎆 Comece o ano com as melhores ofertas",
+    banner: "Comece o ano com as melhores ofertas",
   },
   {
     id: "volta-as-aulas",
@@ -134,7 +134,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "none",
-    banner: "🎒 Ofertas de Volta às Aulas",
+    banner: "Ofertas de Volta às Aulas",
   },
   {
     id: "carnaval",
@@ -152,7 +152,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "confetti",
-    banner: "🎉 Promoções de Carnaval",
+    banner: "Promoções de Carnaval",
   },
   {
     id: "dia-do-consumidor",
@@ -169,7 +169,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "sparks",
-    banner: "🛒 Dia do Consumidor — ofertas especiais",
+    banner: "Dia do Consumidor — ofertas especiais",
   },
   {
     id: "pascoa",
@@ -187,7 +187,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "pascoa",
-    banner: "🐰 Ofertas de Páscoa",
+    banner: "Ofertas de Páscoa",
   },
   {
     id: "dia-das-maes",
@@ -204,7 +204,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "hearts",
-    banner: "💐 Ofertas especiais para o Dia das Mães",
+    banner: "Ofertas especiais para o Dia das Mães",
   },
   {
     id: "dia-dos-namorados",
@@ -221,7 +221,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "hearts",
-    banner: "💝 Ofertas para o Dia dos Namorados",
+    banner: "Ofertas para o Dia dos Namorados",
   },
   {
     id: "dia-dos-pais",
@@ -238,7 +238,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "none",
-    banner: "👔 Ofertas para o Dia dos Pais",
+    banner: "Ofertas para o Dia dos Pais",
   },
   {
     id: "semana-do-brasil",
@@ -255,7 +255,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#0a1a0f",
     },
     effect: "sparks",
-    banner: "🇧🇷 Semana do Brasil — ofertas especiais",
+    banner: "Semana do Brasil — ofertas especiais",
   },
   {
     id: "dia-das-criancas",
@@ -272,7 +272,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "confetti",
-    banner: "🧸 Ofertas do Dia das Crianças",
+    banner: "Ofertas do Dia das Crianças",
   },
   {
     id: "black-friday",
@@ -289,7 +289,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "sparks",
-    banner: "🖤 BLACK FRIDAY — os menores preços do ano",
+    banner: "BLACK FRIDAY — os menores preços do ano",
   },
   {
     id: "default",
@@ -306,7 +306,7 @@ export const THEMES: SeasonalTheme[] = [
       textOnPrimary: "#ffffff",
     },
     effect: "none",
-    banner: "🔥 As melhores ofertas de eletrônicos, todo dia",
+    banner: "As melhores ofertas de eletrônicos, todo dia",
   },
 ];
 
