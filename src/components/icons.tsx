@@ -106,31 +106,32 @@ export function OrnamentIcon({ className }: IconProps) {
 }
 
 export function SleighIcon({ className }: IconProps) {
-  // Rena puxando o trenó do Papai Noel com os presentes (silhueta sólida,
-  // pensada pra ficar legível mesmo pequena, cruzando a tela).
+  // Rena com galhada puxando o trenó com o Papai Noel sentado (corpo redondo
+  // + gorro com pompom) — silhueta sólida, pensada pra ficar legível mesmo
+  // pequena, cruzando a tela.
   return (
-    <svg viewBox="0 0 150 66" fill="currentColor" className={className}>
-      <ellipse cx="25" cy="36" rx="17" ry="9.5" />
-      <circle cx="46" cy="25" r="7" />
-      <path d="M43,19 L46,9 L49,18 Z" />
+    <svg viewBox="0 0 170 72" fill="currentColor" className={className}>
+      <ellipse cx="27" cy="40" rx="18" ry="10" />
+      <circle cx="49" cy="27" r="7.5" />
+      <path d="M46,20 L49,8 L53,19 Z" />
       <path
-        d="M45,17 L40,5 M45,17 L43,2 M45,17 L49,6"
+        d="M48,19 L41,6 M48,19 L44,2 M48,19 L50,4 M44,10 L39,6 M44,10 L41,12"
         stroke="currentColor"
-        strokeWidth={1.8}
+        strokeWidth={2}
         fill="none"
         strokeLinecap="round"
       />
-      <path d="M8,30 Q2,27 5,35" stroke="currentColor" strokeWidth={2.2} fill="none" strokeLinecap="round" />
-      <path d="M35,44 L41,56 M41,56 L36,60" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
-      <path d="M27,45 L31,58 M31,58 L26,61" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
-      <path d="M18,45 L12,56 M12,56 L17,60" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
-      <path d="M12,43 L4,52 M4,52 L9,57" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
-      <path d="M7,32 L63,36" stroke="currentColor" strokeWidth={1.5} fill="none" />
-      <path d="M68,58 Q63,43 72,39 L108,39 Q115,39 115,47 L115,54 Q115,58 111,58 Z" />
-      <path d="M68,58 Q61,56 61,49 Q61,44 66,42" stroke="currentColor" strokeWidth={3.4} fill="none" strokeLinecap="round" />
-      <circle cx="82" cy="34" r="7" />
-      <circle cx="94" cy="30" r="6" />
-      <circle cx="104" cy="35" r="5" />
+      <path d="M8,34 Q2,31 5,39" stroke="currentColor" strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      <path d="M36,48 L42,61" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M28,49 L32,63" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M19,49 L13,61" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M13,47 L5,57" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M8,36 L70,38" stroke="currentColor" strokeWidth={1.6} fill="none" />
+      <path d="M68,62 Q58,60 58,50 Q58,42 68,40 Q64,46 70,50 L112,50 Q120,50 120,58 L120,62 Z" />
+      <circle cx="90" cy="38" r="12" />
+      <circle cx="86" cy="22" r="7" />
+      <path d="M80,18 Q84,6 96,10 Q92,12 90,18 Q86,16 80,18 Z" />
+      <circle cx="96" cy="10" r="2.6" />
     </svg>
   );
 }
