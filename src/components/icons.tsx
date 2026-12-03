@@ -106,32 +106,48 @@ export function OrnamentIcon({ className }: IconProps) {
 }
 
 export function SleighIcon({ className }: IconProps) {
-  // Rena com galhada puxando o trenó com o Papai Noel sentado (corpo redondo
-  // + gorro com pompom) — silhueta sólida, pensada pra ficar legível mesmo
-  // pequena, cruzando a tela.
+  // Rena (com nariz vermelho) puxando o trenó dourado/vermelho com o Papai
+  // Noel sentado — colorido, estilo ícone vetorial "flat", pensado pra ficar
+  // legível e com acabamento profissional mesmo pequeno, cruzando a tela.
   return (
-    <svg viewBox="0 0 170 72" fill="currentColor" className={className}>
-      <ellipse cx="27" cy="40" rx="18" ry="10" />
-      <circle cx="49" cy="27" r="7.5" />
-      <path d="M46,20 L49,8 L53,19 Z" />
+    <svg viewBox="0 0 170 72" className={className}>
+      {/* patas */}
+      <polygon points="32,46 40,46 44,61 38,64 34,63 30,48" fill="#6b4226" />
+      <polygon points="24,47 31,47 33,63 27,65 23,64 20,49" fill="#6b4226" />
+      <polygon points="15,47 21,47 19,62 13,64 9,62 11,49" fill="#6b4226" />
+      <polygon points="9,45 14,45 10,58 4,59 2,56 6,47" fill="#6b4226" />
+      {/* cauda */}
+      <path d="M8,34 Q2,31 5,39" stroke="#6b4226" strokeWidth={2.6} fill="none" strokeLinecap="round" />
+      {/* corpo e cabeça */}
+      <ellipse cx="27" cy="40" rx="18" ry="10" fill="#8a5a34" />
+      <circle cx="49" cy="27" r="7.5" fill="#8a5a34" />
+      <ellipse cx="55.5" cy="29.5" rx="3.2" ry="2.6" fill="#6b4226" />
+      <circle cx="58.3" cy="29.3" r="1.6" fill="#e6433e" />
+      <path d="M46,20 L49,8 L53,19 Z" fill="#6b4226" />
+      {/* galhada */}
       <path
         d="M48,19 L41,6 M48,19 L44,2 M48,19 L50,4 M44,10 L39,6 M44,10 L41,12"
-        stroke="currentColor"
-        strokeWidth={2}
+        stroke="#4a3220"
+        strokeWidth={2.1}
         fill="none"
         strokeLinecap="round"
       />
-      <path d="M8,34 Q2,31 5,39" stroke="currentColor" strokeWidth={2.4} fill="none" strokeLinecap="round" />
-      <path d="M36,48 L42,61" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
-      <path d="M28,49 L32,63" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
-      <path d="M19,49 L13,61" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
-      <path d="M13,47 L5,57" stroke="currentColor" strokeWidth={5} fill="none" strokeLinecap="round" />
-      <path d="M8,36 L70,38" stroke="currentColor" strokeWidth={1.6} fill="none" />
-      <path d="M68,62 Q58,60 58,50 Q58,42 68,40 Q64,46 70,50 L112,50 Q120,50 120,58 L120,62 Z" />
-      <circle cx="90" cy="38" r="12" />
-      <circle cx="86" cy="22" r="7" />
-      <path d="M80,18 Q84,6 96,10 Q92,12 90,18 Q86,16 80,18 Z" />
-      <circle cx="96" cy="10" r="2.6" />
+      {/* rédea */}
+      <path d="M8,36 L70,38" stroke="#4a3220" strokeWidth={1.6} fill="none" />
+      {/* patim e caixa do trenó */}
+      <path d="M68,62 Q58,60 58,50 Q58,42 68,40 Q64,46 70,50 L112,50 L112,62 Z" fill="#d9ab3d" />
+      <path d="M72,50 L112,50 Q120,50 120,58 L120,62 L72,62 Z" fill="#b5291f" />
+      <rect x="72" y="50" width="48" height="3" fill="#f0c766" />
+      {/* Papai Noel */}
+      <circle cx="90" cy="40" r="12" fill="#c6241a" />
+      <rect x="80" y="40" width="20" height="3.4" fill="#2b2b2b" />
+      <circle cx="90" cy="41.7" r="1.6" fill="#e9c158" />
+      <path d="M78,46 Q90,52 102,46" stroke="#f5f1e8" strokeWidth={3.2} fill="none" strokeLinecap="round" />
+      <circle cx="86" cy="23" r="7" fill="#f2c9a0" />
+      <path d="M80,24 Q86,33 92,24 Q92,30 86,31 Q80,30 80,24 Z" fill="#f5f1e8" />
+      <path d="M80,19 Q84,6 97,11 Q90,12 88,19 Z" fill="#c6241a" />
+      <path d="M79,20 Q86,16 90,19" stroke="#f5f1e8" strokeWidth={3} fill="none" strokeLinecap="round" />
+      <circle cx="97" cy="11" r="2.8" fill="#f5f1e8" />
     </svg>
   );
 }
