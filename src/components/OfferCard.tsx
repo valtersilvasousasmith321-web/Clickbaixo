@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { Offer } from "@/lib/offers";
-import { FlameIcon, ArrowRightIcon } from "@/components/icons";
+import { FlameIcon, ArrowRightIcon, ShareIcon } from "@/components/icons";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -38,17 +38,52 @@ export default function OfferCard({ offer }: { offer: Offer }) {
     }
   }
 
+  async function handleShare(e: React.MouseEvent) {
+    // Botão de compartilhar: não deve abrir o link da oferta nem contar como clique.
+    e.preventDefault();
+    e.stopPropagation();
+
+    const shareUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/#oferta-${offer.id}`
+        : "https://clickbaixo.vercel.app";
+    const shareText = `${offer.title} — ${formatBRL(offer.priceNew)} no Clickbaixo!`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Clickbaixo", text: shareText, url: shareUrl });
+      } catch {
+        // usuário cancelou o compartilhamento — tudo bem, não faz nada
+      }
+      return;
+    }
+
+    // Sem suporte ao compartilhamento nativo (ex.: desktop): abre direto no WhatsApp.
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <a
       href={offer.affiliateUrl}
       target="_blank"
       rel="noopener noreferrer sponsored"
       onClick={handleClick}
-      className="offer-card group rounded-2xl overflow-hidden flex flex-col"
+      id={`oferta-${offer.id}`}
+      className="offer-card group rounded-2xl overflow-hidden flex flex-col scroll-mt-24"
     >
       <span className="offer-glow" aria-hidden="true" />
 
       <div className="offer-img-wrap relative aspect-square overflow-hidden">
+        <button
+          type="button"
+          onClick={handleShare}
+          aria-label="Compartilhar esta oferta"
+          className="absolute bottom-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
+        >
+          <ShareIcon className="w-4 h-4" />
+        </button>
+
         {offer.imageUrl ? (
           <Image
             src={offer.imageUrl}
