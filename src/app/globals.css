@@ -266,10 +266,23 @@ body {
 
 .sleigh-fly {
   position: absolute;
-  top: 8%;
+  top: 43%;
   left: -12%;
   animation: sleigh-cross 16s linear infinite;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+/* Rastro de "poeira mágica" atrás do trenó — reforça a sensação de movimento */
+.sleigh-fly::before {
+  content: "";
+  position: absolute;
+  top: 48%;
+  right: 100%;
+  width: 70px;
+  height: 8px;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.5), transparent);
+  filter: blur(2px);
+  transform: translateY(-50%);
 }
 
 @keyframes sleigh-cross {
