@@ -2,6 +2,7 @@ import { getActiveTheme } from "@/lib/themes";
 import { getOffers, Offer } from "@/lib/offers";
 import { SITE_INFO } from "@/lib/site-info";
 import OfferCard from "@/components/OfferCard";
+import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import {
   FlameIcon,
@@ -14,7 +15,7 @@ import {
   LockIcon,
   BoltIcon,
 } from "@/components/icons";
-import type { ComponentType } from "react";
+import { Fragment, type ComponentType } from "react";
 
 export const dynamic = "force-dynamic";
 
@@ -208,6 +209,15 @@ export default async function Home() {
         </div>
       </header>
 
+      <AdSlot
+        width={728}
+        height={90}
+        adClass="yefb7afed5c"
+        domain="//data527.click"
+        affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
+        scriptSrc="//data527.click/js/responsive.js"
+      />
+
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
         {offers.length === 0 ? (
           <p className="text-white/50 text-center py-20">
@@ -222,16 +232,35 @@ export default async function Home() {
               offers={destaques}
               colorClass="cat-promocoes"
             />
-            {byCategory.map((group) => (
-              <Section
-                key={group.key}
-                id={group.key}
-                Icon={group.Icon}
-                title={group.label}
-                offers={group.items}
-                colorClass={group.colorClass}
-              />
+            {byCategory.map((group, index) => (
+              <Fragment key={group.key}>
+                <Section
+                  id={group.key}
+                  Icon={group.Icon}
+                  title={group.label}
+                  offers={group.items}
+                  colorClass={group.colorClass}
+                />
+                {index === 1 && (
+                  <AdSlot
+                    width={300}
+                    height={250}
+                    adClass="g7b4452281c"
+                    domain="//data527.click"
+                    affQuery="/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo"
+                    scriptSrc="//data527.click/js/responsive.js"
+                  />
+                )}
+              </Fragment>
             ))}
+            <AdSlot
+              width={728}
+              height={90}
+              adClass="yefb7afed5c"
+              domain="//data527.click"
+              affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
+              scriptSrc="//data527.click/js/responsive.js"
+            />
           </>
         )}
       </main>
