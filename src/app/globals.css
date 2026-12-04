@@ -452,50 +452,35 @@ body {
   }
 }
 
-/* ---- Trenó do Papai Noel cruzando a tela (só no tema de Natal) ---- */
+/* ---- Trenó do Papai Noel aparecendo e subindo (só no tema de Natal) ----
+   Antes cruzava a tela de um lado a outro; agora surge perto do centro,
+   cresce suavemente, fica parado um instante e sobe sumindo — um efeito
+   mais bonito e menos "passando por cima do conteúdo" o tempo todo. */
 
-.sleigh-fly {
+.sleigh-rise {
   position: absolute;
-  /* perto do topo da tela (abaixo do menu) em vez de no meio — cruzando por
-     cima do cabeçalho/hero, sem passar por cima dos cartões de oferta mais
-     abaixo, que é o que deixava esquisito quando o usuário já tinha rolado
-     a página. */
-  top: 14%;
-  left: -12%;
-  animation: sleigh-cross 16s linear infinite;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  top: 55%;
+  left: 50%;
+  animation: sleigh-rise 14s ease-in-out infinite;
 }
 
-/* Rastro de "poeira mágica" atrás do trenó — reforça a sensação de movimento */
-.sleigh-fly::before {
-  content: "";
-  position: absolute;
-  top: 19%;
-  right: 100%;
-  width: 70px;
-  height: 8px;
-  background: linear-gradient(to left, rgba(111, 168, 201, 0.55), transparent);
-  filter: blur(2px);
-  transform: translateY(-50%);
-}
-
-@keyframes sleigh-cross {
-  0% {
-    left: -15%;
+@keyframes sleigh-rise {
+  0%,
+  100% {
     opacity: 0;
+    transform: translate(-50%, 40px) scale(0.82);
   }
-  8% {
+  12% {
     opacity: 1;
-  }
-  45% {
-    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
   }
   55% {
-    opacity: 0;
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.02);
   }
-  100% {
-    left: 115%;
+  78% {
     opacity: 0;
+    transform: translate(-50%, -150px) scale(1.05);
   }
 }
 
