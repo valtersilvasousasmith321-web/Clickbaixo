@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addOffersBulk } from "@/lib/offers";
+import { isAdminAuthorized } from "@/lib/admin-auth";
 
 export async function POST(req: NextRequest) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
   const body = await req.json();
 
   if (!Array.isArray(body)) {

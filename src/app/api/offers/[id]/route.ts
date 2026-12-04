@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { deleteOffer, updateOffer } from "@/lib/offers";
+import { isAdminAuthorized } from "@/lib/admin-auth";
 
 export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
   const { id } = await params;
   const body = await req.json();
   const updated = await updateOffer(id, body);
@@ -15,9 +20,13 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
   const { id } = await params;
   const ok = await deleteOffer(id);
   if (!ok) {

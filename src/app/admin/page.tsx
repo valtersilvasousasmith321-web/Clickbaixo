@@ -25,6 +25,8 @@ const EMPTY_FORM = {
 export default function AdminPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
+  const [unlocking, setUnlocking] = useState(false);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -71,14 +73,26 @@ export default function AdminPage() {
     }
   }, [unlocked]);
 
-  function handleUnlock(e: React.FormEvent) {
+  async function handleUnlock(e: React.FormEvent) {
     e.preventDefault();
-    // Gate simples de MVP — troca por autenticação de verdade quando o
-    // painel passar a rodar com banco de dados (Supabase).
-    if (passwordInput === process.env.NEXT_PUBLIC_ADMIN_PASSWORD) {
+    setUnlocking(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: passwordInput }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error ?? "Senha incorreta");
+      }
+      setAdminPassword(passwordInput);
       setUnlocked(true);
-    } else {
-      setError("Senha incorreta");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Senha incorreta");
+    } finally {
+      setUnlocking(false);
     }
   }
 
@@ -89,7 +103,10 @@ export default function AdminPage() {
     try {
       const res = await fetch("/api/offers", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": adminPassword,
+        },
         body: JSON.stringify({
           ...form,
           priceOld: form.priceOld ? Number(form.priceOld) : null,
@@ -117,7 +134,10 @@ export default function AdminPage() {
       const parsed = JSON.parse(bulkText);
       const res = await fetch("/api/offers/bulk", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": adminPassword,
+        },
         body: JSON.stringify(parsed),
       });
       if (!res.ok) {
@@ -140,7 +160,10 @@ export default function AdminPage() {
   }
 
   async function handleDelete(id: string) {
-    await fetch(`/api/offers/${id}`, { method: "DELETE" });
+    await fetch(`/api/offers/${id}`, {
+      method: "DELETE",
+      headers: { "x-admin-password": adminPassword },
+    });
     await loadOffers();
   }
 
@@ -160,8 +183,12 @@ export default function AdminPage() {
             className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white outline-none focus:border-[var(--theme-primary)]"
           />
           {error && <p className="text-red-400 text-sm">{error}</p>}
-          <button type="submit" className="btn-primary rounded-lg px-4 py-2 font-medium">
-            Entrar
+          <button
+            type="submit"
+            disabled={unlocking}
+            className="btn-primary rounded-lg px-4 py-2 font-medium disabled:opacity-60"
+          >
+            {unlocking ? "Verificando..." : "Entrar"}
           </button>
         </form>
       </div>

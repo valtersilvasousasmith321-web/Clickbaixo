@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addOffer, getOffers } from "@/lib/offers";
+import { isAdminAuthorized } from "@/lib/admin-auth";
 
 export async function GET() {
   const offers = await getOffers();
@@ -7,6 +8,10 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isAdminAuthorized(req)) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
   const body = await req.json();
 
   if (!body.title || !body.priceNew || !body.affiliateUrl) {
