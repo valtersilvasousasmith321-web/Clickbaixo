@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     template: "%s | Clickbaixo",
   },
   description: DESCRIPTION,
+  alternates: {
+    canonical: SITE_URL,
+  },
   keywords: [
     "ofertas amazon",
     "promoções amazon brasil",
