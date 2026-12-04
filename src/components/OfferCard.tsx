@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { Offer } from "@/lib/offers";
 import { FlameIcon, ArrowRightIcon, ShareIcon } from "@/components/icons";
+import { normalizeSearchText } from "@/lib/normalize-text";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -77,7 +78,7 @@ export default function OfferCard({
       onClick={handleClick}
       id={`oferta-${offer.id}`}
       data-offer-card
-      data-title={offer.title.toLowerCase()}
+      data-title={normalizeSearchText(offer.title)}
       data-category={offer.category}
       className="offer-card group rounded-2xl overflow-hidden flex flex-col scroll-mt-24"
     >

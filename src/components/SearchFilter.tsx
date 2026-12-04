@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@/components/icons";
+import { normalizeSearchText } from "@/lib/normalize-text";
 
 export default function SearchFilter() {
   const [query, setQuery] = useState("");
+  const [announcement, setAnnouncement] = useState("");
   const emptyMsgRef = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
-    const term = query.trim().toLowerCase();
+    const term = normalizeSearchText(query.trim());
     const cards = document.querySelectorAll<HTMLElement>("[data-offer-card]");
     let visibleCount = 0;
 
@@ -29,6 +31,16 @@ export default function SearchFilter() {
 
     if (emptyMsgRef.current) {
       emptyMsgRef.current.style.display = term !== "" && visibleCount === 0 ? "" : "none";
+    }
+
+    if (term === "") {
+      setAnnouncement("");
+    } else {
+      setAnnouncement(
+        visibleCount === 0
+          ? "Nenhuma oferta encontrada."
+          : `${visibleCount} ${visibleCount === 1 ? "oferta encontrada" : "ofertas encontradas"}.`
+      );
     }
   }, [query]);
 
@@ -63,6 +75,9 @@ export default function SearchFilter() {
       >
         Nenhuma oferta encontrada para essa busca.
       </p>
+      <span className="sr-only" aria-live="polite" role="status">
+        {announcement}
+      </span>
     </div>
   );
 }
