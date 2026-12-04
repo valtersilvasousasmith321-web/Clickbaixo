@@ -398,5 +398,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51LpX2qhRfL._AC_SL1080_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0GVT1T3PB?tag=valterviagens-20",
     "createdAt": "2026-12-04T00:57:00.000Z"
+  },
+  {
+    "id": "offer-41",
+    "title": "Celular Samsung Galaxy A37 5G, 256GB, 8GB, 50MP Tela 6.7\" - Preto",
+    "category": "celular",
+    "priceOld": 3599.00,
+    "priceNew": 1799.01,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ZvK7HQASL._AC_SL1080_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GVSXJF6K?tag=valterviagens-20",
+    "createdAt": "2026-12-04T00:59:00.000Z"
   }
 ]
