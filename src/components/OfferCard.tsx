@@ -70,6 +70,9 @@ export default function OfferCard({ offer }: { offer: Offer }) {
       rel="noopener noreferrer sponsored"
       onClick={handleClick}
       id={`oferta-${offer.id}`}
+      data-offer-card
+      data-title={offer.title.toLowerCase()}
+      data-category={offer.category}
       className="offer-card group rounded-2xl overflow-hidden flex flex-col scroll-mt-24"
     >
       <span className="offer-glow" aria-hidden="true" />

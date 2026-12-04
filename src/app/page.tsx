@@ -17,6 +17,7 @@ import {
 } from "@/components/icons";
 import { Fragment, type ComponentType } from "react";
 import ViewTracker from "@/components/ViewTracker";
+import SearchFilter from "@/components/SearchFilter";
 
 export const dynamic = "force-dynamic";
 
@@ -111,7 +112,7 @@ function Section({
 }) {
   if (offers.length === 0) return null;
   return (
-    <section className={`${colorClass} section-panel mb-10`}>
+    <section data-section className={`${colorClass} section-panel mb-10`}>
       <SectionHeading id={id} Icon={Icon} title={title} count={offers.length} colorClass="" />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
         {offers.map((offer) => (
@@ -234,6 +235,7 @@ export default async function Home() {
       </div>
 
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
+        {offers.length > 0 && <SearchFilter />}
         {offers.length === 0 ? (
           <p className="text-white/50 text-center py-20">
             Nenhuma oferta no ar ainda — volte em breve.

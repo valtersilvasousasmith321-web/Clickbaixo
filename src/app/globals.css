@@ -90,6 +90,18 @@ body {
   color: color-mix(in srgb, white 80%, transparent);
 }
 
+.search-filter-box {
+  background: color-mix(in srgb, var(--theme-card-bg) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-card-border) 80%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-filter-box:focus-within {
+  border-color: color-mix(in srgb, var(--theme-accent) 70%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--theme-accent) 25%, transparent);
+}
+
 /* ---- Cabeçalhos de seção ---- */
 
 .section-icon {
