@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getActiveTheme } from "@/lib/themes";
 import SeasonalEffect from "@/components/SeasonalEffect";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -46,6 +46,15 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+export function generateViewport(): Viewport {
+  const theme = getActiveTheme();
+  return {
+    width: "device-width",
+    initialScale: 1,
+    themeColor: theme.colors.bgGradientFrom,
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const theme = getActiveTheme();
