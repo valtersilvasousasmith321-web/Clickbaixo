@@ -1,5 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { Redis } from "@upstash/redis";
 
 export interface Offer {
   id: string;
@@ -18,19 +19,41 @@ export interface Offer {
   createdAt: string;
 }
 
-// ATENÇÃO (persistência em produção):
-// Na Vercel, o sistema de arquivos do deploy é somente leitura (exceto /tmp,
-// que não é compartilhado entre instâncias e some a qualquer momento).
-// Esse arquivo JSON funciona local (`npm run dev`) e serve de modelo de dados,
-// mas em produção as ofertas cadastradas pelo painel NÃO vão persistir até
-// trocarmos esta camada por um banco de verdade (Supabase é o indicado —
-// grátis, Postgres, API simples). A troca é só nesta arquivo: as funções
-// abaixo (getOffers/addOffer/updateOffer/deleteOffer) continuam com a mesma
-// assinatura, só a implementação interna muda.
+// ---- Armazenamento ----
+//
+// Fonte de verdade em produção: Redis (Upstash, já conectado pro painel de
+// estatísticas). Na Vercel, a pasta do deploy é só-leitura — gravar direto
+// nela some a qualquer momento — então o painel /admin (adicionar, editar,
+// excluir ofertas no site ao vivo) só funciona de verdade gravando no Redis.
+//
+// data/offers.json continua existindo e tem um papel importante: é como o
+// Valter manda uma oferta nova (cola o link na conversa, eu edito este
+// arquivo e publico). Toda vez que o site lê as ofertas, qualquer entrada
+// NOVA do arquivo (que ainda não foi sincronizada) é copiada pro Redis
+// automaticamente — sem precisar mexer no /admin pra isso.
+//
+// Importante: essa sincronização assume que o arquivo só recebe itens NOVOS
+// no final (nunca edita ou remove uma oferta que já existia) — é exatamente
+// como construímos esse arquivo até aqui. Editar ou excluir uma oferta que
+// já foi sincronizada deve ser feito pelo painel /admin (isso grava direto
+// no Redis), não editando uma entrada antiga do arquivo.
+//
+// Sem Redis configurado (ex.: rodando localmente sem as variáveis de
+// ambiente), tudo cai de volta pro comportamento antigo: lê e grava só no
+// arquivo — então continua funcionando local sem precisar de banco nenhum.
 
 const DATA_FILE = path.join(process.cwd(), "data", "offers.json");
+const REDIS_KEY = "offers:data";
+const REDIS_SEED_COUNT_KEY = "offers:file-seed-count";
 
-async function readAll(): Promise<Offer[]> {
+function getClient(): Redis | null {
+  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return new Redis({ url, token });
+}
+
+async function readFile(): Promise<Offer[]> {
   try {
     const raw = await fs.readFile(DATA_FILE, "utf-8");
     return JSON.parse(raw) as Offer[];
@@ -39,9 +62,44 @@ async function readAll(): Promise<Offer[]> {
   }
 }
 
-async function writeAll(offers: Offer[]): Promise<void> {
+async function writeFile(offers: Offer[]): Promise<void> {
   await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
   await fs.writeFile(DATA_FILE, JSON.stringify(offers, null, 2), "utf-8");
+}
+
+async function readAll(): Promise<Offer[]> {
+  const kv = getClient();
+  if (!kv) return readFile();
+
+  const [stored, seededCount, fileOffers] = await Promise.all([
+    kv.get<Offer[]>(REDIS_KEY),
+    kv.get<number>(REDIS_SEED_COUNT_KEY),
+    readFile(),
+  ]);
+
+  const current = stored ?? [];
+  const alreadySeeded = seededCount ?? 0;
+  const newFromFile = fileOffers.slice(alreadySeeded);
+
+  if (newFromFile.length === 0) {
+    return current;
+  }
+
+  const merged = [...current, ...newFromFile];
+  await Promise.all([
+    kv.set(REDIS_KEY, merged),
+    kv.set(REDIS_SEED_COUNT_KEY, fileOffers.length),
+  ]);
+  return merged;
+}
+
+async function writeAll(offers: Offer[]): Promise<void> {
+  const kv = getClient();
+  if (kv) {
+    await kv.set(REDIS_KEY, offers);
+    return;
+  }
+  await writeFile(offers);
 }
 
 export async function getOffers(): Promise<Offer[]> {
