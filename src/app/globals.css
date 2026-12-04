@@ -310,6 +310,28 @@ body {
   color: var(--theme-accent);
 }
 
+.faq-item {
+  background: color-mix(in srgb, var(--theme-card-bg) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-card-border) 75%, transparent);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: color-mix(in srgb, var(--theme-accent) 45%, transparent);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item[open] summary .faq-chevron {
+  transform: rotate(180deg);
+}
+
 .whatsapp-cta {
   background: linear-gradient(135deg, #25d366, #128c7e);
   box-shadow: 0 8px 20px -6px rgba(18, 140, 126, 0.55), 0 1px 0 rgba(255, 255, 255, 0.15) inset;

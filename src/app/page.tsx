@@ -18,6 +18,7 @@ import {
   BoltIcon,
   ClockIcon,
   WhatsAppIcon,
+  ChevronDownIcon,
 } from "@/components/icons";
 import { Fragment, type ComponentType } from "react";
 import ViewTracker from "@/components/ViewTracker";
@@ -174,6 +175,49 @@ function buildOffersJsonLd(offers: Offer[]) {
   };
 }
 
+const FAQ_ITEMS: { question: string; answer: string }[] = [
+  {
+    question: "O Clickbaixo vende os produtos?",
+    answer:
+      "Não. O Clickbaixo é um site de curadoria de ofertas — todo produto é vendido e entregue diretamente pela Amazon Brasil. A gente só encontra e organiza os melhores preços pra você.",
+  },
+  {
+    question: "Por que o preço às vezes muda depois que eu clico?",
+    answer:
+      "Os preços e a disponibilidade são definidos pela Amazon e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
+  },
+  {
+    question: "É seguro comprar pelos links do site?",
+    answer:
+      "Sim. Os links levam direto para a página oficial do produto na Amazon.com.br — a compra, o pagamento e a entrega acontecem inteiramente dentro do site da Amazon, com a mesma segurança de sempre.",
+  },
+  {
+    question: "O Clickbaixo ganha alguma coisa com isso?",
+    answer:
+      "Sim: participamos do Programa de Associados da Amazon e recebemos uma pequena comissão por compras qualificadas feitas através dos nossos links, sem nenhum custo adicional para você.",
+  },
+  {
+    question: "Com que frequência novas ofertas são adicionadas?",
+    answer:
+      "Todos os dias. A curadoria é manual — cada oferta é conferida antes de entrar no site, por isso o ritmo pode variar, mas o catálogo é atualizado com frequência.",
+  },
+];
+
+function buildFaqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 export default async function Home() {
   const theme = getActiveTheme();
   const offers = await getOffers();
@@ -208,6 +252,13 @@ export default async function Home() {
           }}
         />
       )}
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildFaqJsonLd(FAQ_ITEMS)).replace(/<\//g, "<\\/"),
+        }}
+      />
       <ViewTracker />
       {/* Navbar fixa */}
       <nav className="site-nav sticky top-0 z-40">
@@ -370,6 +421,32 @@ export default async function Home() {
         )}
       </main>
 
+      <section
+        id="duvidas"
+        aria-labelledby="duvidas-titulo"
+        className="px-4 sm:px-8 pb-16 max-w-3xl mx-auto w-full scroll-mt-24"
+      >
+        <h2
+          id="duvidas-titulo"
+          className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-5 text-center"
+        >
+          Perguntas Frequentes
+        </h2>
+        <div className="flex flex-col gap-3">
+          {FAQ_ITEMS.map((item, index) => (
+            <details key={index} className="faq-item rounded-xl px-4 py-3.5 sm:px-5">
+              <summary className="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-semibold text-white">
+                {item.question}
+                <ChevronDownIcon className="faq-chevron w-4 h-4 text-white/50 shrink-0 transition-transform" />
+              </summary>
+              <p className="text-white/50 text-xs sm:text-sm leading-relaxed mt-2.5">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <footer className="site-footer">
         <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
           <div className="col-span-2 sm:col-span-1">
@@ -405,6 +482,11 @@ export default async function Home() {
               Institucional
             </h4>
             <ul className="space-y-1.5 text-white/45">
+              <li>
+                <a href="#duvidas" className="hover:text-white/80 transition-colors">
+                  Perguntas Frequentes
+                </a>
+              </li>
               <li>
                 <Link href="/politica-de-privacidade" className="hover:text-white/80 transition-colors">
                   Política de Privacidade
