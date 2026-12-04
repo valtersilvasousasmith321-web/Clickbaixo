@@ -17,6 +17,11 @@ export interface Offer {
   imageUrl: string;
   affiliateUrl: string; // link de afiliado Amazon (SiteStripe)
   createdAt: string;
+  // Histórico de preços anteriores (preenchido automaticamente a cada edição
+  // de preço pelo painel /admin). Opcional pra não quebrar ofertas antigas
+  // que ainda não têm esse campo. Usado pra mostrar "menor preço em X dias"
+  // assim que houver histórico suficiente.
+  priceHistory?: { price: number; recordedAt: string }[];
 }
 
 // ---- Armazenamento ----
@@ -145,7 +150,21 @@ export async function updateOffer(
   const offers = await readAll();
   const idx = offers.findIndex((o) => o.id === id);
   if (idx === -1) return null;
-  offers[idx] = { ...offers[idx], ...patch };
+
+  const current = offers[idx];
+  // Se o preço mudou, guarda o valor antigo no histórico antes de sobrescrever
+  // — assim vamos acumulando dados reais pra mostrar "menor preço" no futuro,
+  // sem precisar de nenhuma ação manual extra no cadastro.
+  const priceChanged =
+    typeof patch.priceNew === "number" && patch.priceNew !== current.priceNew;
+  const priceHistory = priceChanged
+    ? [
+        ...(current.priceHistory ?? []),
+        { price: current.priceNew, recordedAt: new Date().toISOString() },
+      ]
+    : current.priceHistory;
+
+  offers[idx] = { ...current, ...patch, priceHistory };
   await writeAll(offers);
   return offers[idx];
 }

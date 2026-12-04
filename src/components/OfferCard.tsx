@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import type { Offer } from "@/lib/offers";
-import { FlameIcon, ArrowRightIcon, ShareIcon } from "@/components/icons";
+import { FlameIcon, ArrowRightIcon, ShareIcon, ClockIcon } from "@/components/icons";
 import { normalizeSearchText } from "@/lib/normalize-text";
+import { relativeTimeFromNow } from "@/lib/relative-time";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -140,6 +141,10 @@ export default function OfferCard({
           </span>
           <span className="text-white/35 text-[11px]">
             à vista ou em parcelas · Amazon
+          </span>
+          <span className="flex items-center gap-1 text-white/30 text-[10px] mt-0.5">
+            <ClockIcon className="w-3 h-3 shrink-0" />
+            {relativeTimeFromNow(offer.createdAt)}
           </span>
         </div>
 

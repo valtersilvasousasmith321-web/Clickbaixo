@@ -15,6 +15,7 @@ import {
   CheckBadgeIcon,
   LockIcon,
   BoltIcon,
+  ClockIcon,
 } from "@/components/icons";
 import { Fragment, type ComponentType } from "react";
 import ViewTracker from "@/components/ViewTracker";
@@ -267,6 +268,10 @@ export default async function Home() {
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <BoltIcon className="w-3.5 h-3.5 text-accent" />
             {offers.length} ofertas ativas agora
+          </span>
+          <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
+            <ClockIcon className="w-3.5 h-3.5 text-accent" />
+            Curadoria manual, sem robô
           </span>
         </div>
       </header>
