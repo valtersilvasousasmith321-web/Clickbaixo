@@ -378,5 +378,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61WoySXc92L._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0GZPXYC9G?tag=valterviagens-20",
     "createdAt": "2026-12-04T00:51:00.000Z"
+  },
+  {
+    "id": "offer-39",
+    "title": "Celular Samsung Galaxy A17, 128GB, 4GB, 50MP Tela 6.7\", IP54 - Preto",
+    "category": "celular",
+    "priceOld": 1599.00,
+    "priceNew": 949.05,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ldkLk4JYL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FPYV6K68?tag=valterviagens-20",
+    "createdAt": "2026-12-04T00:55:00.000Z"
   }
 ]
