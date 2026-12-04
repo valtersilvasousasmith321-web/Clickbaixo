@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SearchIcon } from "@/components/icons";
+import { SearchIcon, HeartIcon } from "@/components/icons";
 import { normalizeSearchText } from "@/lib/normalize-text";
 import {
   CATEGORY_LABELS,
   CATEGORY_ORDER,
   type CategoryKey,
 } from "@/lib/categories";
+import { FAVORITES_CHANGE_EVENT } from "@/lib/favorites";
 
 type SortKey = "recentes" | "desconto" | "menor-preco" | "maior-preco";
 
@@ -29,11 +30,21 @@ export default function SearchFilter() {
   const [sort, setSort] = useState<SortKey>("recentes");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesVersion, setFavoritesVersion] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   const emptyMsgRef = useRef<HTMLParagraphElement | null>(null);
 
-  // Filtro (busca + categoria + faixa de preço) — mostra/esconde cards e
-  // seções, sem reordenar nada.
+  // Reage a favoritos alterados em qualquer card da página (ex: clique no
+  // coração de um OfferCard), re-rodando o filtro quando "Favoritos" estiver ativo.
+  useEffect(() => {
+    const handler = () => setFavoritesVersion((v) => v + 1);
+    window.addEventListener(FAVORITES_CHANGE_EVENT, handler);
+    return () => window.removeEventListener(FAVORITES_CHANGE_EVENT, handler);
+  }, []);
+
+  // Filtro (busca + categoria + faixa de preço + favoritos) — mostra/esconde
+  // cards e seções, sem reordenar nada.
   useEffect(() => {
     const term = normalizeSearchText(query.trim());
     const min = minPrice.trim() === "" ? null : Number(minPrice);
@@ -45,13 +56,16 @@ export default function SearchFilter() {
       const title = card.dataset.title ?? "";
       const cardCategory = card.dataset.category ?? "";
       const price = Number(card.dataset.price ?? "0");
+      const isFavorited = card.dataset.favorite === "true";
 
       const matchesText = term === "" || title.includes(term);
       const matchesCategory = category === "todas" || cardCategory === category;
       const matchesMin = min === null || Number.isNaN(min) || price >= min;
       const matchesMax = max === null || Number.isNaN(max) || price <= max;
+      const matchesFavorites = !favoritesOnly || isFavorited;
 
-      const matches = matchesText && matchesCategory && matchesMin && matchesMax;
+      const matches =
+        matchesText && matchesCategory && matchesMin && matchesMax && matchesFavorites;
       card.style.display = matches ? "" : "none";
       if (matches) visibleCount += 1;
     });
@@ -62,13 +76,15 @@ export default function SearchFilter() {
       const visibleCards = section.querySelectorAll<HTMLElement>(
         '[data-offer-card]:not([style*="display: none"])'
       );
-      const hasActiveFilter = term !== "" || category !== "todas" || min !== null || max !== null;
+      const hasActiveFilter =
+        term !== "" || category !== "todas" || min !== null || max !== null || favoritesOnly;
       const shouldHide = hasActiveFilter && visibleCards.length === 0;
       section.style.display = shouldHide ? "none" : "";
       if (!shouldHide) visibleSections += 1;
     });
 
-    const hasActiveFilter = term !== "" || category !== "todas" || min !== null || max !== null;
+    const hasActiveFilter =
+      term !== "" || category !== "todas" || min !== null || max !== null || favoritesOnly;
 
     if (emptyMsgRef.current) {
       emptyMsgRef.current.style.display =
@@ -84,7 +100,7 @@ export default function SearchFilter() {
           : `${visibleCount} ${visibleCount === 1 ? "oferta encontrada" : "ofertas encontradas"}.`
       );
     }
-  }, [query, category, minPrice, maxPrice]);
+  }, [query, category, minPrice, maxPrice, favoritesOnly, favoritesVersion]);
 
   // Ordenação — reordena os cards dentro de cada seção (grid), sem afetar
   // visibilidade. Roda de novo sempre que o filtro mudar, porque um card
@@ -113,7 +129,7 @@ export default function SearchFilter() {
 
       sorted.forEach((card) => grid.appendChild(card));
     });
-  }, [sort, query, category, minPrice, maxPrice]);
+  }, [sort, query, category, minPrice, maxPrice, favoritesOnly, favoritesVersion]);
 
   return (
     <div className="search-filter-wrap max-w-3xl mx-auto w-full px-4 sm:px-0 -mt-2 mb-8 relative z-10 flex flex-col gap-3">
@@ -154,6 +170,17 @@ export default function SearchFilter() {
             {chip.label}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setFavoritesOnly((v) => !v)}
+          aria-pressed={favoritesOnly}
+          className={`filter-chip text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors inline-flex items-center gap-1.5 ${
+            favoritesOnly ? "filter-chip-active" : ""
+          }`}
+        >
+          <HeartIcon className={`w-3.5 h-3.5 ${favoritesOnly ? "" : "text-white/70"}`} />
+          Favoritos
+        </button>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">

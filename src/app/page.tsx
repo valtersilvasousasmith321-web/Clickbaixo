@@ -1,5 +1,6 @@
 import { getActiveTheme } from "@/lib/themes";
 import { getOffers, Offer } from "@/lib/offers";
+import { getClickCounts } from "@/lib/stats";
 import { SITE_INFO } from "@/lib/site-info";
 import OfferCard from "@/components/OfferCard";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
@@ -16,6 +17,7 @@ import {
   LockIcon,
   BoltIcon,
   ClockIcon,
+  WhatsAppIcon,
 } from "@/components/icons";
 import { Fragment, type ComponentType } from "react";
 import ViewTracker from "@/components/ViewTracker";
@@ -95,6 +97,7 @@ function Section({
   offers,
   colorClass,
   prioritizeFirst = false,
+  clickCounts,
 }: {
   id: string;
   Icon: ComponentType<{ className?: string }>;
@@ -102,6 +105,7 @@ function Section({
   offers: Offer[];
   colorClass: string;
   prioritizeFirst?: boolean;
+  clickCounts: Record<string, number>;
 }) {
   if (offers.length === 0) return null;
   return (
@@ -109,7 +113,12 @@ function Section({
       <SectionHeading id={id} Icon={Icon} title={title} count={offers.length} colorClass="" />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
         {offers.map((offer, index) => (
-          <OfferCard key={offer.id} offer={offer} priority={prioritizeFirst && index < 4} />
+          <OfferCard
+            key={offer.id}
+            offer={offer}
+            priority={prioritizeFirst && index < 4}
+            clickCount={clickCounts[offer.id] ?? 0}
+          />
         ))}
       </div>
     </section>
@@ -149,6 +158,7 @@ function buildOffersJsonLd(offers: Offer[]) {
 export default async function Home() {
   const theme = getActiveTheme();
   const offers = await getOffers();
+  const clickCounts = await getClickCounts();
 
   const destaques = [...offers]
     .filter((o) => discountPercent(o) > 0)
@@ -251,6 +261,19 @@ export default async function Home() {
             Curadoria manual, sem robô
           </span>
         </div>
+
+        <a
+          href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(
+            "Quero receber as melhores ofertas do Clickbaixo no WhatsApp!"
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative mt-1 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-white transition-transform hover:scale-105"
+          style={{ background: "#25D366" }}
+        >
+          <WhatsAppIcon className="w-4 h-4 shrink-0" />
+          Receba as ofertas no seu WhatsApp
+        </a>
       </header>
 
       <div className="hidden sm:block">
@@ -285,6 +308,7 @@ export default async function Home() {
               offers={destaques}
               colorClass="cat-promocoes"
               prioritizeFirst
+              clickCounts={clickCounts}
             />
             {byCategory.map((group, index) => (
               <Fragment key={group.key}>
@@ -294,6 +318,7 @@ export default async function Home() {
                   title={group.label}
                   offers={group.items}
                   colorClass={group.colorClass}
+                  clickCounts={clickCounts}
                 />
                 {index === 1 && (
                   <AdSlotAdsterra

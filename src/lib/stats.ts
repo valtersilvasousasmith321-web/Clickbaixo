@@ -64,6 +64,21 @@ export async function trackClick(offerId: string, offerTitle: string): Promise<v
   ]);
 }
 
+/**
+ * Cliques por oferta — usado na página principal pra mostrar "já conferido
+ * por X pessoas" em ofertas com bastante clique (reaproveita o mesmo dado
+ * que já alimenta o ranking do painel /admin, sem nenhuma gravação nova).
+ */
+export async function getClickCounts(): Promise<Record<string, number>> {
+  const kv = getClient();
+  if (!kv) return {};
+  const raw = await kv.hgetall<Record<string, number>>("stats:clicks:by-offer");
+  if (!raw) return {};
+  return Object.fromEntries(
+    Object.entries(raw).map(([id, count]) => [id, Number(count)])
+  );
+}
+
 export interface StatsSummary {
   configured: boolean;
   totalViews: number;

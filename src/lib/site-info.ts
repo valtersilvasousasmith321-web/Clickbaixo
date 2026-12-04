@@ -7,6 +7,7 @@ export const SITE_INFO = {
   tradeName: "V.S.S",
   cnpj: "59.207.473/0001-07",
   email: "contato@clickbaixo.com.br", // ajuste para o e-mail real, se houver
+  whatsappNumber: "5595984308025", // formato internacional, sem espaços/símbolos
   amazonDisclosure:
     "O Clickbaixo é um site participante do Programa de Associados da Amazon, " +
     "um programa de publicidade de afiliados projetado para fornecer um meio " +

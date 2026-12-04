@@ -1,28 +1,49 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Offer } from "@/lib/offers";
-import { FlameIcon, ArrowRightIcon, ShareIcon, ClockIcon } from "@/components/icons";
+import { FlameIcon, ArrowRightIcon, ShareIcon, ClockIcon, HeartIcon } from "@/components/icons";
 import { normalizeSearchText } from "@/lib/normalize-text";
 import { relativeTimeFromNow } from "@/lib/relative-time";
+import { isFavorite, toggleFavorite } from "@/lib/favorites";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+// A partir de quantos cliques registrados mostramos o selo social
+// ("já conferido por X pessoas"). Abaixo disso o número fica pequeno
+// demais pra parecer prova social de verdade.
+const SOCIAL_PROOF_THRESHOLD = 5;
+
 export default function OfferCard({
   offer,
   priority = false,
+  clickCount = 0,
 }: {
   offer: Offer;
   priority?: boolean;
+  clickCount?: number;
 }) {
+  const [favorited, setFavorited] = useState(false);
+
+  useEffect(() => {
+    setFavorited(isFavorite(offer.id));
+  }, [offer.id]);
+
   const discount =
     offer.priceOld && offer.priceOld > offer.priceNew
       ? Math.round(100 - (offer.priceNew / offer.priceOld) * 100)
       : null;
 
   const isHot = discount !== null && discount >= 35;
+
+  function handleToggleFavorite(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    setFavorited(toggleFavorite(offer.id));
+  }
 
   function handleClick() {
     // Conta o clique no painel /admin — não bloqueia o link, roda em paralelo.
@@ -84,11 +105,24 @@ export default function OfferCard({
       data-price={offer.priceNew}
       data-discount={discount ?? 0}
       data-created={new Date(offer.createdAt).getTime()}
+      data-favorite={favorited}
       className="offer-card group rounded-2xl overflow-hidden flex flex-col scroll-mt-24"
     >
       <span className="offer-glow" aria-hidden="true" />
 
       <div className="offer-img-wrap relative aspect-square overflow-hidden">
+        <button
+          type="button"
+          onClick={handleToggleFavorite}
+          aria-label={favorited ? "Remover dos favoritos" : "Salvar nos favoritos"}
+          aria-pressed={favorited}
+          className="absolute bottom-2 left-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
+        >
+          <HeartIcon
+            className={`w-4 h-4 ${favorited ? "text-red-500" : "text-white"}`}
+          />
+        </button>
+
         <button
           type="button"
           onClick={handleShare}
@@ -149,6 +183,12 @@ export default function OfferCard({
             <ClockIcon className="w-3 h-3 shrink-0" />
             {relativeTimeFromNow(offer.createdAt)}
           </span>
+          {clickCount >= SOCIAL_PROOF_THRESHOLD && (
+            <span className="flex items-center gap-1 text-accent/80 text-[10px] font-semibold">
+              <FlameIcon className="w-3 h-3 shrink-0" />
+              já conferido por {clickCount}+ pessoas
+            </span>
+          )}
         </div>
 
         <span className="btn-primary mt-1 flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-bold">
