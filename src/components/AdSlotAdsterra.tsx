@@ -1,0 +1,80 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+export interface AdSlotAdsterraProps {
+  /** Largura do banner em px (ex: 728) */
+  width: number;
+  /** Altura do banner em px (ex: 90) */
+  height: number;
+  /**
+   * Chave única do bloco de anúncio, gerada pelo painel da Adsterra
+   * ao criar a tag de banner (ex: "a1b2c3d4e5f6...").
+   */
+  adKey: string;
+  className?: string;
+}
+
+/**
+ * Renderiza um slot de anúncio da Adsterra (formato "Banner").
+ * A Adsterra exige um objeto global `atOptions` configurado antes de
+ * carregar o script "invoke.js" — por isso criamos os dois <script>
+ * via DOM, isolados dentro de um iframe, para não vazar `atOptions`
+ * entre múltiplos slots da mesma página (cada slot teria uma key diferente).
+ */
+export default function AdSlotAdsterra({
+  width,
+  height,
+  adKey,
+  className,
+}: AdSlotAdsterraProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.innerHTML = "";
+
+    // Isola em um iframe próprio: evita que o atOptions de um slot
+    // sobrescreva o de outro slot da Adsterra na mesma página.
+    const iframe = document.createElement("iframe");
+    iframe.style.width = `${width}px`;
+    iframe.style.height = `${height}px`;
+    iframe.style.maxWidth = "100%";
+    iframe.style.border = "0";
+    iframe.style.overflow = "hidden";
+    iframe.title = "Publicidade";
+    el.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc) return;
+
+    doc.open();
+    doc.write(`<!DOCTYPE html><html><head><style>
+      html,body{margin:0;padding:0;overflow:hidden;background:transparent;}
+    </style></head><body>
+      <script type="text/javascript">
+        atOptions = {
+          'key': ${JSON.stringify(adKey)},
+          'format': 'iframe',
+          'height': ${height},
+          'width': ${width},
+          'params': {}
+        };
+      </script>
+      <script type="text/javascript" src="https://www.highperformanceformat.com/${adKey}/invoke.js"></script>
+    </body></html>`);
+    doc.close();
+
+    return () => {
+      el.innerHTML = "";
+    };
+  }, [width, height, adKey]);
+
+  return (
+    <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: height }}>
+      <span className="ad-slot-label">Publicidade</span>
+      <div ref={ref} style={{ width, height, maxWidth: "100%", overflow: "hidden" }} />
+    </div>
+  );
+}
