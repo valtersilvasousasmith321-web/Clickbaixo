@@ -26,6 +26,7 @@ import {
   CATEGORY_LABELS,
   CATEGORY_CLASS,
   CATEGORY_ORDER,
+  CATEGORY_DESCRIPTIONS,
   type CategoryKey,
 } from "@/lib/categories";
 
@@ -63,29 +64,38 @@ function SectionHeading({
   count,
   id,
   colorClass,
+  description,
 }: {
   Icon: ComponentType<{ className?: string }>;
   title: string;
   count: number;
   id: string;
   colorClass: string;
+  description?: string;
 }) {
   return (
-    <div id={id} className={`${colorClass} flex items-end justify-between mb-5 scroll-mt-24`}>
-      <div className="flex items-center gap-3">
-        <span className="section-icon-colored w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white">
-          <Icon className="w-5 h-5" />
-        </span>
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            {title}
-          </h2>
-          <span className="section-underline-colored block h-[3px] w-14 rounded-full mt-1" />
+    <div id={id} className={`${colorClass} mb-5 scroll-mt-24`}>
+      <div className="flex items-end justify-between">
+        <div className="flex items-center gap-3">
+          <span className="section-icon-colored w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white">
+            <Icon className="w-5 h-5" />
+          </span>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+              {title}
+            </h2>
+            <span className="section-underline-colored block h-[3px] w-14 rounded-full mt-1" />
+          </div>
         </div>
+        <span className="text-white/40 text-xs sm:text-sm font-medium">
+          {count} {count === 1 ? "oferta" : "ofertas"}
+        </span>
       </div>
-      <span className="text-white/40 text-xs sm:text-sm font-medium">
-        {count} {count === 1 ? "oferta" : "ofertas"}
-      </span>
+      {description && (
+        <p className="text-white/40 text-xs sm:text-sm mt-2.5 max-w-2xl leading-relaxed">
+          {description}
+        </p>
+      )}
     </div>
   );
 }
@@ -98,6 +108,7 @@ function Section({
   colorClass,
   prioritizeFirst = false,
   clickCounts,
+  description,
 }: {
   id: string;
   Icon: ComponentType<{ className?: string }>;
@@ -106,11 +117,19 @@ function Section({
   colorClass: string;
   prioritizeFirst?: boolean;
   clickCounts: Record<string, number>;
+  description?: string;
 }) {
   if (offers.length === 0) return null;
   return (
     <section data-section className={`${colorClass} section-panel mb-10`}>
-      <SectionHeading id={id} Icon={Icon} title={title} count={offers.length} colorClass="" />
+      <SectionHeading
+        id={id}
+        Icon={Icon}
+        title={title}
+        count={offers.length}
+        colorClass=""
+        description={description}
+      />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
         {offers.map((offer, index) => (
           <OfferCard
@@ -170,6 +189,7 @@ export default async function Home() {
     label: CATEGORY_LABELS[key],
     Icon: CATEGORY_ICONS[key],
     colorClass: CATEGORY_CLASS[key],
+    description: CATEGORY_DESCRIPTIONS[key],
     items: offers
       .filter((o) => o.category === key)
       .sort((a, b) => discountPercent(b) - discountPercent(a)),
@@ -318,6 +338,7 @@ export default async function Home() {
                   offers={group.items}
                   colorClass={group.colorClass}
                   clickCounts={clickCounts}
+                  description={group.description}
                 />
                 {index === 1 && (
                   <AdSlotAdsterra

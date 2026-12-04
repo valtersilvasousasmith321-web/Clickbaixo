@@ -26,6 +26,18 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   outro: "cat-outro",
 };
 
+// Texto curto por categoria — dá contexto pra quem chega pela busca (ex.:
+// "melhores TVs em oferta") e ajuda o Google a entender do que cada seção
+// trata, sem ficar repetitivo ou parecer spam de palavra-chave.
+export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
+  tv: "As melhores ofertas de TVs em oferta na Amazon, de smart TVs básicas a modelos 4K maiores, com desconto real e entrega rápida.",
+  celular: "Celulares e smartphones com desconto na Amazon — das marcas mais procuradas às opções de entrada, com garantia e entrega pela Amazon.",
+  notebook: "Notebooks em oferta pra estudo, trabalho ou uso do dia a dia, com os melhores preços encontrados na Amazon.",
+  eletrodomestico: "Eletrodomésticos com preço baixo pra casa: da cozinha à lavanderia, tudo com entrega e garantia da Amazon.",
+  casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
+  outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
+};
+
 export const CATEGORY_ORDER: CategoryKey[] = [
   "tv",
   "celular",
