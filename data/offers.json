@@ -598,5 +598,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51aVLmdq5RL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0DK62RVC7?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:40:00.000Z"
+  },
+  {
+    "id": "offer-61",
+    "title": "Kit de 5 Panos de Microfibra Coloridos para Limpeza Geral 28cm - Lavagem, Secagem e Polimento sem Arranhar",
+    "category": "casa",
+    "priceOld": null,
+    "priceNew": 19.99,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61EvhJyYAdL._AC_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GH2DT9K7?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:42:00.000Z"
   }
 ]
