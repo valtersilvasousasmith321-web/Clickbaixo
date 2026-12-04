@@ -193,7 +193,7 @@ export default async function Home() {
           <span className="font-extrabold text-white text-lg shrink-0">
             Click<span className="text-accent">baixo</span>
           </span>
-          <div className="flex items-center gap-2 overflow-x-auto">
+          <div className="site-nav-scroll flex items-center gap-2 overflow-x-auto">
             {destaques.length > 0 && (
               <a
                 href="#promocoes"
