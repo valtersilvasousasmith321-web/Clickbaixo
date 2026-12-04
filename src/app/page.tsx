@@ -123,6 +123,36 @@ function Section({
   );
 }
 
+const SITE_URL = "https://clickbaixo.vercel.app";
+
+function buildOffersJsonLd(offers: Offer[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: offers.slice(0, 50).map((offer, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Product",
+        name: offer.title,
+        image: offer.imageUrl || undefined,
+        url: `${SITE_URL}/#oferta-${offer.id}`,
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "BRL",
+          price: offer.priceNew.toFixed(2),
+          availability: "https://schema.org/InStock",
+          url: offer.affiliateUrl,
+          seller: {
+            "@type": "Organization",
+            name: "Amazon.com.br",
+          },
+        },
+      },
+    })),
+  };
+}
+
 export default async function Home() {
   const theme = getActiveTheme();
   const offers = await getOffers();
@@ -144,6 +174,15 @@ export default async function Home() {
 
   return (
     <div className="flex-1 flex flex-col">
+      {offers.length > 0 && (
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildOffersJsonLd(offers)),
+          }}
+        />
+      )}
       <ViewTracker />
       {/* Navbar fixa */}
       <nav className="site-nav sticky top-0 z-40">
