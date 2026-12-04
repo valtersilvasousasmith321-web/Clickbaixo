@@ -104,20 +104,22 @@ function Section({
   title,
   offers,
   colorClass,
+  prioritizeFirst = false,
 }: {
   id: string;
   Icon: ComponentType<{ className?: string }>;
   title: string;
   offers: Offer[];
   colorClass: string;
+  prioritizeFirst?: boolean;
 }) {
   if (offers.length === 0) return null;
   return (
     <section data-section className={`${colorClass} section-panel mb-10`}>
       <SectionHeading id={id} Icon={Icon} title={title} count={offers.length} colorClass="" />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-        {offers.map((offer) => (
-          <OfferCard key={offer.id} offer={offer} />
+        {offers.map((offer, index) => (
+          <OfferCard key={offer.id} offer={offer} priority={prioritizeFirst && index < 4} />
         ))}
       </div>
     </section>
@@ -290,6 +292,7 @@ export default async function Home() {
               title="Promoções Imperdíveis"
               offers={destaques}
               colorClass="cat-promocoes"
+              prioritizeFirst
             />
             {byCategory.map((group, index) => (
               <Fragment key={group.key}>

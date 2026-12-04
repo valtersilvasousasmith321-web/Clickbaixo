@@ -8,7 +8,13 @@ function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-export default function OfferCard({ offer }: { offer: Offer }) {
+export default function OfferCard({
+  offer,
+  priority = false,
+}: {
+  offer: Offer;
+  priority?: boolean;
+}) {
   const discount =
     offer.priceOld && offer.priceOld > offer.priceNew
       ? Math.round(100 - (offer.priceNew / offer.priceOld) * 100)
@@ -94,6 +100,8 @@ export default function OfferCard({ offer }: { offer: Offer }) {
             fill
             className="offer-img object-contain p-4"
             unoptimized
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-black/30 text-sm">

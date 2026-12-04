@@ -39,6 +39,7 @@ export default function SearchFilter() {
         <input
           type="text"
           inputMode="search"
+          aria-label="Buscar ofertas por nome"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar ofertas por nome... (ex: celular, TV, notebook)"
