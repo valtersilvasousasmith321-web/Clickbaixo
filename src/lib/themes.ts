@@ -89,14 +89,13 @@ export const THEMES: SeasonalTheme[] = [
     id: "natal",
     label: "Natal",
     window: { startMonth: 12, startDay: 1, endMonth: 12, endDay: 26 },
-    // Antes ia de verde pra verde (ficava só "clima verde" de fundo). Agora
-    // o degradê de base já é verde-pra-vermelho na diagonal, e o CSS
-    // acrescenta um brilho branco (geada) por cima só no tema de Natal —
-    // assim o combo branco + vermelho + verde + dourado aparece inteiro,
-    // não só nos detalhes.
+    // Fundo de base continua só na família do verde (verde-escuro pra
+    // quase-preto) — verde misturado com vermelho no mesmo degradê vira
+    // uma lama marrom, então vermelho e dourado entram só como brilho
+    // (glow) nos cantos via CSS, nunca diluídos dentro do degradê base.
     colors: {
-      bgGradientFrom: "#0b2e1f",
-      bgGradientTo: "#4a1018",
+      bgGradientFrom: "#0d2a1d",
+      bgGradientTo: "#050f0b",
       primary: "#c23b3b",
       primaryHover: "#a62f2f",
       accent: "#e0b84b",
