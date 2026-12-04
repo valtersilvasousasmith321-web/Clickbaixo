@@ -98,8 +98,8 @@ export default function OfferCard({
             src={offer.imageUrl}
             alt={offer.title}
             fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
             className="offer-img object-contain p-4"
-            unoptimized
             priority={priority}
             loading={priority ? undefined : "lazy"}
           />
