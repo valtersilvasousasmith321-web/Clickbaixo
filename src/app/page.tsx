@@ -8,6 +8,7 @@ import {
   FlameIcon,
   TvIcon,
   SmartphoneIcon,
+  NotebookIcon,
   ApplianceIcon,
   BedIcon,
   BagIcon,
@@ -35,7 +36,7 @@ const CATEGORY_LABELS: Record<CategoryKey, string> = {
 const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: string }>> = {
   tv: TvIcon,
   celular: SmartphoneIcon,
-  notebook: SmartphoneIcon,
+  notebook: NotebookIcon,
   eletrodomestico: ApplianceIcon,
   casa: BedIcon,
   outro: BagIcon,

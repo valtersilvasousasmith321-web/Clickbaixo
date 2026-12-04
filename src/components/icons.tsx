@@ -51,6 +51,15 @@ export function SmartphoneIcon({ className }: IconProps) {
   );
 }
 
+export function NotebookIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="4" width="16" height="11" rx="1.5" />
+      <path d="M2 18.5h20l-1.6-3.5H3.6L2 18.5Z" />
+    </svg>
+  );
+}
+
 export function ApplianceIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
