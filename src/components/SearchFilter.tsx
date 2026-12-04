@@ -139,7 +139,7 @@ export default function SearchFilter() {
   return (
     <div className="search-filter-wrap max-w-3xl mx-auto w-full px-4 sm:px-0 -mt-2 mb-8 relative z-10 flex flex-col gap-3">
       <div className="search-filter-box flex items-center gap-2 rounded-full px-4 py-3">
-        <SearchIcon className="w-4 h-4 text-[#16181b]/40 shrink-0" />
+        <SearchIcon className="w-4 h-4 text-[#16181b]/50 shrink-0" />
         <input
           type="text"
           inputMode="search"
@@ -147,14 +147,14 @@ export default function SearchFilter() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar ofertas por nome... (ex: celular, TV, notebook)"
-          className="bg-transparent outline-none text-sm text-[#16181b] placeholder:text-[#16181b]/35 w-full"
+          className="bg-transparent outline-none text-sm text-[#16181b] placeholder:text-[#16181b]/55 w-full"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
             aria-label="Limpar busca"
-            className="text-[#16181b]/40 hover:text-[#16181b] text-xs font-bold shrink-0"
+            className="text-[#16181b]/50 hover:text-[#16181b] text-xs font-bold shrink-0"
           >
             ✕
           </button>
@@ -195,7 +195,7 @@ export default function SearchFilter() {
 
       <div className="scroll-row-fade flex items-center gap-2 pb-0.5">
         <label className="filter-select shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
-          <span className="text-[#16181b]/55 shrink-0">Ordenar:</span>
+          <span className="text-[#16181b]/65 shrink-0">Ordenar:</span>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
@@ -210,7 +210,7 @@ export default function SearchFilter() {
         </label>
 
         <label className="filter-select shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
-          <span className="text-[#16181b]/55 shrink-0">De R$</span>
+          <span className="text-[#16181b]/65 shrink-0">De R$</span>
           <input
             type="number"
             inputMode="numeric"
@@ -224,7 +224,7 @@ export default function SearchFilter() {
         </label>
 
         <label className="filter-select shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
-          <span className="text-[#16181b]/55 shrink-0">Até R$</span>
+          <span className="text-[#16181b]/65 shrink-0">Até R$</span>
           <input
             type="number"
             inputMode="numeric"
@@ -241,7 +241,7 @@ export default function SearchFilter() {
       <p
         ref={emptyMsgRef}
         style={{ display: "none" }}
-        className="text-center text-[#16181b]/40 text-sm"
+        className="text-center text-[#16181b]/60 text-sm"
       >
         Nenhuma oferta encontrada para esse filtro.
       </p>

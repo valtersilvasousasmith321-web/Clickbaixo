@@ -17,7 +17,7 @@ export default function LegalLayout({
           ← Voltar para o Clickbaixo
         </Link>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[#16181b] mt-4">{title}</h1>
-        <p className="text-[#16181b]/45 text-xs mt-1">Última atualização: {updatedAt}</p>
+        <p className="text-[#16181b]/60 text-xs mt-1">Última atualização: {updatedAt}</p>
       </header>
 
       <main id="conteudo-principal" className="flex-1 px-6 pb-16 max-w-3xl mx-auto w-full">

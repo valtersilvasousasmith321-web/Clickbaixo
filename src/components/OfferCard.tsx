@@ -143,7 +143,7 @@ export default function OfferCard({
             loading={priority ? undefined : "lazy"}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-black/30 text-sm">
+          <div className="w-full h-full flex items-center justify-center text-black/55 text-sm">
             sem imagem
           </div>
         )}
@@ -169,17 +169,17 @@ export default function OfferCard({
 
         <div className="mt-auto flex flex-col gap-0.5">
           {offer.priceOld && (
-            <span className="text-[#16181b]/40 text-xs line-through">
+            <span className="text-[#16181b]/65 text-xs line-through">
               {formatBRL(offer.priceOld)}
             </span>
           )}
           <span className="text-accent text-xl font-extrabold tracking-tight">
             {formatBRL(offer.priceNew)}
           </span>
-          <span className="text-[#16181b]/40 text-[11px]">
+          <span className="text-[#16181b]/55 text-[11px]">
             à vista ou em parcelas · Amazon
           </span>
-          <span className="flex items-center gap-1 text-[#16181b]/35 text-[10px] mt-0.5">
+          <span className="flex items-center gap-1 text-[#16181b]/50 text-[10px] mt-0.5">
             <ClockIcon className="w-3 h-3 shrink-0" />
             {relativeTimeFromNow(offer.createdAt)}
           </span>
