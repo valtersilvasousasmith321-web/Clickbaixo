@@ -328,5 +328,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nbhH6vrOL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0H6KT2RWH?tag=valterviagens-20",
     "createdAt": "2026-12-03T23:01:00.000Z"
+  },
+  {
+    "id": "offer-34",
+    "title": "Elements Cadeira Ergonômica de Escritório Astra Pro com Apoio Lombar e Cabeça Ajustável, Preta",
+    "category": "casa",
+    "priceOld": null,
+    "priceNew": 1234.05,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51Dgs+u6OIL._AC_SL1080_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0DK47GVKM?tag=valterviagens-20",
+    "createdAt": "2026-12-04T00:40:00.000Z"
   }
 ]
