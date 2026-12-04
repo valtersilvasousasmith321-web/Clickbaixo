@@ -348,5 +348,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Sfe8k5HfL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FPFVZ2WH?tag=valterviagens-20",
     "createdAt": "2026-12-04T00:43:00.000Z"
+  },
+  {
+    "id": "offer-36",
+    "title": "Red Dead Redemption - PlayStation 5",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 198.60,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-lT5Jq0FL._AC_SL1020_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0H2KBN3K1?tag=valterviagens-20",
+    "createdAt": "2026-12-04T00:45:00.000Z"
   }
 ]
