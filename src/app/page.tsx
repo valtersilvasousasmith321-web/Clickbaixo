@@ -137,7 +137,9 @@ export default async function Home() {
     label: CATEGORY_LABELS[key],
     Icon: CATEGORY_ICONS[key],
     colorClass: CATEGORY_CLASS[key],
-    items: offers.filter((o) => o.category === key),
+    items: offers
+      .filter((o) => o.category === key)
+      .sort((a, b) => discountPercent(b) - discountPercent(a)),
   })).filter((group) => group.items.length > 0);
 
   return (
