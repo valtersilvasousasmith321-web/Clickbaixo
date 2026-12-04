@@ -2,6 +2,13 @@
 // Cada tema define uma janela de datas (mês/dia, sem ano) e as variáveis
 // visuais que o site troca automaticamente. Fora de qualquer janela,
 // cai no tema "default".
+//
+// Regra de contraste: "primary" é sempre usado como fundo sólido com texto
+// branco em cima (botões, chip ativo) e "accent" é sempre usado como cor de
+// texto em cima do fundo branco da página (preço, selos, ícones de destaque)
+// — por isso os dois precisam ser escuros o bastante pra ter contraste
+// mínimo de leitura (~4.5:1) nos dois casos. Ao trocar essas cores, confira
+// o contraste antes de assumir que "ficou bonito" também ficou legível.
 
 export type ThemeId =
   | "default"
@@ -98,7 +105,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#eef7f0",
       primary: "#c23b3b",
       primaryHover: "#a62f2f",
-      accent: "#b8860b",
+      accent: "#976e09",
       cardBg: "#ffffff",
       cardBorder: "#dce9df",
       textOnPrimary: "#ffffff",
@@ -115,7 +122,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#f3f0fb",
       primary: "#8a6a16",
       primaryHover: "#6e5512",
-      accent: "#8f5fe8",
+      accent: "#8956e7",
       cardBg: "#ffffff",
       cardBorder: "#e4ddf5",
       textOnPrimary: "#ffffff",
@@ -130,9 +137,11 @@ export const THEMES: SeasonalTheme[] = [
     colors: {
       bgGradientFrom: "#ffffff",
       bgGradientTo: "#eef5fb",
-      primary: "#e8690f",
-      primaryHover: "#c65a0a",
-      accent: "#c99a12",
+      // laranja um pouco mais escuro que antes — o tom original ficava
+      // abaixo do contraste mínimo com texto branco nos botões
+      primary: "#b8550c",
+      primaryHover: "#99480a",
+      accent: "#93700d",
       cardBg: "#ffffff",
       cardBorder: "#dce9f5",
       textOnPrimary: "#ffffff",
@@ -148,9 +157,11 @@ export const THEMES: SeasonalTheme[] = [
     colors: {
       bgGradientFrom: "#ffffff",
       bgGradientTo: "#fbf0f8",
-      primary: "#e34b8c",
-      primaryHover: "#c23b74",
-      accent: "#c99a12",
+      // rosa um pouco mais escuro — mesmo motivo: o original ficava claro
+      // demais pra texto branco em cima
+      primary: "#bf3870",
+      primaryHover: "#9e2d5c",
+      accent: "#93700d",
       cardBg: "#ffffff",
       cardBorder: "#f1def0",
       textOnPrimary: "#ffffff",
@@ -185,7 +196,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#f3f8f1",
       primary: "#8a5a3c",
       primaryHover: "#744a30",
-      accent: "#a97917",
+      accent: "#996d15",
       cardBg: "#ffffff",
       cardBorder: "#e3edda",
       textOnPrimary: "#ffffff",
@@ -200,8 +211,8 @@ export const THEMES: SeasonalTheme[] = [
     colors: {
       bgGradientFrom: "#ffffff",
       bgGradientTo: "#fdf1f6",
-      primary: "#d1467a",
-      primaryHover: "#b03a66",
+      primary: "#bf3d6d",
+      primaryHover: "#9e3259",
       accent: "#c2447a",
       cardBg: "#ffffff",
       cardBorder: "#f6dee8",
@@ -219,7 +230,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#fdf1f3",
       primary: "#c81e3a",
       primaryHover: "#a9162f",
-      accent: "#d9607f",
+      accent: "#d13d63",
       cardBg: "#ffffff",
       cardBorder: "#f8dde1",
       textOnPrimary: "#ffffff",
@@ -236,7 +247,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#eff5fb",
       primary: "#2e67ad",
       primaryHover: "#255686",
-      accent: "#a9870a",
+      accent: "#8e7208",
       cardBg: "#ffffff",
       cardBorder: "#dce7f2",
       textOnPrimary: "#ffffff",
@@ -251,9 +262,10 @@ export const THEMES: SeasonalTheme[] = [
     colors: {
       bgGradientFrom: "#ffffff",
       bgGradientTo: "#eef3fb",
-      primary: "#a97e0a",
-      primaryHover: "#8a6708",
-      accent: "#1f8a38",
+      // mostarda mais escura — mesmo ajuste de contraste dos outros temas
+      primary: "#8f6a08",
+      primaryHover: "#745606",
+      accent: "#1e8637",
       cardBg: "#ffffff",
       cardBorder: "#dce6f5",
       textOnPrimary: "#ffffff",
@@ -268,9 +280,13 @@ export const THEMES: SeasonalTheme[] = [
     colors: {
       bgGradientFrom: "#ffffff",
       bgGradientTo: "#eef3fb",
-      primary: "#e67a0f",
-      primaryHover: "#c2660c",
-      accent: "#1f9b8f",
+      // Laranja um pouco mais escuro que a versão anterior (#e67a0f) — aquele
+      // tom não passava no contraste mínimo com texto branco (botões, chip
+      // ativo), ficando difícil de ler. Esse aqui mantém o clima laranja
+      // sem perder a legibilidade.
+      primary: "#b85a0a",
+      primaryHover: "#9a4a08",
+      accent: "#1a8378",
       cardBg: "#ffffff",
       cardBorder: "#dde8f5",
       textOnPrimary: "#ffffff",
@@ -287,7 +303,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#f2f2f2",
       primary: "#000000",
       primaryHover: "#1a1a1a",
-      accent: "#b8900a",
+      accent: "#907108",
       cardBg: "#ffffff",
       cardBorder: "#dedede",
       textOnPrimary: "#ffffff",
@@ -304,7 +320,7 @@ export const THEMES: SeasonalTheme[] = [
       bgGradientTo: "#f4f6fb",
       primary: "#2563eb",
       primaryHover: "#1d4ed8",
-      accent: "#c2750a",
+      accent: "#a86509",
       cardBg: "#ffffff",
       cardBorder: "#e2e6f0",
       textOnPrimary: "#ffffff",
