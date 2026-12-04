@@ -2,7 +2,6 @@ import { getActiveTheme } from "@/lib/themes";
 import { getOffers, Offer } from "@/lib/offers";
 import { SITE_INFO } from "@/lib/site-info";
 import OfferCard from "@/components/OfferCard";
-import AdSlot from "@/components/AdSlot";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import Link from "next/link";
 import {
@@ -23,8 +22,8 @@ import SearchFilter from "@/components/SearchFilter";
 
 export const dynamic = "force-dynamic";
 
-// Blocos de anúncio da Adsterra (rede adicional, rodando em paralelo com a
-// Advertica). Gerados no painel da Adsterra para clickbaixo.com.br, formato
+// Blocos de anúncio da Adsterra — rede exclusiva do site (a Advertica foi
+// removida). Gerados no painel da Adsterra para clickbaixo.com.br, formato
 // "Banner", sem anúncios de conteúdo adulto.
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 const ADSTERRA = {
@@ -273,14 +272,6 @@ export default async function Home() {
       </header>
 
       <div className="hidden sm:block">
-        <AdSlot
-          width={728}
-          height={90}
-          adClass="yefb7afed5c"
-          domain="//data527.click"
-          affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
-          scriptSrc="//data527.click/js/responsive.js"
-        />
         <AdSlotAdsterra
           width={ADSTERRA.topDesktop.width}
           height={ADSTERRA.topDesktop.height}
@@ -289,14 +280,6 @@ export default async function Home() {
         />
       </div>
       <div className="sm:hidden">
-        <AdSlot
-          width={320}
-          height={50}
-          adClass="o259781eb8d"
-          domain="//data527.click"
-          affQuery="/73fa1944f787693ea642/259781eb8d/?placementName=clickbaixo"
-          scriptSrc="//data527.click/js/responsive.js"
-        />
         <AdSlotAdsterra
           width={ADSTERRA.topMobile.width}
           height={ADSTERRA.topMobile.height}
@@ -331,34 +314,16 @@ export default async function Home() {
                   colorClass={group.colorClass}
                 />
                 {index === 1 && (
-                  <>
-                    <AdSlot
-                      width={300}
-                      height={250}
-                      adClass="g7b4452281c"
-                      domain="//data527.click"
-                      affQuery="/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo"
-                      scriptSrc="//data527.click/js/responsive.js"
-                    />
-                    <AdSlotAdsterra
-                      width={ADSTERRA.midFeed.width}
-                      height={ADSTERRA.midFeed.height}
-                      adKey={ADSTERRA.midFeed.key}
-                      scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.midFeed.key}`}
-                    />
-                  </>
+                  <AdSlotAdsterra
+                    width={ADSTERRA.midFeed.width}
+                    height={ADSTERRA.midFeed.height}
+                    adKey={ADSTERRA.midFeed.key}
+                    scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.midFeed.key}`}
+                  />
                 )}
               </Fragment>
             ))}
             <div className="hidden sm:block">
-              <AdSlot
-                width={728}
-                height={90}
-                adClass="yefb7afed5c"
-                domain="//data527.click"
-                affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
-                scriptSrc="//data527.click/js/responsive.js"
-              />
               <AdSlotAdsterra
                 width={ADSTERRA.bottomDesktop.width}
                 height={ADSTERRA.bottomDesktop.height}
@@ -367,14 +332,6 @@ export default async function Home() {
               />
             </div>
             <div className="sm:hidden">
-              <AdSlot
-                width={320}
-                height={50}
-                adClass="o259781eb8d"
-                domain="//data527.click"
-                affQuery="/73fa1944f787693ea642/259781eb8d/?placementName=clickbaixo"
-                scriptSrc="//data527.click/js/responsive.js"
-              />
               <AdSlotAdsterra
                 width={ADSTERRA.bottomMobile.width}
                 height={ADSTERRA.bottomMobile.height}
