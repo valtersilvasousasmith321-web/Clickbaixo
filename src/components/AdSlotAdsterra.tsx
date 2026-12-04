@@ -12,13 +12,19 @@ export interface AdSlotAdsterraProps {
    * ao criar a tag de banner (ex: "a1b2c3d4e5f6...").
    */
   adKey: string;
+  /**
+   * URL completa do script "invoke" mostrado no painel da Adsterra para
+   * este bloco (o domínio e o caminho variam por conta/bloco — por isso
+   * não é montado a partir da key, é copiado exatamente do painel).
+   */
+  scriptSrc: string;
   className?: string;
 }
 
 /**
  * Renderiza um slot de anúncio da Adsterra (formato "Banner").
  * A Adsterra exige um objeto global `atOptions` configurado antes de
- * carregar o script "invoke.js" — por isso criamos os dois <script>
+ * carregar o script de invocação — por isso criamos os dois <script>
  * via DOM, isolados dentro de um iframe, para não vazar `atOptions`
  * entre múltiplos slots da mesma página (cada slot teria uma key diferente).
  */
@@ -26,6 +32,7 @@ export default function AdSlotAdsterra({
   width,
   height,
   adKey,
+  scriptSrc,
   className,
 }: AdSlotAdsterraProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -62,14 +69,14 @@ export default function AdSlotAdsterra({
           'params': {}
         };
       </script>
-      <script type="text/javascript" src="https://www.highperformanceformat.com/${adKey}/invoke.js"></script>
+      <script data-cfasync="false" type="text/javascript" src=${JSON.stringify(scriptSrc)}></script>
     </body></html>`);
     doc.close();
 
     return () => {
       el.innerHTML = "";
     };
-  }, [width, height, adKey]);
+  }, [width, height, adKey, scriptSrc]);
 
   return (
     <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: height }}>

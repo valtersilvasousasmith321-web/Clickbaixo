@@ -23,17 +23,17 @@ import SearchFilter from "@/components/SearchFilter";
 
 export const dynamic = "force-dynamic";
 
-// Chaves dos blocos de anúncio da Adsterra (rede adicional, rodando em
-// paralelo com a Advertica). Cada slot só aparece quando sua variável de
-// ambiente correspondente estiver configurada na Vercel — até lá, fica
-// invisível, sem gerar requisições quebradas para os visitantes.
-const ADSTERRA_KEYS = {
-  topDesktop: process.env.ADSTERRA_KEY_TOP_DESKTOP,
-  topMobile: process.env.ADSTERRA_KEY_TOP_MOBILE,
-  midFeed: process.env.ADSTERRA_KEY_MIDFEED,
-  bottomDesktop: process.env.ADSTERRA_KEY_BOTTOM_DESKTOP,
-  bottomMobile: process.env.ADSTERRA_KEY_BOTTOM_MOBILE,
-};
+// Blocos de anúncio da Adsterra (rede adicional, rodando em paralelo com a
+// Advertica). Gerados no painel da Adsterra para clickbaixo.com.br, formato
+// "Banner", sem anúncios de conteúdo adulto.
+const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
+const ADSTERRA = {
+  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+  midFeed: { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250 },
+  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+} as const;
 
 type CategoryKey = Offer["category"];
 
@@ -281,9 +281,12 @@ export default async function Home() {
           affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
           scriptSrc="//data527.click/js/responsive.js"
         />
-        {ADSTERRA_KEYS.topDesktop && (
-          <AdSlotAdsterra width={728} height={90} adKey={ADSTERRA_KEYS.topDesktop} />
-        )}
+        <AdSlotAdsterra
+          width={ADSTERRA.topDesktop.width}
+          height={ADSTERRA.topDesktop.height}
+          adKey={ADSTERRA.topDesktop.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+        />
       </div>
       <div className="sm:hidden">
         <AdSlot
@@ -294,9 +297,12 @@ export default async function Home() {
           affQuery="/73fa1944f787693ea642/259781eb8d/?placementName=clickbaixo"
           scriptSrc="//data527.click/js/responsive.js"
         />
-        {ADSTERRA_KEYS.topMobile && (
-          <AdSlotAdsterra width={320} height={50} adKey={ADSTERRA_KEYS.topMobile} />
-        )}
+        <AdSlotAdsterra
+          width={ADSTERRA.topMobile.width}
+          height={ADSTERRA.topMobile.height}
+          adKey={ADSTERRA.topMobile.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+        />
       </div>
 
       <main id="conteudo-principal" className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
@@ -334,9 +340,12 @@ export default async function Home() {
                       affQuery="/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo"
                       scriptSrc="//data527.click/js/responsive.js"
                     />
-                    {ADSTERRA_KEYS.midFeed && (
-                      <AdSlotAdsterra width={300} height={250} adKey={ADSTERRA_KEYS.midFeed} />
-                    )}
+                    <AdSlotAdsterra
+                      width={ADSTERRA.midFeed.width}
+                      height={ADSTERRA.midFeed.height}
+                      adKey={ADSTERRA.midFeed.key}
+                      scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.midFeed.key}`}
+                    />
                   </>
                 )}
               </Fragment>
@@ -350,9 +359,12 @@ export default async function Home() {
                 affQuery="814d98b0c323f8957b91/efb7afed5c/?placementName=clickbaixo"
                 scriptSrc="//data527.click/js/responsive.js"
               />
-              {ADSTERRA_KEYS.bottomDesktop && (
-                <AdSlotAdsterra width={728} height={90} adKey={ADSTERRA_KEYS.bottomDesktop} />
-              )}
+              <AdSlotAdsterra
+                width={ADSTERRA.bottomDesktop.width}
+                height={ADSTERRA.bottomDesktop.height}
+                adKey={ADSTERRA.bottomDesktop.key}
+                scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+              />
             </div>
             <div className="sm:hidden">
               <AdSlot
@@ -363,9 +375,12 @@ export default async function Home() {
                 affQuery="/73fa1944f787693ea642/259781eb8d/?placementName=clickbaixo"
                 scriptSrc="//data527.click/js/responsive.js"
               />
-              {ADSTERRA_KEYS.bottomMobile && (
-                <AdSlotAdsterra width={320} height={50} adKey={ADSTERRA_KEYS.bottomMobile} />
-              )}
+              <AdSlotAdsterra
+                width={ADSTERRA.bottomMobile.width}
+                height={ADSTERRA.bottomMobile.height}
+                adKey={ADSTERRA.bottomMobile.key}
+                scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+              />
             </div>
           </>
         )}
