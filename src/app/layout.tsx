@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getActiveTheme } from "@/lib/themes";
 import SeasonalEffect from "@/components/SeasonalEffect";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import BackToTopButton from "@/components/BackToTopButton";
 import "./globals.css";
 
 const SITE_URL = "https://clickbaixo.com.br";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SeasonalEffect effect={theme.effect} />
         {children}
         <WhatsAppButton />
+        <BackToTopButton />
       </body>
     </html>
   );
