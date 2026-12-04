@@ -638,5 +638,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81Y3yKHjnbL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FZ99Y541?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:48:00.000Z"
+  },
+  {
+    "id": "offer-65",
+    "title": "Cama Solteiro Madeira Maciça Clássica e Resistente - Imbuia",
+    "category": "casa",
+    "priceOld": null,
+    "priceNew": 669.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/6105baNhshL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FVBPSZS3?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:50:00.000Z"
   }
 ]
