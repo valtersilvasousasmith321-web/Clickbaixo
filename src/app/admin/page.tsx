@@ -37,6 +37,7 @@ export default function AdminPage() {
   const [bulkError, setBulkError] = useState<string | null>(null);
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -104,8 +105,10 @@ export default function AdminPage() {
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/offers", {
-        method: "POST",
+      const url = editingId ? `/api/offers/${editingId}` : "/api/offers";
+      const method = editingId ? "PUT" : "POST";
+      const res = await fetch(url, {
+        method,
         headers: {
           "Content-Type": "application/json",
           "x-admin-password": adminPassword,
@@ -121,12 +124,33 @@ export default function AdminPage() {
         throw new Error(data.error ?? "Erro ao salvar");
       }
       setForm(EMPTY_FORM);
+      setEditingId(null);
       await loadOffers();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao salvar");
     } finally {
       setSaving(false);
     }
+  }
+
+  function handleEdit(offer: Offer) {
+    setForm({
+      title: offer.title,
+      category: offer.category,
+      priceOld: offer.priceOld != null ? String(offer.priceOld) : "",
+      priceNew: String(offer.priceNew),
+      imageUrl: offer.imageUrl,
+      affiliateUrl: offer.affiliateUrl,
+    });
+    setEditingId(offer.id);
+    setError(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleCancelEdit() {
+    setForm(EMPTY_FORM);
+    setEditingId(null);
+    setError(null);
   }
 
   async function handleBulkImport() {
@@ -353,13 +377,28 @@ export default function AdminPage() {
           className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white sm:col-span-2"
         />
         {error && <p className="text-red-400 text-sm sm:col-span-2">{error}</p>}
-        <button
-          type="submit"
-          disabled={saving}
-          className="btn-primary rounded-lg px-4 py-2 font-medium sm:col-span-2 disabled:opacity-60"
-        >
-          {saving ? "Salvando..." : "Adicionar oferta"}
-        </button>
+        <div className="flex gap-2 sm:col-span-2">
+          <button
+            type="submit"
+            disabled={saving}
+            className="btn-primary rounded-lg px-4 py-2 font-medium disabled:opacity-60"
+          >
+            {saving
+              ? "Salvando..."
+              : editingId
+              ? "Salvar alterações"
+              : "Adicionar oferta"}
+          </button>
+          {editingId && (
+            <button
+              type="button"
+              onClick={handleCancelEdit}
+              className="rounded-lg px-4 py-2 font-medium text-white/60 hover:text-white border border-white/10"
+            >
+              Cancelar edição
+            </button>
+          )}
+        </div>
       </form>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
@@ -392,19 +431,27 @@ export default function AdminPage() {
             key={o.id}
             className="offer-card rounded-lg p-3 flex items-center justify-between gap-3"
           >
-            <div>
-              <p className="text-white font-medium">{o.title}</p>
+            <div className="min-w-0">
+              <p className="text-white font-medium truncate">{o.title}</p>
               <p className="text-sm text-white/60">
                 R$ {o.priceNew.toFixed(2)}
                 {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
               </p>
             </div>
-            <button
-              onClick={() => handleDelete(o.id, o.title)}
-              className="text-red-400 hover:text-red-300 text-sm"
-            >
-              Remover
-            </button>
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                onClick={() => handleEdit(o)}
+                className="text-white/60 hover:text-white text-sm"
+              >
+                Editar
+              </button>
+              <button
+                onClick={() => handleDelete(o.id, o.title)}
+                className="text-red-400 hover:text-red-300 text-sm"
+              >
+                Remover
+              </button>
+            </div>
           </div>
         ))}
         {offers.length === 0 && (
