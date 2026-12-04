@@ -82,18 +82,18 @@ function SectionHeading({
             <Icon className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#16181b] tracking-tight">
               {title}
             </h2>
             <span className="section-underline-colored block h-[3px] w-14 rounded-full mt-1" />
           </div>
         </div>
-        <span className="text-white/40 text-xs sm:text-sm font-medium">
+        <span className="text-[#16181b]/45 text-xs sm:text-sm font-medium">
           {count} {count === 1 ? "oferta" : "ofertas"}
         </span>
       </div>
       {description && (
-        <p className="text-white/40 text-xs sm:text-sm mt-2.5 max-w-2xl leading-relaxed">
+        <p className="text-[#16181b]/50 text-xs sm:text-sm mt-2.5 max-w-2xl leading-relaxed">
           {description}
         </p>
       )}
@@ -366,7 +366,7 @@ export default async function Home() {
       <main id="conteudo-principal" className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
         {offers.length > 0 && <SearchFilter />}
         {offers.length === 0 ? (
-          <p className="text-white/50 text-center py-20">
+          <p className="text-[#16181b]/50 text-center py-20">
             Nenhuma oferta no ar ainda — volte em breve.
           </p>
         ) : (
@@ -428,18 +428,18 @@ export default async function Home() {
       >
         <h2
           id="duvidas-titulo"
-          className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-5 text-center"
+          className="text-xl sm:text-2xl font-extrabold text-[#16181b] tracking-tight mb-5 text-center"
         >
           Perguntas Frequentes
         </h2>
         <div className="flex flex-col gap-3">
           {FAQ_ITEMS.map((item, index) => (
             <details key={index} className="faq-item rounded-xl px-4 py-3.5 sm:px-5">
-              <summary className="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-semibold text-white">
+              <summary className="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-semibold text-[#16181b]">
                 {item.question}
-                <ChevronDownIcon className="faq-chevron w-4 h-4 text-white/50 shrink-0 transition-transform" />
+                <ChevronDownIcon className="faq-chevron w-4 h-4 text-[#16181b]/50 shrink-0 transition-transform" />
               </summary>
-              <p className="text-white/50 text-xs sm:text-sm leading-relaxed mt-2.5">
+              <p className="text-[#16181b]/55 text-xs sm:text-sm leading-relaxed mt-2.5">
                 {item.answer}
               </p>
             </details>

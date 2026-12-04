@@ -45,7 +45,9 @@ function buildParticles(effect: Effect): Particle[] {
           size = 26 + Math.random() * 12; // bolinhas de Natal bem maiores e visíveis
         } else {
           kind = "snowflake";
-          color = "#ffffff";
+          // azul-gelo em vez de branco puro: continua visível tanto sobre o
+          // hero escuro quanto sobre o corpo branco da página mais abaixo.
+          color = "#6fa8c9";
           size = 13 + Math.random() * 7; // floco de neve um pouco maior, sem perder a forma
         }
         break;

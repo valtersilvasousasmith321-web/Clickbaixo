@@ -2,17 +2,28 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #16181b;
+
+  /* Texto principal do corpo claro — um "tinta" quase-preto único, usado
+     em todos os temas (a variação sazonal fica por conta das cores de
+     destaque abaixo, não do texto). */
+  --ink: #16181b;
+
+  /* Fundo sempre dark por trás, independente do tema — usado só no
+     rodapé e na barra de navegação, pra dar contraste/profundidade
+     contra o corpo branco (como em sites grandes de e-commerce). */
+  --dark-surface: #14161a;
+  --dark-surface-border: #2a2d33;
 
   /* Variáveis de tema sazonal — sobrescritas via inline style no <html>,
      calculadas no servidor (ver src/lib/themes.ts) */
-  --theme-bg-from: #0f1729;
-  --theme-bg-to: #1e2a4a;
+  --theme-bg-from: #ffffff;
+  --theme-bg-to: #f4f6fb;
   --theme-primary: #2563eb;
   --theme-primary-hover: #1d4ed8;
-  --theme-accent: #f59e0b;
-  --theme-card-bg: #17213c;
-  --theme-card-border: #2a3a63;
+  --theme-accent: #c2750a;
+  --theme-card-bg: #ffffff;
+  --theme-card-border: #e2e6f0;
   --theme-text-on-primary: #ffffff;
 }
 
@@ -22,29 +33,17 @@
 }
 
 body {
-  color: var(--foreground);
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
-  /* As duas primeiras camadas são um brilho sutil nos cantos de cima, na
-     cor do tema sazonal ativo (ex.: vermelho/dourado no Natal) — um toque
-     discreto, não uma nuvem colorida cobrindo a tela toda. O degradê de
-     base (última camada) fica sempre dentro da mesma família de cor pra
-     não misturar tons opostos e sujar a tela. */
+  /* Fundo branco/claro, com um toque bem sutil das cores do tema sazonal
+     ativo nos cantos de cima — um realce discreto, não uma nuvem de cor
+     cobrindo a tela toda nem uma mistura de tons opostos no degradê. */
   background:
-    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--theme-primary) 18%, transparent) 0%, transparent 50%),
-    radial-gradient(circle at 95% 10%, color-mix(in srgb, var(--theme-accent) 15%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--theme-primary) 10%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 95% 10%, color-mix(in srgb, var(--theme-accent) 9%, transparent) 0%, transparent 50%),
     linear-gradient(165deg, var(--theme-bg-from), var(--theme-bg-to));
   background-attachment: fixed;
   min-height: 100vh;
-}
-
-/* No Natal, soma um brilho branco bem discreto no alto (geada), por cima
-   das camadas acima — só isso, sem nuvens de cor extra. */
-html[data-theme="natal"] body {
-  background:
-    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.07), transparent 24%),
-    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--theme-primary) 18%, transparent) 0%, transparent 50%),
-    radial-gradient(circle at 95% 10%, color-mix(in srgb, var(--theme-accent) 15%, transparent) 0%, transparent 52%),
-    linear-gradient(165deg, var(--theme-bg-from), var(--theme-bg-to));
 }
 
 /* ---- Acessibilidade ---- */
@@ -69,10 +68,13 @@ html[data-theme="natal"] body {
 
 /* ---- Cabeçalho fixo ---- */
 
+/* A barra de navegação fica sempre escura (independente do tema), igual
+   o rodapé — dá contraste e uma "moldura" de cor contra o corpo branco,
+   em vez de uma barra branca sobre branco sem nenhum destaque. */
 .site-nav {
-  background: color-mix(in srgb, var(--theme-bg-from) 78%, black 10%);
+  background: color-mix(in srgb, var(--dark-surface) 92%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-card-border) 70%, transparent);
+  border-bottom: 1px solid var(--dark-surface-border);
 }
 
 .site-nav-scroll {
@@ -90,6 +92,33 @@ html[data-theme="natal"] body {
     black calc(100% - 20px),
     transparent 100%
   );
+}
+
+/* Linha de chips/controles com rolagem horizontal (uma linha só, sem
+   quebrar em várias) — usado no filtro de busca pra não ocupar muito
+   espaço vertical, igual o menu de categorias do topo. */
+.scroll-row-fade {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 14px,
+    black calc(100% - 14px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 14px,
+    black calc(100% - 14px),
+    transparent 100%
+  );
+}
+
+.scroll-row-fade::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-pill {
@@ -143,26 +172,26 @@ html[data-theme="natal"] body {
 }
 
 .search-filter-box {
-  background: color-mix(in srgb, var(--theme-card-bg) 75%, transparent);
-  border: 1px solid color-mix(in srgb, var(--theme-card-border) 80%, transparent);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  box-shadow: 0 8px 20px -10px rgba(16, 20, 30, 0.18);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search-filter-box:focus-within {
-  border-color: color-mix(in srgb, var(--theme-accent) 70%, transparent);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--theme-accent) 25%, transparent);
+  border-color: color-mix(in srgb, var(--theme-accent) 55%, transparent);
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--theme-accent) 30%, transparent);
 }
 
 .filter-chip {
-  border: 1px solid color-mix(in srgb, var(--theme-card-border) 80%, transparent);
-  background: color-mix(in srgb, var(--theme-card-bg) 60%, transparent);
-  color: color-mix(in srgb, white 75%, transparent);
+  border: 1px solid var(--theme-card-border);
+  background: var(--theme-card-bg);
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
 }
 
 .filter-chip:hover {
-  border-color: color-mix(in srgb, var(--theme-accent) 60%, transparent);
-  color: #fff;
+  border-color: color-mix(in srgb, var(--theme-accent) 55%, transparent);
+  color: var(--ink);
 }
 
 .filter-chip-active {
@@ -172,9 +201,9 @@ html[data-theme="natal"] body {
 }
 
 .filter-select {
-  background: color-mix(in srgb, var(--theme-card-bg) 60%, transparent);
-  border: 1px solid color-mix(in srgb, var(--theme-card-border) 70%, transparent);
-  color: #fff;
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  color: var(--ink);
 }
 
 .filter-select select,
@@ -203,15 +232,15 @@ html[data-theme="natal"] body {
 
 .offer-card {
   position: relative;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--theme-card-bg) 96%, white 4%), var(--theme-card-bg));
+  background: var(--theme-card-bg);
   border: 1px solid var(--theme-card-border);
-  box-shadow: 0 1px 0 color-mix(in srgb, white 6%, transparent) inset, 0 10px 20px -14px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 10px 24px -16px rgba(16, 20, 30, 0.35);
   transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .offer-card:hover {
   transform: translateY(-6px) scale(1.015);
-  box-shadow: 0 20px 40px -12px color-mix(in srgb, var(--theme-primary) 45%, black 20%), 0 0 0 1px color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  box-shadow: 0 20px 36px -14px color-mix(in srgb, var(--theme-primary) 35%, rgba(16, 20, 30, 0.3)), 0 0 0 1px color-mix(in srgb, var(--theme-accent) 45%, transparent);
   border-color: color-mix(in srgb, var(--theme-accent) 60%, var(--theme-primary) 40%);
 }
 
@@ -326,8 +355,9 @@ html[data-theme="natal"] body {
 }
 
 .faq-item {
-  background: color-mix(in srgb, var(--theme-card-bg) 70%, transparent);
-  border: 1px solid color-mix(in srgb, var(--theme-card-border) 75%, transparent);
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  box-shadow: 0 6px 16px -12px rgba(16, 20, 30, 0.3);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -365,9 +395,11 @@ html[data-theme="natal"] body {
 
 /* ---- Rodapé ---- */
 
+/* O rodapé fica sempre escuro (como a barra de navegação), independente
+   do tema — mantém o texto branco que já existe nos links/colunas. */
 .site-footer {
-  background: color-mix(in srgb, var(--theme-bg-from) 85%, black 15%);
-  border-top: 1px solid color-mix(in srgb, var(--theme-card-border) 60%, transparent);
+  background: var(--dark-surface);
+  border-top: 1px solid var(--dark-surface-border);
 }
 
 /* ---- Efeitos sazonais (overlay fixo, pointer-events: none) ---- */
@@ -385,6 +417,10 @@ html[data-theme="natal"] body {
   top: -5%;
   animation: fx-fall linear infinite;
   will-change: transform;
+  /* leve sombra universal — garante que a partícula não "suma" ao cruzar
+     do hero escuro pro corpo branco da página, sem precisar de uma cor
+     diferente pra cada fundo. */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
 }
 
 @keyframes fx-fall {
@@ -416,7 +452,7 @@ html[data-theme="natal"] body {
   right: 100%;
   width: 70px;
   height: 8px;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.5), transparent);
+  background: linear-gradient(to left, rgba(111, 168, 201, 0.55), transparent);
   filter: blur(2px);
   transform: translateY(-50%);
 }
@@ -453,13 +489,13 @@ html[data-theme="natal"] body {
   width: fit-content;
   max-width: 100%;
   border-radius: 0.75rem;
-  background: color-mix(in srgb, white 4%, transparent);
-  border: 1px solid color-mix(in srgb, white 10%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .ad-slot-label {
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, white 35%, transparent);
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
 }

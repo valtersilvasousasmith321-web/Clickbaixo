@@ -14,7 +14,7 @@ export default function TermosDeUso() {
         descritos abaixo.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">1. Natureza do site</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">1. Natureza do site</h2>
       <p>
         O {SITE_INFO.siteName} é um site de curadoria de ofertas de produtos vendidos na
         Amazon Brasil. Não vendemos, armazenamos ou enviamos nenhum produto diretamente —
@@ -22,7 +22,7 @@ export default function TermosDeUso() {
         de garantia da própria Amazon.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">2. Preços e disponibilidade</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">2. Preços e disponibilidade</h2>
       <p>
         Os preços e descontos exibidos aqui são coletados manualmente e podem ter mudado
         no site da Amazon no momento em que você clicar no link — a Amazon altera preços e
@@ -30,10 +30,10 @@ export default function TermosDeUso() {
         final na página do produto antes de concluir a compra.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">3. Programa de Associados Amazon</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">3. Programa de Associados Amazon</h2>
       <p>{SITE_INFO.amazonDisclosure}</p>
 
-      <h2 className="text-white font-bold text-base mt-2">4. Isenção de responsabilidade</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">4. Isenção de responsabilidade</h2>
       <p>
         O {SITE_INFO.siteName} não se responsabiliza por problemas de entrega, qualidade do
         produto, cobrança, reembolso ou qualquer outra questão relacionada à transação de
@@ -41,13 +41,13 @@ export default function TermosDeUso() {
         vendedor responsável pelo item.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">5. Alterações</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">5. Alterações</h2>
       <p>
         Estes termos podem ser atualizados a qualquer momento, sem aviso prévio. O uso
         contínuo do site após uma alteração implica concordância com os novos termos.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">6. Contato</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">6. Contato</h2>
       <p>
         Dúvidas sobre estes termos podem ser enviadas para{" "}
         <a href={`mailto:${SITE_INFO.email}`} className="text-accent hover:underline">

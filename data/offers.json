@@ -648,5 +648,45 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/6105baNhshL._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FVBPSZS3?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:50:00.000Z"
+  },
+  {
+    "id": "offer-66",
+    "title": "Tábua de Churrasco WOODBULL para Carne, Frios e Hambúrguer, Madeira de Teca",
+    "category": "casa",
+    "priceOld": null,
+    "priceNew": 87.01,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61C44aTTd8L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0B1W1V8BN?tag=valterviagens-20",
+    "createdAt": "2026-12-04T20:09:00.000Z"
+  },
+  {
+    "id": "offer-67",
+    "title": "Tábua Mágica de Descongelar Rápido Carne, Frango e Peixe, Alumínio 35x21cm",
+    "category": "casa",
+    "priceOld": null,
+    "priceNew": 39.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71hnqSDoyxL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HMJDSVWB?tag=valterviagens-20",
+    "createdAt": "2026-12-04T20:10:00.000Z"
+  },
+  {
+    "id": "offer-68",
+    "title": "Freezer Horizontal Esmaltec 468 Litros ECH500 - Porta Cega, Dupla Ação, Branco, 220V",
+    "category": "eletrodomestico",
+    "priceOld": 3185.07,
+    "priceNew": 3025.82,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31R32xubEhL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0DH8G644X?tag=valterviagens-20",
+    "createdAt": "2026-12-04T20:11:00.000Z"
+  },
+  {
+    "id": "offer-69",
+    "title": "Electrolux Geladeira Frost Free 320L Duplex Branca (TF38) 127V",
+    "category": "eletrodomestico",
+    "priceOld": 2999.00,
+    "priceNew": 2399.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/319xY36QjcL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FVMH1K2Y?tag=valterviagens-20",
+    "createdAt": "2026-12-04T20:12:00.000Z"
   }
 ]

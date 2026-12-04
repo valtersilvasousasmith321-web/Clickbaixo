@@ -139,7 +139,7 @@ export default function SearchFilter() {
   return (
     <div className="search-filter-wrap max-w-3xl mx-auto w-full px-4 sm:px-0 -mt-2 mb-8 relative z-10 flex flex-col gap-3">
       <div className="search-filter-box flex items-center gap-2 rounded-full px-4 py-3">
-        <SearchIcon className="w-4 h-4 text-white/40 shrink-0" />
+        <SearchIcon className="w-4 h-4 text-[#16181b]/40 shrink-0" />
         <input
           type="text"
           inputMode="search"
@@ -147,28 +147,28 @@ export default function SearchFilter() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar ofertas por nome... (ex: celular, TV, notebook)"
-          className="bg-transparent outline-none text-sm text-white placeholder:text-white/35 w-full"
+          className="bg-transparent outline-none text-sm text-[#16181b] placeholder:text-[#16181b]/35 w-full"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
             aria-label="Limpar busca"
-            className="text-white/40 hover:text-white text-xs font-bold shrink-0"
+            className="text-[#16181b]/40 hover:text-[#16181b] text-xs font-bold shrink-0"
           >
             ✕
           </button>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="scroll-row-fade flex items-center gap-2 pb-0.5">
         {CATEGORY_CHIPS.map((chip) => (
           <button
             key={chip.key}
             type="button"
             onClick={() => setCategory(chip.key)}
             aria-pressed={category === chip.key}
-            className={`filter-chip text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors ${
+            className={`filter-chip shrink-0 whitespace-nowrap text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors ${
               category === chip.key ? "filter-chip-active" : ""
             }`}
           >
@@ -177,40 +177,40 @@ export default function SearchFilter() {
         ))}
         <span
           aria-hidden="true"
-          className="hidden sm:block h-5 w-px bg-white/10 mx-0.5 shrink-0"
+          className="h-5 w-px bg-[#16181b]/10 mx-0.5 shrink-0"
         />
         <button
           type="button"
           onClick={() => setFavoritesOnly((v) => !v)}
           aria-pressed={favoritesOnly}
           aria-label="Mostrar somente ofertas favoritadas"
-          className={`filter-chip text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors inline-flex items-center gap-1.5 ${
+          className={`filter-chip shrink-0 whitespace-nowrap text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors inline-flex items-center gap-1.5 ${
             favoritesOnly ? "filter-chip-active" : ""
           }`}
         >
-          <HeartIcon className={`w-3.5 h-3.5 ${favoritesOnly ? "" : "text-white/70"}`} />
+          <HeartIcon className={`w-3.5 h-3.5 shrink-0 ${favoritesOnly ? "" : "text-[#16181b]/60"}`} />
           Favoritos
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="filter-select flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
-          <span className="text-white/45 shrink-0">Ordenar:</span>
+      <div className="scroll-row-fade flex items-center gap-2 pb-0.5">
+        <label className="filter-select shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
+          <span className="text-[#16181b]/55 shrink-0">Ordenar:</span>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="bg-transparent outline-none text-white"
+            className="bg-transparent outline-none text-[#16181b]"
           >
             {(Object.keys(SORT_LABELS) as SortKey[]).map((key) => (
-              <option key={key} value={key} className="bg-[#1a1a1a] text-white">
+              <option key={key} value={key} className="bg-white text-[#16181b]">
                 {SORT_LABELS[key]}
               </option>
             ))}
           </select>
         </label>
 
-        <label className="filter-select flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
-          <span className="text-white/45 shrink-0">De R$</span>
+        <label className="filter-select shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
+          <span className="text-[#16181b]/55 shrink-0">De R$</span>
           <input
             type="number"
             inputMode="numeric"
@@ -218,13 +218,13 @@ export default function SearchFilter() {
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder="0"
-            className="bg-transparent outline-none text-white w-16"
+            className="bg-transparent outline-none text-[#16181b] w-16"
             aria-label="Preço mínimo"
           />
         </label>
 
-        <label className="filter-select flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
-          <span className="text-white/45 shrink-0">Até R$</span>
+        <label className="filter-select shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
+          <span className="text-[#16181b]/55 shrink-0">Até R$</span>
           <input
             type="number"
             inputMode="numeric"
@@ -232,7 +232,7 @@ export default function SearchFilter() {
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="sem limite"
-            className="bg-transparent outline-none text-white w-24"
+            className="bg-transparent outline-none text-[#16181b] w-24"
             aria-label="Preço máximo"
           />
         </label>
@@ -241,7 +241,7 @@ export default function SearchFilter() {
       <p
         ref={emptyMsgRef}
         style={{ display: "none" }}
-        className="text-center text-white/40 text-sm"
+        className="text-center text-[#16181b]/40 text-sm"
       >
         Nenhuma oferta encontrada para esse filtro.
       </p>

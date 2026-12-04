@@ -163,23 +163,23 @@ export default function OfferCard({
       </div>
 
       <div className="p-4 flex flex-col gap-2 flex-1">
-        <h3 className="text-white font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">
+        <h3 className="text-[#16181b] font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">
           {offer.title}
         </h3>
 
         <div className="mt-auto flex flex-col gap-0.5">
           {offer.priceOld && (
-            <span className="text-white/40 text-xs line-through">
+            <span className="text-[#16181b]/40 text-xs line-through">
               {formatBRL(offer.priceOld)}
             </span>
           )}
           <span className="text-accent text-xl font-extrabold tracking-tight">
             {formatBRL(offer.priceNew)}
           </span>
-          <span className="text-white/35 text-[11px]">
+          <span className="text-[#16181b]/40 text-[11px]">
             à vista ou em parcelas · Amazon
           </span>
-          <span className="flex items-center gap-1 text-white/30 text-[10px] mt-0.5">
+          <span className="flex items-center gap-1 text-[#16181b]/35 text-[10px] mt-0.5">
             <ClockIcon className="w-3 h-3 shrink-0" />
             {relativeTimeFromNow(offer.createdAt)}
           </span>

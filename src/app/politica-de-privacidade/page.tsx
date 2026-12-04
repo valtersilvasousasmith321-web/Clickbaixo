@@ -14,7 +14,7 @@ export default function PoliticaDePrivacidade() {
         informações dos visitantes deste site.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">1. Quais dados coletamos</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">1. Quais dados coletamos</h2>
       <p>
         O {SITE_INFO.siteName} é um site de curadoria de ofertas. Não exigimos cadastro,
         login ou pagamento para navegar e acessar os links de produtos. Dados técnicos
@@ -23,7 +23,7 @@ export default function PoliticaDePrivacidade() {
         exclusiva de entender o uso do site e melhorá-lo.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">2. Cookies</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">2. Cookies</h2>
       <p>
         Este site pode usar cookies próprios ou de terceiros (incluindo da Amazon, via
         nossos links de afiliado) para fins de funcionamento básico e para que a Amazon
@@ -31,7 +31,7 @@ export default function PoliticaDePrivacidade() {
         configurações do seu navegador a qualquer momento.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">3. Links de afiliado Amazon</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">3. Links de afiliado Amazon</h2>
       <p>{SITE_INFO.amazonDisclosure}</p>
       <p>
         Ao clicar em um link de produto, você é redirecionado para o site da Amazon, que
@@ -39,14 +39,14 @@ export default function PoliticaDePrivacidade() {
         leitura da política de privacidade da Amazon antes de realizar qualquer compra.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">4. Segurança</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">4. Segurança</h2>
       <p>
         O {SITE_INFO.siteName} é servido via conexão criptografada (HTTPS) e não solicita,
         processa nem armazena dados de pagamento, senhas ou informações financeiras dos
         visitantes — toda transação de compra ocorre diretamente no site da Amazon.
       </p>
 
-      <h2 className="text-white font-bold text-base mt-2">5. Contato</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">5. Contato</h2>
       <p>
         Dúvidas sobre esta política podem ser enviadas para{" "}
         <a href={`mailto:${SITE_INFO.email}`} className="text-accent hover:underline">
