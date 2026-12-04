@@ -438,5 +438,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61pGaBV+-AL._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0DHWFBYVC?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:05:00.000Z"
+  },
+  {
+    "id": "offer-45",
+    "title": "Smartphone OPPO A60 4G 256GB 8GB RAM Branco - Tela LCD 6,67\" 90Hz",
+    "category": "celular",
+    "priceOld": 1585.50,
+    "priceNew": 1299.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ITB4CkZ2L._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FTG99ZNH?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:07:00.000Z"
   }
 ]
