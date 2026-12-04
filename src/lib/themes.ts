@@ -89,14 +89,19 @@ export const THEMES: SeasonalTheme[] = [
     id: "natal",
     label: "Natal",
     window: { startMonth: 12, startDay: 1, endMonth: 12, endDay: 26 },
+    // Antes ia de verde pra verde (ficava só "clima verde" de fundo). Agora
+    // o degradê de base já é verde-pra-vermelho na diagonal, e o CSS
+    // acrescenta um brilho branco (geada) por cima só no tema de Natal —
+    // assim o combo branco + vermelho + verde + dourado aparece inteiro,
+    // não só nos detalhes.
     colors: {
       bgGradientFrom: "#0b2e1f",
-      bgGradientTo: "#154d32",
+      bgGradientTo: "#4a1018",
       primary: "#c23b3b",
       primaryHover: "#a62f2f",
       accent: "#e0b84b",
-      cardBg: "#0f3a26",
-      cardBorder: "#1f6b45",
+      cardBg: "#15291f",
+      cardBorder: "#2f6b45",
       textOnPrimary: "#ffffff",
     },
     effect: "natal",
@@ -133,7 +138,7 @@ export const THEMES: SeasonalTheme[] = [
       cardBorder: "#275c8e",
       textOnPrimary: "#ffffff",
     },
-    effect: "none",
+    effect: "sparks",
     banner: "Ofertas de Volta às Aulas",
   },
   {
@@ -237,7 +242,7 @@ export const THEMES: SeasonalTheme[] = [
       cardBorder: "#2a5588",
       textOnPrimary: "#ffffff",
     },
-    effect: "none",
+    effect: "sparks",
     banner: "Ofertas para o Dia dos Pais",
   },
   {

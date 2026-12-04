@@ -33,10 +33,22 @@ body {
   background:
     radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--theme-primary) 24%, transparent) 0%, transparent 75%),
     radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--theme-accent) 20%, transparent) 0%, transparent 78%),
-    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--theme-primary) 16%, transparent) 0%, transparent 70%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--theme-accent) 16%, transparent) 0%, transparent 70%),
     linear-gradient(165deg, var(--theme-bg-from), var(--theme-bg-to));
   background-attachment: fixed;
   min-height: 100vh;
+}
+
+/* No Natal, soma um brilho branco (geada) no alto, por cima das camadas
+   acima — fecha o combo branco + vermelho + verde + dourado em vez de só
+   um clima esverdeado, mantendo as mesmas camadas da regra genérica. */
+html[data-theme="natal"] body {
+  background:
+    radial-gradient(circle at 50% -8%, rgba(255, 255, 255, 0.12), transparent 32%),
+    radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--theme-primary) 24%, transparent) 0%, transparent 75%),
+    radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--theme-accent) 22%, transparent) 0%, transparent 78%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--theme-accent) 18%, transparent) 0%, transparent 70%),
+    linear-gradient(165deg, var(--theme-bg-from), var(--theme-bg-to));
 }
 
 /* ---- Acessibilidade ---- */
