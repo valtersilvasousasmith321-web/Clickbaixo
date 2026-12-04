@@ -162,7 +162,10 @@ export default function AdminPage() {
     }
   }
 
-  async function handleDelete(id: string) {
+  async function handleDelete(id: string, title: string) {
+    if (!window.confirm(`Remover "${title}" permanentemente? Essa ação não pode ser desfeita.`)) {
+      return;
+    }
     await fetch(`/api/offers/${id}`, {
       method: "DELETE",
       headers: { "x-admin-password": adminPassword },
@@ -397,7 +400,7 @@ export default function AdminPage() {
               </p>
             </div>
             <button
-              onClick={() => handleDelete(o.id)}
+              onClick={() => handleDelete(o.id, o.title)}
               className="text-red-400 hover:text-red-300 text-sm"
             >
               Remover
