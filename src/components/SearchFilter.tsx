@@ -85,10 +85,15 @@ export default function SearchFilter() {
 
     const hasActiveFilter =
       term !== "" || category !== "todas" || min !== null || max !== null || favoritesOnly;
+    const isFavoritesOnlyFilter =
+      favoritesOnly && term === "" && category === "todas" && min === null && max === null;
 
     if (emptyMsgRef.current) {
       emptyMsgRef.current.style.display =
         hasActiveFilter && visibleSections === 0 ? "" : "none";
+      emptyMsgRef.current.textContent = isFavoritesOnlyFilter
+        ? "Você ainda não favoritou nenhuma oferta. Toque no coração de um card pra salvar."
+        : "Nenhuma oferta encontrada para esse filtro.";
     }
 
     if (!hasActiveFilter) {
@@ -170,10 +175,15 @@ export default function SearchFilter() {
             {chip.label}
           </button>
         ))}
+        <span
+          aria-hidden="true"
+          className="hidden sm:block h-5 w-px bg-white/10 mx-0.5 shrink-0"
+        />
         <button
           type="button"
           onClick={() => setFavoritesOnly((v) => !v)}
           aria-pressed={favoritesOnly}
+          aria-label="Mostrar somente ofertas favoritadas"
           className={`filter-chip text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors inline-flex items-center gap-1.5 ${
             favoritesOnly ? "filter-chip-active" : ""
           }`}

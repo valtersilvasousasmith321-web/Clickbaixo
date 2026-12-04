@@ -268,8 +268,7 @@ export default async function Home() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative mt-1 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-white transition-transform hover:scale-105"
-          style={{ background: "#25D366" }}
+          className="whatsapp-cta relative mt-1 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
         >
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           Receba as ofertas no seu WhatsApp

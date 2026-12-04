@@ -310,6 +310,22 @@ body {
   color: var(--theme-accent);
 }
 
+.whatsapp-cta {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  box-shadow: 0 8px 20px -6px rgba(18, 140, 126, 0.55), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.whatsapp-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 10px 26px -4px rgba(18, 140, 126, 0.65), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+.whatsapp-cta:active {
+  transform: translateY(0) scale(0.99);
+}
+
 /* ---- Rodapé ---- */
 
 .site-footer {
