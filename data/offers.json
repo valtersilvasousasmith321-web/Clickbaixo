@@ -478,5 +478,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71qOQOgOZUL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0D4NSS9XV?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:13:00.000Z"
+  },
+  {
+    "id": "offer-49",
+    "title": "Apple iPhone 17 256GB - Preto",
+    "category": "celular",
+    "priceOld": 7999.00,
+    "priceNew": 5799.00,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41HPi5vrxSL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GQW2J4SK?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:15:00.000Z"
   }
 ]
