@@ -24,9 +24,16 @@
 body {
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  /* As três primeiras camadas são o "clima" colorido do tema sazonal (ex.:
+     vermelho/dourado no Natal) — antes só apareciam perto do topo (dentro
+     da primeira tela) e o resto da página ficava só com o degradê escuro
+     de base, criando um corte visual logo depois do herói/anúncio. Com o
+     terceiro ponto mais embaixo e um alcance maior nos dois de cima, a cor
+     do tema acompanha a rolagem e fica por trás de tudo, não só do topo. */
   background:
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--theme-primary) 28%, transparent) 0%, transparent 42%),
-    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--theme-accent) 22%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--theme-primary) 24%, transparent) 0%, transparent 75%),
+    radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--theme-accent) 20%, transparent) 0%, transparent 78%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--theme-primary) 16%, transparent) 0%, transparent 70%),
     linear-gradient(165deg, var(--theme-bg-from), var(--theme-bg-to));
   background-attachment: fixed;
   min-height: 100vh;
@@ -428,6 +435,7 @@ body {
 
 /* ---- Ad slots (rede de anúncios de terceiros) ---- */
 .ad-slot {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -437,7 +445,9 @@ body {
   width: fit-content;
   max-width: 100%;
   border-radius: 0.75rem;
-  background: color-mix(in srgb, white 4%, transparent);
+  background:
+    radial-gradient(ellipse 140% 160% at 50% 50%, color-mix(in srgb, var(--theme-accent) 10%, transparent), transparent 70%),
+    color-mix(in srgb, white 4%, transparent);
   border: 1px solid color-mix(in srgb, white 10%, transparent);
 }
 
