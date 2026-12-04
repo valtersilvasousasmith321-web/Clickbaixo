@@ -538,5 +538,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51SvdybktoL._AC_SL1080_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0D8V3QLDD?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:25:00.000Z"
+  },
+  {
+    "id": "offer-55",
+    "title": "Apple iPhone 18 Pro 256GB - Bordô",
+    "category": "celular",
+    "priceOld": 11999.00,
+    "priceNew": 10439.13,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PvCbPVCEL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HJB9RHWL?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:27:00.000Z"
   }
 ]
