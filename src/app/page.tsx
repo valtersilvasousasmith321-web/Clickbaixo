@@ -126,7 +126,7 @@ function Section({
   );
 }
 
-const SITE_URL = "https://clickbaixo.vercel.app";
+const SITE_URL = "https://clickbaixo.com.br";
 
 function buildOffersJsonLd(offers: Offer[]) {
   return {

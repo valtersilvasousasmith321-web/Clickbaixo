@@ -4,7 +4,7 @@ import SeasonalEffect from "@/components/SeasonalEffect";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
-const SITE_URL = "https://clickbaixo.vercel.app";
+const SITE_URL = "https://clickbaixo.com.br";
 const TITLE = "Clickbaixo — Ofertas de verdade";
 const DESCRIPTION =
   "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon Brasil.";

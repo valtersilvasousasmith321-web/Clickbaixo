@@ -52,7 +52,7 @@ export default function OfferCard({
     const shareUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}/#oferta-${offer.id}`
-        : "https://clickbaixo.vercel.app";
+        : "https://clickbaixo.com.br";
     const shareText = `${offer.title} — ${formatBRL(offer.priceNew)} no Clickbaixo!`;
 
     if (navigator.share) {
