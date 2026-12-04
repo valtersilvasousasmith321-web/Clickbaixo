@@ -448,5 +448,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ITB4CkZ2L._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FTG99ZNH?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:07:00.000Z"
+  },
+  {
+    "id": "offer-46",
+    "title": "Notebook Lenovo IdeaPad Slim 3 15.3\" Luna Grey - Intel Core 3 100U, 8GB RAM, 256GB SSD, Windows 11",
+    "category": "notebook",
+    "priceOld": 3499.00,
+    "priceNew": 3039.05,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ls0CGtwwL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0G3CY35DN?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:09:00.000Z"
   }
 ]
