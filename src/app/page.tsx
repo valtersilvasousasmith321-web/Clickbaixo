@@ -278,7 +278,7 @@ export default async function Home() {
         />
       </div>
 
-      <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
+      <main id="conteudo-principal" className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
         {offers.length > 0 && <SearchFilter />}
         {offers.length === 0 ? (
           <p className="text-white/50 text-center py-20">

@@ -20,7 +20,7 @@ export default function LegalLayout({
         <p className="text-white/40 text-xs mt-1">Última atualização: {updatedAt}</p>
       </header>
 
-      <main className="flex-1 px-6 pb-16 max-w-3xl mx-auto w-full">
+      <main id="conteudo-principal" className="flex-1 px-6 pb-16 max-w-3xl mx-auto w-full">
         <div className="legal-content text-white/75 text-sm leading-relaxed flex flex-col gap-4">
           {children}
         </div>

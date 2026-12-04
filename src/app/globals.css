@@ -32,6 +32,26 @@ body {
   min-height: 100vh;
 }
 
+/* ---- Acessibilidade ---- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--theme-primary);
+  color: var(--theme-text-on-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.6rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* ---- Cabeçalho fixo ---- */
 
 .site-nav {

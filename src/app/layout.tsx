@@ -71,6 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme={theme.id}
     >
       <body className="min-h-full flex flex-col">
+        <a href="#conteudo-principal" className="skip-link">
+          Pular para o conteúdo
+        </a>
         <SeasonalEffect effect={theme.effect} />
         {children}
         <WhatsAppButton />
