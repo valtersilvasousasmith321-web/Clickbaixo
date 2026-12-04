@@ -488,5 +488,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41HPi5vrxSL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0GQW2J4SK?tag=valterviagens-20",
     "createdAt": "2026-12-04T01:15:00.000Z"
+  },
+  {
+    "id": "offer-50",
+    "title": "Smart TV LG 55\" 4K UHD NANO AI 55UN85CBPSA.BWZ",
+    "category": "tv",
+    "priceOld": null,
+    "priceNew": 2279.05,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71JvlwEntGL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HCRPPXB1?tag=valterviagens-20",
+    "createdAt": "2026-12-04T01:17:00.000Z"
   }
 ]
