@@ -204,15 +204,15 @@ export default function AdminPage() {
           onSubmit={handleUnlock}
           className="offer-card w-full max-w-sm rounded-xl p-6 flex flex-col gap-4"
         >
-          <h1 className="text-xl font-semibold text-white">Painel Clickbaixo</h1>
+          <h1 className="text-xl font-semibold text-[#16181b]">Painel Clickbaixo</h1>
           <input
             type="password"
             placeholder="Senha de admin"
             value={passwordInput}
             onChange={(e) => setPasswordInput(e.target.value)}
-            className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white outline-none focus:border-[var(--theme-primary)]"
+            className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] outline-none focus:border-[var(--theme-primary)]"
           />
-          {error && <p className="text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-red-600 text-sm">{error}</p>}
           <button
             type="submit"
             disabled={unlocking}
@@ -227,23 +227,23 @@ export default function AdminPage() {
 
   return (
     <div className="flex-1 p-6 max-w-4xl mx-auto w-full flex flex-col gap-8">
-      <h1 className="text-2xl font-semibold text-white">Painel de ofertas</h1>
+      <h1 className="text-2xl font-semibold text-[#16181b]">Painel de ofertas</h1>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-white font-semibold">Estatísticas do site</h2>
+          <h2 className="text-[#16181b] font-semibold">Estatísticas do site</h2>
           <button
             onClick={loadStats}
-            className="text-xs text-white/50 hover:text-white/80"
+            className="text-xs text-[#16181b]/60 hover:text-[#16181b]/80"
           >
             Atualizar
           </button>
         </div>
 
-        {!stats && <p className="text-white/50 text-sm">Carregando...</p>}
+        {!stats && <p className="text-[#16181b]/60 text-sm">Carregando...</p>}
 
         {stats && !stats.configured && (
-          <p className="text-sm text-amber-300/90 leading-relaxed">
+          <p className="text-sm text-amber-700 leading-relaxed">
             O banco de estatísticas ainda não está conectado — por isso os números
             abaixo estão zerados. Peça pro Claude te guiar em como conectar (é só
             instalar o Upstash Redis pelo Marketplace da Vercel, rapidinho).
@@ -253,60 +253,60 @@ export default function AdminPage() {
         {stats && (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded-lg bg-black/25 p-3">
-                <p className="text-white/50 text-xs">Visitas (hoje)</p>
-                <p className="text-white text-xl font-bold">{stats.viewsToday}</p>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/60 text-xs">Visitas (hoje)</p>
+                <p className="text-[#16181b] text-xl font-bold">{stats.viewsToday}</p>
               </div>
-              <div className="rounded-lg bg-black/25 p-3">
-                <p className="text-white/50 text-xs">Visitas (total)</p>
-                <p className="text-white text-xl font-bold">{stats.totalViews}</p>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/60 text-xs">Visitas (total)</p>
+                <p className="text-[#16181b] text-xl font-bold">{stats.totalViews}</p>
               </div>
-              <div className="rounded-lg bg-black/25 p-3">
-                <p className="text-white/50 text-xs">Cliques em ofertas (hoje)</p>
-                <p className="text-white text-xl font-bold">{stats.clicksToday}</p>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/60 text-xs">Cliques em ofertas (hoje)</p>
+                <p className="text-[#16181b] text-xl font-bold">{stats.clicksToday}</p>
               </div>
-              <div className="rounded-lg bg-black/25 p-3">
-                <p className="text-white/50 text-xs">Cliques em ofertas (total)</p>
-                <p className="text-white text-xl font-bold">{stats.totalClicks}</p>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/60 text-xs">Cliques em ofertas (total)</p>
+                <p className="text-[#16181b] text-xl font-bold">{stats.totalClicks}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <h3 className="text-white/70 text-sm font-semibold mb-2">
+                <h3 className="text-[#16181b]/70 text-sm font-semibold mb-2">
                   De onde vieram os visitantes
                 </h3>
                 {stats.topReferrers.length === 0 && (
-                  <p className="text-white/40 text-sm">Sem dados ainda.</p>
+                  <p className="text-[#16181b]/55 text-sm">Sem dados ainda.</p>
                 )}
                 <ul className="flex flex-col gap-1">
                   {stats.topReferrers.map((r) => (
                     <li
                       key={r.label}
-                      className="flex items-center justify-between text-sm text-white/80"
+                      className="flex items-center justify-between text-sm text-[#16181b]/80"
                     >
                       <span>{r.label}</span>
-                      <span className="text-white/50">{r.count}</span>
+                      <span className="text-[#16181b]/60">{r.count}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-white/70 text-sm font-semibold mb-2">
+                <h3 className="text-[#16181b]/70 text-sm font-semibold mb-2">
                   Ofertas mais clicadas
                 </h3>
                 {stats.topOffers.length === 0 && (
-                  <p className="text-white/40 text-sm">Sem dados ainda.</p>
+                  <p className="text-[#16181b]/55 text-sm">Sem dados ainda.</p>
                 )}
                 <ul className="flex flex-col gap-1">
                   {stats.topOffers.map((o) => (
                     <li
                       key={o.id}
-                      className="flex items-center justify-between gap-3 text-sm text-white/80"
+                      className="flex items-center justify-between gap-3 text-sm text-[#16181b]/80"
                     >
                       <span className="truncate">{o.title}</span>
-                      <span className="text-white/50 shrink-0">{o.count}</span>
+                      <span className="text-[#16181b]/60 shrink-0">{o.count}</span>
                     </li>
                   ))}
                 </ul>
@@ -331,14 +331,14 @@ export default function AdminPage() {
           placeholder="Título da oferta"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white sm:col-span-2"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"
         />
         <select
           value={form.category}
           onChange={(e) =>
             setForm({ ...form, category: e.target.value as Offer["category"] })
           }
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         >
           {CATEGORIES.map((c) => (
             <option key={c.value} value={c.value}>
@@ -350,7 +350,7 @@ export default function AdminPage() {
           placeholder="Link da imagem (URL)"
           value={form.imageUrl}
           onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
         <input
           type="number"
@@ -358,7 +358,7 @@ export default function AdminPage() {
           placeholder="Preço antigo (opcional)"
           value={form.priceOld}
           onChange={(e) => setForm({ ...form, priceOld: e.target.value })}
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
         <input
           required
@@ -367,16 +367,16 @@ export default function AdminPage() {
           placeholder="Preço atual"
           value={form.priceNew}
           onChange={(e) => setForm({ ...form, priceNew: e.target.value })}
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
         <input
           required
           placeholder="Link de afiliado (Amazon SiteStripe)"
           value={form.affiliateUrl}
           onChange={(e) => setForm({ ...form, affiliateUrl: e.target.value })}
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white sm:col-span-2"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"
         />
-        {error && <p className="text-red-400 text-sm sm:col-span-2">{error}</p>}
+        {error && <p className="text-red-600 text-sm sm:col-span-2">{error}</p>}
         <div className="flex gap-2 sm:col-span-2">
           <button
             type="submit"
@@ -393,7 +393,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleCancelEdit}
-              className="rounded-lg px-4 py-2 font-medium text-white/60 hover:text-white border border-white/10"
+              className="rounded-lg px-4 py-2 font-medium text-[#16181b]/65 hover:text-[#16181b] border border-[#16181b]/15"
             >
               Cancelar edição
             </button>
@@ -402,8 +402,8 @@ export default function AdminPage() {
       </form>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
-        <h2 className="text-white font-semibold">Importar vários de uma vez</h2>
-        <p className="text-sm text-white/60">
+        <h2 className="text-[#16181b] font-semibold">Importar vários de uma vez</h2>
+        <p className="text-sm text-[#16181b]/65">
           Cola aqui o bloco que o Claude te mandar no chat (uma lista de
           ofertas em JSON) e clica em Importar.
         </p>
@@ -412,9 +412,9 @@ export default function AdminPage() {
           placeholder='[{"title": "...", "priceNew": 199.9, "affiliateUrl": "...", "imageUrl": "..."}]'
           value={bulkText}
           onChange={(e) => setBulkText(e.target.value)}
-          className="rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-white font-mono text-xs"
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] font-mono text-xs"
         />
-        {bulkError && <p className="text-red-400 text-sm">{bulkError}</p>}
+        {bulkError && <p className="text-red-600 text-sm">{bulkError}</p>}
         {bulkMsg && <p className="text-accent text-sm">{bulkMsg}</p>}
         <button
           onClick={handleBulkImport}
@@ -432,8 +432,8 @@ export default function AdminPage() {
             className="offer-card rounded-lg p-3 flex items-center justify-between gap-3"
           >
             <div className="min-w-0">
-              <p className="text-white font-medium truncate">{o.title}</p>
-              <p className="text-sm text-white/60">
+              <p className="text-[#16181b] font-medium truncate">{o.title}</p>
+              <p className="text-sm text-[#16181b]/65">
                 R$ {o.priceNew.toFixed(2)}
                 {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
               </p>
@@ -441,13 +441,13 @@ export default function AdminPage() {
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={() => handleEdit(o)}
-                className="text-white/60 hover:text-white text-sm"
+                className="text-[#16181b]/65 hover:text-[#16181b] text-sm"
               >
                 Editar
               </button>
               <button
                 onClick={() => handleDelete(o.id, o.title)}
-                className="text-red-400 hover:text-red-300 text-sm"
+                className="text-red-600 hover:text-red-500 text-sm"
               >
                 Remover
               </button>
@@ -455,7 +455,7 @@ export default function AdminPage() {
           </div>
         ))}
         {offers.length === 0 && (
-          <p className="text-white/50 text-sm">Nenhuma oferta cadastrada ainda.</p>
+          <p className="text-[#16181b]/60 text-sm">Nenhuma oferta cadastrada ainda.</p>
         )}
       </div>
     </div>
