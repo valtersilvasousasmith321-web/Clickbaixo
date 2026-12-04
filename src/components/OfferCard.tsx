@@ -81,6 +81,9 @@ export default function OfferCard({
       data-offer-card
       data-title={normalizeSearchText(offer.title)}
       data-category={offer.category}
+      data-price={offer.priceNew}
+      data-discount={discount ?? 0}
+      data-created={new Date(offer.createdAt).getTime()}
       className="offer-card group rounded-2xl overflow-hidden flex flex-col scroll-mt-24"
     >
       <span className="offer-glow" aria-hidden="true" />

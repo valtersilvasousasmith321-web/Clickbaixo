@@ -139,6 +139,40 @@ body {
   box-shadow: 0 8px 24px color-mix(in srgb, var(--theme-accent) 25%, transparent);
 }
 
+.filter-chip {
+  border: 1px solid color-mix(in srgb, var(--theme-card-border) 80%, transparent);
+  background: color-mix(in srgb, var(--theme-card-bg) 60%, transparent);
+  color: color-mix(in srgb, white 75%, transparent);
+}
+
+.filter-chip:hover {
+  border-color: color-mix(in srgb, var(--theme-accent) 60%, transparent);
+  color: #fff;
+}
+
+.filter-chip-active {
+  background: var(--theme-primary);
+  border-color: var(--theme-primary);
+  color: var(--theme-text-on-primary);
+}
+
+.filter-select {
+  background: color-mix(in srgb, var(--theme-card-bg) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-card-border) 70%, transparent);
+  color: #fff;
+}
+
+.filter-select select,
+.filter-select input {
+  font-weight: 600;
+}
+
+.filter-select input::-webkit-outer-spin-button,
+.filter-select input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 /* ---- Cabeçalhos de seção ---- */
 
 .section-icon {

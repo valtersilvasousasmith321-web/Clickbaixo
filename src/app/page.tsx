@@ -20,6 +20,12 @@ import {
 import { Fragment, type ComponentType } from "react";
 import ViewTracker from "@/components/ViewTracker";
 import SearchFilter from "@/components/SearchFilter";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_CLASS,
+  CATEGORY_ORDER,
+  type CategoryKey,
+} from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
 
@@ -35,17 +41,6 @@ const ADSTERRA = {
   bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
 } as const;
 
-type CategoryKey = Offer["category"];
-
-const CATEGORY_LABELS: Record<CategoryKey, string> = {
-  tv: "TVs",
-  celular: "Celulares",
-  notebook: "Notebooks",
-  eletrodomestico: "Eletrodomésticos",
-  casa: "Casa, Cama e Banho",
-  outro: "Outros Achados",
-};
-
 const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: string }>> = {
   tv: TvIcon,
   celular: SmartphoneIcon,
@@ -54,24 +49,6 @@ const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: string }>>
   casa: BedIcon,
   outro: BagIcon,
 };
-
-const CATEGORY_CLASS: Record<CategoryKey, string> = {
-  tv: "cat-tv",
-  celular: "cat-celular",
-  notebook: "cat-notebook",
-  eletrodomestico: "cat-eletrodomestico",
-  casa: "cat-casa",
-  outro: "cat-outro",
-};
-
-const CATEGORY_ORDER: CategoryKey[] = [
-  "tv",
-  "celular",
-  "notebook",
-  "eletrodomestico",
-  "casa",
-  "outro",
-];
 
 function discountPercent(offer: Offer): number {
   if (!offer.priceOld || offer.priceOld <= offer.priceNew) return 0;

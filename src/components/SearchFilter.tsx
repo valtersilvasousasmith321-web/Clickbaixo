@@ -3,37 +3,79 @@
 import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@/components/icons";
 import { normalizeSearchText } from "@/lib/normalize-text";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  type CategoryKey,
+} from "@/lib/categories";
+
+type SortKey = "recentes" | "desconto" | "menor-preco" | "maior-preco";
+
+const SORT_LABELS: Record<SortKey, string> = {
+  recentes: "Mais recentes",
+  desconto: "Maior desconto",
+  "menor-preco": "Menor preço",
+  "maior-preco": "Maior preço",
+};
+
+const CATEGORY_CHIPS: { key: CategoryKey | "todas"; label: string }[] = [
+  { key: "todas", label: "Todas" },
+  ...CATEGORY_ORDER.map((key) => ({ key, label: CATEGORY_LABELS[key] })),
+];
 
 export default function SearchFilter() {
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<CategoryKey | "todas">("todas");
+  const [sort, setSort] = useState<SortKey>("recentes");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const emptyMsgRef = useRef<HTMLParagraphElement | null>(null);
 
+  // Filtro (busca + categoria + faixa de preço) — mostra/esconde cards e
+  // seções, sem reordenar nada.
   useEffect(() => {
     const term = normalizeSearchText(query.trim());
+    const min = minPrice.trim() === "" ? null : Number(minPrice);
+    const max = maxPrice.trim() === "" ? null : Number(maxPrice);
     const cards = document.querySelectorAll<HTMLElement>("[data-offer-card]");
     let visibleCount = 0;
 
     cards.forEach((card) => {
       const title = card.dataset.title ?? "";
-      const matches = term === "" || title.includes(term);
+      const cardCategory = card.dataset.category ?? "";
+      const price = Number(card.dataset.price ?? "0");
+
+      const matchesText = term === "" || title.includes(term);
+      const matchesCategory = category === "todas" || cardCategory === category;
+      const matchesMin = min === null || Number.isNaN(min) || price >= min;
+      const matchesMax = max === null || Number.isNaN(max) || price <= max;
+
+      const matches = matchesText && matchesCategory && matchesMin && matchesMax;
       card.style.display = matches ? "" : "none";
       if (matches) visibleCount += 1;
     });
 
     const sections = document.querySelectorAll<HTMLElement>("[data-section]");
+    let visibleSections = 0;
     sections.forEach((section) => {
       const visibleCards = section.querySelectorAll<HTMLElement>(
         '[data-offer-card]:not([style*="display: none"])'
       );
-      section.style.display = term !== "" && visibleCards.length === 0 ? "none" : "";
+      const hasActiveFilter = term !== "" || category !== "todas" || min !== null || max !== null;
+      const shouldHide = hasActiveFilter && visibleCards.length === 0;
+      section.style.display = shouldHide ? "none" : "";
+      if (!shouldHide) visibleSections += 1;
     });
 
+    const hasActiveFilter = term !== "" || category !== "todas" || min !== null || max !== null;
+
     if (emptyMsgRef.current) {
-      emptyMsgRef.current.style.display = term !== "" && visibleCount === 0 ? "" : "none";
+      emptyMsgRef.current.style.display =
+        hasActiveFilter && visibleSections === 0 ? "" : "none";
     }
 
-    if (term === "") {
+    if (!hasActiveFilter) {
       setAnnouncement("");
     } else {
       setAnnouncement(
@@ -42,10 +84,39 @@ export default function SearchFilter() {
           : `${visibleCount} ${visibleCount === 1 ? "oferta encontrada" : "ofertas encontradas"}.`
       );
     }
-  }, [query]);
+  }, [query, category, minPrice, maxPrice]);
+
+  // Ordenação — reordena os cards dentro de cada seção (grid), sem afetar
+  // visibilidade. Roda de novo sempre que o filtro mudar, porque um card
+  // recém-escondido não deve bagunçar a ordem dos que continuam visíveis.
+  useEffect(() => {
+    const grids = document.querySelectorAll<HTMLElement>("[data-section] .grid");
+
+    grids.forEach((grid) => {
+      const cards = Array.from(
+        grid.querySelectorAll<HTMLElement>("[data-offer-card]")
+      );
+
+      const sorted = [...cards].sort((a, b) => {
+        switch (sort) {
+          case "desconto":
+            return Number(b.dataset.discount ?? 0) - Number(a.dataset.discount ?? 0);
+          case "menor-preco":
+            return Number(a.dataset.price ?? 0) - Number(b.dataset.price ?? 0);
+          case "maior-preco":
+            return Number(b.dataset.price ?? 0) - Number(a.dataset.price ?? 0);
+          case "recentes":
+          default:
+            return Number(b.dataset.created ?? 0) - Number(a.dataset.created ?? 0);
+        }
+      });
+
+      sorted.forEach((card) => grid.appendChild(card));
+    });
+  }, [sort, query, category, minPrice, maxPrice]);
 
   return (
-    <div className="search-filter-wrap max-w-xl mx-auto w-full px-4 sm:px-0 -mt-2 mb-8 relative z-10">
+    <div className="search-filter-wrap max-w-3xl mx-auto w-full px-4 sm:px-0 -mt-2 mb-8 relative z-10 flex flex-col gap-3">
       <div className="search-filter-box flex items-center gap-2 rounded-full px-4 py-3">
         <SearchIcon className="w-4 h-4 text-white/40 shrink-0" />
         <input
@@ -68,12 +139,74 @@ export default function SearchFilter() {
           </button>
         )}
       </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        {CATEGORY_CHIPS.map((chip) => (
+          <button
+            key={chip.key}
+            type="button"
+            onClick={() => setCategory(chip.key)}
+            aria-pressed={category === chip.key}
+            className={`filter-chip text-xs sm:text-sm font-semibold rounded-full px-3.5 py-1.5 transition-colors ${
+              category === chip.key ? "filter-chip-active" : ""
+            }`}
+          >
+            {chip.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="filter-select flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
+          <span className="text-white/45 shrink-0">Ordenar:</span>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+            className="bg-transparent outline-none text-white"
+          >
+            {(Object.keys(SORT_LABELS) as SortKey[]).map((key) => (
+              <option key={key} value={key} className="bg-[#1a1a1a] text-white">
+                {SORT_LABELS[key]}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="filter-select flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
+          <span className="text-white/45 shrink-0">De R$</span>
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value)}
+            placeholder="0"
+            className="bg-transparent outline-none text-white w-16"
+            aria-label="Preço mínimo"
+          />
+        </label>
+
+        <label className="filter-select flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm">
+          <span className="text-white/45 shrink-0">Até R$</span>
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+            placeholder="sem limite"
+            className="bg-transparent outline-none text-white w-24"
+            aria-label="Preço máximo"
+          />
+        </label>
+      </div>
+
       <p
         ref={emptyMsgRef}
         style={{ display: "none" }}
-        className="text-center text-white/40 text-sm mt-4"
+        className="text-center text-white/40 text-sm"
       >
-        Nenhuma oferta encontrada para essa busca.
+        Nenhuma oferta encontrada para esse filtro.
       </p>
       <span className="sr-only" aria-live="polite" role="status">
         {announcement}
