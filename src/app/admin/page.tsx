@@ -61,7 +61,10 @@ export default function AdminPage() {
   }
 
   async function loadStats() {
-    const res = await fetch("/api/stats");
+    const res = await fetch("/api/stats", {
+      headers: { "x-admin-password": adminPassword },
+    });
+    if (!res.ok) return;
     const data = await res.json();
     setStats(data);
   }
