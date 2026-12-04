@@ -182,7 +182,9 @@ export default async function Home() {
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildOffersJsonLd(offers)),
+            // Escapa "</" pra um título de oferta nunca poder fechar a tag
+            // <script> antes da hora (ex.: um título com "</script>" dentro).
+            __html: JSON.stringify(buildOffersJsonLd(offers)).replace(/<\//g, "<\\/"),
           }}
         />
       )}
