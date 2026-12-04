@@ -438,7 +438,11 @@ body {
 
 .sleigh-fly {
   position: absolute;
-  top: 43%;
+  /* perto do topo da tela (abaixo do menu) em vez de no meio — cruzando por
+     cima do cabeçalho/hero, sem passar por cima dos cartões de oferta mais
+     abaixo, que é o que deixava esquisito quando o usuário já tinha rolado
+     a página. */
+  top: 14%;
   left: -12%;
   animation: sleigh-cross 16s linear infinite;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
@@ -448,7 +452,7 @@ body {
 .sleigh-fly::before {
   content: "";
   position: absolute;
-  top: 48%;
+  top: 19%;
   right: 100%;
   width: 70px;
   height: 8px;

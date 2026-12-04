@@ -20,6 +20,7 @@ type Particle = {
   duration: number;
   delay: number;
   color: string;
+  opacity: number;
   kind: "snowflake" | "ornament" | "heart" | "egg" | "sparkle" | "rect";
 };
 
@@ -29,12 +30,16 @@ const PASCOA_COLORS = ["#ffd6e0", "#fff3b0", "#c7f0d8", "#bde0fe", "#ffe8cc"];
 function buildParticles(effect: Effect): Particle[] {
   if (effect === "none") return [];
 
-  const count = effect === "natal" ? 28 : 22;
+  // Natal usa bem menos bolinhas grandes do que antes — numa tela cheia de
+  // texto e cartões de oferta, blobs coloridos grandes demais (ou demais
+  // deles) acabam cobrindo botões e produtos e parecem bagunça, não decoração.
+  const count = effect === "natal" ? 16 : 14;
 
   return Array.from({ length: count }, (_, i) => {
     let kind: Particle["kind"] = "rect";
     let color = "#ffffff";
     let size = 8;
+    let opacity = 0.55;
 
     switch (effect) {
       case "natal":
@@ -42,35 +47,41 @@ function buildParticles(effect: Effect): Particle[] {
         if (i % 4 === 0) {
           kind = "ornament";
           color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 4) % 4];
-          size = 26 + Math.random() * 12; // bolinhas de Natal bem maiores e visíveis
+          size = 15 + Math.random() * 6; // pequena o bastante pra não tampar os cartões
+          opacity = 0.45; // mais discreta — é enfeite, não deve competir com o conteúdo
         } else {
           kind = "snowflake";
           // azul-gelo em vez de branco puro: continua visível tanto sobre o
           // hero escuro quanto sobre o corpo branco da página mais abaixo.
           color = "#6fa8c9";
-          size = 13 + Math.random() * 7; // floco de neve um pouco maior, sem perder a forma
+          size = 11 + Math.random() * 6;
+          opacity = 0.5;
         }
         break;
       case "pascoa":
         kind = "egg";
         color = PASCOA_COLORS[i % PASCOA_COLORS.length];
         size = 14 + Math.random() * 6;
+        opacity = 0.55;
         break;
       case "hearts":
         kind = "heart";
         color = i % 2 === 0 ? "#ff8fab" : "#ffb3c6";
         size = 12 + Math.random() * 6;
+        opacity = 0.55;
         break;
       case "sparks":
         kind = "sparkle";
         color = i % 2 === 0 ? "#ffd700" : "#ffb000";
         size = 10 + Math.random() * 6;
+        opacity = 0.6;
         break;
       case "confetti":
       default:
         kind = "rect";
         color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
         size = 6 + Math.random() * 6;
+        opacity = 0.5;
         break;
     }
 
@@ -81,6 +92,7 @@ function buildParticles(effect: Effect): Particle[] {
       duration: 9 + Math.random() * 10,
       delay: -(Math.random() * 16),
       color,
+      opacity,
       kind,
     };
   });
@@ -129,7 +141,7 @@ export default function SeasonalEffect({ effect }: { effect: Effect }) {
             width: `${it.size}px`,
             height: `${it.size}px`,
             color: it.color,
-            opacity: 0.8,
+            opacity: it.opacity,
             animationDuration: `${it.duration}s`,
             animationDelay: `${it.delay}s`,
           }}
