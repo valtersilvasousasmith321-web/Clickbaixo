@@ -17,6 +17,27 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Impede que o site seja carregado dentro de um <iframe> em outro
+          // domínio (proteção contra clickjacking).
+          { key: "X-Frame-Options", value: "DENY" },
+          // Impede que o navegador "adivinhe" o tipo de um arquivo servido.
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Não vaza a URL completa de origem ao sair pra outro site.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Desliga APIs sensíveis do navegador que o site não usa.
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
