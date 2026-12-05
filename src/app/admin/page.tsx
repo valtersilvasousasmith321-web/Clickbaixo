@@ -29,6 +29,7 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "beleza", label: "Beleza e Cuidados Pessoais" },
   { value: "ferramentas-utilidades", label: "Ferramentas e Utilidades" },
   { value: "smartwatch", label: "Smartwatch e Acessórios" },
+  { value: "bolsas-mochilas", label: "Bolsas e Mochilas" },
   { value: "casa", label: "Casa, Cama e Banho" },
   { value: "outro", label: "Outro" },
 ];
