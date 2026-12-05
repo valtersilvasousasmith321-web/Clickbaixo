@@ -6,6 +6,7 @@ import { getOffers } from "@/lib/offers";
 import { ArrowRightIcon, FlameIcon } from "@/components/icons";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
+import { buildProductJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -71,8 +72,22 @@ export default async function OfertaPage({
       ? Math.round(100 - (offer.priceNew / offer.priceOld) * 100)
       : null;
 
+  const productJsonLd = buildProductJsonLd(offer);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Clickbaixo", url: SITE_URL },
+    { name: offer.title, url: `${SITE_URL}/oferta/${offer.id}` },
+  ]);
+
   return (
     <div className="flex-1 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <ViewTracker />
 
       <nav className="site-nav sticky top-0 z-40">

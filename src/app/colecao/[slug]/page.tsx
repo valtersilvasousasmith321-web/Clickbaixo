@@ -9,6 +9,7 @@ import SiteFooter from "@/components/SiteFooter";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import ViewTracker from "@/components/ViewTracker";
 import { FlameIcon, ArrowRightIcon } from "@/components/icons";
+import { buildItemListJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -67,8 +68,22 @@ export default async function ColecaoPage({
 
   if (items.length === 0) notFound();
 
+  const itemListJsonLd = buildItemListJsonLd(items);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Clickbaixo", url: SITE_URL },
+    { name: info.label, url: `${SITE_URL}/colecao/${slug}` },
+  ]);
+
   return (
     <div className="flex-1 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <ViewTracker />
 
       <nav className="site-nav sticky top-0 z-40">

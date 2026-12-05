@@ -16,6 +16,7 @@ import SiteFooter from "@/components/SiteFooter";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import ViewTracker from "@/components/ViewTracker";
 import { ArrowRightIcon } from "@/components/icons";
+import { buildItemListJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -77,8 +78,22 @@ export default async function CategoriaPage({
   const Icon = CATEGORY_ICONS[slug];
   const label = CATEGORY_LABELS[slug];
 
+  const itemListJsonLd = buildItemListJsonLd(items);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Clickbaixo", url: SITE_URL },
+    { name: label, url: `${SITE_URL}/categoria/${slug}` },
+  ]);
+
   return (
     <div className="flex-1 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <ViewTracker />
 
       <nav className="site-nav sticky top-0 z-40">

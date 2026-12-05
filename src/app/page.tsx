@@ -24,6 +24,7 @@ import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS 
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { cookies } from "next/headers";
 import { getVipAccount, getVipSessionEmail } from "@/lib/vip";
+import { buildItemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -39,34 +40,11 @@ const ADSTERRA = {
   bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
 } as const;
 
-const SITE_URL = "https://clickbaixo.com.br";
-
+// Usa o helper compartilhado em @/lib/seo — cada item aponta pra URL
+// canônica de verdade (/oferta/[id]), não mais pra âncora da home
+// (#oferta-123), que não é uma URL própria indexável pro Google.
 function buildOffersJsonLd(offers: Offer[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: offers.slice(0, 50).map((offer, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Product",
-        name: offer.title,
-        image: offer.imageUrl || undefined,
-        url: `${SITE_URL}/#oferta-${offer.id}`,
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "BRL",
-          price: offer.priceNew.toFixed(2),
-          availability: "https://schema.org/InStock",
-          url: offer.affiliateUrl,
-          seller: {
-            "@type": "Organization",
-            name: "Amazon.com.br",
-          },
-        },
-      },
-    })),
-  };
+  return buildItemListJsonLd(offers);
 }
 
 const FAQ_ITEMS: { question: string; answer: string }[] = [
