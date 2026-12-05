@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { removePushSubscription, savePushSubscription } from "@/lib/push-subscriptions";
+import { getVipAccount, getVipSessionEmail } from "@/lib/vip";
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
@@ -14,10 +15,24 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Assinatura inválida" }, { status: 400 });
   }
 
+  // O cliente pode pedir pra marcar essa assinatura como VIP, mas quem
+  // decide de verdade é o servidor: confere a sessão e o status da conta,
+  // nunca confia num campo "vip: true" mandado pelo navegador.
+  let vipEmail: string | undefined;
+  if (body.vip === true) {
+    const token = req.cookies.get("vip_session")?.value;
+    const email = await getVipSessionEmail(token);
+    const account = email ? await getVipAccount(email) : null;
+    if (account && account.status === "ativo") {
+      vipEmail = account.email;
+    }
+  }
+
   const ok = await savePushSubscription({
     endpoint: body.endpoint,
     keys: { p256dh: body.keys.p256dh, auth: body.keys.auth },
     deviceId: typeof body.deviceId === "string" ? body.deviceId : undefined,
+    vipEmail,
   });
 
   if (!ok) {

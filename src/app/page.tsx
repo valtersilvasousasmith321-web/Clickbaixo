@@ -22,6 +22,8 @@ import { Section, discountPercent } from "@/components/OfferSection";
 import PrimeBanner from "@/components/PrimeBanner";
 import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS } from "@/lib/categories";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
+import { cookies } from "next/headers";
+import { getVipAccount, getVipSessionEmail } from "@/lib/vip";
 
 export const dynamic = "force-dynamic";
 
@@ -115,6 +117,12 @@ export default async function Home() {
   const offers = await getOffers();
   const clickCounts = await getClickCounts();
 
+  // Assinante VIP ativo não vê anúncio — é um dos benefícios do plano.
+  const cookieStore = await cookies();
+  const vipEmail = await getVipSessionEmail(cookieStore.get("vip_session")?.value);
+  const vipAccount = vipEmail ? await getVipAccount(vipEmail) : null;
+  const isVip = vipAccount?.status === "ativo";
+
   const destaques = [...offers]
     .filter((o) => discountPercent(o) > 0)
     .sort((a, b) => discountPercent(b) - discountPercent(a))
@@ -182,6 +190,23 @@ export default async function Home() {
               );
             })}
           </div>
+          {isVip ? (
+            <Link
+              href="/vip/area"
+              className="prime-banner-badge ml-auto shrink-0 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1.5 flex items-center gap-1"
+            >
+              <FlameIcon className="w-3 h-3" />
+              Área VIP
+            </Link>
+          ) : (
+            <Link
+              href="/vip"
+              className="prime-banner-badge ml-auto shrink-0 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1.5 flex items-center gap-1"
+            >
+              <FlameIcon className="w-3 h-3" />
+              Seja VIP
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -238,22 +263,26 @@ export default async function Home() {
         </a>
       </header>
 
-      <div className="hidden sm:block">
-        <AdSlotAdsterra
-          width={ADSTERRA.topDesktop.width}
-          height={ADSTERRA.topDesktop.height}
-          adKey={ADSTERRA.topDesktop.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
-        />
-      </div>
-      <div className="sm:hidden">
-        <AdSlotAdsterra
-          width={ADSTERRA.topMobile.width}
-          height={ADSTERRA.topMobile.height}
-          adKey={ADSTERRA.topMobile.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
-        />
-      </div>
+      {!isVip && (
+        <>
+          <div className="hidden sm:block">
+            <AdSlotAdsterra
+              width={ADSTERRA.topDesktop.width}
+              height={ADSTERRA.topDesktop.height}
+              adKey={ADSTERRA.topDesktop.key}
+              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+            />
+          </div>
+          <div className="sm:hidden">
+            <AdSlotAdsterra
+              width={ADSTERRA.topMobile.width}
+              height={ADSTERRA.topMobile.height}
+              adKey={ADSTERRA.topMobile.key}
+              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+            />
+          </div>
+        </>
+      )}
 
       <main id="conteudo-principal" className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
         {offers.length > 0 && <SearchFilter />}
@@ -294,7 +323,7 @@ export default async function Home() {
                     </Link>
                   </div>
                 )}
-                {index === 1 && (
+                {!isVip && index === 1 && (
                   <AdSlotAdsterra
                     width={ADSTERRA.midFeed.width}
                     height={ADSTERRA.midFeed.height}
@@ -304,22 +333,26 @@ export default async function Home() {
                 )}
               </Fragment>
             ))}
-            <div className="hidden sm:block">
-              <AdSlotAdsterra
-                width={ADSTERRA.bottomDesktop.width}
-                height={ADSTERRA.bottomDesktop.height}
-                adKey={ADSTERRA.bottomDesktop.key}
-                scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
-              />
-            </div>
-            <div className="sm:hidden">
-              <AdSlotAdsterra
-                width={ADSTERRA.bottomMobile.width}
-                height={ADSTERRA.bottomMobile.height}
-                adKey={ADSTERRA.bottomMobile.key}
-                scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
-              />
-            </div>
+            {!isVip && (
+              <>
+                <div className="hidden sm:block">
+                  <AdSlotAdsterra
+                    width={ADSTERRA.bottomDesktop.width}
+                    height={ADSTERRA.bottomDesktop.height}
+                    adKey={ADSTERRA.bottomDesktop.key}
+                    scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+                  />
+                </div>
+                <div className="sm:hidden">
+                  <AdSlotAdsterra
+                    width={ADSTERRA.bottomMobile.width}
+                    height={ADSTERRA.bottomMobile.height}
+                    adKey={ADSTERRA.bottomMobile.key}
+                    scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+                  />
+                </div>
+              </>
+            )}
           </>
         )}
       </main>

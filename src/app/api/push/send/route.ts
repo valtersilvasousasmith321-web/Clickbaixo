@@ -35,6 +35,11 @@ export async function POST(req: NextRequest) {
     typeof body.body === "string" && body.body.trim() ? body.body.trim() : "Nova oferta disponível!";
   const url = typeof body.url === "string" && body.url.trim() ? body.url.trim() : "/";
   const category = typeof body.category === "string" && body.category ? (body.category as Offer["category"]) : null;
+  // "vip" manda só pros assinantes VIP (pra dar a 1h de vantagem antes da
+  // promoção relâmpago sair pra geral); "geral" manda pra todo mundo que
+  // NÃO é VIP (segundo disparo, depois da espera); "all" (padrão) ignora
+  // essa distinção e manda pra todo mundo de uma vez.
+  const audience = typeof body.audience === "string" ? body.audience : "all";
 
   const allSubscriptions = await getAllPushSubscriptions();
 
@@ -43,17 +48,23 @@ export async function POST(req: NextRequest) {
   // Quem ainda não tem histórico suficiente (perfil novo) não entra no
   // filtro — assim a gente não deixa de notificar gente nova por falta de
   // dado ainda.
+  const byAudience = allSubscriptions.filter((sub) => {
+    if (audience === "vip") return Boolean(sub.vipEmail);
+    if (audience === "geral") return !sub.vipEmail;
+    return true;
+  });
+
   const subscriptions = category
     ? (
         await Promise.all(
-          allSubscriptions.map(async (sub) => {
+          byAudience.map(async (sub) => {
             if (!sub.deviceId) return null;
             const top = await getTopCategory(sub.deviceId);
             return top === category ? sub : null;
           })
         )
       ).filter((s): s is NonNullable<typeof s> => s !== null)
-    : allSubscriptions;
+    : byAudience;
 
   const payload = JSON.stringify({ title, body: message, url });
 

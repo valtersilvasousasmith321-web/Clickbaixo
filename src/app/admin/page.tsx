@@ -4,6 +4,15 @@ import { useEffect, useState } from "react";
 import type { Offer } from "@/lib/offers";
 import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
+import type { VipSearchRequest, VipStatus } from "@/lib/vip";
+
+interface VipAccountSummary {
+  email: string;
+  name: string;
+  phone: string;
+  status: VipStatus;
+  createdAt: string;
+}
 
 const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "tv", label: "TV" },
@@ -45,8 +54,11 @@ export default function AdminPage() {
   const [pushBody, setPushBody] = useState("");
   const [pushUrl, setPushUrl] = useState("/");
   const [pushCategory, setPushCategory] = useState<"" | Offer["category"]>("");
+  const [pushAudience, setPushAudience] = useState<"all" | "vip" | "geral">("all");
   const [pushSending, setPushSending] = useState(false);
   const [pushResult, setPushResult] = useState<string | null>(null);
+  const [vipAccounts, setVipAccounts] = useState<VipAccountSummary[] | null>(null);
+  const [vipSearchRequests, setVipSearchRequests] = useState<VipSearchRequest[] | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -105,11 +117,29 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
   }
 
+  async function loadVip() {
+    const res = await fetch("/api/admin/vip", { headers: { "x-admin-password": adminPassword } });
+    if (!res.ok) return;
+    const data = await res.json();
+    setVipAccounts(data.accounts);
+    setVipSearchRequests(data.searchRequests);
+  }
+
+  async function handleResolveSearchRequest(id: string) {
+    await fetch("/api/admin/vip", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ id }),
+    });
+    await loadVip();
+  }
+
   useEffect(() => {
     if (unlocked) {
       loadOffers();
       loadStats();
       loadSubscribers();
+      loadVip();
     }
   }, [unlocked]);
 
@@ -257,17 +287,22 @@ export default function AdminPage() {
           body: pushBody,
           url: pushUrl || "/",
           category: pushCategory || undefined,
+          audience: pushAudience,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setPushResult(data.error || "Erro ao enviar notificações.");
-      } else if (pushCategory) {
-        setPushResult(
-          `Enviado para ${data.sent} de ${data.total} interessados em ${pushCategory} (de ${data.totalAll} inscritos no total).`
-        );
       } else {
-        setPushResult(`Enviado para ${data.sent} de ${data.total} inscritos.`);
+        const quem =
+          pushAudience === "vip"
+            ? "assinantes VIP"
+            : pushAudience === "geral"
+              ? "inscritos não-VIP"
+              : pushCategory
+                ? `interessados em ${pushCategory}`
+                : "inscritos";
+        setPushResult(`Enviado para ${data.sent} de ${data.total} ${quem} (de ${data.totalAll} no total).`);
       }
     } catch {
       setPushResult("Erro de rede ao enviar notificações.");
@@ -481,6 +516,15 @@ export default function AdminPage() {
             </option>
           ))}
         </select>
+        <select
+          value={pushAudience}
+          onChange={(e) => setPushAudience(e.target.value as typeof pushAudience)}
+          className="rounded-lg border border-[#16181b]/10 px-3 py-2 text-sm text-[#16181b]"
+        >
+          <option value="all">Público: todo mundo (VIP e geral juntos)</option>
+          <option value="vip">Público: só assinantes VIP (manda isso primeiro)</option>
+          <option value="geral">Público: só não-VIP (manda ~1h depois do VIP)</option>
+        </select>
         <div className="flex items-center gap-3">
           <button
             onClick={handleSendPush}
@@ -490,6 +534,56 @@ export default function AdminPage() {
             {pushSending ? "Enviando..." : "Enviar notificação"}
           </button>
           {pushResult && <span className="text-xs text-[#16181b]/60">{pushResult}</span>}
+        </div>
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <h2 className="text-[#16181b] font-semibold">Clickbaixo VIP</h2>
+
+        <div>
+          <h3 className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-2">
+            Buscas personalizadas pendentes
+          </h3>
+          {!vipSearchRequests || vipSearchRequests.filter((r) => r.status === "pendente").length === 0 ? (
+            <p className="text-[#16181b]/50 text-xs">Nenhum pedido pendente.</p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {vipSearchRequests
+                .filter((r) => r.status === "pendente")
+                .map((r) => (
+                  <li key={r.id} className="rounded-lg border border-[#16181b]/10 p-3 text-xs">
+                    <p className="font-semibold text-[#16181b]">{r.name} · {r.email}</p>
+                    <p className="text-[#16181b]/70 mt-1">{r.oQueProcura}</p>
+                    {r.faixaPreco && <p className="text-[#16181b]/55 mt-0.5">Faixa: {r.faixaPreco}</p>}
+                    {r.observacoes && <p className="text-[#16181b]/55 mt-0.5">Obs: {r.observacoes}</p>}
+                    <button
+                      onClick={() => handleResolveSearchRequest(r.id)}
+                      className="mt-2 text-xs font-semibold text-[var(--theme-primary)] hover:underline"
+                    >
+                      Marcar como respondido
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </div>
+
+        <div>
+          <h3 className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
+            Assinantes ({vipAccounts?.length ?? 0})
+          </h3>
+          {!vipAccounts || vipAccounts.length === 0 ? (
+            <p className="text-[#16181b]/50 text-xs">Nenhum assinante ainda.</p>
+          ) : (
+            <ul className="flex flex-col gap-1.5">
+              {vipAccounts.map((a) => (
+                <li key={a.email} className="text-xs text-[#16181b]/80 flex justify-between gap-2">
+                  <span>{a.name} · {a.email}</span>
+                  <span className="font-semibold shrink-0">{a.status}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
 

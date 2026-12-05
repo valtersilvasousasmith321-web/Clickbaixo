@@ -1,0 +1,186 @@
+import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
+import { Redis } from "@upstash/redis";
+
+// Contas do plano Clickbaixo VIP — assinatura mensal (R$9,90) que dá acesso a:
+// sem anúncio, alerta de promoção relâmpago 1h antes da geral, e um
+// formulário de busca personalizada ("quero isso, acha pra mim").
+//
+// Guardado no mesmo Redis (Upstash) já usado pelo resto do site. Chave
+// primária é o e-mail (sempre em minúsculo). Senha nunca fica em texto
+// puro: usamos scrypt nativo do Node (sem dependência nova) com um salt
+// aleatório por conta.
+
+export type VipStatus = "pendente" | "ativo" | "atrasado" | "cancelado";
+
+export interface VipAccount {
+  email: string;
+  name: string;
+  phone: string;
+  cpfCnpj: string;
+  passwordHash: string; // "<salt>:<hash>" em hex
+  asaasCustomerId: string;
+  asaasSubscriptionId: string;
+  status: VipStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const ACCOUNTS_KEY = "vip:accounts"; // hash: email -> VipAccount (JSON)
+const BY_SUBSCRIPTION_KEY = "vip:accounts-by-subscription"; // hash: asaasSubscriptionId -> email
+const SESSION_PREFIX = "vip:session:"; // string: token -> email (com TTL)
+const SEARCH_REQUESTS_KEY = "vip:buscas"; // lista: pedidos de busca personalizada
+
+const SESSION_TTL_SECONDS = 60 * 24 * 60 * 60; // 60 dias
+
+function getClient(): Redis | null {
+  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return new Redis({ url, token });
+}
+
+export function isVipConfigured(): boolean {
+  return getClient() !== null;
+}
+
+export function normalizeEmail(raw: string): string {
+  return raw.trim().toLowerCase();
+}
+
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  const hash = scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${hash}`;
+}
+
+export function verifyPassword(password: string, stored: string): boolean {
+  const [salt, hash] = stored.split(":");
+  if (!salt || !hash) return false;
+  const candidate = scryptSync(password, salt, 64);
+  const expected = Buffer.from(hash, "hex");
+  if (candidate.length !== expected.length) return false;
+  return timingSafeEqual(candidate, expected);
+}
+
+export async function getVipAccount(email: string): Promise<VipAccount | null> {
+  const kv = getClient();
+  if (!kv) return null;
+  const data = await kv.hget<VipAccount>(ACCOUNTS_KEY, normalizeEmail(email));
+  return data ?? null;
+}
+
+export async function getVipAccountBySubscriptionId(
+  subscriptionId: string
+): Promise<VipAccount | null> {
+  const kv = getClient();
+  if (!kv) return null;
+  const email = await kv.hget<string>(BY_SUBSCRIPTION_KEY, subscriptionId);
+  if (!email) return null;
+  return getVipAccount(email);
+}
+
+export async function saveVipAccount(account: VipAccount): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  await kv.hset(ACCOUNTS_KEY, { [account.email]: account });
+  await kv.hset(BY_SUBSCRIPTION_KEY, { [account.asaasSubscriptionId]: account.email });
+}
+
+export async function updateVipStatus(
+  subscriptionId: string,
+  status: VipStatus
+): Promise<VipAccount | null> {
+  const account = await getVipAccountBySubscriptionId(subscriptionId);
+  if (!account) return null;
+  const updated: VipAccount = { ...account, status, updatedAt: new Date().toISOString() };
+  await saveVipAccount(updated);
+  return updated;
+}
+
+export async function getAllVipAccounts(): Promise<VipAccount[]> {
+  const kv = getClient();
+  if (!kv) return [];
+  const all = await kv.hgetall<Record<string, VipAccount>>(ACCOUNTS_KEY);
+  if (!all) return [];
+  return Object.values(all).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+// ---- Sessão (cookie httpOnly aponta pra um token opaco; o Redis é quem
+// sabe a que e-mail ele pertence) ----
+
+export async function createVipSession(email: string): Promise<string> {
+  const kv = getClient();
+  const token = randomBytes(32).toString("hex");
+  if (!kv) return token;
+  await kv.set(`${SESSION_PREFIX}${token}`, normalizeEmail(email), { ex: SESSION_TTL_SECONDS });
+  return token;
+}
+
+export async function getVipSessionEmail(token: string | undefined | null): Promise<string | null> {
+  if (!token) return null;
+  const kv = getClient();
+  if (!kv) return null;
+  const email = await kv.get<string>(`${SESSION_PREFIX}${token}`);
+  return email ?? null;
+}
+
+export async function destroyVipSession(token: string): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  await kv.del(`${SESSION_PREFIX}${token}`);
+}
+
+// ---- Pedidos de busca personalizada ----
+
+export interface VipSearchRequest {
+  id: string;
+  email: string;
+  name: string;
+  oQueProcura: string;
+  faixaPreco: string;
+  observacoes: string;
+  status: "pendente" | "respondido";
+  createdAt: string;
+}
+
+export async function addSearchRequest(
+  input: Omit<VipSearchRequest, "id" | "status" | "createdAt">
+): Promise<VipSearchRequest> {
+  const request: VipSearchRequest = {
+    ...input,
+    id: `busca-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    status: "pendente",
+    createdAt: new Date().toISOString(),
+  };
+  const kv = getClient();
+  if (kv) await kv.rpush(SEARCH_REQUESTS_KEY, request);
+  return request;
+}
+
+export async function getSearchRequests(): Promise<VipSearchRequest[]> {
+  const kv = getClient();
+  if (!kv) return [];
+  const list = await kv.lrange<VipSearchRequest>(SEARCH_REQUESTS_KEY, 0, -1);
+  return list.reverse();
+}
+
+export async function markSearchRequestResolved(id: string): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  const list = await kv.lrange<VipSearchRequest>(SEARCH_REQUESTS_KEY, 0, -1);
+  const index = list.findIndex((r) => r.id === id);
+  if (index === -1) return;
+  const updated: VipSearchRequest = { ...list[index], status: "respondido" };
+  await kv.lset(SEARCH_REQUESTS_KEY, index, updated);
+}
+
+// Evita processar o mesmo evento de webhook do Asaas duas vezes (ele pode
+// reenviar a mesma notificação). TTL de 7 dias é mais do que suficiente
+// pra cobrir qualquer reenvio.
+export async function markWebhookEventProcessed(eventId: string): Promise<boolean> {
+  const kv = getClient();
+  if (!kv) return true; // sem Redis, não dá pra deduplicar — segue em frente
+  const key = `vip:webhook-event:${eventId}`;
+  const result = await kv.set(key, "1", { ex: 7 * 24 * 60 * 60, nx: true });
+  return result === "OK";
+}

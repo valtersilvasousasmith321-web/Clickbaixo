@@ -17,6 +17,11 @@ export interface PushSubscriptionRecord {
   // de push ao histórico de cliques por categoria em /lib/interests.ts, pra
   // dar pra mandar notificação só pra quem se interessa por aquele assunto.
   deviceId?: string;
+  // E-mail da conta VIP, só preenchido quando o servidor confirmou (pela
+  // sessão) que quem assinou o push é mesmo um assinante VIP ativo — nunca
+  // confiar nisso vindo direto do corpo da requisição do navegador. Usado
+  // pra mandar o alerta de promoção relâmpago 1h antes pra quem é VIP.
+  vipEmail?: string;
   createdAt: string;
 }
 
@@ -37,6 +42,7 @@ export async function savePushSubscription(sub: {
   endpoint: string;
   keys: { p256dh: string; auth: string };
   deviceId?: string;
+  vipEmail?: string;
 }): Promise<boolean> {
   const client = getClient();
   if (!client) return false;
@@ -45,6 +51,7 @@ export async function savePushSubscription(sub: {
     endpoint: sub.endpoint,
     keys: sub.keys,
     deviceId: sub.deviceId,
+    vipEmail: sub.vipEmail,
     createdAt: new Date().toISOString(),
   };
 
