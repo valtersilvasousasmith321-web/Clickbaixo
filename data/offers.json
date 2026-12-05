@@ -998,5 +998,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/51eW3p-eQKL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B08KGZSCWD?tag=valterviagens-20",
     "createdAt": "2026-12-05T01:08:00.000Z"
+  },
+  {
+    "id": "offer-101",
+    "title": "Holofote Solar para Exterior à Prova d'Água, 1000LM, Ajustável, 10 Horas de Autonomia",
+    "category": "casa",
+    "priceOld": 89.90,
+    "priceNew": 76.86,
+    "imageUrl": "https://m.media-amazon.com/images/I/81s0HCaV5QL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GFNJ59M3?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:09:00.000Z"
   }
 ]
