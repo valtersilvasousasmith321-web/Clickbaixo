@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { getActiveTheme } from "@/lib/themes";
 import SeasonalEffect from "@/components/SeasonalEffect";
-import GiftModal from "@/components/GiftModal";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BackToTopButton from "@/components/BackToTopButton";
 import NotificationOptIn from "@/components/NotificationOptIn";
@@ -92,7 +91,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Pular para o conteúdo
         </a>
         <SeasonalEffect effect={theme.effect} />
-        <GiftModal themeId={theme.id} />
         {children}
         <WhatsAppButton />
         <BackToTopButton />
