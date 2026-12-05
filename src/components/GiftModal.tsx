@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getUnseenGift, markGiftSeen, type SeasonalGift } from "@/lib/gifts";
+import { getUnseenGift, markGiftClaimed, markGiftDismissed, type SeasonalGift } from "@/lib/gifts";
 import type { ThemeId } from "@/lib/themes";
 import { GiftIcon } from "@/components/icons";
 
 /**
- * Pop-up de "brinde" de boas-vindas — aparece só na primeira visita de cada
+ * Pop-up de "brinde" de boas-vindas — aparece na primeira visita de cada
  * pessoa durante a janela de um tema sazonal com brinde configurado (ver
  * src/lib/gifts.ts), com um pequeno atraso pra não assustar assim que a
- * página abre. Depois que a pessoa fecha ou resgata, nunca mais aparece
- * pra ela (controlado via localStorage, por navegador).
+ * página abre. Se a pessoa resgatar, nunca mais aparece; se só fechar/
+ * ignorar, volta a aparecer de novo depois de 3 dias (ver RESHOW_AFTER_MS
+ * em src/lib/gifts.ts), até ela resgatar.
  */
 export default function GiftModal({ themeId }: { themeId: ThemeId }) {
   const [gift, setGift] = useState<SeasonalGift | null>(null);
@@ -28,12 +29,12 @@ export default function GiftModal({ themeId }: { themeId: ThemeId }) {
   if (!gift) return null;
 
   function handleClose() {
-    if (gift) markGiftSeen(gift.themeId);
+    if (gift) markGiftDismissed(gift.themeId);
     setGift(null);
   }
 
   function handleClaim() {
-    if (gift) markGiftSeen(gift.themeId);
+    if (gift) markGiftClaimed(gift.themeId);
     setGift(null);
   }
 

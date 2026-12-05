@@ -3,15 +3,17 @@
 import type { ThemeId } from "@/lib/themes";
 
 /**
- * "Brinde" de boas-vindas por data sazonal: um pop-up que aparece só na
+ * "Brinde" de boas-vindas por data sazonal: um pop-up que aparece na
  * primeira visita de cada pessoa durante a janela daquele tema (ex: Natal),
- * destacando de um jeito especial um link/cupom que o site já divulga —
- * depois que a pessoa vê (fecha ou resgata), nunca mais aparece pra ela.
+ * destacando de um jeito especial um link/cupom que o site já divulga.
+ *
+ * - Se a pessoa resgatar (clicar no botão principal), nunca mais aparece.
+ * - Se ela só fechar/ignorar, volta a aparecer de novo depois de
+ *   RESHOW_AFTER_MS (3 dias) — e assim por diante, até ela resgatar.
  *
  * Pra criar o brinde de uma próxima data (Ano Novo, Black Friday etc.), basta
  * adicionar uma entrada nova em GIFTS com o ThemeId correspondente — o
- * componente GiftModal (src/components/GiftModal.tsx) já cuida do resto
- * (mostrar só uma vez, por tema, por navegador).
+ * componente GiftModal (src/components/GiftModal.tsx) já cuida do resto.
  */
 export interface SeasonalGift {
   themeId: ThemeId;
@@ -33,37 +35,64 @@ export const GIFTS: Partial<Record<ThemeId, SeasonalGift>> = {
 };
 
 const STORAGE_KEY = "clickbaixo:brindes-vistos";
+const RESHOW_AFTER_MS = 3 * 24 * 60 * 60 * 1000; // 3 dias
 
-function readSeen(): string[] {
-  if (typeof window === "undefined") return [];
+type GiftState = {
+  // timestamp (Date.now()) da última vez que o pop-up foi fechado/ignorado
+  lastDismissedAt?: number;
+  // true = já resgatou, nunca mais mostra esse brinde
+  claimed?: boolean;
+};
+
+type GiftStateStore = Partial<Record<string, GiftState>>;
+
+function readStore(): GiftStateStore {
+  if (typeof window === "undefined") return {};
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
+    if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((v) => typeof v === "string") : [];
+    return parsed && typeof parsed === "object" ? parsed : {};
   } catch {
-    return [];
+    return {};
   }
 }
 
-function markSeen(themeId: string): void {
+function writeStore(store: GiftStateStore): void {
   try {
-    const current = readSeen();
-    if (current.includes(themeId)) return;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...current, themeId]));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   } catch {
     // localStorage indisponível (modo privado, etc.) — o brinde pode
-    // reaparecer na próxima visita, mas não quebra nada.
+    // reaparecer mais vezes do que o previsto, mas não quebra nada.
   }
 }
 
-/** O brinde ativo nunca foi visto por esse navegador? Se sim, retorna ele. */
+/**
+ * O brinde ativo deve aparecer agora pra esse navegador? (nunca resgatado,
+ * e ou nunca visto, ou visto há mais de 3 dias)
+ */
 export function getUnseenGift(themeId: ThemeId): SeasonalGift | null {
   const gift = GIFTS[themeId];
   if (!gift) return null;
-  return readSeen().includes(themeId) ? null : gift;
+
+  const state = readStore()[themeId];
+  if (state?.claimed) return null;
+  if (state?.lastDismissedAt && Date.now() - state.lastDismissedAt < RESHOW_AFTER_MS) {
+    return null;
+  }
+  return gift;
 }
 
-export function markGiftSeen(themeId: ThemeId): void {
-  markSeen(themeId);
+/** Pessoa fechou/ignorou sem resgatar — volta a aparecer daqui 3 dias. */
+export function markGiftDismissed(themeId: ThemeId): void {
+  const store = readStore();
+  store[themeId] = { ...store[themeId], lastDismissedAt: Date.now() };
+  writeStore(store);
+}
+
+/** Pessoa resgatou — nunca mais aparece esse brinde pra ela. */
+export function markGiftClaimed(themeId: ThemeId): void {
+  const store = readStore();
+  store[themeId] = { ...store[themeId], claimed: true };
+  writeStore(store);
 }
