@@ -898,5 +898,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/51RU6fO+wgL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0DD64JXK1?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:54:00.000Z"
+  },
+  {
+    "id": "offer-91",
+    "title": "Notebook ASUS VivoBook Go 15, AMD Ryzen 5 7520U, 8GB, 512GB SSD, Tela 15,6\" FHD, Mixed Black",
+    "category": "notebook",
+    "priceOld": 4299.00,
+    "priceNew": 2889.15,
+    "imageUrl": "https://m.media-amazon.com/images/I/71TK+vh6JIL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0CYW2N6TX?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:55:00.000Z"
   }
 ]
