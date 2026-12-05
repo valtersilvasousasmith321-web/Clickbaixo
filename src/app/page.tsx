@@ -23,6 +23,7 @@ import {
 import { Fragment, type ComponentType } from "react";
 import ViewTracker from "@/components/ViewTracker";
 import SearchFilter from "@/components/SearchFilter";
+import SubscribeSection from "@/components/SubscribeSection";
 import {
   CATEGORY_LABELS,
   CATEGORY_CLASS,
@@ -446,6 +447,8 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      <SubscribeSection />
 
       <footer className="site-footer">
         <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Offer } from "@/lib/offers";
 import type { StatsSummary } from "@/lib/stats";
+import type { Subscriber } from "@/lib/subscribers";
 
 const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "tv", label: "TV" },
@@ -38,6 +39,7 @@ export default function AdminPage() {
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [subscribers, setSubscribers] = useState<Subscriber[] | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -70,10 +72,36 @@ export default function AdminPage() {
     setStats(data);
   }
 
+  async function loadSubscribers() {
+    const res = await fetch("/api/subscribers", {
+      headers: { "x-admin-password": adminPassword },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    setSubscribers(data);
+  }
+
+  function exportSubscribersCsv() {
+    if (!subscribers || subscribers.length === 0) return;
+    const header = "email,whatsapp,cadastrado_em";
+    const rows = subscribers.map(
+      (s) => `${s.email ?? ""},${s.whatsapp ?? ""},${s.createdAt}`
+    );
+    const csv = [header, ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `clickbaixo-interessados-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   useEffect(() => {
     if (unlocked) {
       loadOffers();
       loadStats();
+      loadSubscribers();
     }
   }, [unlocked]);
 
@@ -313,6 +341,52 @@ export default function AdminPage() {
               </div>
             </div>
           </>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[#16181b] font-semibold">
+            Interessados em ofertas{" "}
+            <span className="text-[#16181b]/50 font-normal text-sm">
+              ({subscribers?.length ?? 0})
+            </span>
+          </h2>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={loadSubscribers}
+              className="text-xs text-[#16181b]/60 hover:text-[#16181b]/80"
+            >
+              Atualizar
+            </button>
+            <button
+              onClick={exportSubscribersCsv}
+              disabled={!subscribers || subscribers.length === 0}
+              className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 disabled:opacity-40 rounded-lg px-3 py-1.5"
+            >
+              Exportar CSV
+            </button>
+          </div>
+        </div>
+        <p className="text-[#16181b]/55 text-xs leading-relaxed">
+          Pessoas que deixaram e-mail ou WhatsApp no site pra receber aviso de ofertas
+          relâmpago. Exporta em CSV pra usar numa lista de transmissão do WhatsApp ou
+          numa ferramenta de e-mail marketing.
+        </p>
+        {subscribers && subscribers.length > 0 && (
+          <ul className="flex flex-col gap-1 max-h-48 overflow-y-auto text-sm">
+            {subscribers.slice(0, 20).map((s) => (
+              <li
+                key={s.id}
+                className="flex items-center justify-between gap-3 text-[#16181b]/80 border-b border-[#16181b]/5 py-1 last:border-0"
+              >
+                <span className="truncate">{s.email ?? s.whatsapp}</span>
+                <span className="text-[#16181b]/45 text-xs shrink-0">
+                  {new Date(s.createdAt).toLocaleDateString("pt-BR")}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
