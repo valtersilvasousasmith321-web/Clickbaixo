@@ -768,5 +768,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/61CctRbg8wL._AC_SL1024_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FTNWV5F9?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:25:00.000Z"
+  },
+  {
+    "id": "offer-78",
+    "title": "Máquina de Lavar Electrolux 13kg Branca Essential Care com Cesto Inox e Jet&Clean (LED13) - 127V",
+    "category": "eletrodomestico",
+    "priceOld": null,
+    "priceNew": 1849.10,
+    "imageUrl": "https://m.media-amazon.com/images/I/41NV3orR5JL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B09B7X4JSZ?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:27:00.000Z"
   }
 ]
