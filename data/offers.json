@@ -738,5 +738,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/610UhbK6xXL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0C9RNNGD7?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:20:00.000Z"
+  },
+  {
+    "id": "offer-75",
+    "title": "Caixa Térmica Mor 34 Litros com Porta-Copos, Azul",
+    "category": "casa",
+    "priceOld": null,
+    "priceNew": 97.90,
+    "imageUrl": "https://m.media-amazon.com/images/I/51FQJHF195L._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B076BCQ58V?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:22:00.000Z"
   }
 ]
