@@ -838,5 +838,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/61QXlFNopQL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0HGRPCPD7?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:37:00.000Z"
+  },
+  {
+    "id": "offer-85",
+    "title": "Relógio Masculino Casio Digital W-59-1VQ, Preto",
+    "category": "outro",
+    "priceOld": 149.00,
+    "priceNew": 109.24,
+    "imageUrl": "https://m.media-amazon.com/images/I/51BWG-28uEL._AC_SL1318_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/9792252916?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:40:00.000Z"
   }
 ]
