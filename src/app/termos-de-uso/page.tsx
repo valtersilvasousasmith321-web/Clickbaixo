@@ -16,29 +16,44 @@ export default function TermosDeUso() {
 
       <h2 className="text-[#16181b] font-bold text-base mt-2">1. Natureza do site</h2>
       <p>
-        O {SITE_INFO.siteName} é um site de curadoria de ofertas de produtos vendidos na
-        Amazon Brasil. Não vendemos, armazenamos ou enviamos nenhum produto diretamente —
-        toda compra é feita no site da Amazon, sob as condições comerciais, de entrega e
-        de garantia da própria Amazon.
+        O {SITE_INFO.siteName} é, principalmente, um site de curadoria de ofertas de
+        produtos vendidos em lojas parceiras como Amazon Brasil e Mercado Livre. Nessas
+        ofertas afiliadas, não vendemos, armazenamos ou enviamos nenhum produto
+        diretamente — toda compra é feita no site do parceiro correspondente, sob as
+        condições comerciais, de entrega e de garantia dele. Cada card de oferta indica
+        claramente qual é o parceiro de destino.
+      </p>
+      <p>
+        Além disso, o {SITE_INFO.siteName} também pode vender produtos próprios
+        diretamente (combinados via WhatsApp) e operar um marketplace de vendedores
+        terceiros verificados, com pagamento via Pix e entrega combinada com o vendedor —
+        nesses dois casos, a relação de compra é com o {SITE_INFO.siteName} e/ou o
+        vendedor terceiro, não com a Amazon ou o Mercado Livre.
       </p>
 
       <h2 className="text-[#16181b] font-bold text-base mt-2">2. Preços e disponibilidade</h2>
       <p>
-        Os preços e descontos exibidos aqui são coletados manualmente e podem ter mudado
-        no site da Amazon no momento em que você clicar no link — a Amazon altera preços e
-        estoque com frequência, inclusive várias vezes ao dia. Sempre confira o preço
-        final na página do produto antes de concluir a compra.
+        Nas ofertas afiliadas, os preços e descontos exibidos aqui são coletados
+        manualmente e podem ter mudado no site do parceiro (Amazon ou Mercado Livre) no
+        momento em que você clicar no link — essas lojas alteram preços e estoque com
+        frequência, inclusive várias vezes ao dia. Sempre confira o preço final na página
+        do produto antes de concluir a compra.
       </p>
 
-      <h2 className="text-[#16181b] font-bold text-base mt-2">3. Programa de Associados Amazon</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">3. Programas de afiliados</h2>
       <p>{SITE_INFO.amazonDisclosure}</p>
+      <p>{SITE_INFO.mercadoLivreDisclosure}</p>
 
       <h2 className="text-[#16181b] font-bold text-base mt-2">4. Isenção de responsabilidade</h2>
       <p>
-        O {SITE_INFO.siteName} não se responsabiliza por problemas de entrega, qualidade do
-        produto, cobrança, reembolso ou qualquer outra questão relacionada à transação de
-        compra — essas questões devem ser tratadas diretamente com a Amazon e/ou com o
-        vendedor responsável pelo item.
+        Nas ofertas afiliadas, o {SITE_INFO.siteName} não se responsabiliza por problemas
+        de entrega, qualidade do produto, cobrança, reembolso ou qualquer outra questão
+        relacionada à transação de compra — essas questões devem ser tratadas diretamente
+        com a Amazon, o Mercado Livre e/ou o vendedor responsável pelo item em cada
+        plataforma. No marketplace de vendedores terceiros do próprio{" "}
+        {SITE_INFO.siteName}, o pagamento via Pix fica retido até a confirmação da
+        entrega, mas questões de qualidade do produto em si permanecem de
+        responsabilidade do vendedor terceiro.
       </p>
 
       <h2 className="text-[#16181b] font-bold text-base mt-2">5. Alterações</h2>

@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
             maxWidth: 900,
           }}
         >
-          As melhores ofertas da Amazon em TVs, celulares e eletrodomésticos
+          As melhores ofertas da Amazon e Mercado Livre em TVs, celulares e eletrodomésticos
         </div>
         <div
           style={{
@@ -51,7 +51,7 @@ export default async function OpengraphImage() {
             gap: 16,
           }}
         >
-          {["Vendido pela Amazon", "Compra 100% segura", "Preços reais"].map(
+          {["Amazon e Mercado Livre", "Compra 100% segura", "Preços reais"].map(
             (t) => (
               <div
                 key={t}

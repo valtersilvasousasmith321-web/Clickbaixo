@@ -4,6 +4,7 @@
 // páginas — o que pode render rich snippets (preço, selo de produto) nos
 // resultados de busca.
 import { Offer } from "@/lib/offers";
+import { getPartnerName } from "@/lib/partner-name";
 
 export const SITE_URL = "https://clickbaixo.com.br";
 
@@ -16,7 +17,7 @@ export function buildProductJsonLd(offer: Offer) {
     ? (offer.marketplaceSellerName ?? "Vendedor do marketplace")
     : offer.isOwnProduct
       ? "Clickbaixo"
-      : "Amazon.com.br";
+      : getPartnerName(offer.affiliateUrl);
 
   return {
     "@context": "https://schema.org",

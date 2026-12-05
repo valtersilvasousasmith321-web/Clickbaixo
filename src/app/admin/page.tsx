@@ -924,8 +924,8 @@ export default function AdminPage() {
         </div>
         <p className="text-[#16181b]/50 text-xs -mt-2">
           Cada % é aplicada sobre o valor da venda pra calcular a comissão — hoje {commissionPercent}%
-          nas ofertas afiliadas (Amazon etc.) e {ownProductCommissionPercent}% nos seus produtos
-          próprios (sem a Amazon tirando a parte dela, dá pra repassar mais). Não existe confirmação
+          nas ofertas afiliadas (Amazon, Mercado Livre etc.) e {ownProductCommissionPercent}% nos seus
+          produtos próprios (sem a loja parceira tirando a parte dela, dá pra repassar mais). Não existe confirmação
           automática de compra — cada venda abaixo é lançada à mão, quando o parceiro avisar que
           vendeu.
         </p>
@@ -1421,7 +1421,7 @@ export default function AdminPage() {
         ) : (
           <input
             required
-            placeholder="Link de afiliado (Amazon SiteStripe)"
+            placeholder="Link de afiliado (Amazon SiteStripe, Mercado Livre, etc.)"
             value={form.affiliateUrl}
             onChange={(e) => setForm({ ...form, affiliateUrl: e.target.value })}
             className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"

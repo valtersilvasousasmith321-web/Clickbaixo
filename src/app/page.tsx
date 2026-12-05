@@ -52,17 +52,17 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "O Clickbaixo vende os produtos?",
     answer:
-      "Depende da oferta. A maioria é curadoria de ofertas da Amazon Brasil — nesse caso a compra, o pagamento e a entrega são 100% da Amazon. Também temos produtos próprios, vendidos direto pelo Clickbaixo, e um marketplace de vendedores terceiros verificados, com compra protegida via Pix. Cada card mostra claramente quem está vendendo.",
+      "Depende da oferta. A maioria é curadoria de ofertas afiliadas da Amazon e do Mercado Livre — nesse caso a compra, o pagamento e a entrega são 100% da loja parceira (Amazon ou Mercado Livre, conforme indicado no card). Também temos produtos próprios, vendidos direto pelo Clickbaixo, e um marketplace de vendedores terceiros verificados, com compra protegida via Pix. Cada card mostra claramente quem está vendendo.",
   },
   {
     question: "Por que o preço às vezes muda depois que eu clico?",
     answer:
-      "Em ofertas da Amazon, o preço e a disponibilidade são definidos por ela e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
+      "Em ofertas afiliadas (Amazon ou Mercado Livre), o preço e a disponibilidade são definidos pela loja parceira e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
   },
   {
     question: "É seguro comprar pelos links do site?",
     answer:
-      "Sim. Ofertas da Amazon levam direto pra página oficial do produto lá, com a mesma segurança de sempre. No marketplace de vendedores terceiros, o pagamento via Pix fica retido — o vendedor só recebe a parte dele depois que a entrega é confirmada pela nossa equipe.",
+      "Sim. Ofertas afiliadas levam direto pra página oficial do produto na Amazon ou no Mercado Livre, com a mesma segurança de sempre dessas lojas. No marketplace de vendedores terceiros, o pagamento via Pix fica retido — o vendedor só recebe a parte dele depois que a entrega é confirmada pela nossa equipe.",
   },
   {
     question: "Como funciona o marketplace de vendedores terceiros?",
@@ -72,7 +72,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "O Clickbaixo ganha alguma coisa com isso?",
     answer:
-      "Sim: nas ofertas da Amazon, participamos do Programa de Associados e recebemos uma pequena comissão por compras qualificadas; no marketplace, cobramos uma comissão sobre a venda do vendedor terceiro. Em nenhum dos casos isso custa algo a mais pra você.",
+      "Sim: nas ofertas afiliadas, participamos do Programa de Associados da Amazon e do Programa de Afiliados e Criadores do Mercado Livre, recebendo uma pequena comissão por compras qualificadas; no marketplace, cobramos uma comissão sobre a venda do vendedor terceiro. Em nenhum dos casos isso custa algo a mais pra você.",
   },
   {
     question: "Com que frequência novas ofertas são adicionadas?",
@@ -195,14 +195,15 @@ export default async function Home() {
         </h1>
 
         <p className="relative text-white/70 max-w-xl text-sm sm:text-base font-medium">
-          As melhores ofertas da Amazon em TVs, celulares, eletrodomésticos e muito mais — curadoria
-          manual, preços reais, direto pra você economizar.
+          As melhores ofertas da Amazon, do Mercado Livre e de vendedores verificados em TVs,
+          celulares, eletrodomésticos e muito mais — curadoria manual, preços reais, direto pra
+          você economizar.
         </p>
 
         <div className="relative flex flex-wrap items-center justify-center gap-2 mt-2">
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <CheckBadgeIcon className="w-3.5 h-3.5 text-accent" />
-            Ofertas Amazon e vendedores verificados
+            Amazon, Mercado Livre e vendedores verificados
           </span>
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <LockIcon className="w-3.5 h-3.5 text-accent" />

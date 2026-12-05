@@ -15,4 +15,12 @@ export const SITE_INFO = {
     "amazon.com.br. Como Associado Amazon, o Clickbaixo recebe uma comissão " +
     "sobre compras qualificadas feitas através dos links de produtos deste " +
     "site, sem nenhum custo adicional para você.",
+  // Mesma lógica do disclosure da Amazon acima, mas pro Mercado Livre —
+  // adicionado quando passamos a divulgar produtos de afiliado de lá
+  // também, misturados na mesma grade de ofertas.
+  mercadoLivreDisclosure:
+    "O Clickbaixo também participa do Programa de Afiliados e Criadores do " +
+    "Mercado Livre. Como afiliado, o Clickbaixo recebe uma comissão sobre " +
+    "compras qualificadas feitas através dos links de produtos do Mercado " +
+    "Livre deste site, sem nenhum custo adicional para você.",
 };

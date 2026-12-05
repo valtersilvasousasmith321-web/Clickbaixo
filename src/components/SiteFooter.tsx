@@ -19,7 +19,8 @@ export default function SiteFooter({
             Click<span className="text-accent">baixo</span>
           </span>
           <p className="text-white/40 mt-2 text-xs leading-relaxed">
-            Curadoria diária das melhores ofertas de eletrônicos e casa na Amazon Brasil.
+            Curadoria diária das melhores ofertas de eletrônicos e casa na Amazon, no
+            Mercado Livre e em vendedores verificados.
           </p>
           <div className="flex items-center gap-1.5 mt-3 text-white/40 text-[11px]">
             <LockIcon className="w-3.5 h-3.5 text-accent shrink-0" />
@@ -80,10 +81,10 @@ export default function SiteFooter({
             Aviso de Afiliado
           </h4>
           <p className="text-white/40 text-xs leading-relaxed">
-            O {SITE_INFO.siteName} participa do Programa de Associados da Amazon e recebe uma
-            comissão por compras qualificadas feitas através dos links deste site, sem custo
-            adicional para você. Preços e disponibilidade podem mudar a qualquer momento no site
-            da Amazon.
+            O {SITE_INFO.siteName} participa do Programa de Associados da Amazon e do Programa
+            de Afiliados e Criadores do Mercado Livre, recebendo uma comissão por compras
+            qualificadas feitas através dos links deste site, sem custo adicional para você.
+            Preços e disponibilidade podem mudar a qualquer momento no site do parceiro.
           </p>
         </div>
       </div>
