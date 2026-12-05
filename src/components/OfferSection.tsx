@@ -62,6 +62,7 @@ export function Section({
   prioritizeFirst = false,
   clickCounts,
   description,
+  limit,
 }: {
   id: string;
   Icon: ComponentType<{ className?: string }>;
@@ -71,8 +72,15 @@ export function Section({
   prioritizeFirst?: boolean;
   clickCounts: Record<string, number>;
   description?: string;
+  // Quantidade máxima de cards pra renderizar nessa seção — usado na home
+  // pra mostrar só uma prévia de cada categoria (o link "ver todas" leva
+  // pra página da categoria com a lista completa, e a busca do site puxa o
+  // catálogo inteiro via /api/offers/full, então nada fica de fato
+  // escondido). O contador no topo continua mostrando o total real.
+  limit?: number;
 }) {
   if (offers.length === 0) return null;
+  const visibleOffers = limit ? offers.slice(0, limit) : offers;
   return (
     <section data-section className={`${colorClass} section-panel mb-10`}>
       <SectionHeading
@@ -84,7 +92,7 @@ export function Section({
         description={description}
       />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-        {offers.map((offer, index) => (
+        {visibleOffers.map((offer, index) => (
           <OfferCard
             key={offer.id}
             offer={offer}

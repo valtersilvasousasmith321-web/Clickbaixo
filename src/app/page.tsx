@@ -29,6 +29,16 @@ import { buildItemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+// Quantos cards mostrar por categoria direto na home — o catálogo só
+// cresce (cada produto novo cadastrado entra numa dessas seções), então
+// sem um limite aqui a home acaba renderizando TODAS as ofertas de TODAS
+// as categorias de uma vez, o que deixa o carregamento cada vez mais
+// pesado. O link "Ver todas as ofertas de X" mostra a lista completa da
+// categoria, e a busca da home consulta o catálogo inteiro via
+// /api/offers/full — então nada fica de fato inacessível, só fora da
+// prévia inicial.
+const HOMEPAGE_CATEGORY_PREVIEW_LIMIT = 8;
+
 // Blocos de anúncio da Adsterra — rede exclusiva do site (a Advertica foi
 // removida). Gerados no painel da Adsterra para clickbaixo.com.br, formato
 // "Banner", sem anúncios de conteúdo adulto.
@@ -262,7 +272,7 @@ export default async function Home() {
       )}
 
       <main id="conteudo-principal" className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
-        {offers.length > 0 && <SearchFilter />}
+        {offers.length > 0 && <SearchFilter clickCounts={clickCounts} />}
         {offers.length === 0 ? (
           <p className="text-[#16181b]/60 text-center py-20">
             Nenhuma oferta no ar ainda — volte em breve.
@@ -289,8 +299,9 @@ export default async function Home() {
                   colorClass={group.colorClass}
                   clickCounts={clickCounts}
                   description={group.description}
+                  limit={HOMEPAGE_CATEGORY_PREVIEW_LIMIT}
                 />
-                {group.items.length > 0 && (
+                {group.items.length > HOMEPAGE_CATEGORY_PREVIEW_LIMIT && (
                   <div className="-mt-6 mb-10 flex justify-end">
                     <Link
                       href={`/categoria/${group.key}`}

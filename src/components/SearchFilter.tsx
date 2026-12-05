@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SearchIcon, HeartIcon } from "@/components/icons";
 import { normalizeSearchText } from "@/lib/normalize-text";
 import {
@@ -8,7 +8,10 @@ import {
   CATEGORY_ORDER,
   type CategoryKey,
 } from "@/lib/categories";
-import { FAVORITES_CHANGE_EVENT } from "@/lib/favorites";
+import { FAVORITES_CHANGE_EVENT, isFavorite } from "@/lib/favorites";
+import { discountPercent } from "@/components/OfferSection";
+import OfferCard from "@/components/OfferCard";
+import type { Offer } from "@/lib/offers";
 
 type SortKey = "recentes" | "desconto" | "menor-preco" | "maior-preco";
 
@@ -24,7 +27,28 @@ const CATEGORY_CHIPS: { key: CategoryKey | "todas"; label: string }[] = [
   ...CATEGORY_ORDER.map((key) => ({ key, label: CATEGORY_LABELS[key] })),
 ];
 
-export default function SearchFilter() {
+function sortOffers(list: Offer[], sort: SortKey): Offer[] {
+  const sorted = [...list];
+  switch (sort) {
+    case "desconto":
+      return sorted.sort((a, b) => discountPercent(b) - discountPercent(a));
+    case "menor-preco":
+      return sorted.sort((a, b) => a.priceNew - b.priceNew);
+    case "maior-preco":
+      return sorted.sort((a, b) => b.priceNew - a.priceNew);
+    case "recentes":
+    default:
+      return sorted.sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+  }
+}
+
+export default function SearchFilter({
+  clickCounts,
+}: {
+  clickCounts: Record<string, number>;
+}) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey | "todas">("todas");
   const [sort, setSort] = useState<SortKey>("recentes");
@@ -32,8 +56,20 @@ export default function SearchFilter() {
   const [maxPrice, setMaxPrice] = useState("");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoritesVersion, setFavoritesVersion] = useState(0);
-  const [announcement, setAnnouncement] = useState("");
-  const emptyMsgRef = useRef<HTMLParagraphElement | null>(null);
+  // Catálogo completo, buscado sob demanda (só quando a pessoa realmente
+  // começa a filtrar/buscar) via /api/offers/full — a home só renderiza uma
+  // prévia de cada categoria por padrão (ver HOMEPAGE_CATEGORY_PREVIEW_LIMIT
+  // em page.tsx), então sem isso a busca só acharia o que já estava na tela.
+  const [allOffers, setAllOffers] = useState<Offer[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  const term = normalizeSearchText(query.trim());
+  const min = minPrice.trim() === "" ? null : Number(minPrice);
+  const max = maxPrice.trim() === "" ? null : Number(maxPrice);
+  const hasActiveFilter =
+    term !== "" || category !== "todas" || min !== null || max !== null || favoritesOnly;
+  const isFavoritesOnlyFilter =
+    favoritesOnly && term === "" && category === "todas" && min === null && max === null;
 
   // Reage a favoritos alterados em qualquer card da página (ex: clique no
   // coração de um OfferCard), re-rodando o filtro quando "Favoritos" estiver ativo.
@@ -43,69 +79,69 @@ export default function SearchFilter() {
     return () => window.removeEventListener(FAVORITES_CHANGE_EVENT, handler);
   }, []);
 
-  // Filtro (busca + categoria + faixa de preço + favoritos) — mostra/esconde
-  // cards e seções, sem reordenar nada.
+  // Busca o catálogo completo uma única vez, assim que a pessoa começa a
+  // filtrar de verdade (não no carregamento normal da home). O "loading" é
+  // derivado (hasActiveFilter && allOffers === null), não guardado à parte,
+  // pra não precisar de um setState síncrono logo no início do efeito.
   useEffect(() => {
-    const term = normalizeSearchText(query.trim());
-    const min = minPrice.trim() === "" ? null : Number(minPrice);
-    const max = maxPrice.trim() === "" ? null : Number(maxPrice);
-    const cards = document.querySelectorAll<HTMLElement>("[data-offer-card]");
-    let visibleCount = 0;
+    if (!hasActiveFilter || allOffers !== null) return;
+    let cancelled = false;
+    fetch("/api/offers/full")
+      .then((res) => (res.ok ? res.json() : Promise.reject(res)))
+      .then((data: Offer[]) => {
+        if (!cancelled) setAllOffers(data);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [hasActiveFilter, allOffers]);
 
-    cards.forEach((card) => {
-      const title = card.dataset.title ?? "";
-      const cardCategory = card.dataset.category ?? "";
-      const price = Number(card.dataset.price ?? "0");
-      const isFavorited = card.dataset.favorite === "true";
-
-      const matchesText = term === "" || title.includes(term);
-      const matchesCategory = category === "todas" || cardCategory === category;
-      const matchesMin = min === null || Number.isNaN(min) || price >= min;
-      const matchesMax = max === null || Number.isNaN(max) || price <= max;
-      const matchesFavorites = !favoritesOnly || isFavorited;
-
-      const matches =
-        matchesText && matchesCategory && matchesMin && matchesMax && matchesFavorites;
-      card.style.display = matches ? "" : "none";
-      if (matches) visibleCount += 1;
-    });
-
+  // Enquanto filtrando: esconde as seções da prévia (home) e mostra a
+  // grade de resultados dinâmica abaixo. Sem filtro nenhum ativo, mostra a
+  // prévia normal de novo — nada de novo foi escondido nesse caso.
+  useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("[data-section]");
-    let visibleSections = 0;
     sections.forEach((section) => {
-      const visibleCards = section.querySelectorAll<HTMLElement>(
-        '[data-offer-card]:not([style*="display: none"])'
-      );
-      const hasActiveFilter =
-        term !== "" || category !== "todas" || min !== null || max !== null || favoritesOnly;
-      const shouldHide = hasActiveFilter && visibleCards.length === 0;
-      section.style.display = shouldHide ? "none" : "";
-      if (!shouldHide) visibleSections += 1;
+      section.style.display = hasActiveFilter ? "none" : "";
     });
+  }, [hasActiveFilter]);
 
-    const hasActiveFilter =
-      term !== "" || category !== "todas" || min !== null || max !== null || favoritesOnly;
-    const isFavoritesOnlyFilter =
-      favoritesOnly && term === "" && category === "todas" && min === null && max === null;
+  const filteredResults = useMemo(() => {
+    if (!hasActiveFilter || !allOffers) return [];
+    const matched = allOffers.filter((offer) => {
+      const matchesText = term === "" || normalizeSearchText(offer.title).includes(term);
+      const matchesCategory = category === "todas" || offer.category === category;
+      const matchesMin = min === null || Number.isNaN(min) || offer.priceNew >= min;
+      const matchesMax = max === null || Number.isNaN(max) || offer.priceNew <= max;
+      const matchesFavorites = !favoritesOnly || isFavorite(offer.id);
+      return matchesText && matchesCategory && matchesMin && matchesMax && matchesFavorites;
+    });
+    return sortOffers(matched, sort);
+    // favoritesVersion não é usado no corpo, mas precisa re-rodar o filtro
+    // quando um favorito muda em qualquer lugar da página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allOffers, term, category, min, max, favoritesOnly, sort, favoritesVersion]);
 
-    if (emptyMsgRef.current) {
-      emptyMsgRef.current.style.display =
-        hasActiveFilter && visibleSections === 0 ? "" : "none";
-      emptyMsgRef.current.textContent = isFavoritesOnlyFilter
-        ? "Você ainda não favoritou nenhuma oferta. Toque no coração de um card pra salvar."
-        : "Nenhuma oferta encontrada para esse filtro.";
-    }
+  const isLoadingAll = hasActiveFilter && allOffers === null && !loadError;
 
-    if (!hasActiveFilter) {
-      setAnnouncement("");
-    } else {
-      setAnnouncement(
-        visibleCount === 0
-          ? "Nenhuma oferta encontrada."
-          : `${visibleCount} ${visibleCount === 1 ? "oferta encontrada" : "ofertas encontradas"}.`
-      );
-    }
-  }, [query, category, minPrice, maxPrice, favoritesOnly, favoritesVersion]);
+  const emptyMessage = loadError
+    ? "Não foi possível buscar agora — tenta de novo em instantes."
+    : isFavoritesOnlyFilter
+    ? "Você ainda não favoritou nenhuma oferta. Toque no coração de um card pra salvar."
+    : "Nenhuma oferta encontrada para esse filtro.";
+
+  const announcement = !hasActiveFilter
+    ? ""
+    : isLoadingAll
+    ? "Buscando em todo o catálogo..."
+    : filteredResults.length === 0
+    ? "Nenhuma oferta encontrada."
+    : `${filteredResults.length} ${
+        filteredResults.length === 1 ? "oferta encontrada" : "ofertas encontradas"
+      }.`;
 
   // Ordenação — reordena os cards dentro de cada seção (grid), sem afetar
   // visibilidade. Roda de novo sempre que o filtro mudar, porque um card
@@ -238,16 +274,35 @@ export default function SearchFilter() {
         </label>
       </div>
 
-      <p
-        ref={emptyMsgRef}
-        style={{ display: "none" }}
-        className="text-center text-[#16181b]/60 text-sm"
-      >
-        Nenhuma oferta encontrada para esse filtro.
-      </p>
       <span className="sr-only" aria-live="polite" role="status">
         {announcement}
       </span>
+
+      {hasActiveFilter && allOffers !== null && !loadError && filteredResults.length === 0 && (
+        <p className="text-center text-[#16181b]/60 text-sm py-6">{emptyMessage}</p>
+      )}
+
+      {hasActiveFilter && isLoadingAll && (
+        <p className="text-center text-[#16181b]/55 text-sm py-6">
+          Buscando em todo o catálogo...
+        </p>
+      )}
+
+      {hasActiveFilter && loadError && allOffers === null && (
+        <p className="text-center text-[#16181b]/60 text-sm py-6">{emptyMessage}</p>
+      )}
+
+      {hasActiveFilter && filteredResults.length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 mt-2">
+          {filteredResults.map((offer) => (
+            <OfferCard
+              key={offer.id}
+              offer={offer}
+              clickCount={clickCounts[offer.id] ?? 0}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
