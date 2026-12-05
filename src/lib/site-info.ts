@@ -32,4 +32,8 @@ export const SITE_INFO = {
   // link têm validade (hoje: 7 dias, pagamento mínimo R$50) — conferir/trocar
   // esse link quando expirar.
   mercadoPagoContaNovaUrl: "https://mpago.li/2yDoBQo",
+  // Terceiro link de indicação do Mercado Pago: Link de Pagamento (venda
+  // por WhatsApp/redes sociais), com 40% de desconto. Oferta e link têm
+  // validade — conferir/trocar quando expirar.
+  mercadoPagoLinkPagamentoUrl: "https://mpago.la/2pPqTaq",
 };

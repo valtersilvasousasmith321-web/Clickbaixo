@@ -244,10 +244,13 @@ export default async function Home() {
 
         {/* Banners de indicação do Mercado Pago — cada um só aparece com o
             respectivo link preenchido em site-info.ts
-            (mercadoPagoIndiqueGanheUrl / mercadoPagoContaNovaUrl), pra não
-            exibir link quebrado. Ambos têm validade (ofertas por tempo
-            limitado) — conferir/trocar os links quando expirarem. */}
-        {(SITE_INFO.mercadoPagoIndiqueGanheUrl || SITE_INFO.mercadoPagoContaNovaUrl) && (
+            (mercadoPagoIndiqueGanheUrl / mercadoPagoContaNovaUrl /
+            mercadoPagoLinkPagamentoUrl), pra não exibir link quebrado.
+            Todos têm validade (ofertas por tempo limitado) — conferir/
+            trocar os links quando expirarem. */}
+        {(SITE_INFO.mercadoPagoIndiqueGanheUrl ||
+          SITE_INFO.mercadoPagoContaNovaUrl ||
+          SITE_INFO.mercadoPagoLinkPagamentoUrl) && (
           <div className="flex flex-wrap items-center justify-center gap-2">
             {SITE_INFO.mercadoPagoIndiqueGanheUrl && (
               <a
@@ -269,6 +272,17 @@ export default async function Home() {
               >
                 <GiftIcon className="w-4 h-4 shrink-0" />
                 R$20 OFF na conta Mercado Pago
+              </a>
+            )}
+            {SITE_INFO.mercadoPagoLinkPagamentoUrl && (
+              <a
+                href={SITE_INFO.mercadoPagoLinkPagamentoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+              >
+                <GiftIcon className="w-4 h-4 shrink-0" />
+                Link de Pagamento com 40% OFF
               </a>
             )}
           </div>
