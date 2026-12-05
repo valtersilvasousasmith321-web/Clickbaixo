@@ -13,6 +13,7 @@ export interface Offer {
     | "acessorios-pc"
     | "eletrodomestico"
     | "beleza"
+    | "ferramentas-utilidades"
     | "casa"
     | "outro";
   priceOld: number | null;

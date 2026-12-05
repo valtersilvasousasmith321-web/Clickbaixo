@@ -16,6 +16,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   "acessorios-pc": "Acessórios de Informática",
   eletrodomestico: "Eletrodomésticos",
   beleza: "Beleza e Cuidados Pessoais",
+  "ferramentas-utilidades": "Ferramentas e Utilidades",
   casa: "Casa, Cama e Banho",
   outro: "Outros Achados",
 };
@@ -28,6 +29,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   "acessorios-pc": "cat-acessorios-pc",
   eletrodomestico: "cat-eletrodomestico",
   beleza: "cat-beleza",
+  "ferramentas-utilidades": "cat-ferramentas-utilidades",
   casa: "cat-casa",
   outro: "cat-outro",
 };
@@ -43,6 +45,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   "acessorios-pc": "Acessórios de informática em oferta: mouse, teclado, cabos, suportes, ferramentas e peças pra montar ou equipar seu computador ou notebook.",
   eletrodomestico: "Eletrodomésticos com preço baixo pra casa: da cozinha à lavanderia, tudo com entrega e garantia da Amazon, do Mercado Livre ou da AliExpress.",
   beleza: "Aparelhos e itens de beleza e cuidados pessoais em oferta: máquinas de cortar cabelo, barbeadores, secadores e outros cuidados do dia a dia.",
+  "ferramentas-utilidades": "Ferramentas, lanternas e utilidades práticas pro dia a dia, pra casa, carro ou trabalho, com preço baixo.",
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
@@ -55,6 +58,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "acessorios-pc",
   "eletrodomestico",
   "beleza",
+  "ferramentas-utilidades",
   "casa",
   "outro",
 ];
@@ -72,6 +76,7 @@ export const CATEGORY_SLUGS: Record<CategoryKey, string> = {
   "acessorios-pc": "acessorios-informatica",
   eletrodomestico: "eletrodomestico",
   beleza: "beleza-cuidados-pessoais",
+  "ferramentas-utilidades": "ferramentas-utilidades",
   casa: "casa",
   outro: "outro",
 };

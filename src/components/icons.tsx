@@ -109,6 +109,16 @@ export function RazorIcon({ className }: IconProps) {
   );
 }
 
+export function FlashlightIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9h6v6H4z" />
+      <path d="M10 8l6-2.4v12.8L10 16" />
+      <path d="M18 9.5h2M18 12h2.5M18 14.5h2" />
+    </svg>
+  );
+}
+
 export function BagIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
