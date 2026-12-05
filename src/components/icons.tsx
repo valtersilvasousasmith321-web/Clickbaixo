@@ -368,6 +368,16 @@ export function WhatsAppIcon({ className }: IconProps) {
   );
 }
 
+export function GiftIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="9" width="18" height="4" rx="1" />
+      <rect x="5" y="13" width="14" height="8" rx="1" />
+      <path d="M12 9v12M12 9C10.5 9 8.5 7.8 8.5 6a2 2 0 0 1 3.6-1.2C12.6 5.6 12 9 12 9ZM12 9c1.5 0 3.5-1.2 3.5-3a2 2 0 0 0-3.6-1.2C11.4 5.6 12 9 12 9Z" />
+    </svg>
+  );
+}
+
 export function ClockIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

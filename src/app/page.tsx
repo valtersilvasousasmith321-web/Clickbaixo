@@ -12,6 +12,7 @@ import {
   ClockIcon,
   WhatsAppIcon,
   ChevronDownIcon,
+  GiftIcon,
 } from "@/components/icons";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -240,6 +241,21 @@ export default async function Home() {
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           Receba as ofertas no seu WhatsApp
         </a>
+
+        {/* Banner do "Indique e Ganhe" do Mercado Pago — só aparece depois
+            que o link de indicação real for preenchido em site-info.ts
+            (mercadoPagoIndiqueGanheUrl), pra não exibir um link quebrado. */}
+        {SITE_INFO.mercadoPagoIndiqueGanheUrl && (
+          <a
+            href={SITE_INFO.mercadoPagoIndiqueGanheUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+          >
+            <GiftIcon className="w-4 h-4 shrink-0" />
+            Peça seu cartão Mercado Pago e ganhe
+          </a>
+        )}
 
         <Link
           href={isVip ? "/vip/area" : "/vip"}

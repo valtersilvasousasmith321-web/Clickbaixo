@@ -422,6 +422,22 @@ body {
   transform: translateY(0) scale(0.99);
 }
 
+.mp-indique-cta {
+  background: linear-gradient(135deg, #00b1ea, #0a3bd1);
+  box-shadow: 0 8px 20px -6px rgba(10, 59, 209, 0.5), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mp-indique-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 10px 26px -4px rgba(10, 59, 209, 0.6), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+.mp-indique-cta:active {
+  transform: translateY(0) scale(0.99);
+}
+
 /* ---- Rodapé ---- */
 
 /* O rodapé fica sempre escuro (como a barra de navegação), independente
