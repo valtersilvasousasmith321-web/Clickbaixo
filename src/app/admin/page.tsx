@@ -5,6 +5,7 @@ import type { Offer } from "@/lib/offers";
 import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
 import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
+import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
 
 interface VipAccountSummary {
   email: string;
@@ -62,6 +63,24 @@ export default function AdminPage() {
   const [vipAccounts, setVipAccounts] = useState<VipAccountSummary[] | null>(null);
   const [vipSearchRequests, setVipSearchRequests] = useState<VipSearchRequest[] | null>(null);
   const [vipReferralRewards, setVipReferralRewards] = useState<VipReferralReward[] | null>(null);
+
+  // Parceiros/indicadores externos (ver src/lib/partners.ts).
+  const [partners, setPartners] = useState<Partner[] | null>(null);
+  const [partnerClicks, setPartnerClicks] = useState<Record<string, PartnerClickBreakdown[]>>({});
+  const [partnerSales, setPartnerSales] = useState<PartnerSale[] | null>(null);
+  const [commissionPercent, setCommissionPercent] = useState<number>(4);
+  const [commissionInput, setCommissionInput] = useState("4");
+  const [newPartner, setNewPartner] = useState({ name: "", contact: "" });
+  const [partnerSaving, setPartnerSaving] = useState(false);
+  const [partnerError, setPartnerError] = useState<string | null>(null);
+  const [saleForm, setSaleForm] = useState<{
+    partnerId: string;
+    offerId: string;
+    saleValue: string;
+    notes: string;
+  }>({ partnerId: "", offerId: "", saleValue: "", notes: "" });
+  const [saleSaving, setSaleSaving] = useState(false);
+  const [saleError, setSaleError] = useState<string | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -138,12 +157,111 @@ export default function AdminPage() {
     await loadVip();
   }
 
+  async function loadPartners() {
+    const res = await fetch("/api/admin/partners", { headers: { "x-admin-password": adminPassword } });
+    if (!res.ok) return;
+    const data = await res.json();
+    setPartners(data.partners);
+    setPartnerClicks(data.clicks ?? {});
+    setPartnerSales(data.sales);
+    setCommissionPercent(data.commissionPercent);
+    setCommissionInput(String(data.commissionPercent));
+  }
+
+  async function handleCreatePartner(e: React.FormEvent) {
+    e.preventDefault();
+    setPartnerSaving(true);
+    setPartnerError(null);
+    try {
+      const res = await fetch("/api/admin/partners", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+        body: JSON.stringify({ action: "create-partner", ...newPartner }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setPartnerError(data.error ?? "Não deu pra cadastrar o parceiro.");
+        return;
+      }
+      setNewPartner({ name: "", contact: "" });
+      await loadPartners();
+    } catch {
+      setPartnerError("Não deu pra cadastrar o parceiro agora.");
+    } finally {
+      setPartnerSaving(false);
+    }
+  }
+
+  async function handleTogglePartnerActive(id: string, active: boolean) {
+    await fetch("/api/admin/partners", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "toggle-active", id, active }),
+    });
+    await loadPartners();
+  }
+
+  async function handleSaveCommissionPercent() {
+    const percent = Number(commissionInput.replace(",", "."));
+    if (!Number.isFinite(percent) || percent < 0) return;
+    await fetch("/api/admin/partners", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "set-commission-percent", percent }),
+    });
+    await loadPartners();
+  }
+
+  function copyPartnerLink(partnerId: string, offerId: string) {
+    if (!offerId) return;
+    const link = `https://clickbaixo.com.br/oferta/${offerId}?p=${partnerId}`;
+    navigator.clipboard.writeText(link);
+  }
+
+  async function handleRegisterSale(e: React.FormEvent) {
+    e.preventDefault();
+    const offer = offers.find((o) => o.id === saleForm.offerId);
+    const saleValue = Number(saleForm.saleValue.replace(",", "."));
+    if (!saleForm.partnerId || !offer || !Number.isFinite(saleValue) || saleValue <= 0) {
+      setSaleError("Escolha o parceiro, a oferta e um valor de venda válido.");
+      return;
+    }
+    setSaleSaving(true);
+    setSaleError(null);
+    try {
+      const res = await fetch("/api/admin/partners", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+        body: JSON.stringify({
+          action: "register-sale",
+          partnerId: saleForm.partnerId,
+          offerId: offer.id,
+          offerTitle: offer.title,
+          saleValue,
+          notes: saleForm.notes,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaleError(data.error ?? "Não deu pra registrar a venda.");
+        return;
+      }
+      setSaleForm({ partnerId: saleForm.partnerId, offerId: "", saleValue: "", notes: "" });
+      await loadPartners();
+    } catch {
+      setSaleError("Não deu pra registrar a venda agora.");
+    } finally {
+      setSaleSaving(false);
+    }
+  }
+
   useEffect(() => {
     if (unlocked) {
       loadOffers();
       loadStats();
       loadSubscribers();
       loadVip();
+      loadPartners();
     }
   }, [unlocked]);
 
@@ -616,6 +734,177 @@ export default function AdminPage() {
             </ul>
           )}
         </div>
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <h2 className="text-[#16181b] font-semibold">Parceiros (indicadores externos)</h2>
+          <div className="flex items-center gap-2">
+            <label className="text-xs text-[#16181b]/60">Comissão repassada:</label>
+            <input
+              value={commissionInput}
+              onChange={(e) => setCommissionInput(e.target.value)}
+              className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
+            />
+            <span className="text-xs text-[#16181b]/60">%</span>
+            <button
+              onClick={handleSaveCommissionPercent}
+              className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
+            >
+              Salvar
+            </button>
+          </div>
+        </div>
+        <p className="text-[#16181b]/50 text-xs -mt-2">
+          Essa % é aplicada sobre o valor da venda pra calcular a comissão de qualquer parceiro
+          (mesma regra pra todos, hoje {commissionPercent}%). Não existe confirmação automática de
+          compra — cada venda abaixo é lançada à mão, quando o parceiro avisar que vendeu.
+        </p>
+
+        <form onSubmit={handleCreatePartner} className="flex flex-wrap gap-2 items-start">
+          <input
+            required
+            placeholder="Nome do parceiro"
+            value={newPartner.name}
+            onChange={(e) => setNewPartner({ ...newPartner, name: e.target.value })}
+            className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-sm text-[#16181b]"
+          />
+          <input
+            required
+            placeholder="Contato (WhatsApp, e-mail…)"
+            value={newPartner.contact}
+            onChange={(e) => setNewPartner({ ...newPartner, contact: e.target.value })}
+            className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-sm text-[#16181b]"
+          />
+          <button
+            type="submit"
+            disabled={partnerSaving}
+            className="btn-primary rounded-lg px-4 py-2 text-xs font-bold disabled:opacity-60"
+          >
+            {partnerSaving ? "Cadastrando…" : "Cadastrar parceiro"}
+          </button>
+        </form>
+        {partnerError && <p className="text-xs font-semibold text-red-600">{partnerError}</p>}
+
+        {!partners || partners.length === 0 ? (
+          <p className="text-[#16181b]/50 text-xs">Nenhum parceiro cadastrado ainda.</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {partners.map((p) => {
+              const clicks = partnerClicks[p.id] ?? [];
+              const totalClicks = clicks.reduce((sum, c) => sum + c.count, 0);
+              const sales = (partnerSales ?? []).filter((s) => s.partnerId === p.id);
+              const totalSaleValue = sales.reduce((sum, s) => sum + s.saleValue, 0);
+              const totalCommission = sales.reduce((sum, s) => sum + s.commissionValue, 0);
+
+              return (
+                <li key={p.id} className="rounded-lg border border-[#16181b]/10 p-3 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                      <span className="text-sm font-bold text-[#16181b]">{p.name}</span>
+                      <span className="text-xs text-[#16181b]/55 ml-2">{p.contact}</span>
+                      {!p.active && (
+                        <span className="text-xs font-semibold text-red-600 ml-2">(inativo)</span>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => handleTogglePartnerActive(p.id, !p.active)}
+                      className="text-xs font-semibold text-[var(--theme-primary)] hover:underline shrink-0"
+                    >
+                      {p.active ? "Desativar" : "Reativar"}
+                    </button>
+                  </div>
+
+                  <div className="text-xs text-[#16181b]/70 flex flex-wrap gap-x-4 gap-y-1">
+                    <span>{totalClicks} clique{totalClicks === 1 ? "" : "s"} nos links</span>
+                    <span>
+                      {sales.length} venda{sales.length === 1 ? "" : "s"} confirmada
+                      {sales.length === 1 ? "" : "s"} · R$ {totalSaleValue.toFixed(2)}
+                    </span>
+                    <span className="font-semibold text-emerald-700">
+                      Comissão a pagar: R$ {totalCommission.toFixed(2)}
+                    </span>
+                  </div>
+
+                  {clicks.length > 0 && (
+                    <ul className="text-xs text-[#16181b]/55 flex flex-col gap-0.5">
+                      {clicks.slice(0, 5).map((c) => (
+                        <li key={c.offerId} className="flex items-center justify-between gap-2">
+                          <span className="truncate">{c.offerTitle || c.offerId}</span>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span>{c.count}x</span>
+                            <button
+                              onClick={() => copyPartnerLink(p.id, c.offerId)}
+                              className="font-semibold text-[var(--theme-primary)] hover:underline"
+                            >
+                              Copiar link
+                            </button>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex flex-wrap gap-2 items-center pt-1">
+                    <select
+                      value={saleForm.partnerId === p.id ? saleForm.offerId : ""}
+                      onChange={(e) =>
+                        setSaleForm({ partnerId: p.id, offerId: e.target.value, saleValue: "", notes: "" })
+                      }
+                      className="rounded-lg bg-white border border-[#16181b]/15 px-2 py-1.5 text-xs text-[#16181b]"
+                    >
+                      <option value="">Escolher oferta…</option>
+                      {offers.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.title}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      disabled={!saleForm.offerId || saleForm.partnerId !== p.id}
+                      onClick={() => copyPartnerLink(p.id, saleForm.offerId)}
+                      className="text-xs font-semibold text-[var(--theme-primary)] hover:underline disabled:opacity-40"
+                    >
+                      Copiar link rastreável
+                    </button>
+                  </div>
+
+                  {saleForm.partnerId === p.id && saleForm.offerId && (
+                    <form
+                      onSubmit={handleRegisterSale}
+                      className="flex flex-wrap gap-2 items-center pt-1 border-t border-[#16181b]/10 mt-1"
+                    >
+                      <input
+                        required
+                        placeholder="Valor da venda (R$)"
+                        value={saleForm.saleValue}
+                        onChange={(e) => setSaleForm({ ...saleForm, saleValue: e.target.value })}
+                        className="w-32 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1.5 text-xs text-[#16181b]"
+                      />
+                      <input
+                        placeholder="Observação (opcional)"
+                        value={saleForm.notes}
+                        onChange={(e) => setSaleForm({ ...saleForm, notes: e.target.value })}
+                        className="flex-1 min-w-[140px] rounded-lg bg-white border border-[#16181b]/15 px-2 py-1.5 text-xs text-[#16181b]"
+                      />
+                      <button
+                        type="submit"
+                        disabled={saleSaving}
+                        className="btn-primary rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+                      >
+                        {saleSaving ? "Salvando…" : "Confirmar venda"}
+                      </button>
+                    </form>
+                  )}
+                  {saleForm.partnerId === p.id && saleError && (
+                    <p className="text-xs font-semibold text-red-600">{saleError}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
       {prefilled && (

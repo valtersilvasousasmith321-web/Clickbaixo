@@ -6,6 +6,7 @@ import { getOffers } from "@/lib/offers";
 import { ArrowRightIcon, FlameIcon } from "@/components/icons";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
+import PartnerClickTracker from "@/components/PartnerClickTracker";
 import { buildProductJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -59,10 +60,13 @@ export async function generateMetadata({
 
 export default async function OfertaPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ p?: string }>;
 }) {
   const { id } = await params;
+  const { p: partnerId } = await searchParams;
   const offers = await getOffers();
   const offer = offers.find((o) => o.id === id);
   if (!offer) notFound();
@@ -89,6 +93,7 @@ export default async function OfertaPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ViewTracker />
+      {partnerId && <PartnerClickTracker partnerId={partnerId} offerId={offer.id} />}
 
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
