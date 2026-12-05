@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "*.mlstatic.com",
       },
+      {
+        // Fotos de produtos do AliExpress (afiliados).
+        protocol: "https",
+        hostname: "ae-pic-a1.aliexpress-media.com",
+      },
     ],
   },
   turbopack: {
