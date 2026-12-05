@@ -6,6 +6,7 @@ import {
   SnowflakeIcon,
   OrnamentIcon,
   CandyCaneIcon,
+  StarIcon,
   SleighIcon,
   HeartIcon,
   SparkleIcon,
@@ -22,7 +23,7 @@ type Particle = {
   delay: number;
   color: string;
   opacity: number;
-  kind: "snowflake" | "ornament" | "candycane" | "heart" | "egg" | "sparkle" | "rect";
+  kind: "snowflake" | "ornament" | "candycane" | "star" | "heart" | "egg" | "sparkle" | "rect";
 };
 
 const CONFETTI_COLORS = ["#ffd166", "#06d6a0", "#ef476f", "#4cc9f0", "#ffffff"];
@@ -44,20 +45,25 @@ function buildParticles(effect: Effect): Particle[] {
 
     switch (effect) {
       case "natal":
-        // mistura flocos de neve pequenos com bolinhas de Natal coloridas e
-        // bastõezinhos de doce (vermelho/branco), pra variar o enfeite.
-        if (i % 5 === 0) {
+        // mistura flocos de neve pequenos com bolinhas de Natal coloridas,
+        // bastõezinhos de doce (vermelho/branco) e estrelinhas douradas.
+        if (i % 6 === 0) {
           kind = "ornament";
-          color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 5) % 4];
+          color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 6) % 4];
           size = 15 + Math.random() * 6; // pequena o bastante pra não tampar os cartões
           opacity = 0.45; // mais discreta — é enfeite, não deve competir com o conteúdo
-        } else if (i % 5 === 1) {
+        } else if (i % 6 === 1) {
           kind = "candycane";
           // cores fixas no próprio ícone (vermelho/branco) — essa "color"
           // não é usada pro desenho, só mantém o tipo consistente com os demais.
           color = "#e2231a";
           size = 16 + Math.random() * 6;
           opacity = 0.5;
+        } else if (i % 6 === 2) {
+          kind = "star";
+          color = "#ffd700";
+          size = 11 + Math.random() * 5;
+          opacity = 0.55;
         } else {
           kind = "snowflake";
           // azul-gelo em vez de branco puro: continua visível tanto sobre o
@@ -119,6 +125,8 @@ function ParticleIcon({ kind, color }: { kind: Particle["kind"]; size: number; c
       return <OrnamentIcon className={iconClass} />;
     case "candycane":
       return <CandyCaneIcon className={iconClass} />;
+    case "star":
+      return <StarIcon className={iconClass} />;
     case "heart":
       return <HeartIcon className={iconClass} />;
     case "egg":

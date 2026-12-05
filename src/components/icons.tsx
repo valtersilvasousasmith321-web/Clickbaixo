@@ -157,8 +157,20 @@ export function CandyCaneIcon({ className }: IconProps) {
   // Bastão de doce de Natal — corpo branco em formato de "J" com listras
   // diagonais vermelhas, cores fixas (não usa currentColor) porque o doce
   // é sempre vermelho e branco, independente da cor sorteada pra partícula.
+  // Contorno cinza + brilho lateral dão uma sensação de volume/verniz,
+  // em vez de ficar um desenho totalmente chapado.
   return (
     <svg viewBox="0 0 24 24" className={className}>
+      {/* contorno — dá profundidade ao bastão */}
+      <path
+        d="M14 22V10Q14 4 8 4"
+        fill="none"
+        stroke="#c2c7cc"
+        strokeWidth={5.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* corpo branco */}
       <path
         d="M14 22V10Q14 4 8 4"
         fill="none"
@@ -167,10 +179,31 @@ export function CandyCaneIcon({ className }: IconProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <rect x="11.3" y="18.8" width="6" height="2.1" rx="1" fill="#e2231a" transform="rotate(45 14.3 19.85)" />
-      <rect x="11.3" y="14.8" width="6" height="2.1" rx="1" fill="#e2231a" transform="rotate(45 14.3 15.85)" />
-      <rect x="11.3" y="10.6" width="6" height="2.1" rx="1" fill="#e2231a" transform="rotate(45 14.3 11.65)" />
-      <rect x="6.6" y="4.9" width="5" height="2.1" rx="1" fill="#e2231a" transform="rotate(105 9.1 5.95)" />
+      {/* listras vermelhas, acompanhando a curva do gancho no topo */}
+      <g stroke="#e2231a" strokeWidth={2.1} strokeLinecap="round">
+        <path d="M11.4 20.3 16.6 18.3" />
+        <path d="M11.4 16.3 16.6 14.3" />
+        <path d="M11.4 12.2 16.6 10.3" />
+        <path d="M9.3 7.2 10.8 3.2" />
+        <path d="M6.7 4.9 9 2.9" />
+      </g>
+      {/* brilho lateral — efeito de verniz/3D */}
+      <path
+        d="M12.6 21V11Q12.6 5.8 8.4 4.8"
+        fill="none"
+        stroke="#ffffff"
+        strokeOpacity={0.85}
+        strokeWidth={0.9}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function StarIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" stroke="none">
+      <path d="M12 2.2 14.9 8.9 22.1 9.5 16.6 14.3 18.3 21.4 12 17.5 5.7 21.4 7.4 14.3 1.9 9.5 9.1 8.9Z" />
     </svg>
   );
 }
