@@ -32,10 +32,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  // Página individual de cada oferta (existe pra compartilhamento mostrar a
+  // foto do produto) — também vale a pena indexar, já que é conteúdo único
+  // por produto.
+  const offerUrls = offers.map((o) => ({
+    url: `${SITE_URL}/oferta/${o.id}`,
+    lastModified: new Date(o.createdAt),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }));
+
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
     ...categoryUrls,
     ...collectionUrls,
+    ...offerUrls,
     {
       url: `${SITE_URL}/politica-de-privacidade`,
       lastModified: now,

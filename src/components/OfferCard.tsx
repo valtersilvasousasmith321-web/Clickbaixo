@@ -78,10 +78,14 @@ export default function OfferCard({
     e.preventDefault();
     e.stopPropagation();
 
+    // Link da página individual da oferta (não a home com âncora): só assim
+    // o WhatsApp/Telegram/etc mostram a foto do produto na prévia — eles
+    // ignoram a âncora e sempre leem o og:image da URL, que na home é a
+    // logo do site.
     const shareUrl =
       typeof window !== "undefined"
-        ? `${window.location.origin}/#oferta-${offer.id}`
-        : "https://clickbaixo.com.br";
+        ? `${window.location.origin}/oferta/${offer.id}`
+        : `https://clickbaixo.com.br/oferta/${offer.id}`;
     const shareText = `${offer.title} — ${formatBRL(offer.priceNew)} no Clickbaixo!`;
 
     if (navigator.share) {
