@@ -12,6 +12,7 @@ export interface Offer {
     | "notebook"
     | "acessorios-pc"
     | "eletrodomestico"
+    | "beleza"
     | "casa"
     | "outro";
   priceOld: number | null;

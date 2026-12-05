@@ -15,6 +15,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   notebook: "Notebooks",
   "acessorios-pc": "Acessórios de Informática",
   eletrodomestico: "Eletrodomésticos",
+  beleza: "Beleza e Cuidados Pessoais",
   casa: "Casa, Cama e Banho",
   outro: "Outros Achados",
 };
@@ -26,6 +27,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   notebook: "cat-notebook",
   "acessorios-pc": "cat-acessorios-pc",
   eletrodomestico: "cat-eletrodomestico",
+  beleza: "cat-beleza",
   casa: "cat-casa",
   outro: "cat-outro",
 };
@@ -40,6 +42,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   notebook: "Notebooks em oferta pra estudo, trabalho ou uso do dia a dia, com os melhores preços encontrados na Amazon e no Mercado Livre.",
   "acessorios-pc": "Acessórios de informática em oferta: mouse, teclado, cabos, suportes e peças pra montar ou equipar seu computador ou notebook.",
   eletrodomestico: "Eletrodomésticos com preço baixo pra casa: da cozinha à lavanderia, tudo com entrega e garantia da Amazon ou do Mercado Livre.",
+  beleza: "Aparelhos e itens de beleza e cuidados pessoais em oferta: máquinas de cortar cabelo, barbeadores, secadores e outros cuidados do dia a dia.",
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
@@ -51,6 +54,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "notebook",
   "acessorios-pc",
   "eletrodomestico",
+  "beleza",
   "casa",
   "outro",
 ];
@@ -67,6 +71,7 @@ export const CATEGORY_SLUGS: Record<CategoryKey, string> = {
   notebook: "notebook",
   "acessorios-pc": "acessorios-informatica",
   eletrodomestico: "eletrodomestico",
+  beleza: "beleza-cuidados-pessoais",
   casa: "casa",
   outro: "outro",
 };

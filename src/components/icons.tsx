@@ -99,6 +99,16 @@ export function BedIcon({ className }: IconProps) {
   );
 }
 
+export function RazorIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="7" y="3" width="10" height="12" rx="2" />
+      <path d="M11.5 7h1" />
+      <path d="M9 15v2.2M12 15v3M15 15v2.2" />
+    </svg>
+  );
+}
+
 export function BagIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

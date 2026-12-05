@@ -6,6 +6,7 @@ import {
   NotebookIcon,
   PlugIcon,
   ApplianceIcon,
+  RazorIcon,
   BedIcon,
   BagIcon,
 } from "@/components/icons";
@@ -21,6 +22,7 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   notebook: NotebookIcon,
   "acessorios-pc": PlugIcon,
   eletrodomestico: ApplianceIcon,
+  beleza: RazorIcon,
   casa: BedIcon,
   outro: BagIcon,
 };

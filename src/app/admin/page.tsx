@@ -26,6 +26,7 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "notebook", label: "Notebook" },
   { value: "acessorios-pc", label: "Acessório de Informática" },
   { value: "eletrodomestico", label: "Eletrodoméstico" },
+  { value: "beleza", label: "Beleza e Cuidados Pessoais" },
   { value: "casa", label: "Casa, Cama e Banho" },
   { value: "outro", label: "Outro" },
 ];
