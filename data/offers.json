@@ -778,5 +778,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/41NV3orR5JL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B09B7X4JSZ?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:27:00.000Z"
+  },
+  {
+    "id": "offer-79",
+    "title": "Lava-Louças Electrolux 14 Serviços Inox com Programa Lava e Seca 220V (LS14E)",
+    "category": "eletrodomestico",
+    "priceOld": 4649.00,
+    "priceNew": 3599.10,
+    "imageUrl": "https://m.media-amazon.com/images/I/41+T6Xe5XKL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FLQJJ47J?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:29:00.000Z"
   }
 ]
