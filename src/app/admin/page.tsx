@@ -330,6 +330,11 @@ export default function AdminPage() {
     navigator.clipboard.writeText(link);
   }
 
+  function copySellerOrdersLink(sellerId: string) {
+    const link = `https://clickbaixo.com.br/marketplace/vender/pedidos?seller=${sellerId}`;
+    navigator.clipboard.writeText(link);
+  }
+
   async function loadMarketplaceProducts() {
     const res = await fetch("/api/admin/marketplace/products", {
       headers: { "x-admin-password": adminPassword },
@@ -1153,12 +1158,20 @@ export default function AdminPage() {
                   </div>
                 )}
                 {s.status === "approved" && (
-                  <button
-                    onClick={() => copyProductFormLink(s.id)}
-                    className="self-start rounded-lg px-3 py-1.5 text-xs font-bold border border-[#16181b]/15 text-[#16181b]"
-                  >
-                    Copiar link pra anunciar produto
-                  </button>
+                  <div className="flex gap-2 flex-wrap">
+                    <button
+                      onClick={() => copyProductFormLink(s.id)}
+                      className="self-start rounded-lg px-3 py-1.5 text-xs font-bold border border-[#16181b]/15 text-[#16181b]"
+                    >
+                      Copiar link pra anunciar produto
+                    </button>
+                    <button
+                      onClick={() => copySellerOrdersLink(s.id)}
+                      className="self-start rounded-lg px-3 py-1.5 text-xs font-bold border border-[#16181b]/15 text-[#16181b]"
+                    >
+                      Copiar link de pedidos
+                    </button>
+                  </div>
                 )}
               </li>
             ))}

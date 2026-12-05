@@ -286,6 +286,14 @@ export async function getAllOrders(): Promise<MarketplaceOrder[]> {
   return list.reverse();
 }
 
+// Pedidos de um vendedor específico, só os que já foram pagos — é assim
+// que ele fica sabendo que vendeu e pega o contato do comprador pra
+// combinar a entrega (ver /marketplace/vender/pedidos).
+export async function getOrdersBySeller(sellerId: string): Promise<MarketplaceOrder[]> {
+  const all = await getAllOrders();
+  return all.filter((o) => o.sellerId === sellerId && o.status !== "aguardando_pagamento");
+}
+
 async function replaceOrder(updated: MarketplaceOrder): Promise<void> {
   const kv = getClient();
   if (!kv) return;
