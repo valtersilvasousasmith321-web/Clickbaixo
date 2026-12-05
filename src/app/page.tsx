@@ -19,6 +19,7 @@ import SearchFilter from "@/components/SearchFilter";
 import SubscribeSection from "@/components/SubscribeSection";
 import SiteFooter from "@/components/SiteFooter";
 import { Section, discountPercent } from "@/components/OfferSection";
+import PrimeBanner from "@/components/PrimeBanner";
 import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS } from "@/lib/categories";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 
@@ -271,6 +272,7 @@ export default async function Home() {
               prioritizeFirst
               clickCounts={clickCounts}
             />
+            <PrimeBanner />
             {byCategory.map((group, index) => (
               <Fragment key={group.key}>
                 <Section
