@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Offer } from "@/lib/offers";
+import { getPartnerName } from "@/lib/partner-name";
 import OfferCard from "@/components/OfferCard";
 
 // Compartilhado entre a home (seções por categoria) e as páginas de
@@ -11,36 +12,78 @@ export function discountPercent(offer: Offer): number {
   return Math.round((1 - offer.priceNew / offer.priceOld) * 100);
 }
 
+// Chave de "loja" de uma oferta, usada só pra balancear visibilidade entre
+// parceiros (não é exibida pro cliente). Produto próprio e marketplace
+// contam como lojas separadas da Amazon/ML/AliExpress/Magalu; o resto cai
+// no nome detectado pelo domínio do link de afiliado.
+function storeKey(offer: Offer): string {
+  if (offer.marketplaceSellerName) return `marketplace:${offer.marketplaceSellerName}`;
+  if (offer.isOwnProduct) return "clickbaixo";
+  return getPartnerName(offer.affiliateUrl);
+}
+
+// Uma categoria com muitos produtos cadastrados de um parceiro (ex.: 100 da
+// Amazon) não pode "engolir" um parceiro com poucos produtos (ex.: 20 do
+// Magalu) só por ter mais itens no catálogo — cada loja merece aparecer nas
+// seções da home na mesma proporção, puxando primeiro o melhor item de cada
+// uma (por padrão, por maior desconto), depois o segundo melhor de cada
+// uma, e assim por diante (como distribuir cartas de um baralho por loja).
+// Isso dá "peso igual" pra cada parceiro nas prévias, sem precisar de
+// nenhum ajuste manual. `compare` é trocável pra balancear por outro
+// critério (ex.: mais recente primeiro, usado pros itens novos reservados).
+export function balanceByStore(
+  items: Offer[],
+  compare: (a: Offer, b: Offer) => number = (a, b) =>
+    discountPercent(b) - discountPercent(a)
+): Offer[] {
+  const sorted = [...items].sort(compare);
+
+  const groups = new Map<string, Offer[]>();
+  for (const offer of sorted) {
+    const key = storeKey(offer);
+    const group = groups.get(key);
+    if (group) group.push(offer);
+    else groups.set(key, [offer]);
+  }
+
+  const storeKeys = [...groups.keys()];
+  const result: Offer[] = [];
+  for (let i = 0; result.length < sorted.length; i++) {
+    for (const key of storeKeys) {
+      const group = groups.get(key)!;
+      if (i < group.length) result.push(group[i]);
+    }
+  }
+  return result;
+}
+
 // A prévia da home mostra só os primeiros `previewSlots` itens de cada
-// categoria (por maior desconto primeiro). Isso deixa ofertas sem um
-// "preço antigo" registrado (comum em parceiros novos, como a AliExpress,
-// que nem sempre informa um preço riscado) sempre no final da fila — um
-// produto recém-cadastrado pode nunca aparecer na prévia. Essa função
-// reserva `reserveForNew` das vagas da prévia pros itens mais recentes
-// (por data de cadastro) que ainda não entraram por desconto, garantindo
-// que todo produto novo passe pela home por um tempo, mesmo sem desconto
-// marcado. O restante da lista (abaixo da prévia, usado na página da
-// categoria) continua ordenado só por desconto, sem o reforço.
+// categoria (por maior desconto primeiro, já balanceado por loja via
+// balanceByStore). Isso deixa ofertas sem um "preço antigo" registrado
+// (comum em parceiros novos, como a AliExpress, que nem sempre informa um
+// preço riscado) sempre no final da fila — um produto recém-cadastrado pode
+// nunca aparecer na prévia. Essa função reserva `reserveForNew` das vagas da
+// prévia pros itens mais recentes (por data de cadastro) que ainda não
+// entraram por desconto, garantindo que todo produto novo passe pela home
+// por um tempo, mesmo sem desconto marcado. O restante da lista (abaixo da
+// prévia, usado na página da categoria) continua ordenado só pelo balanço
+// por loja, sem o reforço.
 export function orderWithNewArrivals(
   items: Offer[],
   previewSlots: number,
   reserveForNew: number
 ): Offer[] {
-  const byDiscount = [...items].sort(
-    (a, b) => discountPercent(b) - discountPercent(a)
-  );
+  const byDiscount = balanceByStore(items);
   if (items.length <= previewSlots || reserveForNew <= 0) return byDiscount;
 
   const topSlots = previewSlots - reserveForNew;
   const head = byDiscount.slice(0, topSlots);
   const headIds = new Set(head.map((o) => o.id));
 
-  const newest = items
-    .filter((o) => !headIds.has(o.id))
-    .sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    )
-    .slice(0, reserveForNew);
+  const newest = balanceByStore(
+    items.filter((o) => !headIds.has(o.id)),
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  ).slice(0, reserveForNew);
   const newestIds = new Set(newest.map((o) => o.id));
 
   const rest = byDiscount.filter(

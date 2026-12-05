@@ -24,6 +24,11 @@ export function getPartnerName(affiliateUrl: string): string {
     if (hostname.endsWith("aliexpress.com")) {
       return "AliExpress";
     }
+    // Link de afiliado do Influenciador Magalu (antigo Magazine Você):
+    // formato magazinevoce.com.br/<nome-da-loja-do-afiliado>.
+    if (hostname.endsWith("magazinevoce.com.br")) {
+      return "Magalu";
+    }
     return "loja parceira";
   } catch {
     return "loja parceira";
@@ -37,5 +42,6 @@ export function getPartnerName(affiliateUrl: string): string {
 export function getPartnerNameWithPreposition(affiliateUrl: string): string {
   const name = getPartnerName(affiliateUrl);
   if (name === "Mercado Livre") return "no Mercado Livre";
+  if (name === "Magalu") return "no Magalu";
   return `na ${name}`;
 }

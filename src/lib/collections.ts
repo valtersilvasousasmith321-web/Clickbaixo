@@ -17,7 +17,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     slug: "black-friday",
     label: "Black Friday",
     description:
-      "As melhores ofertas de Black Friday do Clickbaixo, separadas numa página só — direto da Amazon, do Mercado Livre e da AliExpress, com desconto de verdade.",
+      "As melhores ofertas de Black Friday do Clickbaixo, separadas numa página só — direto da Amazon, do Mercado Livre, da AliExpress e do Magalu, com desconto de verdade.",
   },
   {
     slug: "natal",

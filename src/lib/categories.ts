@@ -48,12 +48,12 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
 // "melhores TVs em oferta") e ajuda o Google a entender do que cada seção
 // trata, sem ficar repetitivo ou parecer spam de palavra-chave.
 export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
-  tv: "As melhores ofertas de TVs na Amazon, no Mercado Livre e na AliExpress, de smart TVs básicas a modelos 4K maiores, com desconto real e entrega rápida.",
-  "monitor-projetor": "Monitores e projetores em oferta na Amazon, no Mercado Livre e na AliExpress, pra trabalho, estudo ou setup gamer, com desconto real e entrega rápida.",
-  celular: "Celulares, smartphones e acessórios com desconto na Amazon, no Mercado Livre e na AliExpress — das marcas mais procuradas às opções de entrada, com garantia e entrega do parceiro.",
-  notebook: "Notebooks em oferta pra estudo, trabalho ou uso do dia a dia, com os melhores preços encontrados na Amazon, no Mercado Livre e na AliExpress.",
+  tv: "As melhores ofertas de TVs na Amazon, no Mercado Livre, na AliExpress e no Magalu, de smart TVs básicas a modelos 4K maiores, com desconto real e entrega rápida.",
+  "monitor-projetor": "Monitores e projetores em oferta na Amazon, no Mercado Livre, na AliExpress e no Magalu, pra trabalho, estudo ou setup gamer, com desconto real e entrega rápida.",
+  celular: "Celulares, smartphones e acessórios com desconto na Amazon, no Mercado Livre, na AliExpress e no Magalu — das marcas mais procuradas às opções de entrada, com garantia e entrega do parceiro.",
+  notebook: "Notebooks em oferta pra estudo, trabalho ou uso do dia a dia, com os melhores preços encontrados na Amazon, no Mercado Livre, na AliExpress e no Magalu.",
   "acessorios-pc": "Acessórios de informática em oferta: mouse, teclado, cabos, suportes, ferramentas e peças pra montar ou equipar seu computador ou notebook.",
-  eletrodomestico: "Eletrodomésticos com preço baixo pra casa: da cozinha à lavanderia, tudo com entrega e garantia da Amazon, do Mercado Livre ou da AliExpress.",
+  eletrodomestico: "Eletrodomésticos com preço baixo pra casa: da cozinha à lavanderia, tudo com entrega e garantia da Amazon, do Mercado Livre, da AliExpress ou do Magalu.",
   beleza: "Aparelhos e itens de beleza e cuidados pessoais em oferta: máquinas de cortar cabelo, barbeadores, secadores e outros cuidados do dia a dia.",
   "ferramentas-utilidades": "Ferramentas, lanternas e utilidades práticas pro dia a dia, pra casa, carro ou trabalho, com preço baixo.",
   smartwatch: "Pulseiras, carregadores, películas e outros acessórios pra smartwatch (Apple Watch e similares) com preço baixo.",

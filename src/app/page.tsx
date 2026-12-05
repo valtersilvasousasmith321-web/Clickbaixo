@@ -67,17 +67,17 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "O Clickbaixo vende os produtos?",
     answer:
-      "Depende da oferta. A maioria é curadoria de ofertas afiliadas da Amazon, do Mercado Livre e da AliExpress — nesse caso a compra, o pagamento e a entrega são 100% da loja parceira (conforme indicado no card). Também temos produtos próprios, vendidos direto pelo Clickbaixo, e um marketplace de vendedores terceiros verificados, com compra protegida via Pix. Cada card mostra claramente quem está vendendo.",
+      "Depende da oferta. A maioria é curadoria de ofertas afiliadas da Amazon, do Mercado Livre, da AliExpress e do Magalu — nesse caso a compra, o pagamento e a entrega são 100% da loja parceira (conforme indicado no card). Também temos produtos próprios, vendidos direto pelo Clickbaixo, e um marketplace de vendedores terceiros verificados, com compra protegida via Pix. Cada card mostra claramente quem está vendendo.",
   },
   {
     question: "Por que o preço às vezes muda depois que eu clico?",
     answer:
-      "Em ofertas afiliadas (Amazon, Mercado Livre ou AliExpress), o preço e a disponibilidade são definidos pela loja parceira e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
+      "Em ofertas afiliadas (Amazon, Mercado Livre, AliExpress ou Magalu), o preço e a disponibilidade são definidos pela loja parceira e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
   },
   {
     question: "É seguro comprar pelos links do site?",
     answer:
-      "Sim. Ofertas afiliadas levam direto pra página oficial do produto na loja parceira (Amazon, Mercado Livre ou AliExpress), com a mesma segurança de sempre dessas lojas. No marketplace de vendedores terceiros, o pagamento via Pix fica retido — o vendedor só recebe a parte dele depois que a entrega é confirmada pela nossa equipe.",
+      "Sim. Ofertas afiliadas levam direto pra página oficial do produto na loja parceira (Amazon, Mercado Livre, AliExpress ou Magalu), com a mesma segurança de sempre dessas lojas. No marketplace de vendedores terceiros, o pagamento via Pix fica retido — o vendedor só recebe a parte dele depois que a entrega é confirmada pela nossa equipe.",
   },
   {
     question: "Como funciona o marketplace de vendedores terceiros?",
@@ -87,7 +87,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "O Clickbaixo ganha alguma coisa com isso?",
     answer:
-      "Sim: nas ofertas afiliadas, participamos do Programa de Associados da Amazon, do Programa de Afiliados e Criadores do Mercado Livre e do Programa de Afiliados da AliExpress, recebendo uma pequena comissão por compras qualificadas; no marketplace, cobramos uma comissão sobre a venda do vendedor terceiro. Em nenhum dos casos isso custa algo a mais pra você.",
+      "Sim: nas ofertas afiliadas, participamos do Programa de Associados da Amazon, do Programa de Afiliados e Criadores do Mercado Livre, do Programa de Afiliados da AliExpress e do Influenciador Magalu, recebendo uma pequena comissão por compras qualificadas; no marketplace, cobramos uma comissão sobre a venda do vendedor terceiro. Em nenhum dos casos isso custa algo a mais pra você.",
   },
   {
     question: "Com que frequência novas ofertas são adicionadas?",
@@ -218,7 +218,7 @@ export default async function Home() {
         </h1>
 
         <p className="relative text-white/70 max-w-xl text-sm sm:text-base font-medium">
-          As melhores ofertas da Amazon, do Mercado Livre, da AliExpress e de vendedores verificados em TVs,
+          As melhores ofertas da Amazon, do Mercado Livre, da AliExpress, do Magalu e de vendedores verificados em TVs,
           celulares, eletrodomésticos e muito mais — curadoria manual, preços reais, direto pra
           você economizar.
         </p>
@@ -226,7 +226,7 @@ export default async function Home() {
         <div className="relative flex flex-wrap items-center justify-center gap-2 mt-2">
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <CheckBadgeIcon className="w-3.5 h-3.5 text-accent" />
-            Amazon, Mercado Livre, AliExpress e vendedores verificados
+            Amazon, Mercado Livre, AliExpress, Magalu e vendedores verificados
           </span>
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <LockIcon className="w-3.5 h-3.5 text-accent" />

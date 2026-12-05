@@ -31,6 +31,13 @@ export const SITE_INFO = {
     "Como afiliado, o Clickbaixo recebe uma comissão sobre compras " +
     "qualificadas feitas através dos links de produtos da AliExpress deste " +
     "site, sem nenhum custo adicional para você.",
+  // Mesma lógica dos disclosures acima, agora pro Influenciador Magalu
+  // (programa de afiliados do Magazine Luiza, antigo Magazine Você).
+  magaluDisclosure:
+    "O Clickbaixo também participa do programa Influenciador Magalu, do " +
+    "Magazine Luiza. Como afiliado, o Clickbaixo recebe uma comissão sobre " +
+    "compras qualificadas feitas através dos links de produtos do Magalu " +
+    "deste site, sem nenhum custo adicional para você.",
   // Link de indicação do "Indique e Ganhe" do Mercado Pago (maquininha Point
   // Pro 3), gerado no app do Mercado Pago. Se trocar a maquininha divulgada
   // ou o link expirar/mudar, é só atualizar essa linha.

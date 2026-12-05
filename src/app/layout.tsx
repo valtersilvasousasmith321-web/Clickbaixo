@@ -9,7 +9,7 @@ import "./globals.css";
 const SITE_URL = "https://clickbaixo.com.br";
 const TITLE = "Clickbaixo — Ofertas de verdade";
 const DESCRIPTION =
-  "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre e da AliExpress.";
+  "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress e do Magalu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
