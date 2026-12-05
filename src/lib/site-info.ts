@@ -23,6 +23,14 @@ export const SITE_INFO = {
     "Mercado Livre. Como afiliado, o Clickbaixo recebe uma comissão sobre " +
     "compras qualificadas feitas através dos links de produtos do Mercado " +
     "Livre deste site, sem nenhum custo adicional para você.",
+  // Mesma lógica dos disclosures acima, agora pro Programa de Afiliados da
+  // AliExpress — adicionado quando passamos a divulgar produtos de
+  // afiliado de lá também.
+  aliExpressDisclosure:
+    "O Clickbaixo também participa do Programa de Afiliados da AliExpress. " +
+    "Como afiliado, o Clickbaixo recebe uma comissão sobre compras " +
+    "qualificadas feitas através dos links de produtos da AliExpress deste " +
+    "site, sem nenhum custo adicional para você.",
   // Link de indicação do "Indique e Ganhe" do Mercado Pago (maquininha Point
   // Pro 3), gerado no app do Mercado Pago. Se trocar a maquininha divulgada
   // ou o link expirar/mudar, é só atualizar essa linha.

@@ -26,7 +26,7 @@ export default function PoliticaDePrivacidade() {
       <h2 className="text-[#16181b] font-bold text-base mt-2">2. Cookies</h2>
       <p>
         Este site pode usar cookies próprios ou de terceiros (incluindo de parceiros como
-        Amazon e Mercado Livre, via nossos links de afiliado) para fins de funcionamento
+        Amazon, Mercado Livre e AliExpress, via nossos links de afiliado) para fins de funcionamento
         básico e para que esses parceiros reconheçam compras originadas a partir deste
         site. Você pode desativar cookies nas configurações do seu navegador a qualquer
         momento.
@@ -35,10 +35,11 @@ export default function PoliticaDePrivacidade() {
       <h2 className="text-[#16181b] font-bold text-base mt-2">3. Links de afiliado</h2>
       <p>{SITE_INFO.amazonDisclosure}</p>
       <p>{SITE_INFO.mercadoLivreDisclosure}</p>
+      <p>{SITE_INFO.aliExpressDisclosure}</p>
       <p>
         Ao clicar em um link de produto dessas ofertas, você é redirecionado para o site
-        do parceiro correspondente (Amazon ou Mercado Livre, conforme indicado na própria
-        oferta), que possui sua própria política de privacidade, independente desta.
+        do parceiro correspondente (Amazon, Mercado Livre ou AliExpress, conforme indicado
+        na própria oferta), que possui sua própria política de privacidade, independente desta.
         Recomendamos a leitura da política de privacidade do parceiro antes de realizar
         qualquer compra.
       </p>
@@ -47,7 +48,7 @@ export default function PoliticaDePrivacidade() {
       <p>
         O {SITE_INFO.siteName} é servido via conexão criptografada (HTTPS) e não solicita,
         processa nem armazena dados de pagamento, senhas ou informações financeiras dos
-        visitantes. Nas ofertas afiliadas (Amazon e Mercado Livre), toda transação de
+        visitantes. Nas ofertas afiliadas (Amazon, Mercado Livre e AliExpress), toda transação de
         compra ocorre diretamente no site do parceiro. No marketplace de vendedores
         terceiros, o pagamento é processado via Pix pelo Mercado Pago, que também possui
         sua própria política de privacidade.

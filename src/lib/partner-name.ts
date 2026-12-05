@@ -1,9 +1,10 @@
 // Antes só vendíamos afiliado da Amazon, então o texto do card/página de
 // oferta ("Ver oferta na Amazon", "à vista ou em parcelas · Amazon") era
-// fixo. Agora que também cadastramos afiliados do Mercado Livre (e podem
-// entrar outros parceiros no futuro), esse texto precisa refletir de
-// verdade o site de destino do link — senão um produto do Mercado Livre
-// aparece com a cara de Amazon, o que é falso e pode confundir quem clica.
+// fixo. Agora que também cadastramos afiliados do Mercado Livre e da
+// AliExpress (e podem entrar outros parceiros no futuro), esse texto
+// precisa refletir de verdade o site de destino do link — senão um
+// produto de outro parceiro aparece com a cara de Amazon, o que é falso e
+// pode confundir quem clica.
 //
 // Detecta o nome do parceiro pelo domínio do link de afiliado. Produto
 // próprio e marketplace não passam por aqui (já têm seu próprio texto),
@@ -18,6 +19,11 @@ export function getPartnerName(affiliateUrl: string): string {
     if (hostname.endsWith("mercadolivre.com.br") || hostname.endsWith("mercadolibre.com")) {
       return "Mercado Livre";
     }
+    // Cobre tanto o link curto de rastreamento (s.click.aliexpress.com)
+    // quanto um link direto de produto (aliexpress.com / pt.aliexpress.com).
+    if (hostname.endsWith("aliexpress.com")) {
+      return "AliExpress";
+    }
     return "loja parceira";
   } catch {
     return "loja parceira";
@@ -25,9 +31,9 @@ export function getPartnerName(affiliateUrl: string): string {
 }
 
 // Mesma detecção, mas já com a preposição certa em português ("na Amazon",
-// "no Mercado Livre", "na loja parceira") — útil em frases como "Ver oferta
-// {preposição}", onde colar só o nome ficaria gramaticalmente errado pra
-// parceiros de gênero masculino.
+// "no Mercado Livre", "na AliExpress", "na loja parceira") — útil em frases
+// como "Ver oferta {preposição}", onde colar só o nome ficaria
+// gramaticalmente errado pra parceiros de gênero masculino.
 export function getPartnerNameWithPreposition(affiliateUrl: string): string {
   const name = getPartnerName(affiliateUrl);
   if (name === "Mercado Livre") return "no Mercado Livre";

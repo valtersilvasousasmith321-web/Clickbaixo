@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
             maxWidth: 900,
           }}
         >
-          As melhores ofertas da Amazon e Mercado Livre em TVs, celulares e eletrodomésticos
+          As melhores ofertas da Amazon, Mercado Livre e AliExpress em TVs, celulares e eletrodomésticos
         </div>
         <div
           style={{
