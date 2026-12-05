@@ -9,6 +9,7 @@ import ViewTracker from "@/components/ViewTracker";
 import PartnerClickTracker from "@/components/PartnerClickTracker";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { buildProductJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getPartnerName, getPartnerNameWithPreposition } from "@/lib/partner-name";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,9 @@ export async function generateMetadata({
   if (!offer) return {};
 
   const title = `${offer.title} — ${formatBRL(offer.priceNew)}`;
-  const description = `${formatBRL(offer.priceNew)} na Amazon — confira essa oferta no Clickbaixo.`;
+  const description = offer.isOwnProduct
+    ? `${formatBRL(offer.priceNew)} — confira essa oferta no Clickbaixo.`
+    : `${formatBRL(offer.priceNew)} ${getPartnerNameWithPreposition(offer.affiliateUrl)} — confira essa oferta no Clickbaixo.`;
   const url = `${SITE_URL}/oferta/${offer.id}`;
 
   return {
@@ -186,7 +189,7 @@ export default async function OfertaPage({
               <span className="text-[#16181b]/55 text-xs mt-0.5">
                 {offer.isOwnProduct
                   ? "Combina no WhatsApp · Clickbaixo"
-                  : "à vista ou em parcelas · Amazon"}
+                  : `à vista ou em parcelas · ${getPartnerName(offer.affiliateUrl)}`}
               </span>
             </div>
 
@@ -203,7 +206,9 @@ export default async function OfertaPage({
               rel={offer.isOwnProduct ? "noopener noreferrer" : "noopener noreferrer sponsored"}
               className="btn-primary mt-2 flex items-center justify-center gap-1.5 rounded-lg py-3.5 text-sm sm:text-base font-bold"
             >
-              {offer.isOwnProduct ? "Chamar no WhatsApp" : "Ver oferta na Amazon"}
+              {offer.isOwnProduct
+                ? "Chamar no WhatsApp"
+                : `Ver oferta ${getPartnerNameWithPreposition(offer.affiliateUrl)}`}
               <ArrowRightIcon className="w-4 h-4" />
             </a>
           </div>

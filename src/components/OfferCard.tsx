@@ -8,6 +8,7 @@ import { normalizeSearchText } from "@/lib/normalize-text";
 import { relativeTimeFromNow } from "@/lib/relative-time";
 import { isFavorite, toggleFavorite } from "@/lib/favorites";
 import { getDeviceId } from "@/lib/device-id";
+import { getPartnerName, getPartnerNameWithPreposition } from "@/lib/partner-name";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -35,6 +36,7 @@ export default function OfferCard({
 
   const isMarketplace = Boolean(offer.marketplaceProductId);
   const href = isMarketplace ? `/marketplace/produto/${offer.marketplaceProductId}` : offer.affiliateUrl;
+  const partnerName = isMarketplace || offer.isOwnProduct ? null : getPartnerName(offer.affiliateUrl);
 
   const discount =
     offer.priceOld && offer.priceOld > offer.priceNew
@@ -206,7 +208,7 @@ export default function OfferCard({
               ? "Compra protegida · Marketplace Clickbaixo"
               : offer.isOwnProduct
                 ? "Combina no WhatsApp · Clickbaixo"
-                : "à vista ou em parcelas · Amazon"}
+                : `à vista ou em parcelas · ${partnerName}`}
           </span>
           <span className="flex items-center gap-1 text-[#16181b]/50 text-[10px] mt-0.5">
             <ClockIcon className="w-3 h-3 shrink-0" />
@@ -221,7 +223,11 @@ export default function OfferCard({
         </div>
 
         <span className="btn-primary mt-1 flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-bold">
-          {isMarketplace ? "Comprar com Pix" : offer.isOwnProduct ? "Chamar no WhatsApp" : "Ver oferta na Amazon"}
+          {isMarketplace
+            ? "Comprar com Pix"
+            : offer.isOwnProduct
+              ? "Chamar no WhatsApp"
+              : `Ver oferta ${getPartnerNameWithPreposition(offer.affiliateUrl)}`}
           <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
