@@ -480,33 +480,96 @@ body {
 }
 
 /* ---- Trenó do Papai Noel aparecendo e subindo (só no tema de Natal) ----
-   Antes cruzava a tela de um lado a outro; agora surge perto do centro,
-   cresce suavemente, fica parado um instante e sobe sumindo — um efeito
-   mais bonito e menos "passando por cima do conteúdo" o tempo todo. */
+   Surge num ponto, cresce suavemente, fica parado um instante e sobe
+   sumindo — igual antes. A diferença: em vez de sempre no mesmo lugar,
+   cada vez que ele some ele demora (fica um tempo escondido) e quando
+   aparece de novo é num lugar diferente da tela — 3 pontos diferentes
+   num ciclo de 42s (~14s cada, igual ao tempo de antes por aparição),
+   trocando de posição sempre enquanto está com opacidade 0 (invisível),
+   então a troca de lugar nunca é vista acontecendo. */
 
 .sleigh-rise {
   position: absolute;
-  top: 55%;
-  left: 50%;
-  animation: sleigh-rise 14s ease-in-out infinite;
+  animation: sleigh-rise 42s ease-in-out infinite;
 }
 
 @keyframes sleigh-rise {
+  /* ponto 1: canto esquerdo */
   0%,
   100% {
     opacity: 0;
+    left: 25%;
+    top: 58%;
     transform: translate(-50%, 40px) scale(0.82);
   }
-  12% {
+  4% {
     opacity: 1;
+    left: 25%;
+    top: 58%;
     transform: translate(-50%, 0) scale(1);
   }
-  55% {
+  18.33% {
     opacity: 1;
+    left: 25%;
+    top: 58%;
     transform: translate(-50%, -6px) scale(1.02);
   }
-  78% {
+  26% {
     opacity: 0;
+    left: 25%;
+    top: 58%;
+    transform: translate(-50%, -150px) scale(1.05);
+  }
+
+  /* ponto 2: canto direito */
+  33.33% {
+    opacity: 0;
+    left: 75%;
+    top: 48%;
+    transform: translate(-50%, 40px) scale(0.82);
+  }
+  37.33% {
+    opacity: 1;
+    left: 75%;
+    top: 48%;
+    transform: translate(-50%, 0) scale(1);
+  }
+  51.67% {
+    opacity: 1;
+    left: 75%;
+    top: 48%;
+    transform: translate(-50%, -6px) scale(1.02);
+  }
+  59.33% {
+    opacity: 0;
+    left: 75%;
+    top: 48%;
+    transform: translate(-50%, -150px) scale(1.05);
+  }
+
+  /* ponto 3: centro, mais embaixo */
+  66.67% {
+    opacity: 0;
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, 40px) scale(0.82);
+  }
+  70.67% {
+    opacity: 1;
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, -6px) scale(1.02);
+  }
+  92.67% {
+    opacity: 0;
+    left: 50%;
+    top: 66%;
     transform: translate(-50%, -150px) scale(1.05);
   }
 }
