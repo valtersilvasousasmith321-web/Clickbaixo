@@ -123,10 +123,16 @@ export default async function Home() {
   const vipAccount = vipEmail ? await getVipAccount(vipEmail) : null;
   const isVip = vipAccount?.status === "ativo";
 
+  // A grade usa 2 colunas no celular, 3 no tablet/notebook (telas entre
+  // 640px e 1024px) e 4 no desktop grande. 8 itens enche direitinho as
+  // grades de 2 e 4 colunas, mas sobra uma vaga vazia na última linha da
+  // grade de 3 (8 não é múltiplo de 3) — exatamente o "espaço sobrando" no
+  // computador. 12 é múltiplo de 2, 3 e 4 ao mesmo tempo, então a última
+  // linha sempre fica completa nos três tamanhos de tela.
   const destaques = [...offers]
     .filter((o) => discountPercent(o) > 0)
     .sort((a, b) => discountPercent(b) - discountPercent(a))
-    .slice(0, 8);
+    .slice(0, 12);
 
   const byCategory = CATEGORY_ORDER.map((key) => ({
     key,
