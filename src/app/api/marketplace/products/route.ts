@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createProduct, getSeller } from "@/lib/marketplace";
+import { CATEGORY_ORDER } from "@/lib/categories";
+import type { Offer } from "@/lib/offers";
+
+function isCategoryKey(value: string): value is Offer["category"] {
+  return (CATEGORY_ORDER as string[]).includes(value);
+}
 
 // Cadastro de produto feito pelo próprio vendedor já aprovado. O produto
 // nasce "pending" e só aparece em /marketplace depois que o admin aprovar
@@ -12,8 +18,17 @@ export async function POST(req: NextRequest) {
   const description = typeof body?.description === "string" ? body.description.trim() : "";
   const price = Number(body?.price);
   const imageUrl = typeof body?.imageUrl === "string" ? body.imageUrl.trim() : "";
+  const category = typeof body?.category === "string" ? body.category : "";
 
-  if (!sellerId || !title || !description || !imageUrl || !Number.isFinite(price) || price <= 0) {
+  if (
+    !sellerId ||
+    !title ||
+    !description ||
+    !imageUrl ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    !isCategoryKey(category)
+  ) {
     return NextResponse.json({ error: "Preencha todos os campos corretamente." }, { status: 400 });
   }
 
@@ -28,6 +43,6 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const product = await createProduct({ sellerId, title, description, price, imageUrl });
+  const product = await createProduct({ sellerId, title, description, price, imageUrl, category });
   return NextResponse.json({ ok: true, productId: product.id });
 }

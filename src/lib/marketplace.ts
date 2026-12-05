@@ -1,11 +1,15 @@
 import { randomBytes } from "crypto";
 import { Redis } from "@upstash/redis";
+import type { Offer } from "@/lib/offers";
 
-// Marketplace de terceiros: pessoas de fora anunciam os próprios produtos
-// dentro de uma aba separada do site (não mistura com ofertas de afiliado
-// nem com "produtos próprios" do Valter). Igual Mercado Livre/OLX, todo
-// vendedor passa por um cadastro com dados reais e fica "em análise" até
-// alguém do admin aprovar ou recusar manualmente.
+// Marketplace de terceiros: pessoas de fora anunciam os próprios produtos,
+// misturados na mesma grade das ofertas de afiliado e dos produtos
+// próprios (ver toOfferLike no fim do arquivo) — só o clique leva pro
+// checkout interno do marketplace em vez do link de afiliado/WhatsApp.
+// Igual Mercado Livre/OLX, todo vendedor passa por um cadastro com dados
+// reais e fica "em análise" até alguém do admin aprovar ou recusar
+// manualmente — e cada produto também passa por aprovação antes de entrar
+// na grade.
 //
 // Segurança da venda: o comprador paga o valor cheio direto pra conta do
 // Clickbaixo (Mercado Pago), sem split automático — o split de pagamento
@@ -45,10 +49,31 @@ export interface MarketplaceProduct {
   description: string;
   price: number;
   imageUrl: string;
+  category: Offer["category"];
   status: ProductStatus;
   createdAt: string;
   reviewedAt?: string;
   rejectionReason?: string;
+}
+
+// Converte um produto do marketplace num objeto no formato de Offer, só
+// pra renderização — nunca é salvo na lista de ofertas. É assim que ele
+// entra na mesma grade (home, categoria) usando o OfferCard normal; o
+// card reconhece marketplaceProductId e troca o destino do clique e os
+// textos (ver src/components/OfferCard.tsx).
+export function toOfferLike(product: MarketplaceProduct, sellerName: string): Offer {
+  return {
+    id: `mkt-${product.id}`,
+    title: product.title,
+    category: product.category,
+    priceOld: null,
+    priceNew: product.price,
+    imageUrl: product.imageUrl,
+    affiliateUrl: `/marketplace/produto/${product.id}`,
+    createdAt: product.createdAt,
+    marketplaceProductId: product.id,
+    marketplaceSellerName: sellerName,
+  };
 }
 
 export type OrderStatus =
@@ -181,6 +206,14 @@ export async function getAllProducts(): Promise<MarketplaceProduct[]> {
 export async function getApprovedProducts(): Promise<MarketplaceProduct[]> {
   const all = await getAllProducts();
   return all.filter((p) => p.status === "approved");
+}
+
+// Usado pelas páginas de grade (home, categoria) pra misturar os produtos
+// do marketplace junto com as ofertas de afiliado/produto próprio.
+export async function getApprovedProductsAsOffers(): Promise<Offer[]> {
+  const [products, sellers] = await Promise.all([getApprovedProducts(), getAllSellers()]);
+  const sellerNameById = new Map(sellers.map((s) => [s.id, s.name]));
+  return products.map((p) => toOfferLike(p, sellerNameById.get(p.sellerId) ?? "Vendedor do marketplace"));
 }
 
 export async function setProductStatus(

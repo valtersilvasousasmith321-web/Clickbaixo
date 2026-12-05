@@ -33,6 +33,9 @@ export default function OfferCard({
     setFavorited(isFavorite(offer.id));
   }, [offer.id]);
 
+  const isMarketplace = Boolean(offer.marketplaceProductId);
+  const href = isMarketplace ? `/marketplace/produto/${offer.marketplaceProductId}` : offer.affiliateUrl;
+
   const discount =
     offer.priceOld && offer.priceOld > offer.priceNew
       ? Math.round(100 - (offer.priceNew / offer.priceOld) * 100)
@@ -82,10 +85,11 @@ export default function OfferCard({
     // o WhatsApp/Telegram/etc mostram a foto do produto na prévia — eles
     // ignoram a âncora e sempre leem o og:image da URL, que na home é a
     // logo do site.
+    const sharePath = isMarketplace ? `/marketplace/produto/${offer.marketplaceProductId}` : `/oferta/${offer.id}`;
     const shareUrl =
       typeof window !== "undefined"
-        ? `${window.location.origin}/oferta/${offer.id}`
-        : `https://clickbaixo.com.br/oferta/${offer.id}`;
+        ? `${window.location.origin}${sharePath}`
+        : `https://clickbaixo.com.br${sharePath}`;
     const shareText = `${offer.title} — ${formatBRL(offer.priceNew)} no Clickbaixo!`;
 
     if (navigator.share) {
@@ -104,9 +108,9 @@ export default function OfferCard({
 
   return (
     <a
-      href={offer.affiliateUrl}
-      target="_blank"
-      rel={offer.isOwnProduct ? "noopener noreferrer" : "noopener noreferrer sponsored"}
+      href={href}
+      target={isMarketplace ? undefined : "_blank"}
+      rel={isMarketplace ? undefined : offer.isOwnProduct ? "noopener noreferrer" : "noopener noreferrer sponsored"}
       onClick={handleClick}
       id={`oferta-${offer.id}`}
       data-offer-card
@@ -173,10 +177,16 @@ export default function OfferCard({
       </div>
 
       <div className="p-4 flex flex-col gap-2 flex-1">
-        {offer.isOwnProduct && (
+        {isMarketplace ? (
           <span className="self-start text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-accent/15 text-accent">
-            Vendido pelo Clickbaixo
+            Vendido por {offer.marketplaceSellerName}
           </span>
+        ) : (
+          offer.isOwnProduct && (
+            <span className="self-start text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-accent/15 text-accent">
+              Vendido pelo Clickbaixo
+            </span>
+          )
         )}
         <h3 className="text-[#16181b] font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">
           {offer.title}
@@ -192,7 +202,11 @@ export default function OfferCard({
             {formatBRL(offer.priceNew)}
           </span>
           <span className="text-[#16181b]/55 text-[11px]">
-            {offer.isOwnProduct ? "Combina no WhatsApp · Clickbaixo" : "à vista ou em parcelas · Amazon"}
+            {isMarketplace
+              ? "Compra protegida · Marketplace Clickbaixo"
+              : offer.isOwnProduct
+                ? "Combina no WhatsApp · Clickbaixo"
+                : "à vista ou em parcelas · Amazon"}
           </span>
           <span className="flex items-center gap-1 text-[#16181b]/50 text-[10px] mt-0.5">
             <ClockIcon className="w-3 h-3 shrink-0" />
@@ -207,7 +221,7 @@ export default function OfferCard({
         </div>
 
         <span className="btn-primary mt-1 flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-bold">
-          Ver oferta na Amazon
+          {isMarketplace ? "Comprar com Pix" : offer.isOwnProduct ? "Chamar no WhatsApp" : "Ver oferta na Amazon"}
           <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>

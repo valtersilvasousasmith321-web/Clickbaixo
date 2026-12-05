@@ -42,6 +42,13 @@ export interface Offer {
   // Opcional pra não quebrar ofertas antigas sem esse campo. Ver
   // src/lib/collections.ts pra lista de coleções conhecidas.
   tags?: string[];
+  // Produto do marketplace de vendedores terceiros (ver src/lib/marketplace.ts) —
+  // renderizado na mesma grade de ofertas, mas o clique leva pro checkout
+  // interno do marketplace em vez de um link de afiliado/WhatsApp. Esses
+  // objetos são montados em tempo de renderização a partir de
+  // MarketplaceProduct (nunca ficam salvos na lista de ofertas no Redis).
+  marketplaceProductId?: string;
+  marketplaceSellerName?: string;
 }
 
 // ---- Armazenamento ----

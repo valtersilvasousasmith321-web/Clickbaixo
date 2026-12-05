@@ -8,23 +8,34 @@ import { Offer } from "@/lib/offers";
 export const SITE_URL = "https://clickbaixo.com.br";
 
 export function buildProductJsonLd(offer: Offer) {
+  const canonicalUrl = offer.marketplaceProductId
+    ? `${SITE_URL}/marketplace/produto/${offer.marketplaceProductId}`
+    : `${SITE_URL}/oferta/${offer.id}`;
+
+  const sellerName = offer.marketplaceProductId
+    ? (offer.marketplaceSellerName ?? "Vendedor do marketplace")
+    : offer.isOwnProduct
+      ? "Clickbaixo"
+      : "Amazon.com.br";
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: offer.title,
     image: offer.imageUrl || undefined,
-    url: `${SITE_URL}/oferta/${offer.id}`,
+    url: canonicalUrl,
     offers: {
       "@type": "Offer",
       priceCurrency: "BRL",
       price: offer.priceNew.toFixed(2),
       availability: "https://schema.org/InStock",
-      url: offer.affiliateUrl,
+      url: offer.marketplaceProductId ? canonicalUrl : offer.affiliateUrl,
       seller: {
         "@type": "Organization",
-        // Produto próprio é vendido direto pelo Clickbaixo, não pela
-        // Amazon — o JSON-LD precisa dizer isso certo.
-        name: offer.isOwnProduct ? "Clickbaixo" : "Amazon.com.br",
+        // Produto próprio é vendido direto pelo Clickbaixo, produto de
+        // marketplace é vendido pelo vendedor terceiro — o JSON-LD precisa
+        // dizer isso certo em cada caso.
+        name: sellerName,
       },
     },
   };

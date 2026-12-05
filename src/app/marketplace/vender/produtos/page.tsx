@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { CATEGORY_LABELS, CATEGORY_ORDER } from "@/lib/categories";
 
 function Nav() {
   return (
@@ -22,7 +23,13 @@ export default function ProdutosDoVendedorPage() {
   const [sellerState, setSellerState] = useState<SellerState>("loading");
   const [sellerName, setSellerName] = useState("");
 
-  const [form, setForm] = useState({ title: "", description: "", price: "", imageUrl: "" });
+  const [form, setForm] = useState({
+    title: "",
+    description: "",
+    price: "",
+    imageUrl: "",
+    category: CATEGORY_ORDER[0],
+  });
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -66,7 +73,7 @@ export default function ProdutosDoVendedorPage() {
         return;
       }
       setStatus("done");
-      setForm({ title: "", description: "", price: "", imageUrl: "" });
+      setForm({ title: "", description: "", price: "", imageUrl: "", category: CATEGORY_ORDER[0] });
     } catch {
       setStatus("error");
       setError("Não deu pra enviar o produto agora. Tenta de novo.");
@@ -147,6 +154,17 @@ export default function ProdutosDoVendedorPage() {
             onChange={(e) => setForm({ ...form, title: e.target.value })}
             className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
           />
+          <select
+            value={form.category}
+            onChange={(e) => setForm({ ...form, category: e.target.value as typeof form.category })}
+            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm bg-white"
+          >
+            {CATEGORY_ORDER.map((key) => (
+              <option key={key} value={key}>
+                {CATEGORY_LABELS[key]}
+              </option>
+            ))}
+          </select>
           <textarea
             required
             placeholder="Descrição do produto"

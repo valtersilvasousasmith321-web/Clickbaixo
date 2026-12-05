@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOffers } from "@/lib/offers";
+import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 import { getClickCounts } from "@/lib/stats";
 import {
   CATEGORY_LABELS,
@@ -67,7 +68,12 @@ export default async function CategoriaPage({
   const { slug } = await params;
   if (!isCategoryKey(slug)) notFound();
 
-  const [offers, clickCounts] = await Promise.all([getOffers(), getClickCounts()]);
+  const [baseOffers, marketplaceOffers, clickCounts] = await Promise.all([
+    getOffers(),
+    getApprovedProductsAsOffers(),
+    getClickCounts(),
+  ]);
+  const offers = [...baseOffers, ...marketplaceOffers];
 
   const items = offers
     .filter((o) => o.category === slug)

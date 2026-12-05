@@ -1,5 +1,6 @@
 import { getActiveTheme } from "@/lib/themes";
 import { getOffers, Offer } from "@/lib/offers";
+import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 import { getClickCounts } from "@/lib/stats";
 import { SITE_INFO } from "@/lib/site-info";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
@@ -51,22 +52,27 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "O Clickbaixo vende os produtos?",
     answer:
-      "Não. O Clickbaixo é um site de curadoria de ofertas — todo produto é vendido e entregue diretamente pela Amazon Brasil. A gente só encontra e organiza os melhores preços pra você.",
+      "Depende da oferta. A maioria é curadoria de ofertas da Amazon Brasil — nesse caso a compra, o pagamento e a entrega são 100% da Amazon. Também temos produtos próprios, vendidos direto pelo Clickbaixo, e um marketplace de vendedores terceiros verificados, com compra protegida via Pix. Cada card mostra claramente quem está vendendo.",
   },
   {
     question: "Por que o preço às vezes muda depois que eu clico?",
     answer:
-      "Os preços e a disponibilidade são definidos pela Amazon e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
+      "Em ofertas da Amazon, o preço e a disponibilidade são definidos por ela e podem mudar a qualquer momento, inclusive logo depois que uma oferta é publicada aqui. Por isso sempre confira o valor final na página do produto antes de finalizar a compra.",
   },
   {
     question: "É seguro comprar pelos links do site?",
     answer:
-      "Sim. Os links levam direto para a página oficial do produto na Amazon.com.br — a compra, o pagamento e a entrega acontecem inteiramente dentro do site da Amazon, com a mesma segurança de sempre.",
+      "Sim. Ofertas da Amazon levam direto pra página oficial do produto lá, com a mesma segurança de sempre. No marketplace de vendedores terceiros, o pagamento via Pix fica retido — o vendedor só recebe a parte dele depois que a entrega é confirmada pela nossa equipe.",
+  },
+  {
+    question: "Como funciona o marketplace de vendedores terceiros?",
+    answer:
+      "Vendedores passam por um cadastro verificado antes de poder anunciar, e cada produto também é conferido antes de entrar no site. O comprador paga via Pix direto pra conta do Clickbaixo, e o repasse ao vendedor só acontece depois que a entrega for confirmada — uma camada extra de segurança pra proteger quem compra.",
   },
   {
     question: "O Clickbaixo ganha alguma coisa com isso?",
     answer:
-      "Sim: participamos do Programa de Associados da Amazon e recebemos uma pequena comissão por compras qualificadas feitas através dos nossos links, sem nenhum custo adicional para você.",
+      "Sim: nas ofertas da Amazon, participamos do Programa de Associados e recebemos uma pequena comissão por compras qualificadas; no marketplace, cobramos uma comissão sobre a venda do vendedor terceiro. Em nenhum dos casos isso custa algo a mais pra você.",
   },
   {
     question: "Com que frequência novas ofertas são adicionadas?",
@@ -92,7 +98,8 @@ function buildFaqJsonLd(items: { question: string; answer: string }[]) {
 
 export default async function Home() {
   const theme = getActiveTheme();
-  const offers = await getOffers();
+  const [baseOffers, marketplaceOffers] = await Promise.all([getOffers(), getApprovedProductsAsOffers()]);
+  const offers = [...baseOffers, ...marketplaceOffers];
   const clickCounts = await getClickCounts();
 
   // Assinante VIP ativo não vê anúncio — é um dos benefícios do plano.
@@ -195,7 +202,7 @@ export default async function Home() {
         <div className="relative flex flex-wrap items-center justify-center gap-2 mt-2">
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <CheckBadgeIcon className="w-3.5 h-3.5 text-accent" />
-            Vendido e entregue pela Amazon
+            Ofertas Amazon e vendedores verificados
           </span>
           <span className="trust-chip text-xs font-semibold rounded-full pl-2.5 pr-3 py-1.5 flex items-center gap-1.5">
             <LockIcon className="w-3.5 h-3.5 text-accent" />
