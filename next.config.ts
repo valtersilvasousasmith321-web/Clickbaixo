@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "m.media-amazon.com",
       },
+      {
+        // Fotos de produtos do Mercado Livre (afiliados) — eles servem as
+        // imagens em vários subdomínios (http1, http2, http3...), daí o
+        // wildcard em vez de fixar um só.
+        protocol: "https",
+        hostname: "*.mlstatic.com",
+      },
     ],
   },
   turbopack: {
