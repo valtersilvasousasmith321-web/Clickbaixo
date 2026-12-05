@@ -193,26 +193,6 @@ export default async function Home() {
         </div>
       </nav>
 
-      {/* Selinho VIP — fixo no cantinho, fora do fluxo da navbar pra não
-          competir espaço com os pills de categoria que já rolam na tela. */}
-      {isVip ? (
-        <Link
-          href="/vip/area"
-          className="prime-banner-badge fixed top-3 right-3 z-50 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-1 flex items-center gap-1 shadow-lg"
-        >
-          <FlameIcon className="w-2.5 h-2.5" />
-          VIP
-        </Link>
-      ) : (
-        <Link
-          href="/vip"
-          className="prime-banner-badge fixed top-3 right-3 z-50 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-1 flex items-center gap-1 shadow-lg"
-        >
-          <FlameIcon className="w-2.5 h-2.5" />
-          Seja VIP
-        </Link>
-      )}
-
       {/* Hero */}
       <header className="hero-wrap px-6 py-14 sm:py-20 text-center flex flex-col items-center gap-4">
         <span className="hero-blob w-72 h-72 -top-10 -left-10" style={{ background: "var(--theme-primary)" }} />
@@ -264,6 +244,14 @@ export default async function Home() {
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           Receba as ofertas no seu WhatsApp
         </a>
+
+        <Link
+          href={isVip ? "/vip/area" : "/vip"}
+          className="prime-banner-badge relative text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1.5 flex items-center gap-1.5"
+        >
+          <FlameIcon className="w-3 h-3" />
+          {isVip ? "Área VIP" : "Seja VIP"}
+        </Link>
       </header>
 
       {!isVip && (
