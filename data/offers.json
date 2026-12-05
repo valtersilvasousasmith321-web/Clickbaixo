@@ -888,5 +888,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/61pqjAIUiaL._AC_SL1024_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0GWJ3MZXG?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:52:00.000Z"
+  },
+  {
+    "id": "offer-90",
+    "title": "Notebook ASUS Vivobook GO 15, Intel Celeron N4500, 4GB, 128GB SSD, W11 Home, 15,6\" Rose Pink",
+    "category": "notebook",
+    "priceOld": null,
+    "priceNew": 2189.00,
+    "imageUrl": "https://m.media-amazon.com/images/I/51RU6fO+wgL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0DD64JXK1?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:54:00.000Z"
   }
 ]
