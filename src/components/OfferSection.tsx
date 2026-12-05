@@ -1,0 +1,98 @@
+import type { ComponentType } from "react";
+import type { Offer } from "@/lib/offers";
+import OfferCard from "@/components/OfferCard";
+
+// Compartilhado entre a home (seções por categoria) e as páginas de
+// categoria dedicadas (/categoria/[slug]) — evita duplicar o mesmo bloco
+// visual (título + descrição + grade de ofertas) em dois lugares.
+
+export function discountPercent(offer: Offer): number {
+  if (!offer.priceOld || offer.priceOld <= offer.priceNew) return 0;
+  return Math.round((1 - offer.priceNew / offer.priceOld) * 100);
+}
+
+export function SectionHeading({
+  Icon,
+  title,
+  count,
+  id,
+  colorClass,
+  description,
+}: {
+  Icon: ComponentType<{ className?: string }>;
+  title: string;
+  count: number;
+  id: string;
+  colorClass: string;
+  description?: string;
+}) {
+  return (
+    <div id={id} className={`${colorClass} mb-5 scroll-mt-24`}>
+      <div className="flex items-end justify-between">
+        <div className="flex items-center gap-3">
+          <span className="section-icon-colored w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white">
+            <Icon className="w-5 h-5" />
+          </span>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#16181b] tracking-tight">
+              {title}
+            </h2>
+            <span className="section-underline-colored block h-[3px] w-14 rounded-full mt-1" />
+          </div>
+        </div>
+        <span className="text-[#16181b]/60 text-xs sm:text-sm font-medium">
+          {count} {count === 1 ? "oferta" : "ofertas"}
+        </span>
+      </div>
+      {description && (
+        <p className="text-[#16181b]/65 text-xs sm:text-sm mt-2.5 max-w-2xl leading-relaxed">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function Section({
+  id,
+  Icon,
+  title,
+  offers,
+  colorClass,
+  prioritizeFirst = false,
+  clickCounts,
+  description,
+}: {
+  id: string;
+  Icon: ComponentType<{ className?: string }>;
+  title: string;
+  offers: Offer[];
+  colorClass: string;
+  prioritizeFirst?: boolean;
+  clickCounts: Record<string, number>;
+  description?: string;
+}) {
+  if (offers.length === 0) return null;
+  return (
+    <section data-section className={`${colorClass} section-panel mb-10`}>
+      <SectionHeading
+        id={id}
+        Icon={Icon}
+        title={title}
+        count={offers.length}
+        colorClass=""
+        description={description}
+      />
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        {offers.map((offer, index) => (
+          <OfferCard
+            key={offer.id}
+            offer={offer}
+            priority={prioritizeFirst && index < 4}
+            clickCount={clickCounts[offer.id] ?? 0}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

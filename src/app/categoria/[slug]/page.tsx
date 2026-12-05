@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getOffers } from "@/lib/offers";
+import { getClickCounts } from "@/lib/stats";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_CLASS,
+  CATEGORY_ORDER,
+  CATEGORY_DESCRIPTIONS,
+  type CategoryKey,
+} from "@/lib/categories";
+import { CATEGORY_ICONS } from "@/lib/category-icons";
+import { Section, discountPercent } from "@/components/OfferSection";
+import SiteFooter from "@/components/SiteFooter";
+import AdSlotAdsterra from "@/components/AdSlotAdsterra";
+import ViewTracker from "@/components/ViewTracker";
+import { ArrowRightIcon } from "@/components/icons";
+
+export const dynamic = "force-dynamic";
+
+const SITE_URL = "https://clickbaixo.com.br";
+
+// Mesmos blocos de anúncio da Adsterra usados na home — mais uma página
+// indexável pelo Google significa mais impressões de anúncio ao longo do
+// tempo, então vale repetir o mesmo padrão de posicionamento aqui.
+const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
+const ADSTERRA = {
+  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+} as const;
+
+function isCategoryKey(value: string): value is CategoryKey {
+  return (CATEGORY_ORDER as string[]).includes(value);
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  if (!isCategoryKey(slug)) return {};
+
+  const label = CATEGORY_LABELS[slug];
+  const description = CATEGORY_DESCRIPTIONS[slug];
+  const title = `${label} em oferta — Clickbaixo`;
+  const url = `${SITE_URL}/categoria/${slug}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: "Clickbaixo", locale: "pt_BR", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function CategoriaPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  if (!isCategoryKey(slug)) notFound();
+
+  const [offers, clickCounts] = await Promise.all([getOffers(), getClickCounts()]);
+
+  const items = offers
+    .filter((o) => o.category === slug)
+    .sort((a, b) => discountPercent(b) - discountPercent(a));
+
+  if (items.length === 0) notFound();
+
+  const Icon = CATEGORY_ICONS[slug];
+  const label = CATEGORY_LABELS[slug];
+
+  return (
+    <div className="flex-1 flex flex-col">
+      <ViewTracker />
+
+      <nav className="site-nav sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
+          <Link href="/" className="font-extrabold text-white text-lg shrink-0">
+            Click<span className="text-accent">baixo</span>
+          </Link>
+          <Link
+            href="/"
+            className="ml-auto text-white/60 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-1"
+          >
+            Ver todas as categorias
+          </Link>
+        </div>
+      </nav>
+
+      <div className="hidden sm:block">
+        <AdSlotAdsterra
+          width={ADSTERRA.topDesktop.width}
+          height={ADSTERRA.topDesktop.height}
+          adKey={ADSTERRA.topDesktop.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+        />
+      </div>
+      <div className="sm:hidden">
+        <AdSlotAdsterra
+          width={ADSTERRA.topMobile.width}
+          height={ADSTERRA.topMobile.height}
+          adKey={ADSTERRA.topMobile.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+        />
+      </div>
+
+      <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full pt-6">
+        <p className="text-[#16181b]/50 text-xs sm:text-sm mb-4">
+          <Link href="/" className="hover:underline">
+            Clickbaixo
+          </Link>
+          {" / "}
+          {label}
+        </p>
+
+        <Section
+          id={slug}
+          Icon={Icon}
+          title={`${label} em oferta`}
+          offers={items}
+          colorClass={CATEGORY_CLASS[slug]}
+          clickCounts={clickCounts}
+          description={CATEGORY_DESCRIPTIONS[slug]}
+          prioritizeFirst
+        />
+
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--theme-primary)] hover:underline"
+        >
+          Ver as outras categorias <ArrowRightIcon className="w-4 h-4" />
+        </Link>
+
+        <div className="hidden sm:block mt-10">
+          <AdSlotAdsterra
+            width={ADSTERRA.bottomDesktop.width}
+            height={ADSTERRA.bottomDesktop.height}
+            adKey={ADSTERRA.bottomDesktop.key}
+            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+          />
+        </div>
+        <div className="sm:hidden mt-10">
+          <AdSlotAdsterra
+            width={ADSTERRA.bottomMobile.width}
+            height={ADSTERRA.bottomMobile.height}
+            adKey={ADSTERRA.bottomMobile.key}
+            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+          />
+        </div>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

@@ -46,3 +46,17 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "casa",
   "outro",
 ];
+
+// Slug da URL de cada categoria (/categoria/<slug>) — separado da chave
+// interna porque "eletrodomestico" e "outro" ficam mais legíveis na URL
+// com esses nomes mesmo (sem acento, já são iguais à chave aqui, mas fica
+// num só lugar caso precise mudar depois sem afetar o campo `category`
+// salvo nas ofertas).
+export const CATEGORY_SLUGS: Record<CategoryKey, string> = {
+  tv: "tv",
+  celular: "celular",
+  notebook: "notebook",
+  eletrodomestico: "eletrodomestico",
+  casa: "casa",
+  outro: "outro",
+};

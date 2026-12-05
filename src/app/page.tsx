@@ -2,17 +2,9 @@ import { getActiveTheme } from "@/lib/themes";
 import { getOffers, Offer } from "@/lib/offers";
 import { getClickCounts } from "@/lib/stats";
 import { SITE_INFO } from "@/lib/site-info";
-import OfferCard from "@/components/OfferCard";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
-import Link from "next/link";
 import {
   FlameIcon,
-  TvIcon,
-  SmartphoneIcon,
-  NotebookIcon,
-  ApplianceIcon,
-  BedIcon,
-  BagIcon,
   CheckBadgeIcon,
   LockIcon,
   BoltIcon,
@@ -20,17 +12,15 @@ import {
   WhatsAppIcon,
   ChevronDownIcon,
 } from "@/components/icons";
-import { Fragment, type ComponentType } from "react";
+import { Fragment } from "react";
+import Link from "next/link";
 import ViewTracker from "@/components/ViewTracker";
 import SearchFilter from "@/components/SearchFilter";
 import SubscribeSection from "@/components/SubscribeSection";
-import {
-  CATEGORY_LABELS,
-  CATEGORY_CLASS,
-  CATEGORY_ORDER,
-  CATEGORY_DESCRIPTIONS,
-  type CategoryKey,
-} from "@/lib/categories";
+import SiteFooter from "@/components/SiteFooter";
+import { Section, discountPercent } from "@/components/OfferSection";
+import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS } from "@/lib/categories";
+import { CATEGORY_ICONS } from "@/lib/category-icons";
 
 export const dynamic = "force-dynamic";
 
@@ -45,106 +35,6 @@ const ADSTERRA = {
   bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
   bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
 } as const;
-
-const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: string }>> = {
-  tv: TvIcon,
-  celular: SmartphoneIcon,
-  notebook: NotebookIcon,
-  eletrodomestico: ApplianceIcon,
-  casa: BedIcon,
-  outro: BagIcon,
-};
-
-function discountPercent(offer: Offer): number {
-  if (!offer.priceOld || offer.priceOld <= offer.priceNew) return 0;
-  return Math.round((1 - offer.priceNew / offer.priceOld) * 100);
-}
-
-function SectionHeading({
-  Icon,
-  title,
-  count,
-  id,
-  colorClass,
-  description,
-}: {
-  Icon: ComponentType<{ className?: string }>;
-  title: string;
-  count: number;
-  id: string;
-  colorClass: string;
-  description?: string;
-}) {
-  return (
-    <div id={id} className={`${colorClass} mb-5 scroll-mt-24`}>
-      <div className="flex items-end justify-between">
-        <div className="flex items-center gap-3">
-          <span className="section-icon-colored w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white">
-            <Icon className="w-5 h-5" />
-          </span>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#16181b] tracking-tight">
-              {title}
-            </h2>
-            <span className="section-underline-colored block h-[3px] w-14 rounded-full mt-1" />
-          </div>
-        </div>
-        <span className="text-[#16181b]/60 text-xs sm:text-sm font-medium">
-          {count} {count === 1 ? "oferta" : "ofertas"}
-        </span>
-      </div>
-      {description && (
-        <p className="text-[#16181b]/65 text-xs sm:text-sm mt-2.5 max-w-2xl leading-relaxed">
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function Section({
-  id,
-  Icon,
-  title,
-  offers,
-  colorClass,
-  prioritizeFirst = false,
-  clickCounts,
-  description,
-}: {
-  id: string;
-  Icon: ComponentType<{ className?: string }>;
-  title: string;
-  offers: Offer[];
-  colorClass: string;
-  prioritizeFirst?: boolean;
-  clickCounts: Record<string, number>;
-  description?: string;
-}) {
-  if (offers.length === 0) return null;
-  return (
-    <section data-section className={`${colorClass} section-panel mb-10`}>
-      <SectionHeading
-        id={id}
-        Icon={Icon}
-        title={title}
-        count={offers.length}
-        colorClass=""
-        description={description}
-      />
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-        {offers.map((offer, index) => (
-          <OfferCard
-            key={offer.id}
-            offer={offer}
-            priority={prioritizeFirst && index < 4}
-            clickCount={clickCounts[offer.id] ?? 0}
-          />
-        ))}
-      </div>
-    </section>
-  );
-}
 
 const SITE_URL = "https://clickbaixo.com.br";
 
@@ -392,6 +282,16 @@ export default async function Home() {
                   clickCounts={clickCounts}
                   description={group.description}
                 />
+                {group.items.length > 0 && (
+                  <div className="-mt-6 mb-10 flex justify-end">
+                    <Link
+                      href={`/categoria/${group.key}`}
+                      className="text-xs sm:text-sm font-semibold text-[var(--theme-primary)] hover:underline"
+                    >
+                      Ver todas as ofertas de {group.label} →
+                    </Link>
+                  </div>
+                )}
                 {index === 1 && (
                   <AdSlotAdsterra
                     width={ADSTERRA.midFeed.width}
@@ -450,96 +350,7 @@ export default async function Home() {
 
       <SubscribeSection />
 
-      <footer className="site-footer">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
-          <div className="col-span-2 sm:col-span-1">
-            <span className="font-extrabold text-white text-lg">
-              Click<span className="text-accent">baixo</span>
-            </span>
-            <p className="text-white/40 mt-2 text-xs leading-relaxed">
-              Curadoria diária das melhores ofertas de eletrônicos e casa na Amazon Brasil.
-            </p>
-            <div className="flex items-center gap-1.5 mt-3 text-white/40 text-[11px]">
-              <LockIcon className="w-3.5 h-3.5 text-accent shrink-0" />
-              Conexão segura (HTTPS)
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-white/80 font-semibold mb-2 text-xs uppercase tracking-wide">
-              Categorias
-            </h4>
-            <ul className="space-y-1.5 text-white/45">
-              {byCategory.map((group) => (
-                <li key={group.key}>
-                  <a href={`#${group.key}`} className="hover:text-white/80 transition-colors">
-                    {group.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white/80 font-semibold mb-2 text-xs uppercase tracking-wide">
-              Institucional
-            </h4>
-            <ul className="space-y-1.5 text-white/45">
-              <li>
-                <a href="#duvidas" className="hover:text-white/80 transition-colors">
-                  Perguntas Frequentes
-                </a>
-              </li>
-              <li>
-                <Link href="/politica-de-privacidade" className="hover:text-white/80 transition-colors">
-                  Política de Privacidade
-                </Link>
-              </li>
-              <li>
-                <Link href="/termos-de-uso" className="hover:text-white/80 transition-colors">
-                  Termos de Uso
-                </Link>
-              </li>
-              <li>
-                <Link href="/acessibilidade" className="hover:text-white/80 transition-colors">
-                  Acessibilidade
-                </Link>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${SITE_INFO.email}`}
-                  className="hover:text-white/80 transition-colors"
-                >
-                  Fale conosco
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="col-span-2 sm:col-span-1">
-            <h4 className="text-white/80 font-semibold mb-2 text-xs uppercase tracking-wide">
-              Aviso de Afiliado
-            </h4>
-            <p className="text-white/40 text-xs leading-relaxed">
-              O {SITE_INFO.siteName} participa do Programa de Associados da Amazon e recebe uma
-              comissão por compras qualificadas feitas através dos links deste site, sem custo
-              adicional para você. Preços e disponibilidade podem mudar a qualquer momento no
-              site da Amazon.
-            </p>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-white/35">
-            <p>
-              {SITE_INFO.legalName} ({SITE_INFO.tradeName}) — CNPJ {SITE_INFO.cnpj}
-            </p>
-            <p>
-              © {new Date().getFullYear()} {SITE_INFO.siteName}. Todos os direitos reservados.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter categories={byCategory.map((g) => g.key)} />
     </div>
   );
 }
