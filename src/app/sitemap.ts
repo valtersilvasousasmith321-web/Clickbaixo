@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getOffers } from "@/lib/offers";
 import { CATEGORY_ORDER } from "@/lib/categories";
+import { COLLECTIONS } from "@/lib/collections";
 
 const SITE_URL = "https://clickbaixo.com.br";
 
@@ -20,9 +21,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Mesma lógica pra coleções temáticas (Black Friday, Natal etc.): só
+  // entra no sitemap quem tem pelo menos uma oferta marcada com a tag.
+  const collectionUrls = COLLECTIONS.filter((c) =>
+    offers.some((o) => o.tags?.includes(c.slug))
+  ).map((c) => ({
+    url: `${SITE_URL}/colecao/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "daily" as const,
+    priority: 0.7,
+  }));
+
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
     ...categoryUrls,
+    ...collectionUrls,
     {
       url: `${SITE_URL}/politica-de-privacidade`,
       lastModified: now,

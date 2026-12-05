@@ -21,6 +21,7 @@ const EMPTY_FORM = {
   priceNew: "",
   imageUrl: "",
   affiliateUrl: "",
+  tagsInput: "",
 };
 
 export default function AdminPage() {
@@ -59,6 +60,7 @@ export default function AdminPage() {
       priceNew: params.get("priceNew") ?? "",
       imageUrl: params.get("imageUrl") ?? "",
       affiliateUrl: params.get("affiliateUrl") ?? "",
+      tagsInput: "",
     });
     setPrefilled(true);
   }, []);
@@ -151,6 +153,10 @@ export default function AdminPage() {
           ...form,
           priceOld: form.priceOld ? Number(form.priceOld) : null,
           priceNew: Number(form.priceNew),
+          tags: form.tagsInput
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
         }),
       });
       if (!res.ok) {
@@ -175,6 +181,7 @@ export default function AdminPage() {
       priceNew: String(offer.priceNew),
       imageUrl: offer.imageUrl,
       affiliateUrl: offer.affiliateUrl,
+      tagsInput: (offer.tags ?? []).join(", "),
     });
     setEditingId(offer.id);
     setError(null);
@@ -544,6 +551,12 @@ export default function AdminPage() {
           placeholder="Link de afiliado (Amazon SiteStripe)"
           value={form.affiliateUrl}
           onChange={(e) => setForm({ ...form, affiliateUrl: e.target.value })}
+          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"
+        />
+        <input
+          placeholder="Coleções (opcional, separadas por vírgula: black-friday, natal)"
+          value={form.tagsInput}
+          onChange={(e) => setForm({ ...form, tagsInput: e.target.value })}
           className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"
         />
         {error && <p className="text-red-600 text-sm sm:col-span-2">{error}</p>}

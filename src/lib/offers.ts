@@ -22,6 +22,12 @@ export interface Offer {
   // que ainda não têm esse campo. Usado pra mostrar "menor preço em X dias"
   // assim que houver histórico suficiente.
   priceHistory?: { price: number; recordedAt: string }[];
+  // Marca uma oferta como parte de uma coleção temática (ex.: "black-friday",
+  // "natal") — além de já pertencer a uma categoria fixa. Uma oferta pode
+  // estar em mais de uma coleção (ex.: notebook que também é "black-friday").
+  // Opcional pra não quebrar ofertas antigas sem esse campo. Ver
+  // src/lib/collections.ts pra lista de coleções conhecidas.
+  tags?: string[];
 }
 
 // ---- Armazenamento ----
