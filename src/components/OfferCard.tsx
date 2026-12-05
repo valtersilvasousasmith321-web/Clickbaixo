@@ -7,6 +7,7 @@ import { FlameIcon, ArrowRightIcon, ShareIcon, ClockIcon, HeartIcon } from "@/co
 import { normalizeSearchText } from "@/lib/normalize-text";
 import { relativeTimeFromNow } from "@/lib/relative-time";
 import { isFavorite, toggleFavorite } from "@/lib/favorites";
+import { getDeviceId } from "@/lib/device-id";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -48,7 +49,12 @@ export default function OfferCard({
   function handleClick() {
     // Conta o clique no painel /admin — não bloqueia o link, roda em paralelo.
     try {
-      const data = JSON.stringify({ offerId: offer.id, offerTitle: offer.title });
+      const data = JSON.stringify({
+        offerId: offer.id,
+        offerTitle: offer.title,
+        deviceId: getDeviceId(),
+        category: offer.category,
+      });
       if (navigator.sendBeacon) {
         navigator.sendBeacon(
           "/api/track/click",

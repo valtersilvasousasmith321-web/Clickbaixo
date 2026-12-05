@@ -40,6 +40,12 @@ export default function AdminPage() {
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [subscribers, setSubscribers] = useState<Subscriber[] | null>(null);
+  const [pushTitle, setPushTitle] = useState("Promoção relâmpago! ⚡");
+  const [pushBody, setPushBody] = useState("");
+  const [pushUrl, setPushUrl] = useState("/");
+  const [pushCategory, setPushCategory] = useState<"" | Offer["category"]>("");
+  const [pushSending, setPushSending] = useState(false);
+  const [pushResult, setPushResult] = useState<string | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -225,6 +231,44 @@ export default function AdminPage() {
     await loadOffers();
   }
 
+  async function handleSendPush() {
+    if (!pushBody.trim()) {
+      setPushResult("Escreva o texto do aviso antes de enviar.");
+      return;
+    }
+    setPushSending(true);
+    setPushResult(null);
+    try {
+      const res = await fetch("/api/push/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": adminPassword,
+        },
+        body: JSON.stringify({
+          title: pushTitle,
+          body: pushBody,
+          url: pushUrl || "/",
+          category: pushCategory || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setPushResult(data.error || "Erro ao enviar notificações.");
+      } else if (pushCategory) {
+        setPushResult(
+          `Enviado para ${data.sent} de ${data.total} interessados em ${pushCategory} (de ${data.totalAll} inscritos no total).`
+        );
+      } else {
+        setPushResult(`Enviado para ${data.sent} de ${data.total} inscritos.`);
+      }
+    } catch {
+      setPushResult("Erro de rede ao enviar notificações.");
+    } finally {
+      setPushSending(false);
+    }
+  }
+
   if (!unlocked) {
     return (
       <div className="flex flex-1 items-center justify-center p-6">
@@ -388,6 +432,58 @@ export default function AdminPage() {
             ))}
           </ul>
         )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <h2 className="text-[#16181b] font-semibold">Notificação push (promoção relâmpago)</h2>
+        <p className="text-[#16181b]/55 text-xs leading-relaxed">
+          Manda um aviso instantâneo pra todo mundo que autorizou notificações no navegador do
+          Clickbaixo — sem precisar de e-mail nem WhatsApp. Bom pra avisar de oferta relâmpago ou
+          produto novo quente.
+        </p>
+        <input
+          type="text"
+          value={pushTitle}
+          onChange={(e) => setPushTitle(e.target.value)}
+          placeholder="Título (ex.: Promoção relâmpago! ⚡)"
+          className="rounded-lg border border-[#16181b]/10 px-3 py-2 text-sm text-[#16181b]"
+        />
+        <input
+          type="text"
+          value={pushBody}
+          onChange={(e) => setPushBody(e.target.value)}
+          placeholder="Texto (ex.: Notebook ASUS com 30% off agora!)"
+          className="rounded-lg border border-[#16181b]/10 px-3 py-2 text-sm text-[#16181b]"
+        />
+        <input
+          type="text"
+          value={pushUrl}
+          onChange={(e) => setPushUrl(e.target.value)}
+          placeholder="Link ao clicar (padrão: /)"
+          className="rounded-lg border border-[#16181b]/10 px-3 py-2 text-sm text-[#16181b]"
+        />
+        <select
+          value={pushCategory}
+          onChange={(e) => setPushCategory(e.target.value as typeof pushCategory)}
+          className="rounded-lg border border-[#16181b]/10 px-3 py-2 text-sm text-[#16181b]"
+        >
+          <option value="">Enviar pra todo mundo</option>
+          {CATEGORIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              Só quem se interessa por {c.label}
+            </option>
+          ))}
+        </select>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={handleSendPush}
+            disabled={pushSending}
+            className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 disabled:opacity-40 rounded-lg px-4 py-2"
+          >
+            {pushSending ? "Enviando..." : "Enviar notificação"}
+          </button>
+          {pushResult && <span className="text-xs text-[#16181b]/60">{pushResult}</span>}
+        </div>
       </div>
 
       {prefilled && (
