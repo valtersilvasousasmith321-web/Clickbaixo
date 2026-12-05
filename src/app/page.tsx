@@ -230,18 +230,6 @@ export default async function Home() {
           </span>
         </div>
 
-        <a
-          href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(
-            "Quero receber as melhores ofertas do Clickbaixo no WhatsApp!"
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="whatsapp-cta relative mt-1 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
-        >
-          <WhatsAppIcon className="w-4 h-4 shrink-0" />
-          Receba as ofertas no seu WhatsApp
-        </a>
-
         {/* Banners de indicação do Mercado Pago, em formato de cartões
             quadrados lado a lado (grade) em vez de pílulas empilhadas —
             cada um só aparece com o respectivo link preenchido em
@@ -308,6 +296,18 @@ export default async function Home() {
           <FlameIcon className="w-3 h-3" />
           {isVip ? "Área VIP" : "Seja VIP"}
         </Link>
+
+        <a
+          href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(
+            "Quero receber as melhores ofertas do Clickbaixo no WhatsApp!"
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whatsapp-cta relative mt-1 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+        >
+          <WhatsAppIcon className="w-4 h-4 shrink-0" />
+          Receba as ofertas no seu WhatsApp
+        </a>
       </header>
 
       {!isVip && (
