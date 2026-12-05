@@ -978,5 +978,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/613oddY7z4L._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FHJ8QQB8?tag=valterviagens-20",
     "createdAt": "2026-12-05T01:04:00.000Z"
+  },
+  {
+    "id": "offer-99",
+    "title": "Capa para Notebook 15.6'' Slim em Neoprene com Alça e Bolso Frontal",
+    "category": "notebook",
+    "priceOld": null,
+    "priceNew": 31.90,
+    "imageUrl": "https://m.media-amazon.com/images/I/61yUtLQPpKL._AC_SL1018_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FPDN248Q?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:06:00.000Z"
   }
 ]
