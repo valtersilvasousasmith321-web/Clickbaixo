@@ -10,6 +10,7 @@ import {
   FlashlightIcon,
   SmartwatchIcon,
   BackpackIcon,
+  GemIcon,
   BedIcon,
   BagIcon,
 } from "@/components/icons";
@@ -29,6 +30,7 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   "ferramentas-utilidades": FlashlightIcon,
   smartwatch: SmartwatchIcon,
   "bolsas-mochilas": BackpackIcon,
+  "bijuterias-acessorios": GemIcon,
   casa: BedIcon,
   outro: BagIcon,
 };

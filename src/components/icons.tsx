@@ -141,6 +141,16 @@ export function BackpackIcon({ className }: IconProps) {
   );
 }
 
+export function GemIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 4h12l4 6-10 10L2 10Z" />
+      <path d="M2 10h20" />
+      <path d="M9 4l-2 6 5 10 5-10-2-6" />
+    </svg>
+  );
+}
+
 export function BagIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
