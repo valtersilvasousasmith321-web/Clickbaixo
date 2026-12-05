@@ -698,5 +698,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/61vNRjm1dHL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0CW246HNL?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:13:00.000Z"
+  },
+  {
+    "id": "offer-71",
+    "title": "Chinelo Havaianas Brasil Masculino, Branco",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 56.99,
+    "imageUrl": "https://m.media-amazon.com/images/I/61C29XgjRKL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B000YKO50C?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:15:00.000Z"
   }
 ]
