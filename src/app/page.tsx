@@ -37,7 +37,7 @@ export const dynamic = "force-dynamic";
 // categoria, e a busca da home consulta o catálogo inteiro via
 // /api/offers/full — então nada fica de fato inacessível, só fora da
 // prévia inicial.
-const HOMEPAGE_CATEGORY_PREVIEW_LIMIT = 8;
+const HOMEPAGE_CATEGORY_PREVIEW_LIMIT = 9;
 
 // Blocos de anúncio da Adsterra — rede exclusiva do site (a Advertica foi
 // removida). Gerados no painel da Adsterra para clickbaixo.com.br, formato
