@@ -22,7 +22,9 @@ export function buildProductJsonLd(offer: Offer) {
       url: offer.affiliateUrl,
       seller: {
         "@type": "Organization",
-        name: "Amazon.com.br",
+        // Produto próprio é vendido direto pelo Clickbaixo, não pela
+        // Amazon — o JSON-LD precisa dizer isso certo.
+        name: offer.isOwnProduct ? "Clickbaixo" : "Amazon.com.br",
       },
     },
   };

@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthorized } from "@/lib/admin-auth";
+import { getOffers } from "@/lib/offers";
 import {
   addPartnerSale,
   createPartner,
   getAllPartners,
   getCommissionPercent,
+  getOwnProductCommissionPercent,
   getPartnerClicks,
   getPartnerSales,
   setCommissionPercent,
+  setOwnProductCommissionPercent,
   setPartnerActive,
 } from "@/lib/partners";
 
@@ -16,14 +19,22 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
-  const [partners, clicks, sales, commissionPercent] = await Promise.all([
-    getAllPartners(),
-    getPartnerClicks(),
-    getPartnerSales(),
-    getCommissionPercent(),
-  ]);
+  const [partners, clicks, sales, commissionPercent, ownProductCommissionPercent] =
+    await Promise.all([
+      getAllPartners(),
+      getPartnerClicks(),
+      getPartnerSales(),
+      getCommissionPercent(),
+      getOwnProductCommissionPercent(),
+    ]);
 
-  return NextResponse.json({ partners, clicks, sales, commissionPercent });
+  return NextResponse.json({
+    partners,
+    clicks,
+    sales,
+    commissionPercent,
+    ownProductCommissionPercent,
+  });
 }
 
 export async function POST(req: NextRequest) {
@@ -60,6 +71,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  if (action === "set-own-product-commission-percent") {
+    const percent = Number(body?.percent);
+    if (!Number.isFinite(percent) || percent < 0) {
+      return NextResponse.json({ error: "Percentual inválido." }, { status: 400 });
+    }
+    await setOwnProductCommissionPercent(percent);
+    return NextResponse.json({ ok: true });
+  }
+
   if (action === "register-sale") {
     const partnerId = typeof body?.partnerId === "string" ? body.partnerId : "";
     const offerId = typeof body?.offerId === "string" ? body.offerId : "";
@@ -71,7 +91,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Dados da venda incompletos." }, { status: 400 });
     }
 
-    const percent = await getCommissionPercent();
+    // Olha a oferta de verdade pra saber se é produto próprio — nunca confia
+    // nisso vindo direto do cliente, já que decide qual % de comissão vale.
+    const offers = await getOffers();
+    const offer = offers.find((o) => o.id === offerId);
+    const percent = offer?.isOwnProduct
+      ? await getOwnProductCommissionPercent()
+      : await getCommissionPercent();
     const commissionValue = Math.round(saleValue * (percent / 100) * 100) / 100;
     const sale = await addPartnerSale({
       partnerId,

@@ -6,6 +6,7 @@ import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
 import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
+import { SITE_INFO } from "@/lib/site-info";
 
 interface VipAccountSummary {
   email: string;
@@ -26,6 +27,18 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "outro", label: "Outro" },
 ];
 
+function formatBRL(value: number) {
+  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// Link pronto do WhatsApp pra produtos próprios (sem afiliado Amazon) — já
+// vai com o nome e o preço do produto na mensagem, pra economizar digitação
+// tanto do Valter quanto de quem comprou.
+function buildOwnProductWhatsAppLink(title: string, priceNew: number): string {
+  const text = `Oi! Vi o anúncio do "${title}" por ${formatBRL(priceNew)} no Clickbaixo e quero comprar.`;
+  return `https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
+
 const EMPTY_FORM = {
   title: "",
   category: "outro" as Offer["category"],
@@ -34,6 +47,8 @@ const EMPTY_FORM = {
   imageUrl: "",
   affiliateUrl: "",
   tagsInput: "",
+  isOwnProduct: false,
+  netPrice: "",
 };
 
 export default function AdminPage() {
@@ -70,6 +85,8 @@ export default function AdminPage() {
   const [partnerSales, setPartnerSales] = useState<PartnerSale[] | null>(null);
   const [commissionPercent, setCommissionPercent] = useState<number>(4);
   const [commissionInput, setCommissionInput] = useState("4");
+  const [ownProductCommissionPercent, setOwnProductCommissionPercent] = useState<number>(15);
+  const [ownProductCommissionInput, setOwnProductCommissionInput] = useState("15");
   const [newPartner, setNewPartner] = useState({ name: "", contact: "" });
   const [partnerSaving, setPartnerSaving] = useState(false);
   const [partnerError, setPartnerError] = useState<string | null>(null);
@@ -95,6 +112,8 @@ export default function AdminPage() {
       imageUrl: params.get("imageUrl") ?? "",
       affiliateUrl: params.get("affiliateUrl") ?? "",
       tagsInput: "",
+      isOwnProduct: false,
+      netPrice: "",
     });
     setPrefilled(true);
   }, []);
@@ -166,6 +185,8 @@ export default function AdminPage() {
     setPartnerSales(data.sales);
     setCommissionPercent(data.commissionPercent);
     setCommissionInput(String(data.commissionPercent));
+    setOwnProductCommissionPercent(data.ownProductCommissionPercent);
+    setOwnProductCommissionInput(String(data.ownProductCommissionPercent));
   }
 
   async function handleCreatePartner(e: React.FormEvent) {
@@ -208,6 +229,17 @@ export default function AdminPage() {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
       body: JSON.stringify({ action: "set-commission-percent", percent }),
+    });
+    await loadPartners();
+  }
+
+  async function handleSaveOwnProductCommissionPercent() {
+    const percent = Number(ownProductCommissionInput.replace(",", "."));
+    if (!Number.isFinite(percent) || percent < 0) return;
+    await fetch("/api/admin/partners", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "set-own-product-commission-percent", percent }),
     });
     await loadPartners();
   }
@@ -300,6 +332,10 @@ export default function AdminPage() {
     try {
       const url = editingId ? `/api/offers/${editingId}` : "/api/offers";
       const method = editingId ? "PUT" : "POST";
+      const priceNewNum = Number(form.priceNew);
+      const affiliateUrl = form.isOwnProduct
+        ? buildOwnProductWhatsAppLink(form.title, priceNewNum)
+        : form.affiliateUrl;
       const res = await fetch(url, {
         method,
         headers: {
@@ -308,8 +344,10 @@ export default function AdminPage() {
         },
         body: JSON.stringify({
           ...form,
+          affiliateUrl,
           priceOld: form.priceOld ? Number(form.priceOld) : null,
-          priceNew: Number(form.priceNew),
+          priceNew: priceNewNum,
+          netPrice: form.isOwnProduct && form.netPrice ? Number(form.netPrice) : undefined,
           tags: form.tagsInput
             .split(",")
             .map((t) => t.trim())
@@ -339,6 +377,8 @@ export default function AdminPage() {
       imageUrl: offer.imageUrl,
       affiliateUrl: offer.affiliateUrl,
       tagsInput: (offer.tags ?? []).join(", "),
+      isOwnProduct: Boolean(offer.isOwnProduct),
+      netPrice: offer.netPrice != null ? String(offer.netPrice) : "",
     });
     setEditingId(offer.id);
     setError(null);
@@ -744,26 +784,45 @@ export default function AdminPage() {
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-[#16181b] font-semibold">Parceiros (indicadores externos)</h2>
-          <div className="flex items-center gap-2">
-            <label className="text-xs text-[#16181b]/60">Comissão repassada:</label>
-            <input
-              value={commissionInput}
-              onChange={(e) => setCommissionInput(e.target.value)}
-              className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
-            />
-            <span className="text-xs text-[#16181b]/60">%</span>
-            <button
-              onClick={handleSaveCommissionPercent}
-              className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
-            >
-              Salvar
-            </button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex items-center gap-2">
+              <label className="text-xs text-[#16181b]/60">Comissão (ofertas afiliadas):</label>
+              <input
+                value={commissionInput}
+                onChange={(e) => setCommissionInput(e.target.value)}
+                className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
+              />
+              <span className="text-xs text-[#16181b]/60">%</span>
+              <button
+                onClick={handleSaveCommissionPercent}
+                className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
+              >
+                Salvar
+              </button>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="text-xs text-[#16181b]/60">Comissão (produtos próprios):</label>
+              <input
+                value={ownProductCommissionInput}
+                onChange={(e) => setOwnProductCommissionInput(e.target.value)}
+                className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
+              />
+              <span className="text-xs text-[#16181b]/60">%</span>
+              <button
+                onClick={handleSaveOwnProductCommissionPercent}
+                className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
+              >
+                Salvar
+              </button>
+            </div>
           </div>
         </div>
         <p className="text-[#16181b]/50 text-xs -mt-2">
-          Essa % é aplicada sobre o valor da venda pra calcular a comissão de qualquer parceiro
-          (mesma regra pra todos, hoje {commissionPercent}%). Não existe confirmação automática de
-          compra — cada venda abaixo é lançada à mão, quando o parceiro avisar que vendeu.
+          Cada % é aplicada sobre o valor da venda pra calcular a comissão — hoje {commissionPercent}%
+          nas ofertas afiliadas (Amazon etc.) e {ownProductCommissionPercent}% nos seus produtos
+          próprios (sem a Amazon tirando a parte dela, dá pra repassar mais). Não existe confirmação
+          automática de compra — cada venda abaixo é lançada à mão, quando o parceiro avisar que
+          vendeu.
         </p>
 
         <form onSubmit={handleCreatePartner} className="flex flex-wrap gap-2 items-start">
@@ -955,6 +1014,17 @@ export default function AdminPage() {
           onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
           className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
+
+        <label className="flex items-center gap-2 text-sm text-[#16181b] sm:col-span-2 -mb-1">
+          <input
+            type="checkbox"
+            checked={form.isOwnProduct}
+            onChange={(e) => setForm({ ...form, isOwnProduct: e.target.checked })}
+            className="w-4 h-4"
+          />
+          Produto próprio (eu que vendo, não é afiliado — o clique vai abrir o WhatsApp)
+        </label>
+
         <input
           type="number"
           step="0.01"
@@ -967,18 +1037,57 @@ export default function AdminPage() {
           required
           type="number"
           step="0.01"
-          placeholder="Preço atual"
+          placeholder="Preço atual (anunciado no site)"
           value={form.priceNew}
           onChange={(e) => setForm({ ...form, priceNew: e.target.value })}
           className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
-        <input
-          required
-          placeholder="Link de afiliado (Amazon SiteStripe)"
-          value={form.affiliateUrl}
-          onChange={(e) => setForm({ ...form, affiliateUrl: e.target.value })}
-          className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"
-        />
+
+        {form.isOwnProduct ? (
+          <div className="sm:col-span-2 flex flex-col gap-2">
+            <input
+              type="number"
+              step="0.01"
+              placeholder="Preço líquido que você quer ficar (R$)"
+              value={form.netPrice}
+              onChange={(e) => setForm({ ...form, netPrice: e.target.value })}
+              className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] w-full"
+            />
+            {form.netPrice && Number(form.netPrice) > 0 && (
+              <p className="text-xs text-[#16181b]/60">
+                Pra ficar com {formatBRL(Number(form.netPrice))} líquido depois de pagar{" "}
+                {ownProductCommissionPercent}% de comissão, anuncie por{" "}
+                <strong>
+                  {formatBRL(Number(form.netPrice) / (1 - ownProductCommissionPercent / 100))}
+                </strong>
+                .{" "}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm({
+                      ...form,
+                      priceNew: (
+                        Number(form.netPrice) /
+                        (1 - ownProductCommissionPercent / 100)
+                      ).toFixed(2),
+                    })
+                  }
+                  className="font-semibold text-[var(--theme-primary)] hover:underline"
+                >
+                  Usar esse valor no preço atual
+                </button>
+              </p>
+            )}
+          </div>
+        ) : (
+          <input
+            required
+            placeholder="Link de afiliado (Amazon SiteStripe)"
+            value={form.affiliateUrl}
+            onChange={(e) => setForm({ ...form, affiliateUrl: e.target.value })}
+            className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] sm:col-span-2"
+          />
+        )}
         <input
           placeholder="Coleções (opcional, separadas por vírgula: black-friday, natal)"
           value={form.tagsInput}

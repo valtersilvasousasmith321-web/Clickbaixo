@@ -45,13 +45,18 @@ const PARTNERS_KEY = "partners:accounts"; // hash: id -> Partner
 const CLICKS_KEY = "partners:clicks"; // hash: "partnerId:offerId" -> contagem
 const OFFER_TITLES_KEY = "partners:offer-titles"; // hash: offerId -> título (cache pro painel)
 const SALES_KEY = "partners:sales"; // lista: PartnerSale
-const COMMISSION_PERCENT_KEY = "partners:commission-percent"; // número (%), mesma regra pra todos
+const COMMISSION_PERCENT_KEY = "partners:commission-percent"; // número (%), pra ofertas afiliadas (Amazon etc.)
+const OWN_PRODUCT_COMMISSION_PERCENT_KEY = "partners:own-product-commission-percent"; // número (%), só pra produtos próprios
 
 // Começa baixo de propósito: a ideia é testar com os primeiros parceiros
 // com uma fatia pequena da comissão que a própria Amazon paga (hoje em
 // torno de 8%) e só subir — até no máximo metade dela — se a pessoa se
 // destacar vendendo de verdade. Ajustável a qualquer momento no /admin.
 const DEFAULT_COMMISSION_PERCENT = 4;
+
+// Produto próprio não tem a Amazon tirando a parte dela antes — a margem é
+// toda do Valter — então dá pra começar com uma fatia maior pro parceiro.
+const DEFAULT_OWN_PRODUCT_COMMISSION_PERCENT = 15;
 
 function getClient(): Redis | null {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
@@ -174,4 +179,17 @@ export async function setCommissionPercent(percent: number): Promise<void> {
   const kv = getClient();
   if (!kv) return;
   await kv.set(COMMISSION_PERCENT_KEY, percent);
+}
+
+export async function getOwnProductCommissionPercent(): Promise<number> {
+  const kv = getClient();
+  if (!kv) return DEFAULT_OWN_PRODUCT_COMMISSION_PERCENT;
+  const value = await kv.get<number>(OWN_PRODUCT_COMMISSION_PERCENT_KEY);
+  return value ?? DEFAULT_OWN_PRODUCT_COMMISSION_PERCENT;
+}
+
+export async function setOwnProductCommissionPercent(percent: number): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  await kv.set(OWN_PRODUCT_COMMISSION_PERCENT_KEY, percent);
 }

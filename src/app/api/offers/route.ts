@@ -29,6 +29,8 @@ export async function POST(req: NextRequest) {
     imageUrl: body.imageUrl ?? "",
     affiliateUrl: body.affiliateUrl,
     tags: Array.isArray(body.tags) && body.tags.length > 0 ? body.tags : undefined,
+    isOwnProduct: Boolean(body.isOwnProduct) || undefined,
+    netPrice: typeof body.netPrice === "number" ? body.netPrice : undefined,
   });
 
   return NextResponse.json(offer, { status: 201 });

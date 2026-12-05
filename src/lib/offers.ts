@@ -15,8 +15,22 @@ export interface Offer {
   priceOld: number | null;
   priceNew: number;
   imageUrl: string;
-  affiliateUrl: string; // link de afiliado Amazon (SiteStripe)
+  // Link de afiliado Amazon (SiteStripe) — OU, quando isOwnProduct é true,
+  // um link wa.me já pronto pra abrir o WhatsApp (ver /admin, que monta
+  // esse link sozinho). Pro resto do site (card, página da oferta, link de
+  // parceiro, JSON-LD) isso é só um link igual qualquer outro — não muda
+  // nada no funcionamento, só o destino do clique.
+  affiliateUrl: string;
   createdAt: string;
+  // Produto próprio: o Valter comprou (ex.: um kit) e vende direto, sem
+  // passar pela Amazon — o clique leva pro WhatsApp em vez do afiliado, e o
+  // selo "Vendido pelo Clickbaixo" aparece no card. Opcional pra não
+  // quebrar ofertas antigas (que são todas afiliadas).
+  isOwnProduct?: boolean;
+  // Preço líquido que o Valter quer ficar depois de pagar a comissão de um
+  // parceiro — só usado como referência de cálculo no /admin, nunca
+  // mostrado pro cliente final.
+  netPrice?: number;
   // Histórico de preços anteriores (preenchido automaticamente a cada edição
   // de preço pelo painel /admin). Opcional pra não quebrar ofertas antigas
   // que ainda não têm esse campo. Usado pra mostrar "menor preço em X dias"

@@ -135,6 +135,11 @@ export default async function OfertaPage({
           </div>
 
           <div className="p-5 sm:p-7 flex flex-col gap-3">
+            {offer.isOwnProduct && (
+              <span className="self-start text-[11px] font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1 bg-accent/15 text-accent">
+                Vendido pelo Clickbaixo
+              </span>
+            )}
             <h1 className="text-[#16181b] font-bold text-lg sm:text-xl leading-snug">
               {offer.title}
             </h1>
@@ -149,7 +154,9 @@ export default async function OfertaPage({
                 {formatBRL(offer.priceNew)}
               </span>
               <span className="text-[#16181b]/55 text-xs mt-0.5">
-                à vista ou em parcelas · Amazon
+                {offer.isOwnProduct
+                  ? "Combina no WhatsApp · Clickbaixo"
+                  : "à vista ou em parcelas · Amazon"}
               </span>
             </div>
 
@@ -163,10 +170,10 @@ export default async function OfertaPage({
             <a
               href={offer.affiliateUrl}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel={offer.isOwnProduct ? "noopener noreferrer" : "noopener noreferrer sponsored"}
               className="btn-primary mt-2 flex items-center justify-center gap-1.5 rounded-lg py-3.5 text-sm sm:text-base font-bold"
             >
-              Ver oferta na Amazon
+              {offer.isOwnProduct ? "Chamar no WhatsApp" : "Ver oferta na Amazon"}
               <ArrowRightIcon className="w-4 h-4" />
             </a>
           </div>

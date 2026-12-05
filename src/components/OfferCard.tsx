@@ -106,7 +106,7 @@ export default function OfferCard({
     <a
       href={offer.affiliateUrl}
       target="_blank"
-      rel="noopener noreferrer sponsored"
+      rel={offer.isOwnProduct ? "noopener noreferrer" : "noopener noreferrer sponsored"}
       onClick={handleClick}
       id={`oferta-${offer.id}`}
       data-offer-card
@@ -173,6 +173,11 @@ export default function OfferCard({
       </div>
 
       <div className="p-4 flex flex-col gap-2 flex-1">
+        {offer.isOwnProduct && (
+          <span className="self-start text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-accent/15 text-accent">
+            Vendido pelo Clickbaixo
+          </span>
+        )}
         <h3 className="text-[#16181b] font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">
           {offer.title}
         </h3>
@@ -187,7 +192,7 @@ export default function OfferCard({
             {formatBRL(offer.priceNew)}
           </span>
           <span className="text-[#16181b]/55 text-[11px]">
-            à vista ou em parcelas · Amazon
+            {offer.isOwnProduct ? "Combina no WhatsApp · Clickbaixo" : "à vista ou em parcelas · Amazon"}
           </span>
           <span className="flex items-center gap-1 text-[#16181b]/50 text-[10px] mt-0.5">
             <ClockIcon className="w-3 h-3 shrink-0" />
