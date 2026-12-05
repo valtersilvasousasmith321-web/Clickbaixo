@@ -119,6 +119,17 @@ export function FlashlightIcon({ className }: IconProps) {
   );
 }
 
+export function SmartwatchIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="7" y="8" width="10" height="8" rx="2.5" />
+      <path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+      <path d="M9 16v3a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-3" />
+      <path d="M17 11h1.5" />
+    </svg>
+  );
+}
+
 export function BagIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

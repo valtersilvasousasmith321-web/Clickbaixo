@@ -14,6 +14,7 @@ export interface Offer {
     | "eletrodomestico"
     | "beleza"
     | "ferramentas-utilidades"
+    | "smartwatch"
     | "casa"
     | "outro";
   priceOld: number | null;

@@ -17,6 +17,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   eletrodomestico: "Eletrodomésticos",
   beleza: "Beleza e Cuidados Pessoais",
   "ferramentas-utilidades": "Ferramentas e Utilidades",
+  smartwatch: "Smartwatch e Acessórios",
   casa: "Casa, Cama e Banho",
   outro: "Outros Achados",
 };
@@ -30,6 +31,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   eletrodomestico: "cat-eletrodomestico",
   beleza: "cat-beleza",
   "ferramentas-utilidades": "cat-ferramentas-utilidades",
+  smartwatch: "cat-smartwatch",
   casa: "cat-casa",
   outro: "cat-outro",
 };
@@ -46,6 +48,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   eletrodomestico: "Eletrodomésticos com preço baixo pra casa: da cozinha à lavanderia, tudo com entrega e garantia da Amazon, do Mercado Livre ou da AliExpress.",
   beleza: "Aparelhos e itens de beleza e cuidados pessoais em oferta: máquinas de cortar cabelo, barbeadores, secadores e outros cuidados do dia a dia.",
   "ferramentas-utilidades": "Ferramentas, lanternas e utilidades práticas pro dia a dia, pra casa, carro ou trabalho, com preço baixo.",
+  smartwatch: "Pulseiras, carregadores, películas e outros acessórios pra smartwatch (Apple Watch e similares) com preço baixo.",
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
@@ -59,6 +62,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "eletrodomestico",
   "beleza",
   "ferramentas-utilidades",
+  "smartwatch",
   "casa",
   "outro",
 ];
@@ -77,6 +81,7 @@ export const CATEGORY_SLUGS: Record<CategoryKey, string> = {
   eletrodomestico: "eletrodomestico",
   beleza: "beleza-cuidados-pessoais",
   "ferramentas-utilidades": "ferramentas-utilidades",
+  smartwatch: "smartwatch-acessorios",
   casa: "casa",
   outro: "outro",
 };

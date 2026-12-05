@@ -8,6 +8,7 @@ import {
   ApplianceIcon,
   RazorIcon,
   FlashlightIcon,
+  SmartwatchIcon,
   BedIcon,
   BagIcon,
 } from "@/components/icons";
@@ -25,6 +26,7 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   eletrodomestico: ApplianceIcon,
   beleza: RazorIcon,
   "ferramentas-utilidades": FlashlightIcon,
+  smartwatch: SmartwatchIcon,
   casa: BedIcon,
   outro: BagIcon,
 };
