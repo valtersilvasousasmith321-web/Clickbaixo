@@ -7,11 +7,24 @@ import { ArrowRightIcon, FlameIcon } from "@/components/icons";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import PartnerClickTracker from "@/components/PartnerClickTracker";
+import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { buildProductJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 const SITE_URL = "https://clickbaixo.com.br";
+
+// Mesmos blocos de anúncio da Adsterra usados na home/categoria/coleção —
+// essa página é a mais compartilhada de todas (é ela que vai no link que a
+// pessoa manda no WhatsApp pra oferta específica), então sem anúncio aqui
+// é tráfego sobrando sem monetizar.
+const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
+const ADSTERRA = {
+  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+} as const;
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -109,6 +122,23 @@ export default async function OfertaPage({
         </div>
       </nav>
 
+      <div className="hidden sm:block">
+        <AdSlotAdsterra
+          width={ADSTERRA.topDesktop.width}
+          height={ADSTERRA.topDesktop.height}
+          adKey={ADSTERRA.topDesktop.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+        />
+      </div>
+      <div className="sm:hidden">
+        <AdSlotAdsterra
+          width={ADSTERRA.topMobile.width}
+          height={ADSTERRA.topMobile.height}
+          adKey={ADSTERRA.topMobile.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+        />
+      </div>
+
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-2xl mx-auto w-full pt-10">
         <div className="rounded-2xl border border-[#16181b]/10 overflow-hidden shadow-sm bg-white">
           <div className="relative aspect-square bg-white">
@@ -185,6 +215,23 @@ export default async function OfertaPage({
         >
           Ver outras ofertas <ArrowRightIcon className="w-4 h-4" />
         </Link>
+
+        <div className="hidden sm:block mt-10">
+          <AdSlotAdsterra
+            width={ADSTERRA.bottomDesktop.width}
+            height={ADSTERRA.bottomDesktop.height}
+            adKey={ADSTERRA.bottomDesktop.key}
+            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+          />
+        </div>
+        <div className="sm:hidden mt-10">
+          <AdSlotAdsterra
+            width={ADSTERRA.bottomMobile.width}
+            height={ADSTERRA.bottomMobile.height}
+            adKey={ADSTERRA.bottomMobile.key}
+            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+          />
+        </div>
       </main>
 
       <SiteFooter />
