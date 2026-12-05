@@ -509,3 +509,89 @@ body {
   text-transform: uppercase;
   color: color-mix(in srgb, var(--ink) 60%, transparent);
 }
+
+/* ---- Banner do Amazon Prime (teste grátis) ---- */
+
+.prime-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0f1724, #1a2b42 55%, #0f1724);
+  box-shadow: 0 16px 40px -16px rgba(0, 168, 225, 0.45), 0 0 0 1px rgba(0, 168, 225, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.prime-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 50px -14px rgba(0, 168, 225, 0.6), 0 0 0 1px rgba(0, 168, 225, 0.4);
+}
+
+.prime-banner-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(42px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.prime-banner-ring {
+  position: relative;
+}
+
+.prime-banner-ring::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid #00a8e1;
+  opacity: 0.55;
+  animation: prime-pulse 2.2s ease-out infinite;
+}
+
+@keyframes prime-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.prime-banner-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #00c3ff, #00a8e1 60%, #0090c4);
+  box-shadow: 0 8px 20px -6px rgba(0, 168, 225, 0.6);
+}
+
+.prime-banner-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: prime-shine 2.8s ease-in-out infinite;
+}
+
+@keyframes prime-shine {
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 130%;
+  }
+}
+
+.prime-banner-badge {
+  background: linear-gradient(100deg, #ffb703, #ff9500);
+  color: #1a1200;
+  box-shadow: 0 4px 12px rgba(255, 149, 0, 0.5);
+}
