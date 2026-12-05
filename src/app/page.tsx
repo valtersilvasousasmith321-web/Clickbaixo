@@ -242,19 +242,36 @@ export default async function Home() {
           Receba as ofertas no seu WhatsApp
         </a>
 
-        {/* Banner do "Indique e Ganhe" do Mercado Pago — só aparece depois
-            que o link de indicação real for preenchido em site-info.ts
-            (mercadoPagoIndiqueGanheUrl), pra não exibir um link quebrado. */}
-        {SITE_INFO.mercadoPagoIndiqueGanheUrl && (
-          <a
-            href={SITE_INFO.mercadoPagoIndiqueGanheUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
-          >
-            <GiftIcon className="w-4 h-4 shrink-0" />
-            Peça seu cartão Mercado Pago e ganhe
-          </a>
+        {/* Banners de indicação do Mercado Pago — cada um só aparece com o
+            respectivo link preenchido em site-info.ts
+            (mercadoPagoIndiqueGanheUrl / mercadoPagoContaNovaUrl), pra não
+            exibir link quebrado. Ambos têm validade (ofertas por tempo
+            limitado) — conferir/trocar os links quando expirarem. */}
+        {(SITE_INFO.mercadoPagoIndiqueGanheUrl || SITE_INFO.mercadoPagoContaNovaUrl) && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {SITE_INFO.mercadoPagoIndiqueGanheUrl && (
+              <a
+                href={SITE_INFO.mercadoPagoIndiqueGanheUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+              >
+                <GiftIcon className="w-4 h-4 shrink-0" />
+                Maquininha Point Pro 3 com 86% OFF
+              </a>
+            )}
+            {SITE_INFO.mercadoPagoContaNovaUrl && (
+              <a
+                href={SITE_INFO.mercadoPagoContaNovaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+              >
+                <GiftIcon className="w-4 h-4 shrink-0" />
+                R$20 OFF na conta Mercado Pago
+              </a>
+            )}
+          </div>
         )}
 
         <Link

@@ -23,9 +23,13 @@ export const SITE_INFO = {
     "Mercado Livre. Como afiliado, o Clickbaixo recebe uma comissão sobre " +
     "compras qualificadas feitas através dos links de produtos do Mercado " +
     "Livre deste site, sem nenhum custo adicional para você.",
-  // Link do "Indique e Ganhe" / "Convide e Ganhe" do Mercado Pago (maquininha
-  // Point ou cartão de crédito Mercado Pago). TROCAR pelo link de indicação
-  // real, gerado no app do Mercado Pago em "Indique e Ganhe" > "Outros
-  // produtos". Enquanto for esse valor de exemplo, o banner não aparece no site.
-  mercadoPagoIndiqueGanheUrl: "",
+  // Link de indicação do "Indique e Ganhe" do Mercado Pago (maquininha Point
+  // Pro 3), gerado no app do Mercado Pago. Se trocar a maquininha divulgada
+  // ou o link expirar/mudar, é só atualizar essa linha.
+  mercadoPagoIndiqueGanheUrl: "https://mpago.li/1aiG8uX",
+  // Segundo link de indicação do Mercado Pago, pra quem ainda não tem conta:
+  // baixar o app e ganhar R$20 de desconto no primeiro pagamento. Oferta e
+  // link têm validade (hoje: 7 dias, pagamento mínimo R$50) — conferir/trocar
+  // esse link quando expirar.
+  mercadoPagoContaNovaUrl: "https://mpago.li/2yDoBQo",
 };
