@@ -12,6 +12,7 @@ import {
   BackpackIcon,
   GemIcon,
   SandalIcon,
+  ShirtIcon,
   BedIcon,
   BagIcon,
 } from "@/components/icons";
@@ -33,6 +34,7 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   "bolsas-mochilas": BackpackIcon,
   "bijuterias-acessorios": GemIcon,
   calcados: SandalIcon,
+  roupas: ShirtIcon,
   casa: BedIcon,
   outro: BagIcon,
 };

@@ -21,6 +21,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   "bolsas-mochilas": "Bolsas e Mochilas",
   "bijuterias-acessorios": "Bijuterias e Acessórios",
   calcados: "Calçados",
+  roupas: "Roupas",
   casa: "Casa, Cama e Banho",
   outro: "Outros Achados",
 };
@@ -38,6 +39,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   "bolsas-mochilas": "cat-bolsas-mochilas",
   "bijuterias-acessorios": "cat-bijuterias-acessorios",
   calcados: "cat-calcados",
+  roupas: "cat-roupas",
   casa: "cat-casa",
   outro: "cat-outro",
 };
@@ -58,6 +60,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   "bolsas-mochilas": "Bolsas, mochilas, pochetes e necessaires pra viagem, trabalho, esporte ou uso do dia a dia, com preço baixo.",
   "bijuterias-acessorios": "Relógios, colares, brincos, anéis e outros acessórios e bijuterias com preço baixo.",
   calcados: "Chinelos, sandálias e outros calçados confortáveis pro dia a dia, com preço baixo.",
+  roupas: "Roupas e peças de vestuário em oferta: moda esportiva, casual e do dia a dia, com preço baixo.",
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
@@ -75,6 +78,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "bolsas-mochilas",
   "bijuterias-acessorios",
   "calcados",
+  "roupas",
   "casa",
   "outro",
 ];
@@ -97,6 +101,7 @@ export const CATEGORY_SLUGS: Record<CategoryKey, string> = {
   "bolsas-mochilas": "bolsas-mochilas",
   "bijuterias-acessorios": "bijuterias-acessorios",
   calcados: "calcados",
+  roupas: "roupas",
   casa: "casa",
   outro: "outro",
 };

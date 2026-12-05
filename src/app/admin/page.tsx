@@ -32,6 +32,7 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "bolsas-mochilas", label: "Bolsas e Mochilas" },
   { value: "bijuterias-acessorios", label: "Bijuterias e Acessórios" },
   { value: "calcados", label: "Calçados" },
+  { value: "roupas", label: "Roupas" },
   { value: "casa", label: "Casa, Cama e Banho" },
   { value: "outro", label: "Outro" },
 ];
