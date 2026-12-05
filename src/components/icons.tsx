@@ -153,6 +153,28 @@ export function OrnamentIcon({ className }: IconProps) {
   );
 }
 
+export function CandyCaneIcon({ className }: IconProps) {
+  // Bastão de doce de Natal — corpo branco em formato de "J" com listras
+  // diagonais vermelhas, cores fixas (não usa currentColor) porque o doce
+  // é sempre vermelho e branco, independente da cor sorteada pra partícula.
+  return (
+    <svg viewBox="0 0 24 24" className={className}>
+      <path
+        d="M14 22V10Q14 4 8 4"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth={5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="11.3" y="18.8" width="6" height="2.1" rx="1" fill="#e2231a" transform="rotate(45 14.3 19.85)" />
+      <rect x="11.3" y="14.8" width="6" height="2.1" rx="1" fill="#e2231a" transform="rotate(45 14.3 15.85)" />
+      <rect x="11.3" y="10.6" width="6" height="2.1" rx="1" fill="#e2231a" transform="rotate(45 14.3 11.65)" />
+      <rect x="6.6" y="4.9" width="5" height="2.1" rx="1" fill="#e2231a" transform="rotate(105 9.1 5.95)" />
+    </svg>
+  );
+}
+
 export function SleighIcon({ className }: IconProps) {
   // Trenó de Natal — ilustração vetorial original (gradientes + duas renas),
   // num estilo "premium" com volume, sombra de contato no chão e detalhes

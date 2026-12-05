@@ -5,6 +5,7 @@ import type { SeasonalTheme } from "@/lib/themes";
 import {
   SnowflakeIcon,
   OrnamentIcon,
+  CandyCaneIcon,
   SleighIcon,
   HeartIcon,
   SparkleIcon,
@@ -21,7 +22,7 @@ type Particle = {
   delay: number;
   color: string;
   opacity: number;
-  kind: "snowflake" | "ornament" | "heart" | "egg" | "sparkle" | "rect";
+  kind: "snowflake" | "ornament" | "candycane" | "heart" | "egg" | "sparkle" | "rect";
 };
 
 const CONFETTI_COLORS = ["#ffd166", "#06d6a0", "#ef476f", "#4cc9f0", "#ffffff"];
@@ -43,12 +44,20 @@ function buildParticles(effect: Effect): Particle[] {
 
     switch (effect) {
       case "natal":
-        // mistura flocos de neve pequenos com bolinhas de Natal coloridas
-        if (i % 4 === 0) {
+        // mistura flocos de neve pequenos com bolinhas de Natal coloridas e
+        // bastõezinhos de doce (vermelho/branco), pra variar o enfeite.
+        if (i % 5 === 0) {
           kind = "ornament";
-          color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 4) % 4];
+          color = ["#c23b3b", "#e0b84b", "#2f7d4f", "#c23b3b"][Math.floor(i / 5) % 4];
           size = 15 + Math.random() * 6; // pequena o bastante pra não tampar os cartões
           opacity = 0.45; // mais discreta — é enfeite, não deve competir com o conteúdo
+        } else if (i % 5 === 1) {
+          kind = "candycane";
+          // cores fixas no próprio ícone (vermelho/branco) — essa "color"
+          // não é usada pro desenho, só mantém o tipo consistente com os demais.
+          color = "#e2231a";
+          size = 16 + Math.random() * 6;
+          opacity = 0.5;
         } else {
           kind = "snowflake";
           // azul-gelo em vez de branco puro: continua visível tanto sobre o
@@ -108,6 +117,8 @@ function ParticleIcon({ kind, color }: { kind: Particle["kind"]; size: number; c
       return <SnowflakeIcon className={iconClass} />;
     case "ornament":
       return <OrnamentIcon className={iconClass} />;
+    case "candycane":
+      return <CandyCaneIcon className={iconClass} />;
     case "heart":
       return <HeartIcon className={iconClass} />;
     case "egg":
