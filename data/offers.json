@@ -858,5 +858,25 @@
     "imageUrl": "https://m.media-amazon.com/images/I/615b-9xF4rL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0HGR7NS8X?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:44:00.000Z"
+  },
+  {
+    "id": "offer-87",
+    "title": "Lanterna Tática Militar Manual LED P90 com Zoom Recarga USB Longo Alcance Potente",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 75.90,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mjkQ6OK3L._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HMY7ZWWL?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:48:00.000Z"
+  },
+  {
+    "id": "offer-88",
+    "title": "Colar Feminino Classic Colors Coração Cravejado Multicor Folheado Ouro 18k, Corrente Veneziana 45cm",
+    "category": "outro",
+    "priceOld": 52.99,
+    "priceNew": 42.74,
+    "imageUrl": "https://m.media-amazon.com/images/I/41gCHVslgTL._AC_SL1018_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0DK7ZQCFT?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:49:00.000Z"
   }
 ]
