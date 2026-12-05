@@ -1008,5 +1008,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/81s0HCaV5QL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0GFNJ59M3?tag=valterviagens-20",
     "createdAt": "2026-12-05T01:09:00.000Z"
+  },
+  {
+    "id": "offer-102",
+    "title": "Lanterna Solar LED à Prova d'Água Camping Recarregável Tática Super Potente",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 150.10,
+    "imageUrl": "https://m.media-amazon.com/images/I/71pHWv2mfKL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0CNXSN1KY?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:11:00.000Z"
   }
 ]
