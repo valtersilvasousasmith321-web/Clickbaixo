@@ -728,5 +728,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/61FKTXJTgBL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B000YKO2LE?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:18:00.000Z"
+  },
+  {
+    "id": "offer-74",
+    "title": "Chinelo Havaianas Top Max Comfort Masculino, Preto",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 61.73,
+    "imageUrl": "https://m.media-amazon.com/images/I/610UhbK6xXL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0C9RNNGD7?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:20:00.000Z"
   }
 ]
