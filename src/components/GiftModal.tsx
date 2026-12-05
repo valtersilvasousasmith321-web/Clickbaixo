@@ -5,11 +5,16 @@ import { getUnseenGift, markGiftClaimed, markGiftDismissed, type SeasonalGift } 
 import type { ThemeId } from "@/lib/themes";
 import { GiftIcon } from "@/components/icons";
 
+// Distância rolada (em px) a partir da qual o brinde pode aparecer — não
+// mostra assim que a página abre, só depois que a pessoa rola um pouco
+// pra baixo e já está vendo as ofertas.
+const SCROLL_THRESHOLD_PX = 280;
+
 /**
  * Pop-up de "brinde" de boas-vindas — aparece na primeira visita de cada
  * pessoa durante a janela de um tema sazonal com brinde configurado (ver
- * src/lib/gifts.ts), com um pequeno atraso pra não assustar assim que a
- * página abre. Se a pessoa resgatar, nunca mais aparece; se só fechar/
+ * src/lib/gifts.ts), só depois que ela rola a página um pouco (não assim
+ * que abre). Se a pessoa resgatar, nunca mais aparece; se só fechar/
  * ignorar, volta a aparecer de novo depois de 3 dias (ver RESHOW_AFTER_MS
  * em src/lib/gifts.ts), até ela resgatar.
  */
@@ -17,13 +22,27 @@ export default function GiftModal({ themeId }: { themeId: ThemeId }) {
   const [gift, setGift] = useState<SeasonalGift | null>(null);
 
   useEffect(() => {
-    // setState só dentro do callback do timer (não direto no corpo do
-    // efeito), e o atraso também serve pra não competir com o carregamento
-    // inicial da página.
-    const timer = setTimeout(() => {
+    let triggered = false;
+    // setState só dentro do callback do timer/evento (nunca direto no corpo
+    // do efeito) — dispara uma única vez, assim que passa do limite de
+    // rolagem definido em SCROLL_THRESHOLD_PX.
+    function check() {
+      if (triggered || window.scrollY <= SCROLL_THRESHOLD_PX) return;
+      triggered = true;
+      window.removeEventListener("scroll", check);
       setGift(getUnseenGift(themeId));
-    }, 1200);
-    return () => clearTimeout(timer);
+    }
+
+    // Confere uma vez assim que monta (via timeout, não síncrono no efeito),
+    // pro caso de a página já abrir rolada (ex: volta de outra página com a
+    // posição restaurada pelo navegador) — sem isso, só dispararia num
+    // scroll novo.
+    const timer = setTimeout(check, 0);
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", check);
+    };
   }, [themeId]);
 
   if (!gift) return null;
