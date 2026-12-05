@@ -20,6 +20,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   smartwatch: "Smartwatch e Acessórios",
   "bolsas-mochilas": "Bolsas e Mochilas",
   "bijuterias-acessorios": "Bijuterias e Acessórios",
+  calcados: "Calçados",
   casa: "Casa, Cama e Banho",
   outro: "Outros Achados",
 };
@@ -36,6 +37,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   smartwatch: "cat-smartwatch",
   "bolsas-mochilas": "cat-bolsas-mochilas",
   "bijuterias-acessorios": "cat-bijuterias-acessorios",
+  calcados: "cat-calcados",
   casa: "cat-casa",
   outro: "cat-outro",
 };
@@ -55,6 +57,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   smartwatch: "Pulseiras, carregadores, películas e outros acessórios pra smartwatch (Apple Watch e similares) com preço baixo.",
   "bolsas-mochilas": "Bolsas, mochilas, pochetes e necessaires pra viagem, trabalho, esporte ou uso do dia a dia, com preço baixo.",
   "bijuterias-acessorios": "Relógios, colares, brincos, anéis e outros acessórios e bijuterias com preço baixo.",
+  calcados: "Chinelos, sandálias e outros calçados confortáveis pro dia a dia, com preço baixo.",
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
@@ -71,6 +74,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "smartwatch",
   "bolsas-mochilas",
   "bijuterias-acessorios",
+  "calcados",
   "casa",
   "outro",
 ];
@@ -92,6 +96,7 @@ export const CATEGORY_SLUGS: Record<CategoryKey, string> = {
   smartwatch: "smartwatch-acessorios",
   "bolsas-mochilas": "bolsas-mochilas",
   "bijuterias-acessorios": "bijuterias-acessorios",
+  calcados: "calcados",
   casa: "casa",
   outro: "outro",
 };

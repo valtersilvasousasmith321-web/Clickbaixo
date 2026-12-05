@@ -11,6 +11,7 @@ import {
   SmartwatchIcon,
   BackpackIcon,
   GemIcon,
+  SandalIcon,
   BedIcon,
   BagIcon,
 } from "@/components/icons";
@@ -31,6 +32,7 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   smartwatch: SmartwatchIcon,
   "bolsas-mochilas": BackpackIcon,
   "bijuterias-acessorios": GemIcon,
+  calcados: SandalIcon,
   casa: BedIcon,
   outro: BagIcon,
 };

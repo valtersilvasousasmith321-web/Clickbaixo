@@ -17,6 +17,7 @@ export interface Offer {
     | "smartwatch"
     | "bolsas-mochilas"
     | "bijuterias-acessorios"
+    | "calcados"
     | "casa"
     | "outro";
   priceOld: number | null;

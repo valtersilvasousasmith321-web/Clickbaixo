@@ -151,6 +151,15 @@ export function GemIcon({ className }: IconProps) {
   );
 }
 
+export function SandalIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 15c0-2 1.5-3 4-3h7c3 0 5.5 1.3 6.5 3.3.6 1.2-.3 2.7-1.7 2.7H5.5C4 18 3 16.8 3 15Z" />
+      <path d="M8 12V8M8 8c0-1 .8-2 2-2M13 12V9" />
+    </svg>
+  );
+}
+
 export function BagIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
