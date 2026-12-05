@@ -23,6 +23,7 @@ const EMPTY_FORM = {
   birthDate: "",
   email: "",
   whatsapp: "",
+  pixKey: "",
   city: "",
   instagram: "",
   facebook: "",
@@ -127,6 +128,13 @@ export default function VenderNoMarketplacePage() {
             placeholder="Seu WhatsApp (com DDD)"
             value={form.whatsapp}
             onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
+            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+          />
+          <input
+            required
+            placeholder="Sua chave Pix (pra receber suas vendas)"
+            value={form.pixKey}
+            onChange={(e) => setForm({ ...form, pixKey: e.target.value })}
             className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
           />
           <input

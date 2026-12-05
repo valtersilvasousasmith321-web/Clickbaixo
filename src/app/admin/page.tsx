@@ -6,7 +6,7 @@ import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
 import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
-import type { Seller } from "@/lib/marketplace";
+import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketplace";
 import { SITE_INFO } from "@/lib/site-info";
 
 interface VipAccountSummary {
@@ -104,6 +104,12 @@ export default function AdminPage() {
   // de aprovação de cadastro. Produtos e split de pagamento entram depois.
   const [sellers, setSellers] = useState<Seller[] | null>(null);
   const [sellerActionId, setSellerActionId] = useState<string | null>(null);
+  const [marketplaceProducts, setMarketplaceProducts] = useState<MarketplaceProduct[] | null>(null);
+  const [marketplaceCommissionPercent, setMarketplaceCommissionPercent] = useState<number>(12);
+  const [marketplaceCommissionInput, setMarketplaceCommissionInput] = useState("12");
+  const [productActionId, setProductActionId] = useState<string | null>(null);
+  const [marketplaceOrders, setMarketplaceOrders] = useState<MarketplaceOrder[] | null>(null);
+  const [orderActionId, setOrderActionId] = useState<string | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -319,6 +325,70 @@ export default function AdminPage() {
     }
   }
 
+  function copyProductFormLink(sellerId: string) {
+    const link = `https://clickbaixo.com.br/marketplace/vender/produtos?seller=${sellerId}`;
+    navigator.clipboard.writeText(link);
+  }
+
+  async function loadMarketplaceProducts() {
+    const res = await fetch("/api/admin/marketplace/products", {
+      headers: { "x-admin-password": adminPassword },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    setMarketplaceProducts(data.products);
+    setMarketplaceCommissionPercent(data.commissionPercent);
+    setMarketplaceCommissionInput(String(data.commissionPercent));
+  }
+
+  async function handleProductAction(id: string, action: "approve" | "reject") {
+    setProductActionId(id);
+    try {
+      await fetch("/api/admin/marketplace/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+        body: JSON.stringify({ action, id }),
+      });
+      await loadMarketplaceProducts();
+    } finally {
+      setProductActionId(null);
+    }
+  }
+
+  async function handleSaveMarketplaceCommissionPercent() {
+    const percent = Number(marketplaceCommissionInput.replace(",", "."));
+    if (!Number.isFinite(percent) || percent < 0) return;
+    await fetch("/api/admin/marketplace/products", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "set-commission-percent", percent }),
+    });
+    await loadMarketplaceProducts();
+  }
+
+  async function loadMarketplaceOrders() {
+    const res = await fetch("/api/admin/marketplace/orders", {
+      headers: { "x-admin-password": adminPassword },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    setMarketplaceOrders(data.orders);
+  }
+
+  async function handleOrderAction(id: string, action: "confirm-delivery" | "confirm-payout") {
+    setOrderActionId(id);
+    try {
+      await fetch("/api/admin/marketplace/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+        body: JSON.stringify({ action, id }),
+      });
+      await loadMarketplaceOrders();
+    } finally {
+      setOrderActionId(null);
+    }
+  }
+
   useEffect(() => {
     if (unlocked) {
       loadOffers();
@@ -327,6 +397,8 @@ export default function AdminPage() {
       loadVip();
       loadPartners();
       loadSellers();
+      loadMarketplaceProducts();
+      loadMarketplaceOrders();
     }
   }, [unlocked]);
 
@@ -1036,6 +1108,7 @@ export default function AdminPage() {
                     <p className="text-xs text-[#16181b]/50">
                       CPF/CNPJ: {s.cpfCnpj} · Nasc.: {s.birthDate}
                     </p>
+                    <p className="text-xs text-[#16181b]/50">Pix: {s.pixKey}</p>
                     {(s.instagram || s.facebook) && (
                       <p className="text-xs text-[#16181b]/50">
                         {s.instagram ? `Instagram: ${s.instagram}` : ""}
@@ -1079,8 +1152,154 @@ export default function AdminPage() {
                     </button>
                   </div>
                 )}
+                {s.status === "approved" && (
+                  <button
+                    onClick={() => copyProductFormLink(s.id)}
+                    className="self-start rounded-lg px-3 py-1.5 text-xs font-bold border border-[#16181b]/15 text-[#16181b]"
+                  >
+                    Copiar link pra anunciar produto
+                  </button>
+                )}
               </li>
             ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <h2 className="text-[#16181b] font-semibold">
+            Marketplace (produtos) · comissão atual: {marketplaceCommissionPercent}%
+          </h2>
+          <div className="flex items-center gap-2">
+            <label className="text-xs text-[#16181b]/60">Comissão do Clickbaixo:</label>
+            <input
+              value={marketplaceCommissionInput}
+              onChange={(e) => setMarketplaceCommissionInput(e.target.value)}
+              className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
+            />
+            <span className="text-xs text-[#16181b]/60">%</span>
+            <button
+              onClick={handleSaveMarketplaceCommissionPercent}
+              className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
+            >
+              Salvar
+            </button>
+          </div>
+        </div>
+
+        {marketplaceProducts === null ? (
+          <p className="text-sm text-[#16181b]/50">Carregando…</p>
+        ) : marketplaceProducts.length === 0 ? (
+          <p className="text-sm text-[#16181b]/50">Nenhum produto enviado ainda.</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {marketplaceProducts.map((p) => (
+              <li key={p.id} className="rounded-lg border border-[#16181b]/10 p-3 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className="text-sm font-semibold text-[#16181b]">{p.title}</p>
+                    <p className="text-xs text-[#16181b]/50">{formatBRL(p.price)}</p>
+                  </div>
+                  <span
+                    className={`text-xs font-bold px-2 py-1 rounded-full ${
+                      p.status === "approved"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : p.status === "rejected"
+                          ? "bg-red-50 text-red-700"
+                          : "bg-amber-50 text-amber-700"
+                    }`}
+                  >
+                    {p.status === "approved" ? "Aprovado" : p.status === "rejected" ? "Recusado" : "Em análise"}
+                  </span>
+                </div>
+                {p.status === "pending" && (
+                  <div className="flex gap-2">
+                    <button
+                      disabled={productActionId === p.id}
+                      onClick={() => handleProductAction(p.id, "approve")}
+                      className="btn-primary rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+                    >
+                      Aprovar
+                    </button>
+                    <button
+                      disabled={productActionId === p.id}
+                      onClick={() => handleProductAction(p.id, "reject")}
+                      className="rounded-lg px-3 py-1.5 text-xs font-bold border border-red-200 text-red-700 disabled:opacity-60"
+                    >
+                      Recusar
+                    </button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
+        <h2 className="text-[#16181b] font-semibold">Marketplace (pedidos)</h2>
+        <p className="text-xs text-[#16181b]/50 -mt-2">
+          Pedido pago fica &quot;aguardando entrega&quot; — confirme a entrega quando o comprador
+          avisar que recebeu, e só depois repasse a parte do vendedor via Pix na chave mostrada
+          aqui.
+        </p>
+
+        {marketplaceOrders === null ? (
+          <p className="text-sm text-[#16181b]/50">Carregando…</p>
+        ) : marketplaceOrders.length === 0 ? (
+          <p className="text-sm text-[#16181b]/50">Nenhum pedido pago ainda.</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {marketplaceOrders.map((o) => {
+              const seller = sellers?.find((s) => s.id === o.sellerId);
+              return (
+                <li key={o.id} className="rounded-lg border border-[#16181b]/10 p-3 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                      <p className="text-sm font-semibold text-[#16181b]">{o.productTitle}</p>
+                      <p className="text-xs text-[#16181b]/50">
+                        Comprador: {o.buyerName} · {o.buyerPhone}
+                      </p>
+                      <p className="text-xs text-[#16181b]/50">
+                        Venda: {formatBRL(o.saleValue)} · Comissão Clickbaixo ({o.commissionPercent}%):{" "}
+                        {formatBRL(o.commissionValue)} · Repasse ao vendedor: {formatBRL(o.sellerPayout)}
+                      </p>
+                      {seller && (
+                        <p className="text-xs text-[#16181b]/50">
+                          Vendedor: {seller.name} · Pix: {seller.pixKey}
+                        </p>
+                      )}
+                    </div>
+                    <span className="text-xs font-bold px-2 py-1 rounded-full bg-amber-50 text-amber-700">
+                      {o.status === "pago_aguardando_entrega" && "Pago — aguardando entrega"}
+                      {o.status === "entrega_confirmada" && "Entrega confirmada — repassar"}
+                      {o.status === "repassado" && "Repassado"}
+                      {o.status === "cancelado" && "Cancelado"}
+                    </span>
+                  </div>
+
+                  {o.status === "pago_aguardando_entrega" && (
+                    <button
+                      disabled={orderActionId === o.id}
+                      onClick={() => handleOrderAction(o.id, "confirm-delivery")}
+                      className="btn-primary self-start rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+                    >
+                      Confirmar entrega
+                    </button>
+                  )}
+                  {o.status === "entrega_confirmada" && (
+                    <button
+                      disabled={orderActionId === o.id}
+                      onClick={() => handleOrderAction(o.id, "confirm-payout")}
+                      className="btn-primary self-start rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+                    >
+                      Já repassei via Pix — marcar como repassado
+                    </button>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

@@ -3,6 +3,11 @@ import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import ViewTracker from "@/components/ViewTracker";
+import { getApprovedProducts } from "@/lib/marketplace";
+
+function formatBRL(value: number) {
+  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
 
 // Aba separada do marketplace de vendedores terceiros — propositalmente
 // não mistura com as ofertas de afiliado nem com os produtos próprios do
@@ -25,7 +30,9 @@ export const metadata: Metadata = {
   description: "Compre e venda com outros vendedores dentro do Clickbaixo.",
 };
 
-export default function MarketplacePage() {
+export default async function MarketplacePage() {
+  const products = await getApprovedProducts();
+
   return (
     <div className="flex-1 flex flex-col">
       <ViewTracker />
@@ -56,20 +63,44 @@ export default function MarketplacePage() {
         />
       </div>
 
-      <main className="flex-1 px-4 sm:px-8 pb-16 max-w-3xl mx-auto w-full pt-10 flex flex-col items-center text-center">
-        <div className="text-4xl mb-3">🛍️</div>
-        <h1 className="text-2xl font-extrabold text-[#16181b]">Marketplace Clickbaixo</h1>
-        <p className="text-[#16181b]/60 text-sm mt-3 max-w-md">
-          Em breve, outros vendedores vão poder anunciar seus próprios produtos aqui, com
-          cadastro verificado e compra segura — igual Mercado Livre.
-        </p>
+      <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full pt-10">
+        <div className="flex flex-col items-center text-center mb-10">
+          <div className="text-4xl mb-3">🛍️</div>
+          <h1 className="text-2xl font-extrabold text-[#16181b]">Marketplace Clickbaixo</h1>
+          <p className="text-[#16181b]/60 text-sm mt-3 max-w-md">
+            Produtos de outros vendedores, com cadastro verificado e compra segura — o pagamento
+            só é repassado ao vendedor depois que a entrega é confirmada.
+          </p>
+          <Link
+            href="/marketplace/vender"
+            className="btn-primary mt-6 rounded-full px-6 py-3 text-sm font-bold"
+          >
+            Quero anunciar aqui
+          </Link>
+        </div>
 
-        <Link
-          href="/marketplace/vender"
-          className="btn-primary mt-6 rounded-full px-6 py-3 text-sm font-bold"
-        >
-          Quero anunciar aqui
-        </Link>
+        {products.length === 0 ? (
+          <p className="text-center text-[#16181b]/50 text-sm">
+            Nenhum produto anunciado ainda — seja o primeiro a vender aqui!
+          </p>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {products.map((p) => (
+              <Link
+                key={p.id}
+                href={`/marketplace/produto/${p.id}`}
+                className="offer-card rounded-xl overflow-hidden flex flex-col"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- URL arbitrária enviada pelo vendedor, fora do domínio do Next/Image */}
+                <img src={p.imageUrl} alt={p.title} className="w-full aspect-square object-cover" />
+                <div className="p-3 flex flex-col gap-1">
+                  <p className="text-sm font-semibold text-[#16181b] line-clamp-2">{p.title}</p>
+                  <p className="text-accent font-extrabold">{formatBRL(p.price)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </main>
 
       <div className="hidden sm:block">

@@ -1,0 +1,33 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createProduct, getSeller } from "@/lib/marketplace";
+
+// Cadastro de produto feito pelo próprio vendedor já aprovado. O produto
+// nasce "pending" e só aparece em /marketplace depois que o admin aprovar
+// (ver src/app/api/admin/marketplace/products/route.ts).
+export async function POST(req: NextRequest) {
+  const body = await req.json().catch(() => null);
+
+  const sellerId = typeof body?.sellerId === "string" ? body.sellerId.trim() : "";
+  const title = typeof body?.title === "string" ? body.title.trim() : "";
+  const description = typeof body?.description === "string" ? body.description.trim() : "";
+  const price = Number(body?.price);
+  const imageUrl = typeof body?.imageUrl === "string" ? body.imageUrl.trim() : "";
+
+  if (!sellerId || !title || !description || !imageUrl || !Number.isFinite(price) || price <= 0) {
+    return NextResponse.json({ error: "Preencha todos os campos corretamente." }, { status: 400 });
+  }
+
+  const seller = await getSeller(sellerId);
+  if (!seller) {
+    return NextResponse.json({ error: "Vendedor não encontrado." }, { status: 404 });
+  }
+  if (seller.status !== "approved") {
+    return NextResponse.json(
+      { error: "Seu cadastro ainda não foi aprovado — não dá pra anunciar produtos ainda." },
+      { status: 403 }
+    );
+  }
+
+  const product = await createProduct({ sellerId, title, description, price, imageUrl });
+  return NextResponse.json({ ok: true, productId: product.id });
+}
