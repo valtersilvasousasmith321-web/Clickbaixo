@@ -938,5 +938,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/51M7kA-wITL._AC_SL1024_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0DY9DCR6Q?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:58:00.000Z"
+  },
+  {
+    "id": "offer-95",
+    "title": "Notebook 2 em 1 Positivo Duo Intel Celeron N4500, 4GB RAM, 128GB, Tela 11\" HD IPS Touch com Caneta - Cinza",
+    "category": "notebook",
+    "priceOld": null,
+    "priceNew": 1664.17,
+    "imageUrl": "https://m.media-amazon.com/images/I/71plcPNwvZL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FPGHQMRY?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:59:00.000Z"
   }
 ]
