@@ -1108,5 +1108,35 @@
     "imageUrl": "https://m.media-amazon.com/images/I/41uNa0MLEWL._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0F4DT3TTR?tag=valterviagens-20",
     "createdAt": "2026-12-05T01:33:00.000Z"
+  },
+  {
+    "id": "offer-112",
+    "title": "Escavadeira de Controle Remoto 2.4GHz Brinquedo Infantil Recarregável",
+    "category": "outro",
+    "priceOld": 179.00,
+    "priceNew": 165.80,
+    "imageUrl": "https://m.media-amazon.com/images/I/71mlXDopZqL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0GJ5NKLRL?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:34:00.000Z"
+  },
+  {
+    "id": "offer-113",
+    "title": "Candide Carrinho de Controle Remoto com Três Funções, Homem-Aranha Smart Driver",
+    "category": "outro",
+    "priceOld": 69.99,
+    "priceNew": 59.90,
+    "imageUrl": "https://m.media-amazon.com/images/I/61QL8Vr5+AL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0CV219XB2?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:35:00.000Z"
+  },
+  {
+    "id": "offer-114",
+    "title": "Penteadeira Brinquedo Princesa Maquiagem Espelho Menina Acessórios Faz de Conta (Rosa)",
+    "category": "outro",
+    "priceOld": 159.90,
+    "priceNew": 69.90,
+    "imageUrl": "https://m.media-amazon.com/images/I/71KO-874CFL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0FDXYY516?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:36:00.000Z"
   }
 ]
