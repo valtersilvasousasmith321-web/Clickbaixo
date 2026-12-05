@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
+import AdSlotAdsterra from "@/components/AdSlotAdsterra";
+import ViewTracker from "@/components/ViewTracker";
+
+// Aba separada do marketplace de vendedores terceiros — propositalmente
+// não mistura com as ofertas de afiliado nem com os produtos próprios do
+// Valter (que ficam na grade normal da home/categorias). Por enquanto só
+// o cadastro de vendedor está pronto; a listagem de produtos entra depois
+// que o fluxo de aprovação + split de pagamento estiver validado.
+
+export const dynamic = "force-dynamic";
+
+const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
+const ADSTERRA = {
+  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+} as const;
+
+export const metadata: Metadata = {
+  title: "Marketplace — Clickbaixo",
+  description: "Compre e venda com outros vendedores dentro do Clickbaixo.",
+};
+
+export default function MarketplacePage() {
+  return (
+    <div className="flex-1 flex flex-col">
+      <ViewTracker />
+
+      <nav className="site-nav sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
+          <Link href="/" className="font-extrabold text-white text-lg shrink-0">
+            Click<span className="text-accent">baixo</span>
+          </Link>
+          <span className="text-white/70 text-xs sm:text-sm font-semibold">Marketplace</span>
+        </div>
+      </nav>
+
+      <div className="hidden sm:block">
+        <AdSlotAdsterra
+          width={ADSTERRA.topDesktop.width}
+          height={ADSTERRA.topDesktop.height}
+          adKey={ADSTERRA.topDesktop.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+        />
+      </div>
+      <div className="sm:hidden">
+        <AdSlotAdsterra
+          width={ADSTERRA.topMobile.width}
+          height={ADSTERRA.topMobile.height}
+          adKey={ADSTERRA.topMobile.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+        />
+      </div>
+
+      <main className="flex-1 px-4 sm:px-8 pb-16 max-w-3xl mx-auto w-full pt-10 flex flex-col items-center text-center">
+        <div className="text-4xl mb-3">🛍️</div>
+        <h1 className="text-2xl font-extrabold text-[#16181b]">Marketplace Clickbaixo</h1>
+        <p className="text-[#16181b]/60 text-sm mt-3 max-w-md">
+          Em breve, outros vendedores vão poder anunciar seus próprios produtos aqui, com
+          cadastro verificado e compra segura — igual Mercado Livre.
+        </p>
+
+        <Link
+          href="/marketplace/vender"
+          className="btn-primary mt-6 rounded-full px-6 py-3 text-sm font-bold"
+        >
+          Quero anunciar aqui
+        </Link>
+      </main>
+
+      <div className="hidden sm:block">
+        <AdSlotAdsterra
+          width={ADSTERRA.bottomDesktop.width}
+          height={ADSTERRA.bottomDesktop.height}
+          adKey={ADSTERRA.bottomDesktop.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+        />
+      </div>
+      <div className="sm:hidden">
+        <AdSlotAdsterra
+          width={ADSTERRA.bottomMobile.width}
+          height={ADSTERRA.bottomMobile.height}
+          adKey={ADSTERRA.bottomMobile.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+        />
+      </div>
+
+      <SiteFooter />
+    </div>
+  );
+}

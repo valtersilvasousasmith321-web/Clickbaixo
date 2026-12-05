@@ -6,6 +6,7 @@ import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
 import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
+import type { Seller } from "@/lib/marketplace";
 import { SITE_INFO } from "@/lib/site-info";
 
 interface VipAccountSummary {
@@ -98,6 +99,11 @@ export default function AdminPage() {
   }>({ partnerId: "", offerId: "", saleValue: "", notes: "" });
   const [saleSaving, setSaleSaving] = useState(false);
   const [saleError, setSaleError] = useState<string | null>(null);
+
+  // Marketplace de vendedores terceiros (ver src/lib/marketplace.ts) — fila
+  // de aprovação de cadastro. Produtos e split de pagamento entram depois.
+  const [sellers, setSellers] = useState<Seller[] | null>(null);
+  const [sellerActionId, setSellerActionId] = useState<string | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -292,6 +298,27 @@ export default function AdminPage() {
     }
   }
 
+  async function loadSellers() {
+    const res = await fetch("/api/admin/marketplace", { headers: { "x-admin-password": adminPassword } });
+    if (!res.ok) return;
+    const data = await res.json();
+    setSellers(data.sellers);
+  }
+
+  async function handleSellerAction(id: string, action: "approve" | "reject") {
+    setSellerActionId(id);
+    try {
+      await fetch("/api/admin/marketplace", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+        body: JSON.stringify({ action, id }),
+      });
+      await loadSellers();
+    } finally {
+      setSellerActionId(null);
+    }
+  }
+
   useEffect(() => {
     if (unlocked) {
       loadOffers();
@@ -299,6 +326,7 @@ export default function AdminPage() {
       loadSubscribers();
       loadVip();
       loadPartners();
+      loadSellers();
     }
   }, [unlocked]);
 
@@ -974,6 +1002,85 @@ export default function AdminPage() {
                 </li>
               );
             })}
+          </ul>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <h2 className="text-[#16181b] font-semibold">Marketplace (vendedores terceiros)</h2>
+          <p className="text-xs text-[#16181b]/50">
+            Cadastro público em /marketplace/vender — ainda sem anúncio de produto nem split de
+            pagamento, só a aprovação de perfil.
+          </p>
+        </div>
+
+        {sellers === null ? (
+          <p className="text-sm text-[#16181b]/50">Carregando…</p>
+        ) : sellers.length === 0 ? (
+          <p className="text-sm text-[#16181b]/50">Nenhum cadastro de vendedor ainda.</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {sellers.map((s) => (
+              <li
+                key={s.id}
+                className="rounded-lg border border-[#16181b]/10 p-3 flex flex-col gap-2"
+              >
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className="text-sm font-semibold text-[#16181b]">{s.name}</p>
+                    <p className="text-xs text-[#16181b]/50">
+                      {s.email} · {s.whatsapp}
+                      {s.city ? ` · ${s.city}` : ""}
+                    </p>
+                    <p className="text-xs text-[#16181b]/50">
+                      CPF/CNPJ: {s.cpfCnpj} · Nasc.: {s.birthDate}
+                    </p>
+                    {(s.instagram || s.facebook) && (
+                      <p className="text-xs text-[#16181b]/50">
+                        {s.instagram ? `Instagram: ${s.instagram}` : ""}
+                        {s.instagram && s.facebook ? " · " : ""}
+                        {s.facebook ? `Facebook: ${s.facebook}` : ""}
+                      </p>
+                    )}
+                  </div>
+                  <span
+                    className={`text-xs font-bold px-2 py-1 rounded-full ${
+                      s.status === "approved"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : s.status === "rejected"
+                          ? "bg-red-50 text-red-700"
+                          : "bg-amber-50 text-amber-700"
+                    }`}
+                  >
+                    {s.status === "approved"
+                      ? "Aprovado"
+                      : s.status === "rejected"
+                        ? "Recusado"
+                        : "Em análise"}
+                  </span>
+                </div>
+
+                {s.status === "pending" && (
+                  <div className="flex gap-2">
+                    <button
+                      disabled={sellerActionId === s.id}
+                      onClick={() => handleSellerAction(s.id, "approve")}
+                      className="btn-primary rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+                    >
+                      Aprovar
+                    </button>
+                    <button
+                      disabled={sellerActionId === s.id}
+                      onClick={() => handleSellerAction(s.id, "reject")}
+                      className="rounded-lg px-3 py-1.5 text-xs font-bold border border-red-200 text-red-700 disabled:opacity-60"
+                    >
+                      Recusar
+                    </button>
+                  </div>
+                )}
+              </li>
+            ))}
           </ul>
         )}
       </div>
