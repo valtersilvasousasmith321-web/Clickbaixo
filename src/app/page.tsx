@@ -242,25 +242,30 @@ export default async function Home() {
           Receba as ofertas no seu WhatsApp
         </a>
 
-        {/* Banners de indicação do Mercado Pago — cada um só aparece com o
-            respectivo link preenchido em site-info.ts
-            (mercadoPagoIndiqueGanheUrl / mercadoPagoContaNovaUrl /
-            mercadoPagoLinkPagamentoUrl), pra não exibir link quebrado.
+        {/* Banners de indicação do Mercado Pago, em formato de cartões
+            quadrados lado a lado (grade) em vez de pílulas empilhadas —
+            cada um só aparece com o respectivo link preenchido em
+            site-info.ts (mercadoPagoIndiqueGanheUrl / mercadoPagoContaNovaUrl
+            / mercadoPagoLinkPagamentoUrl), pra não exibir link quebrado.
             Todos têm validade (ofertas por tempo limitado) — conferir/
             trocar os links quando expirarem. */}
         {(SITE_INFO.mercadoPagoIndiqueGanheUrl ||
           SITE_INFO.mercadoPagoContaNovaUrl ||
           SITE_INFO.mercadoPagoLinkPagamentoUrl) && (
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="grid grid-cols-3 gap-2 w-full max-w-xs sm:max-w-sm mx-auto">
             {SITE_INFO.mercadoPagoIndiqueGanheUrl && (
               <a
                 href={SITE_INFO.mercadoPagoIndiqueGanheUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+                className="mp-indique-cta relative aspect-square flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2 text-center text-white"
               >
-                <GiftIcon className="w-4 h-4 shrink-0" />
-                Maquininha Point Pro 3 com 86% OFF
+                <GiftIcon className="w-5 h-5 shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-bold leading-tight">
+                  Point Pro 3
+                  <br />
+                  86% OFF
+                </span>
               </a>
             )}
             {SITE_INFO.mercadoPagoContaNovaUrl && (
@@ -268,10 +273,14 @@ export default async function Home() {
                 href={SITE_INFO.mercadoPagoContaNovaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+                className="mp-indique-cta relative aspect-square flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2 text-center text-white"
               >
-                <GiftIcon className="w-4 h-4 shrink-0" />
-                R$20 OFF na conta Mercado Pago
+                <GiftIcon className="w-5 h-5 shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-bold leading-tight">
+                  Conta nova
+                  <br />
+                  R$20 OFF
+                </span>
               </a>
             )}
             {SITE_INFO.mercadoPagoLinkPagamentoUrl && (
@@ -279,10 +288,14 @@ export default async function Home() {
                 href={SITE_INFO.mercadoPagoLinkPagamentoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mp-indique-cta relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+                className="mp-indique-cta relative aspect-square flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2 text-center text-white"
               >
-                <GiftIcon className="w-4 h-4 shrink-0" />
-                Link de Pagamento com 40% OFF
+                <GiftIcon className="w-5 h-5 shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-bold leading-tight">
+                  Link de Pagto
+                  <br />
+                  40% OFF
+                </span>
               </a>
             )}
           </div>
