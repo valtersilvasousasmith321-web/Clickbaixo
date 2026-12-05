@@ -52,9 +52,16 @@ export default function GiftModal({ themeId }: { themeId: ThemeId }) {
     setGift(null);
   }
 
-  function handleClaim() {
-    if (gift) markGiftClaimed(gift.themeId);
+  function handleClaim(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (!gift) return;
+    // Segura a navegação do link, grava "resgatado" primeiro (garantido
+    // completo antes de qualquer outra coisa acontecer) e só então abre o
+    // link numa aba nova — evita qualquer chance de o navegador começar a
+    // abrir a aba antes da gravação no localStorage terminar.
+    e.preventDefault();
+    markGiftClaimed(gift.themeId);
     setGift(null);
+    window.open(gift.url, "_blank", "noopener,noreferrer");
   }
 
   return (
