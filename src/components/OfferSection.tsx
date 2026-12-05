@@ -11,6 +11,45 @@ export function discountPercent(offer: Offer): number {
   return Math.round((1 - offer.priceNew / offer.priceOld) * 100);
 }
 
+// A prévia da home mostra só os primeiros `previewSlots` itens de cada
+// categoria (por maior desconto primeiro). Isso deixa ofertas sem um
+// "preço antigo" registrado (comum em parceiros novos, como a AliExpress,
+// que nem sempre informa um preço riscado) sempre no final da fila — um
+// produto recém-cadastrado pode nunca aparecer na prévia. Essa função
+// reserva `reserveForNew` das vagas da prévia pros itens mais recentes
+// (por data de cadastro) que ainda não entraram por desconto, garantindo
+// que todo produto novo passe pela home por um tempo, mesmo sem desconto
+// marcado. O restante da lista (abaixo da prévia, usado na página da
+// categoria) continua ordenado só por desconto, sem o reforço.
+export function orderWithNewArrivals(
+  items: Offer[],
+  previewSlots: number,
+  reserveForNew: number
+): Offer[] {
+  const byDiscount = [...items].sort(
+    (a, b) => discountPercent(b) - discountPercent(a)
+  );
+  if (items.length <= previewSlots || reserveForNew <= 0) return byDiscount;
+
+  const topSlots = previewSlots - reserveForNew;
+  const head = byDiscount.slice(0, topSlots);
+  const headIds = new Set(head.map((o) => o.id));
+
+  const newest = items
+    .filter((o) => !headIds.has(o.id))
+    .sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
+    .slice(0, reserveForNew);
+  const newestIds = new Set(newest.map((o) => o.id));
+
+  const rest = byDiscount.filter(
+    (o) => !headIds.has(o.id) && !newestIds.has(o.id)
+  );
+
+  return [...head, ...newest, ...rest];
+}
+
 export function SectionHeading({
   Icon,
   title,

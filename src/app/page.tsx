@@ -20,7 +20,7 @@ import ViewTracker from "@/components/ViewTracker";
 import SearchFilter from "@/components/SearchFilter";
 import SubscribeSection from "@/components/SubscribeSection";
 import SiteFooter from "@/components/SiteFooter";
-import { Section, discountPercent } from "@/components/OfferSection";
+import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
 import PrimeBanner from "@/components/PrimeBanner";
 import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS } from "@/lib/categories";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
@@ -39,6 +39,10 @@ export const dynamic = "force-dynamic";
 // /api/offers/full — então nada fica de fato inacessível, só fora da
 // prévia inicial.
 const HOMEPAGE_CATEGORY_PREVIEW_LIMIT = 9;
+
+// Quantas dessas 9 vagas da prévia ficam reservadas pros produtos mais
+// novos da categoria, mesmo que ainda não tenham desconto cadastrado.
+const HOMEPAGE_NEW_ARRIVAL_SLOTS = 2;
 
 // Blocos de anúncio da Adsterra — rede exclusiva do site (a Advertica foi
 // removida). Gerados no painel da Adsterra para clickbaixo.com.br, formato
@@ -130,9 +134,11 @@ export default async function Home() {
     Icon: CATEGORY_ICONS[key],
     colorClass: CATEGORY_CLASS[key],
     description: CATEGORY_DESCRIPTIONS[key],
-    items: offers
-      .filter((o) => o.category === key)
-      .sort((a, b) => discountPercent(b) - discountPercent(a)),
+    items: orderWithNewArrivals(
+      offers.filter((o) => o.category === key),
+      HOMEPAGE_CATEGORY_PREVIEW_LIMIT,
+      HOMEPAGE_NEW_ARRIVAL_SLOTS
+    ),
   })).filter((group) => group.items.length > 0);
 
   return (
