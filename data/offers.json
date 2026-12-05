@@ -1058,5 +1058,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/81QAJDzi7DL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B07LHC55HY?tag=valterviagens-20",
     "createdAt": "2026-12-05T01:20:00.000Z"
+  },
+  {
+    "id": "offer-107",
+    "title": "Jogo Tapa Certo Estrela, Jogo em Família, a partir de 5 anos",
+    "category": "outro",
+    "priceOld": 39.99,
+    "priceNew": 26.62,
+    "imageUrl": "https://m.media-amazon.com/images/I/619Vr4UzwqL._AC_SL1200_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B07CBL2H3M?tag=valterviagens-20",
+    "createdAt": "2026-12-05T01:22:00.000Z"
   }
 ]
