@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  createUniqueReferralCode,
   getVipAccount,
+  getVipAccountByReferralCode,
   hashPassword,
   isVipConfigured,
   normalizeEmail,
@@ -41,6 +43,7 @@ export async function POST(req: NextRequest) {
   const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
   const cpfCnpj = typeof body?.cpfCnpj === "string" ? body.cpfCnpj.replace(/\D/g, "") : "";
   const password = typeof body?.password === "string" ? body.password : "";
+  const referralCodeInput = typeof body?.referralCode === "string" ? body.referralCode.trim() : "";
 
   if (!name || !emailRaw || !phone || !password) {
     return NextResponse.json({ error: "Preencha todos os campos." }, { status: 400 });
@@ -59,6 +62,16 @@ export async function POST(req: NextRequest) {
   const existing = await getVipAccount(email);
   if (existing) {
     return NextResponse.json({ error: "Já existe uma conta VIP com esse e-mail." }, { status: 409 });
+  }
+
+  // Quem indicou essa pessoa, se um código de indicação válido veio junto
+  // (não deixa ninguém indicar a si mesmo).
+  let referredBy: string | undefined;
+  if (referralCodeInput) {
+    const referrer = await getVipAccountByReferralCode(referralCodeInput);
+    if (referrer && referrer.email !== email) {
+      referredBy = referrer.email;
+    }
   }
 
   try {
@@ -82,6 +95,8 @@ export async function POST(req: NextRequest) {
       status: "pendente",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      referralCode: await createUniqueReferralCode(),
+      referredBy,
     };
     await saveVipAccount(account);
 

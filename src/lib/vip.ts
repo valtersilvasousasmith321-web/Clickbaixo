@@ -23,10 +23,21 @@ export interface VipAccount {
   status: VipStatus;
   createdAt: string;
   updatedAt: string;
+  // Programa de indicação ("indique e ganhe"): todo assinante tem um código
+  // próprio pra compartilhar (link /vip/cadastro?ref=CODIGO). Quando alguém
+  // se cadastra usando o código de outra pessoa, guardamos o e-mail de quem
+  // indicou em referredBy. referralRewardGrantedAt marca quando a
+  // recompensa (1 mês grátis pros dois) já foi concedida, pra nunca
+  // conceder duas vezes pro mesmo indicado.
+  referralCode: string;
+  referredBy?: string;
+  referralRewardGrantedAt?: string;
 }
 
 const ACCOUNTS_KEY = "vip:accounts"; // hash: email -> VipAccount (JSON)
 const BY_SUBSCRIPTION_KEY = "vip:accounts-by-subscription"; // hash: asaasSubscriptionId -> email
+const BY_REFERRAL_CODE_KEY = "vip:accounts-by-referral-code"; // hash: código -> email
+const REFERRAL_REWARDS_KEY = "vip:referral-rewards"; // lista: histórico de recompensas concedidas
 const SESSION_PREFIX = "vip:session:"; // string: token -> email (com TTL)
 const SEARCH_REQUESTS_KEY = "vip:buscas"; // lista: pedidos de busca personalizada
 
@@ -84,17 +95,84 @@ export async function saveVipAccount(account: VipAccount): Promise<void> {
   if (!kv) return;
   await kv.hset(ACCOUNTS_KEY, { [account.email]: account });
   await kv.hset(BY_SUBSCRIPTION_KEY, { [account.asaasSubscriptionId]: account.email });
+  if (account.referralCode) {
+    await kv.hset(BY_REFERRAL_CODE_KEY, { [account.referralCode]: account.email });
+  }
 }
 
+// status muda pra "ativo" junto com justActivated=true só na primeira vez
+// que a conta vira ativa (ex.: primeiro pagamento confirmado) — é esse
+// instante que dispara a recompensa do programa de indicação no webhook.
 export async function updateVipStatus(
   subscriptionId: string,
   status: VipStatus
-): Promise<VipAccount | null> {
+): Promise<{ account: VipAccount; justActivated: boolean } | null> {
   const account = await getVipAccountBySubscriptionId(subscriptionId);
   if (!account) return null;
+  const justActivated = status === "ativo" && account.status !== "ativo";
   const updated: VipAccount = { ...account, status, updatedAt: new Date().toISOString() };
   await saveVipAccount(updated);
-  return updated;
+  return { account: updated, justActivated };
+}
+
+// ---- Programa de indicação ----
+
+function randomReferralCode(): string {
+  return randomBytes(4).toString("hex"); // 8 caracteres, curto o bastante pra digitar/copiar
+}
+
+export async function createUniqueReferralCode(): Promise<string> {
+  const kv = getClient();
+  if (!kv) return randomReferralCode();
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = randomReferralCode();
+    const existing = await kv.hget<string>(BY_REFERRAL_CODE_KEY, code);
+    if (!existing) return code;
+  }
+  return randomReferralCode();
+}
+
+export async function getVipAccountByReferralCode(code: string): Promise<VipAccount | null> {
+  const kv = getClient();
+  if (!kv) return null;
+  const email = await kv.hget<string>(BY_REFERRAL_CODE_KEY, code.trim());
+  if (!email) return null;
+  return getVipAccount(email);
+}
+
+export async function markReferralRewardGranted(email: string): Promise<void> {
+  const account = await getVipAccount(email);
+  if (!account) return;
+  await saveVipAccount({ ...account, referralRewardGrantedAt: new Date().toISOString() });
+}
+
+export interface VipReferralReward {
+  id: string;
+  referrerEmail: string;
+  referredEmail: string;
+  success: boolean;
+  error?: string;
+  createdAt: string;
+}
+
+export async function logReferralReward(
+  input: Omit<VipReferralReward, "id" | "createdAt">
+): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  const entry: VipReferralReward = {
+    ...input,
+    id: `ref-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    createdAt: new Date().toISOString(),
+  };
+  await kv.rpush(REFERRAL_REWARDS_KEY, entry);
+}
+
+export async function getReferralRewards(): Promise<VipReferralReward[]> {
+  const kv = getClient();
+  if (!kv) return [];
+  const list = await kv.lrange<VipReferralReward>(REFERRAL_REWARDS_KEY, 0, -1);
+  return list.reverse();
 }
 
 export async function getAllVipAccounts(): Promise<VipAccount[]> {

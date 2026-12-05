@@ -21,6 +21,7 @@ export default async function VipAreaPage() {
       name={account.name}
       email={account.email}
       status={account.status}
+      referralCode={account.referralCode}
     />
   );
 }

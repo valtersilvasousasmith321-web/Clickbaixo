@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { markWebhookEventProcessed, updateVipStatus, type VipStatus } from "@/lib/vip";
+import {
+  getVipAccount,
+  logReferralReward,
+  markReferralRewardGranted,
+  markWebhookEventProcessed,
+  updateVipStatus,
+  type VipAccount,
+  type VipStatus,
+} from "@/lib/vip";
+import { pushSubscriptionNextDueDate } from "@/lib/asaas";
 
 // Recebe as notificações do Asaas sobre pagamentos da assinatura VIP.
 //
@@ -49,8 +58,45 @@ export async function POST(req: NextRequest) {
   const subscriptionId = body.payment?.subscription as string | undefined;
 
   if (newStatus && subscriptionId) {
-    await updateVipStatus(subscriptionId, newStatus);
+    const result = await updateVipStatus(subscriptionId, newStatus);
+    if (
+      result?.justActivated &&
+      result.account.referredBy &&
+      !result.account.referralRewardGrantedAt
+    ) {
+      await grantReferralReward(result.account);
+    }
   }
 
   return NextResponse.json({ ok: true });
+}
+
+// Programa de indicação: quando o indicado ativa a assinatura pela primeira
+// vez (primeiro pagamento confirmado), empurra ~30 dias a próxima cobrança
+// de quem indicou E de quem foi indicado no Asaas — na prática, 1 mês
+// grátis pros dois. Tudo dentro de try/catch: se o Asaas falhar aqui, a
+// ativação da conta (que já aconteceu acima) não é afetada — só fica sem a
+// recompensa automática, registrada no painel /admin pra ajustar na mão se
+// precisar. Em qualquer caso (sucesso ou falha), marca como já tentado pra
+// nunca conceder duas vezes pro mesmo indicado.
+async function grantReferralReward(referred: VipAccount) {
+  const referrerEmail = referred.referredBy!;
+  try {
+    const referrer = await getVipAccount(referrerEmail);
+    if (!referrer) throw new Error("Conta de quem indicou não foi encontrada.");
+
+    await pushSubscriptionNextDueDate(referrer.asaasSubscriptionId, 30);
+    await pushSubscriptionNextDueDate(referred.asaasSubscriptionId, 30);
+
+    await logReferralReward({ referrerEmail, referredEmail: referred.email, success: true });
+  } catch (err) {
+    await logReferralReward({
+      referrerEmail,
+      referredEmail: referred.email,
+      success: false,
+      error: err instanceof Error ? err.message : "Erro desconhecido ao conceder recompensa.",
+    });
+  } finally {
+    await markReferralRewardGranted(referred.email);
+  }
 }

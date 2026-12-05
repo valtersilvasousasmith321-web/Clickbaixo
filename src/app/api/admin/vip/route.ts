@@ -1,13 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthorized } from "@/lib/admin-auth";
-import { getAllVipAccounts, getSearchRequests, markSearchRequestResolved } from "@/lib/vip";
+import {
+  getAllVipAccounts,
+  getReferralRewards,
+  getSearchRequests,
+  markSearchRequestResolved,
+} from "@/lib/vip";
 
 export async function GET(req: NextRequest) {
   if (!isAdminAuthorized(req)) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
-  const [accounts, searchRequests] = await Promise.all([getAllVipAccounts(), getSearchRequests()]);
+  const [accounts, searchRequests, referralRewards] = await Promise.all([
+    getAllVipAccounts(),
+    getSearchRequests(),
+    getReferralRewards(),
+  ]);
 
   // Nunca manda o hash da senha nem o CPF completo pro painel.
   const safeAccounts = accounts.map((a) => ({
@@ -16,9 +25,11 @@ export async function GET(req: NextRequest) {
     phone: a.phone,
     status: a.status,
     createdAt: a.createdAt,
+    referralCode: a.referralCode,
+    referredBy: a.referredBy,
   }));
 
-  return NextResponse.json({ accounts: safeAccounts, searchRequests });
+  return NextResponse.json({ accounts: safeAccounts, searchRequests, referralRewards });
 }
 
 export async function POST(req: NextRequest) {

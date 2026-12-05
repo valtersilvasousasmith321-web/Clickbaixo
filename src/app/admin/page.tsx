@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Offer } from "@/lib/offers";
 import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
-import type { VipSearchRequest, VipStatus } from "@/lib/vip";
+import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 
 interface VipAccountSummary {
   email: string;
@@ -12,6 +12,8 @@ interface VipAccountSummary {
   phone: string;
   status: VipStatus;
   createdAt: string;
+  referralCode?: string;
+  referredBy?: string;
 }
 
 const CATEGORIES: { value: Offer["category"]; label: string }[] = [
@@ -59,6 +61,7 @@ export default function AdminPage() {
   const [pushResult, setPushResult] = useState<string | null>(null);
   const [vipAccounts, setVipAccounts] = useState<VipAccountSummary[] | null>(null);
   const [vipSearchRequests, setVipSearchRequests] = useState<VipSearchRequest[] | null>(null);
+  const [vipReferralRewards, setVipReferralRewards] = useState<VipReferralReward[] | null>(null);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -123,6 +126,7 @@ export default function AdminPage() {
     const data = await res.json();
     setVipAccounts(data.accounts);
     setVipSearchRequests(data.searchRequests);
+    setVipReferralRewards(data.referralRewards);
   }
 
   async function handleResolveSearchRequest(id: string) {
@@ -578,8 +582,35 @@ export default function AdminPage() {
             <ul className="flex flex-col gap-1.5">
               {vipAccounts.map((a) => (
                 <li key={a.email} className="text-xs text-[#16181b]/80 flex justify-between gap-2">
-                  <span>{a.name} · {a.email}</span>
+                  <span>
+                    {a.name} · {a.email}
+                    {a.referredBy && (
+                      <span className="text-[#16181b]/45"> (indicado por {a.referredBy})</span>
+                    )}
+                  </span>
                   <span className="font-semibold shrink-0">{a.status}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div>
+          <h3 className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
+            Indicações ({vipReferralRewards?.length ?? 0})
+          </h3>
+          {!vipReferralRewards || vipReferralRewards.length === 0 ? (
+            <p className="text-[#16181b]/50 text-xs">Nenhuma indicação convertida ainda.</p>
+          ) : (
+            <ul className="flex flex-col gap-1.5">
+              {vipReferralRewards.map((r) => (
+                <li key={r.id} className="text-xs text-[#16181b]/80 flex justify-between gap-2">
+                  <span>
+                    {r.referrerEmail} → {r.referredEmail}
+                  </span>
+                  <span className={`font-semibold shrink-0 ${r.success ? "text-emerald-700" : "text-red-600"}`}>
+                    {r.success ? "1 mês grátis concedido ✅" : `falhou (${r.error ?? "erro"})`}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 
 type Status = "idle" | "loading" | "pix" | "error";
@@ -23,6 +23,18 @@ export default function VipCadastroPage() {
   const [pix, setPix] = useState<{ qrCodeImage: string; copiaECola: string } | null>(null);
   const [form, setForm] = useState({ name: "", email: "", phone: "", cpfCnpj: "", password: "" });
 
+  // Lê ?ref=CODIGO da URL pra atribuir o cadastro a quem indicou (programa
+  // "indique e ganhe"). Lido direto de window.location em vez de
+  // useSearchParams pra não precisar de um boundary de Suspense nessa
+  // página, que hoje é renderizada estática.
+  const [referralCode, setReferralCode] = useState("");
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref) setReferralCode(ref.trim());
+    });
+  }, []);
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus("loading");
@@ -32,7 +44,7 @@ export default function VipCadastroPage() {
       const res = await fetch("/api/vip/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, referralCode }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -102,6 +114,12 @@ export default function VipCadastroPage() {
         <p className="text-[#16181b]/60 text-sm mt-2 text-center">
           R$9,90/mês via Pix — cancele quando quiser.
         </p>
+
+        {referralCode && (
+          <p className="mt-3 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5">
+            🎁 Convite de indicação aplicado — vocês dois ganham 1 mês grátis
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-6 w-full flex flex-col gap-3">
           <input

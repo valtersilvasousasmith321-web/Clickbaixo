@@ -22,14 +22,28 @@ export default function VipAreaClient({
   name,
   email,
   status: initialStatus,
+  referralCode,
 }: {
   name: string;
   email: string;
   status: VipStatus;
+  referralCode?: string;
 }) {
   const router = useRouter();
   const [status, setStatus] = useState<VipStatus>(initialStatus);
   const [pix, setPix] = useState<Pix | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const referralLink = referralCode
+    ? `https://clickbaixo.com.br/vip/cadastro?ref=${referralCode}`
+    : null;
+
+  async function handleCopyReferralLink() {
+    if (!referralLink) return;
+    await navigator.clipboard.writeText(referralLink);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
 
   const [pushStatus, setPushStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
@@ -107,6 +121,26 @@ export default function VipAreaClient({
       <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#16181b]/5 px-3 py-1.5 text-xs font-bold text-[#16181b]">
         {STATUS_LABEL[status]}
       </div>
+
+      {referralLink && (
+        <section className="mt-5 rounded-2xl border border-[#16181b]/10 p-5 bg-white">
+          <h2 className="font-bold text-sm text-[#16181b]">Indique e ganhe 🎁</h2>
+          <p className="text-[#16181b]/60 text-xs mt-1">
+            Cada amigo que assinar o VIP com seu link ganha 1 mês grátis — e você também, assim
+            que o pagamento dele for confirmado.
+          </p>
+          <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#16181b]/15 bg-[#16181b]/5 px-3 py-2">
+            <span className="text-xs text-[#16181b]/80 truncate flex-1">{referralLink}</span>
+            <button
+              type="button"
+              onClick={handleCopyReferralLink}
+              className="btn-primary rounded-full px-3 py-1.5 text-xs font-bold shrink-0"
+            >
+              {copied ? "Copiado ✅" : "Copiar"}
+            </button>
+          </div>
+        </section>
+      )}
 
       {status === "pendente" && (
         <div className="mt-6 rounded-2xl border border-[#16181b]/10 p-5 bg-white text-center">

@@ -117,6 +117,29 @@ export async function createAsaasSubscription(input: {
   });
 }
 
+export async function getAsaasSubscription(subscriptionId: string): Promise<AsaasSubscription> {
+  return asaasFetch<AsaasSubscription>(`/subscriptions/${encodeURIComponent(subscriptionId)}`);
+}
+
+// Empurra a próxima cobrança (ainda não gerada) da assinatura alguns dias
+// pra frente — é como concedemos "1 mês grátis" de recompensa no programa
+// de indicação, sem mexer em valor, forma de pagamento ou qualquer outra
+// configuração da assinatura. PUT /v3/subscriptions/{id} com nextDueDate só
+// afeta a cobrança futura por padrão (não altera cobranças já geradas).
+export async function pushSubscriptionNextDueDate(
+  subscriptionId: string,
+  days: number
+): Promise<AsaasSubscription> {
+  const current = await getAsaasSubscription(subscriptionId);
+  const next = new Date(`${current.nextDueDate}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + days);
+  const newDate = next.toISOString().slice(0, 10);
+  return asaasFetch<AsaasSubscription>(`/subscriptions/${encodeURIComponent(subscriptionId)}`, {
+    method: "PUT",
+    body: JSON.stringify({ nextDueDate: newDate }),
+  });
+}
+
 interface AsaasPaymentListResponse {
   data: { id: string; status: string }[];
 }
