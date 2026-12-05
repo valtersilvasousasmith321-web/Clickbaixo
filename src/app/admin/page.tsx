@@ -21,8 +21,10 @@ interface VipAccountSummary {
 
 const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "tv", label: "TV" },
+  { value: "monitor-projetor", label: "Monitor/Projetor" },
   { value: "celular", label: "Celular" },
   { value: "notebook", label: "Notebook" },
+  { value: "acessorios-pc", label: "Acessório de Informática" },
   { value: "eletrodomestico", label: "Eletrodoméstico" },
   { value: "casa", label: "Casa, Cama e Banho" },
   { value: "outro", label: "Outro" },

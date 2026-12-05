@@ -1,8 +1,10 @@
 import type { ComponentType } from "react";
 import {
   TvIcon,
+  MonitorIcon,
   SmartphoneIcon,
   NotebookIcon,
+  PlugIcon,
   ApplianceIcon,
   BedIcon,
   BagIcon,
@@ -14,8 +16,10 @@ import type { CategoryKey } from "@/lib/categories";
 // JSX pra poder ser importado em qualquer contexto (ex.: lib/offers.ts).
 export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: string }>> = {
   tv: TvIcon,
+  "monitor-projetor": MonitorIcon,
   celular: SmartphoneIcon,
   notebook: NotebookIcon,
+  "acessorios-pc": PlugIcon,
   eletrodomestico: ApplianceIcon,
   casa: BedIcon,
   outro: BagIcon,

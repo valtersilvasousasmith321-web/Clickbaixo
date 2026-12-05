@@ -311,8 +311,10 @@ body {
    e as versões mais claras/neon não tinham contraste suficiente pra isso. */
 .cat-promocoes { --cat-color: #ea1414; }
 .cat-tv { --cat-color: #1c6ef5; }
+.cat-monitor-projetor { --cat-color: #06b6d4; }
 .cat-celular { --cat-color: #9f43f6; }
 .cat-notebook { --cat-color: #048096; }
+.cat-acessorios-pc { --cat-color: #64748b; }
 .cat-eletrodomestico { --cat-color: #c35305; }
 .cat-casa { --cat-color: #e1177b; }
 .cat-outro { --cat-color: #0e8377; }

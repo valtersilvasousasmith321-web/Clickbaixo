@@ -7,8 +7,10 @@ export interface Offer {
   title: string;
   category:
     | "tv"
+    | "monitor-projetor"
     | "celular"
     | "notebook"
+    | "acessorios-pc"
     | "eletrodomestico"
     | "casa"
     | "outro";
