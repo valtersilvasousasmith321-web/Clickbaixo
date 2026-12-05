@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  /* Avisa o navegador que esse site é só modo claro — sem isso, o modo
+     escuro automático de celular (Android, Samsung Internet, MIUI) pode
+     tentar "adivinhar" as cores do site e acabar zerando o fundo e as
+     cores da marca em vez de mostrar o visual de verdade. */
+  color-scheme: light;
+
   --background: #ffffff;
   --foreground: #16181b;
 

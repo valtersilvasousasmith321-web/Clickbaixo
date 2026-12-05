@@ -54,6 +54,12 @@ export function generateViewport(): Viewport {
     width: "device-width",
     initialScale: 1,
     themeColor: theme.colors.bgGradientFrom,
+    // Sem isso, o modo escuro automático de vários navegadores Android
+    // (Samsung Internet, MIUI, o "forced dark" do Chrome em aparelhos mais
+    // simples) tenta adivinhar cores de site que não avisa seu esquema e
+    // acaba invertendo/zerando o fundo e as cores da marca — é o que causa
+    // a tela ficar preta e sem as cores do site em alguns celulares.
+    colorScheme: "light",
   };
 }
 
