@@ -788,5 +788,15 @@
     "imageUrl": "https://m.media-amazon.com/images/I/41+T6Xe5XKL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FLQJJ47J?tag=valterviagens-20",
     "createdAt": "2026-12-05T00:29:00.000Z"
+  },
+  {
+    "id": "offer-80",
+    "title": "Relógio de Pulso Masculino com Pulseira de Aço Inoxidável, Mostrador Digital e Analógico",
+    "category": "outro",
+    "priceOld": 89.99,
+    "priceNew": 68.87,
+    "imageUrl": "https://m.media-amazon.com/images/I/51Yy5uTbykL._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/dp/B0HLFTX42W?tag=valterviagens-20",
+    "createdAt": "2026-12-05T00:31:00.000Z"
   }
 ]
