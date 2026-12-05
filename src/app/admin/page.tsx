@@ -218,6 +218,11 @@ export default function AdminPage() {
     navigator.clipboard.writeText(link);
   }
 
+  function copyPartnerPrimeLink(partnerId: string) {
+    const link = `https://clickbaixo.com.br/ir/prime?p=${partnerId}`;
+    navigator.clipboard.writeText(link);
+  }
+
   async function handleRegisterSale(e: React.FormEvent) {
     e.preventDefault();
     const offer = offers.find((o) => o.id === saleForm.offerId);
@@ -867,6 +872,13 @@ export default function AdminPage() {
                       className="text-xs font-semibold text-[var(--theme-primary)] hover:underline disabled:opacity-40"
                     >
                       Copiar link rastreável
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copyPartnerPrimeLink(p.id)}
+                      className="text-xs font-semibold text-[#00a8e1] hover:underline"
+                    >
+                      Copiar link do Amazon Prime
                     </button>
                   </div>
 
