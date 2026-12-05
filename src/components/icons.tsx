@@ -136,64 +136,104 @@ export function OrnamentIcon({ className }: IconProps) {
 
 export function SleighIcon({ className }: IconProps) {
   // Trenó de Natal — ilustração vetorial original (gradientes + duas renas),
-  // num estilo "flat premium" com um pouco de volume e brilho, pra ficar
-  // bonito tanto parado quanto no efeito de aparecer/subir na tela.
+  // num estilo "premium" com volume, sombra de contato no chão e detalhes
+  // de rosto/pelagem, pra ficar bonito tanto parado quanto no efeito de
+  // aparecer/subir na tela (inspirado em ilustrações realistas de trenó,
+  // sem copiar nenhuma imagem específica — composição e traços próprios).
   function Reindeer({ transform }: { transform: string }) {
     return (
       <g transform={transform}>
         {/* patas traseiras (mais escuras, dão profundidade) */}
-        <polygon points="32,46 40,46 44,61 38,64 34,63 30,48" fill="#5c3a21" />
-        <polygon points="24,47 31,47 33,63 27,65 23,64 20,49" fill="#5c3a21" />
+        <polygon points="32,46 40,46 44,61 38,64 34,63 30,48" fill="#4a2f1a" />
+        <polygon points="24,47 31,47 33,63 27,65 23,64 20,49" fill="#4a2f1a" />
+        {/* cascos */}
+        <ellipse cx="38" cy="64" rx="3.4" ry="1.6" fill="#241508" />
+        <ellipse cx="27" cy="65.5" rx="3.4" ry="1.6" fill="#241508" />
         {/* patas da frente */}
         <polygon points="15,47 21,47 19,62 13,64 9,62 11,49" fill="url(#sleigh-deer-leg)" />
         <polygon points="9,45 14,45 10,58 4,59 2,56 6,47" fill="url(#sleigh-deer-leg)" />
+        <ellipse cx="13" cy="64" rx="3.2" ry="1.5" fill="#241508" />
+        <ellipse cx="4" cy="59.5" rx="3" ry="1.4" fill="#241508" />
         {/* cauda */}
-        <path d="M8,34 Q2,31 5,39" stroke="#5c3a21" strokeWidth={2.6} fill="none" strokeLinecap="round" />
-        {/* corpo e cabeça */}
+        <path d="M8,34 Q2,31 5,39" stroke="#4a2f1a" strokeWidth={2.6} fill="none" strokeLinecap="round" />
+        {/* corpo — gradiente com reflexo lateral pra dar volume de verdade */}
         <ellipse cx="27" cy="40" rx="18" ry="10.5" fill="url(#sleigh-deer-body)" />
-        <ellipse cx="27" cy="44" rx="13" ry="4.5" fill="#d9b98c" opacity={0.55} />
+        <ellipse cx="22" cy="35" rx="9" ry="4.5" fill="#d9b98c" opacity={0.35} />
+        <ellipse cx="27" cy="44" rx="13" ry="4.5" fill="#e9d2a9" opacity={0.6} />
+        {/* arreio no peito (igual os trenós de verdade) */}
+        <path d="M38,33 Q44,40 38,48" stroke="#9c201c" strokeWidth={3.2} fill="none" strokeLinecap="round" />
+        <circle cx="41" cy="40" r="2" fill="url(#sleigh-gold)" />
+        {/* cabeça e focinho */}
         <circle cx="49" cy="27" r="7.5" fill="url(#sleigh-deer-body)" />
-        <ellipse cx="55.5" cy="29.5" rx="3.2" ry="2.6" fill="#5c3a21" />
+        <ellipse cx="55.5" cy="29.5" rx="3.6" ry="2.9" fill="#3a2414" />
+        <ellipse cx="56.5" cy="29" rx="1.6" ry="1.2" fill="#6b4425" opacity={0.7} />
+        {/* orelha */}
+        <path d="M46,21 Q42,16 46,14 Q50,17 48,22 Z" fill="url(#sleigh-deer-body)" />
+        <path d="M46,20 Q44,17 46,16" stroke="#6b4425" strokeWidth={0.9} fill="none" strokeLinecap="round" />
+        {/* olho vivo, com brilho */}
+        <ellipse cx="51.5" cy="23.5" rx="1.9" ry="2.3" fill="#2a1a0e" />
+        <circle cx="50.9" cy="22.6" r="0.7" fill="#fff" opacity={0.9} />
         {/* nariz vermelho brilhante, estilo Rudolph */}
-        <circle cx="58.3" cy="29.3" r="2" fill="#ff5a4d" />
-        <circle cx="57.6" cy="28.6" r="0.7" fill="#ffd9d4" />
-        <path d="M46,20 L49,8 L53,19 Z" fill="#5c3a21" />
-        {/* galhada */}
+        <circle cx="58.6" cy="29.3" r="2.1" fill="url(#sleigh-nose)" />
+        <circle cx="57.8" cy="28.4" r="0.8" fill="#ffe4df" />
+        {/* galhada — mais ramificada e orgânica */}
+        <path d="M46,20 L49,8 L53,19 Z" fill="#4a2f1a" />
         <path
-          d="M48,19 L41,6 M48,19 L44,2 M48,19 L50,4 M44,10 L39,6 M44,10 L41,12"
-          stroke="#3c2a1a"
-          strokeWidth={2.1}
+          d="M48,19 Q46,11 41,6 M41,6 L37,3 M41,6 L37,8 M48,19 Q48,10 44,2 M44,2 L40,0 M44,2 L41,4 M48,19 Q51,11 50,4 M50,4 L53,2 M50,4 L47,2 M44,10 L39,6 M44,10 L41,13"
+          stroke="#2c1d10"
+          strokeWidth={1.8}
           fill="none"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </g>
     );
   }
 
   return (
-    <svg viewBox="0 0 220 96" className={className}>
+    <svg viewBox="0 0 220 100" className={className}>
       <defs>
-        <linearGradient id="sleigh-deer-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b98a5c" />
-          <stop offset="1" stopColor="#7a4d2a" />
-        </linearGradient>
+        <radialGradient id="sleigh-deer-body" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#caa06f" />
+          <stop offset="0.55" stopColor="#9a6a3c" />
+          <stop offset="1" stopColor="#6b4424" />
+        </radialGradient>
         <linearGradient id="sleigh-deer-leg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#8a5a34" />
-          <stop offset="1" stopColor="#5c3a21" />
+          <stop offset="1" stopColor="#4a2f1a" />
         </linearGradient>
+        <radialGradient id="sleigh-nose" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#ff8a7a" />
+          <stop offset="0.6" stopColor="#ff5a4d" />
+          <stop offset="1" stopColor="#c23324" />
+        </radialGradient>
         <linearGradient id="sleigh-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6dd8c" />
-          <stop offset="1" stopColor="#c99a2e" />
+          <stop offset="0" stopColor="#fdeeb0" />
+          <stop offset="0.5" stopColor="#f0c04a" />
+          <stop offset="1" stopColor="#b9872a" />
         </linearGradient>
         <linearGradient id="sleigh-red" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e2473f" />
-          <stop offset="1" stopColor="#9c201c" />
+          <stop offset="0" stopColor="#ef5a52" />
+          <stop offset="0.5" stopColor="#c62e27" />
+          <stop offset="1" stopColor="#7e1613" />
         </linearGradient>
-        <linearGradient id="sleigh-coat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e85950" />
-          <stop offset="1" stopColor="#ab201c" />
-        </linearGradient>
+        <radialGradient id="sleigh-coat" cx="38%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#f06a60" />
+          <stop offset="0.55" stopColor="#d1352c" />
+          <stop offset="1" stopColor="#8e1915" />
+        </radialGradient>
+        <radialGradient id="sleigh-cheek" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#f2a28a" stopOpacity={0.85} />
+          <stop offset="1" stopColor="#f2a28a" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="sleigh-shadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#000" stopOpacity={0.28} />
+          <stop offset="1" stopColor="#000" stopOpacity={0} />
+        </radialGradient>
       </defs>
+
+      {/* sombra de contato no chão — ancora a cena, dá sensação de peso real */}
+      <ellipse cx="128" cy="86" rx="92" ry="9" fill="url(#sleigh-shadow)" />
 
       {/* duas renas lado a lado, puxando o trenó — uma mais atrás/pequena
           pra dar sensação de profundidade, como numa dupla de verdade */}
@@ -201,34 +241,67 @@ export function SleighIcon({ className }: IconProps) {
       <Reindeer transform="translate(112,0) scale(-1,1)" />
 
       {/* rédeas com sininhos dourados */}
-      <path d="M18,36 L140,40" stroke="#3c2a1a" strokeWidth={1.6} fill="none" />
-      <path d="M44,38 L140,41" stroke="#3c2a1a" strokeWidth={1.6} fill="none" />
+      <path d="M18,36 L140,40" stroke="#2c1d10" strokeWidth={1.6} fill="none" />
+      <path d="M44,38 L140,41" stroke="#2c1d10" strokeWidth={1.6} fill="none" />
       {[52, 78, 104, 128].map((cx) => (
         <circle key={cx} cx={cx} cy={39.5} r={1.8} fill="url(#sleigh-gold)" />
       ))}
 
-      {/* saco de presentes espiando atrás do trenó */}
+      {/* saco de presentes espiando atrás do trenó, com laço */}
       <circle cx="186" cy="48" r="9" fill="#2f7d4f" />
       <circle cx="192" cy="42" r="6.5" fill="#c23b3b" />
       <path d="M189,39 L195,45 M195,39 L189,45" stroke="#f6dd8c" strokeWidth={1.4} strokeLinecap="round" />
+      <path d="M183,44 Q186,40 189,44 Q186,46.5 183,44 Z" fill="#f6dd8c" opacity={0.9} />
 
-      {/* patim e caixa do trenó */}
-      <path d="M138,62 Q128,60 128,50 Q128,42 138,40 Q134,46 140,50 L182,50 L182,62 Z" fill="url(#sleigh-gold)" />
-      <path d="M142,50 L182,50 Q190,50 190,58 L190,62 L142,62 Z" fill="url(#sleigh-red)" />
-      <rect x="142" y="50" width="48" height="3" fill="#f6dd8c" />
-      <path d="M142,50 Q150,44 160,46" stroke="#f6dd8c" strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.8} />
+      {/* patim e caixa do trenó, com friso dourado e brasão de floco de neve */}
+      <path d="M138,64 Q126,62 126,50 Q126,41 139,39 Q134,46 140,50 L182,50 L182,64 Z" fill="url(#sleigh-gold)" />
+      <path d="M142,50 L182,50 Q191,50 191,58.5 L191,64 L142,64 Z" fill="url(#sleigh-red)" />
+      <rect x="142" y="50" width="49" height="3" fill="#fdeeb0" />
+      <path d="M142,50 Q150,43.5 161,46" stroke="#fdeeb0" strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.85} />
+      <g stroke="#fdeeb0" strokeWidth={1} opacity={0.75} strokeLinecap="round">
+        <path d="M158,57 v8 M154,61 h8 M155,58 l6,6 M161,58 l-6,6" />
+      </g>
 
-      {/* Papai Noel */}
-      <circle cx="160" cy="40" r="12.5" fill="url(#sleigh-coat)" />
-      <rect x="149.5" y="40" width="21" height="3.6" fill="#2b2b2b" />
-      <circle cx="160" cy="41.8" r="1.7" fill="#f6dd8c" />
-      <path d="M148,46.5 Q160,53 172,46.5" stroke="#f5f1e8" strokeWidth={3.4} fill="none" strokeLinecap="round" />
-      <circle cx="156" cy="23" r="7.2" fill="#f2c9a0" />
-      <ellipse cx="166" cy="25" rx="2.4" ry="1.8" fill="#e8a888" opacity={0.7} />
-      <path d="M150,24 Q156,33.5 162,24 Q162,30.5 156,31.5 Q150,30.5 150,24 Z" fill="#f5f1e8" />
+      {/* Papai Noel — corpo com volume, cinto preto e fivela dourada */}
+      <circle cx="160" cy="41" r="12.8" fill="url(#sleigh-coat)" />
+      <rect x="149" y="39.5" width="22" height="4" rx="1" fill="#241a16" />
+      <rect x="157.5" y="39.8" width="5" height="3.4" rx="0.8" fill="url(#sleigh-gold)" />
+      <path d="M147,47 Q160,54 173,47" stroke="#f7f3ea" strokeWidth={3.6} fill="none" strokeLinecap="round" />
+      <path
+        d="M148,47 q1.8,2 3.6,0 q1.8,2 3.6,0 q1.8,2 3.6,0 q1.8,2 3.6,0 q1.8,2 3.6,0 q1.8,2 3.6,0 q1.8,2 3.6,0"
+        stroke="#e4ddd0"
+        strokeWidth={0.8}
+        fill="none"
+        opacity={0.6}
+      />
+
+      {/* rosto: pele com volume, bochechas rosadas, sobrancelhas e olhos vivos */}
+      <circle cx="156" cy="23" r="7.4" fill="#f4cda4" />
+      <ellipse cx="159.5" cy="20.5" rx="4.5" ry="3.5" fill="#fff" opacity={0.18} />
+      <circle cx="160.5" cy="25.5" r="3.4" fill="url(#sleigh-cheek)" />
+      <circle cx="151.5" cy="25.5" r="3.4" fill="url(#sleigh-cheek)" />
+      <path d="M150.5,19.5 Q153,17.3 155.5,19" stroke="#f7f3ea" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+      <path d="M159,19 Q161.5,17.3 164,19.5" stroke="#f7f3ea" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+      <circle cx="153" cy="21.6" r="1" fill="#241a16" />
+      <circle cx="161.3" cy="21.6" r="1" fill="#241a16" />
+      {/* bigode e barba, com leve ondulação ao invés de blob liso */}
+      <path d="M150,24 Q153,22.3 156,24.4 Q159,22.3 162,24 Q162,30.5 156,31.5 Q150,30.5 150,24 Z" fill="#f7f3ea" />
+      <path d="M150.5,25 Q153,27.5 156,26 Q159,27.5 161.5,25" stroke="#e4ddd0" strokeWidth={0.9} fill="none" opacity={0.7} />
+      {/* gorro — vermelho com volume e pompom/barra de pele felpuda */}
       <path d="M150,19 Q154,5.5 168,11 Q160,12 158,19 Z" fill="url(#sleigh-red)" />
-      <path d="M149,20 Q156,16 160,19" stroke="#f5f1e8" strokeWidth={3} fill="none" strokeLinecap="round" />
-      <circle cx="168" cy="11" r="3" fill="#f5f1e8" />
+      <path d="M163,8 Q166,6 169,9" stroke="#f0877e" strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.6} />
+      <path
+        d="M149,20 q1.6,-2.2 3.2,0 q1.6,-2.2 3.2,0 q1.6,-2.2 3.2,0 q1.6,-2.2 3.2,0"
+        stroke="#f7f3ea"
+        strokeWidth={3}
+        fill="none"
+        strokeLinecap="round"
+      />
+      <circle cx="168" cy="11" r="3.2" fill="#f7f3ea" />
+      <circle cx="167" cy="10" r="1" fill="#fff" opacity={0.8} />
+
+      {/* luva segurando a rédea, pra fechar a pose */}
+      <ellipse cx="147" cy="41" rx="3.2" ry="2.6" fill="#f7f3ea" />
     </svg>
   );
 }
