@@ -190,25 +190,28 @@ export default async function Home() {
               );
             })}
           </div>
-          {isVip ? (
-            <Link
-              href="/vip/area"
-              className="prime-banner-badge ml-auto shrink-0 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1.5 flex items-center gap-1"
-            >
-              <FlameIcon className="w-3 h-3" />
-              Área VIP
-            </Link>
-          ) : (
-            <Link
-              href="/vip"
-              className="prime-banner-badge ml-auto shrink-0 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1.5 flex items-center gap-1"
-            >
-              <FlameIcon className="w-3 h-3" />
-              Seja VIP
-            </Link>
-          )}
         </div>
       </nav>
+
+      {/* Selinho VIP — fixo no cantinho, fora do fluxo da navbar pra não
+          competir espaço com os pills de categoria que já rolam na tela. */}
+      {isVip ? (
+        <Link
+          href="/vip/area"
+          className="prime-banner-badge fixed top-3 right-3 z-50 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-1 flex items-center gap-1 shadow-lg"
+        >
+          <FlameIcon className="w-2.5 h-2.5" />
+          VIP
+        </Link>
+      ) : (
+        <Link
+          href="/vip"
+          className="prime-banner-badge fixed top-3 right-3 z-50 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-1 flex items-center gap-1 shadow-lg"
+        >
+          <FlameIcon className="w-2.5 h-2.5" />
+          Seja VIP
+        </Link>
+      )}
 
       {/* Hero */}
       <header className="hero-wrap px-6 py-14 sm:py-20 text-center flex flex-col items-center gap-4">
