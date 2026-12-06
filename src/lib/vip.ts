@@ -18,8 +18,19 @@ export interface VipAccount {
   phone: string;
   cpfCnpj: string;
   passwordHash: string; // "<salt>:<hash>" em hex
-  asaasCustomerId: string;
-  asaasSubscriptionId: string;
+  // Identificador próprio da assinatura (não vem de nenhum gateway — o
+  // Mercado Pago não tem conceito de "assinatura Pix", só pagamentos
+  // avulsos). Usado como chave de busca e como sufixo do external_reference
+  // de cada cobrança Pix gerada ("vip-<mpSubscriptionId>").
+  mpSubscriptionId: string;
+  // Id do pagamento Pix mais recente gerado pro ciclo atual (pra reexibir o
+  // mesmo QR code sem gerar cobrança nova toda hora que a pessoa recarrega
+  // a página).
+  lastPaymentId?: string;
+  // Data (ISO) em que o próximo ciclo mensal vence. Quem avança essa data
+  // somos nós mesmos (ver renewVipCycle), diferente do Asaas que fazia isso
+  // sozinho numa assinatura recorrente de verdade.
+  nextDueDate: string;
   status: VipStatus;
   createdAt: string;
   updatedAt: string;
@@ -35,7 +46,7 @@ export interface VipAccount {
 }
 
 const ACCOUNTS_KEY = "vip:accounts"; // hash: email -> VipAccount (JSON)
-const BY_SUBSCRIPTION_KEY = "vip:accounts-by-subscription"; // hash: asaasSubscriptionId -> email
+const BY_SUBSCRIPTION_KEY = "vip:accounts-by-subscription"; // hash: mpSubscriptionId -> email
 const BY_REFERRAL_CODE_KEY = "vip:accounts-by-referral-code"; // hash: código -> email
 const REFERRAL_REWARDS_KEY = "vip:referral-rewards"; // lista: histórico de recompensas concedidas
 const SESSION_PREFIX = "vip:session:"; // string: token -> email (com TTL)
@@ -94,7 +105,7 @@ export async function saveVipAccount(account: VipAccount): Promise<void> {
   const kv = getClient();
   if (!kv) return;
   await kv.hset(ACCOUNTS_KEY, { [account.email]: account });
-  await kv.hset(BY_SUBSCRIPTION_KEY, { [account.asaasSubscriptionId]: account.email });
+  await kv.hset(BY_SUBSCRIPTION_KEY, { [account.mpSubscriptionId]: account.email });
   if (account.referralCode) {
     await kv.hset(BY_REFERRAL_CODE_KEY, { [account.referralCode]: account.email });
   }
@@ -252,7 +263,28 @@ export async function markSearchRequestResolved(id: string): Promise<void> {
   await kv.lset(SEARCH_REQUESTS_KEY, index, updated);
 }
 
-// Evita processar o mesmo evento de webhook do Asaas duas vezes (ele pode
+// ---- Ciclo da assinatura (quem controla a data agora somos nós, não o
+// gateway de pagamento — ver nota em mercadopago.ts) ----
+
+// Empurra a próxima cobrança alguns dias pra frente sem mexer em mais nada
+// da conta. Usado tanto na recompensa do programa de indicação (+30 dias
+// pros dois quando o indicado ativa a conta) quanto na renovação normal do
+// ciclo mensal.
+export async function pushNextDueDate(email: string, days: number): Promise<VipAccount | null> {
+  const account = await getVipAccount(email);
+  if (!account) return null;
+  const next = new Date(`${account.nextDueDate}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + days);
+  const updated: VipAccount = {
+    ...account,
+    nextDueDate: next.toISOString().slice(0, 10),
+    updatedAt: new Date().toISOString(),
+  };
+  await saveVipAccount(updated);
+  return updated;
+}
+
+// Evita processar o mesmo evento de webhook duas vezes (o Mercado Pago pode
 // reenviar a mesma notificação). TTL de 7 dias é mais do que suficiente
 // pra cobrir qualquer reenvio.
 export async function markWebhookEventProcessed(eventId: string): Promise<boolean> {

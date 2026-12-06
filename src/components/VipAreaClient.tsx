@@ -147,7 +147,7 @@ export default function VipAreaClient({
           <p className="text-sm font-semibold text-[#16181b]">Pague o Pix pra ativar sua assinatura</p>
           {pix ? (
             <>
-              {/* eslint-disable-next-line @next/next/no-img-element -- base64 da API do Asaas */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- base64 da API do Mercado Pago */}
               <img
                 src={`data:image/png;base64,${pix.qrCodeImage}`}
                 alt="QR code do Pix"

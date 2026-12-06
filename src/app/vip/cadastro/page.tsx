@@ -73,7 +73,7 @@ export default function VipCadastroPage() {
           {pix ? (
             <>
               <div className="mt-6 rounded-2xl border border-[#16181b]/10 p-4 bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element -- imagem base64 vinda direto da API do Asaas, não é um asset do Next */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- imagem base64 vinda direto da API do Mercado Pago, não é um asset do Next */}
                 <img
                   src={`data:image/png;base64,${pix.qrCodeImage}`}
                   alt="QR code do Pix"
@@ -173,7 +173,7 @@ export default function VipCadastroPage() {
         </form>
 
         <p className="text-[#16181b]/45 text-xs mt-6 text-center">
-          O CPF é exigido pelo Asaas (nosso parceiro de pagamento) pra gerar a cobrança Pix.
+          O CPF é exigido pelo Mercado Pago (nosso parceiro de pagamento) pra gerar a cobrança Pix.
         </p>
       </main>
     </div>

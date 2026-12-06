@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
   createUniqueReferralCode,
@@ -9,16 +10,13 @@ import {
   saveVipAccount,
   type VipAccount,
 } from "@/lib/vip";
-import {
-  AsaasError,
-  createAsaasCustomer,
-  createAsaasSubscription,
-  getFirstPaymentId,
-  getPixQrCode,
-  isAsaasConfigured,
-} from "@/lib/asaas";
+import { createVipPixCharge, isMercadoPagoConfigured, MercadoPagoError } from "@/lib/mercadopago";
 
-const VIP_MONTHLY_VALUE = 9.9;
+function tomorrowISO(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
 
 export async function POST(req: NextRequest) {
   if (!isVipConfigured()) {
@@ -27,11 +25,11 @@ export async function POST(req: NextRequest) {
       { status: 500 }
     );
   }
-  if (!isAsaasConfigured()) {
+  if (!isMercadoPagoConfigured()) {
     return NextResponse.json(
       {
         error:
-          "Pagamento indisponível: ASAAS_API_KEY não configurada no servidor. Adicione essa variável de ambiente na Vercel.",
+          "Pagamento indisponível: MERCADOPAGO_ACCESS_TOKEN não configurada no servidor. Adicione essa variável de ambiente na Vercel.",
       },
       { status: 500 }
     );
@@ -74,15 +72,10 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  try {
-    const customer = await createAsaasCustomer({ name, cpfCnpj, email, mobilePhone: phone });
-    const subscription = await createAsaasSubscription({
-      customerId: customer.id,
-      value: VIP_MONTHLY_VALUE,
-    });
+  const mpSubscriptionId = randomBytes(8).toString("hex");
 
-    const paymentId = await getFirstPaymentId(subscription.id);
-    const pix = paymentId ? await getPixQrCode(paymentId) : null;
+  try {
+    const pix = await createVipPixCharge({ mpSubscriptionId, payerEmail: email, payerCpfCnpj: cpfCnpj });
 
     const account: VipAccount = {
       email,
@@ -90,8 +83,9 @@ export async function POST(req: NextRequest) {
       phone,
       cpfCnpj,
       passwordHash: hashPassword(password),
-      asaasCustomerId: customer.id,
-      asaasSubscriptionId: subscription.id,
+      mpSubscriptionId,
+      lastPaymentId: pix.paymentId,
+      nextDueDate: tomorrowISO(),
       status: "pendente",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -102,12 +96,15 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       ok: true,
-      pix: pix
-        ? { qrCodeImage: pix.encodedImage, copiaECola: pix.payload, expirationDate: pix.expirationDate }
-        : null,
+      pix: {
+        qrCodeImage: pix.qrCodeBase64,
+        copiaECola: pix.copiaECola,
+        expirationDate: pix.expirationDate,
+      },
     });
   } catch (err) {
-    const message = err instanceof AsaasError ? err.message : "Não foi possível criar a assinatura.";
+    const message =
+      err instanceof MercadoPagoError ? err.message : "Não foi possível criar a assinatura.";
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }

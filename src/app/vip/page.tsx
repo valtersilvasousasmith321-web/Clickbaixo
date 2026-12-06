@@ -77,7 +77,7 @@ export default function VipPage() {
         </Link>
 
         <p className="mt-4 text-[#16181b]/45 text-xs">
-          Pagamento mensal via Pix, processado pela Asaas.
+          Pagamento mensal via Pix, processado pelo Mercado Pago.
         </p>
       </main>
 

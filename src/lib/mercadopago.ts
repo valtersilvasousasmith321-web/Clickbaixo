@@ -58,6 +58,7 @@ export interface PixPaymentResult {
   status: string;
   qrCodeBase64: string;
   copiaECola: string;
+  expirationDate: string | null;
 }
 
 export async function createPixPayment(input: {
@@ -65,10 +66,18 @@ export async function createPixPayment(input: {
   description: string;
   payerEmail: string;
   externalReference: string;
+  /** CPF/CNPJ do pagador (só números). Reduz chance de recusa pelo Mercado Pago em Pix. */
+  payerCpfCnpj?: string;
+  /** Minutos até o QR code expirar (padrão: 30 min, igual o do Mercado Pago). */
+  expiresInMinutes?: number;
 }): Promise<PixPaymentResult> {
+  const expiresInMinutes = input.expiresInMinutes ?? 30;
+  const dateOfExpiration = new Date(Date.now() + expiresInMinutes * 60_000).toISOString();
+
   const body = await mpFetch<{
     id: number;
     status: string;
+    date_of_expiration?: string;
     point_of_interaction?: {
       transaction_data?: { qr_code_base64?: string; qr_code?: string };
     };
@@ -82,9 +91,20 @@ export async function createPixPayment(input: {
       transaction_amount: input.amount,
       description: input.description,
       payment_method_id: "pix",
-      payer: { email: input.payerEmail },
+      payer: {
+        email: input.payerEmail,
+        ...(input.payerCpfCnpj
+          ? {
+              identification: {
+                type: input.payerCpfCnpj.length > 11 ? "CNPJ" : "CPF",
+                number: input.payerCpfCnpj,
+              },
+            }
+          : {}),
+      },
       external_reference: input.externalReference,
       notification_url: "https://clickbaixo.com.br/api/marketplace/webhook",
+      date_of_expiration: dateOfExpiration,
     }),
   });
 
@@ -93,12 +113,62 @@ export async function createPixPayment(input: {
     status: body.status,
     qrCodeBase64: body.point_of_interaction?.transaction_data?.qr_code_base64 ?? "",
     copiaECola: body.point_of_interaction?.transaction_data?.qr_code ?? "",
+    expirationDate: body.date_of_expiration ?? dateOfExpiration,
   };
 }
 
-export async function getPayment(paymentId: string): Promise<{ id: string; status: string; externalReference: string }> {
-  const body = await mpFetch<{ id: number; status: string; external_reference: string }>(
-    `/v1/payments/${paymentId}`
-  );
-  return { id: String(body.id), status: body.status, externalReference: body.external_reference };
+export interface PaymentDetails {
+  id: string;
+  status: string;
+  externalReference: string;
+  /** Só vem preenchido se o pagamento ainda for um Pix em aberto. */
+  pix: { qrCodeBase64: string; copiaECola: string } | null;
+}
+
+export async function getPayment(paymentId: string): Promise<PaymentDetails> {
+  const body = await mpFetch<{
+    id: number;
+    status: string;
+    external_reference: string;
+    point_of_interaction?: {
+      transaction_data?: { qr_code_base64?: string; qr_code?: string };
+    };
+  }>(`/v1/payments/${paymentId}`);
+
+  const txData = body.point_of_interaction?.transaction_data;
+  return {
+    id: String(body.id),
+    status: body.status,
+    externalReference: body.external_reference,
+    pix:
+      body.status === "pending" && txData?.qr_code_base64
+        ? { qrCodeBase64: txData.qr_code_base64, copiaECola: txData.qr_code ?? "" }
+        : null,
+  };
+}
+
+// ---- Clickbaixo VIP (assinatura mensal R$9,90) ----
+//
+// O Mercado Pago não oferece Pix recorrente de verdade pela API padrão (só
+// via "Pix Automático", que exige adesão separada junto ao banco do
+// pagador). Então reproduzimos o mesmo comportamento que o Asaas tinha:
+// cada ciclo é um pagamento Pix avulso de R$9,90, e quem controla a data do
+// próximo ciclo somos nós (campo nextDueDate em VipAccount, não o Mercado
+// Pago). external_reference de cada cobrança é sempre
+// "vip-<mpSubscriptionId>" pra o webhook achar a conta certa.
+export async function createVipPixCharge(input: {
+  mpSubscriptionId: string;
+  payerEmail: string;
+  payerCpfCnpj?: string;
+}): Promise<PixPaymentResult> {
+  return createPixPayment({
+    amount: 9.9,
+    description: "Assinatura Clickbaixo VIP",
+    payerEmail: input.payerEmail,
+    payerCpfCnpj: input.payerCpfCnpj,
+    externalReference: `vip-${input.mpSubscriptionId}`,
+    // Pix de assinatura fica aberto por 24h (dá tempo da pessoa ver e pagar,
+    // diferente do checkout do marketplace que é na hora).
+    expiresInMinutes: 24 * 60,
+  });
 }
