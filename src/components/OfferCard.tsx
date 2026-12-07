@@ -92,11 +92,19 @@ export default function OfferCard({
       typeof window !== "undefined"
         ? `${window.location.origin}${sharePath}`
         : `https://clickbaixo.com.br${sharePath}`;
-    const shareText = `${offer.title} — ${formatBRL(offer.priceNew)} no Clickbaixo!`;
+    // Texto padronizado pra compartilhar nos grupos de venda: desconto, preço
+    // antigo riscado, preço novo e o link — não só o preço puro como antes.
+    // "~texto~" e "*texto*" são a formatação de tachado/negrito do próprio
+    // WhatsApp (funciona igual quando colado lá).
+    const priceLine =
+      discount !== null && offer.priceOld
+        ? `De ~${formatBRL(offer.priceOld)}~ por *${formatBRL(offer.priceNew)}* (-${discount}% OFF)`
+        : `Por *${formatBRL(offer.priceNew)}*`;
+    const shareText = `*${offer.title}*\n${priceLine}\n\n${shareUrl}`;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Clickbaixo", text: shareText, url: shareUrl });
+        await navigator.share({ title: "Clickbaixo", text: shareText });
       } catch {
         // usuário cancelou o compartilhamento — tudo bem, não faz nada
       }
@@ -104,7 +112,7 @@ export default function OfferCard({
     }
 
     // Sem suporte ao compartilhamento nativo (ex.: desktop): abre direto no WhatsApp.
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
