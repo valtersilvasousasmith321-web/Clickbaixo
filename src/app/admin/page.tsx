@@ -38,6 +38,10 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "outro", label: "Outro" },
 ];
 
+// Mesmos nomes que getPartnerName() devolve (ver src/lib/partner-name.ts) —
+// usados pra montar um botão de "remover tudo" por parceiro no /admin.
+const KNOWN_PARTNERS = ["Amazon", "Mercado Livre", "Magalu", "AliExpress", "Shopee"];
+
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -76,7 +80,9 @@ export default function AdminPage() {
   const [bulkSaving, setBulkSaving] = useState(false);
   const [bulkError, setBulkError] = useState<string | null>(null);
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
-  const [removingPartner, setRemovingPartner] = useState(false);
+  // null = nenhuma remoção em massa rodando; string = nome do parceiro cujo
+  // botão está processando agora (só esse botão fica desabilitado/"Removendo...").
+  const [removingPartner, setRemovingPartner] = useState<string | null>(null);
   const [removePartnerMsg, setRemovePartnerMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -578,7 +584,7 @@ export default function AdminPage() {
       return;
     }
 
-    setRemovingPartner(true);
+    setRemovingPartner(partnerName);
     setRemovePartnerMsg(null);
     try {
       let okCount = 0;
@@ -594,7 +600,7 @@ export default function AdminPage() {
         `${okCount} de ${toRemove.length} oferta(s) do ${partnerName} removida(s).`
       );
     } finally {
-      setRemovingPartner(false);
+      setRemovingPartner(null);
     }
   }
 
@@ -1543,18 +1549,33 @@ export default function AdminPage() {
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">Limpeza por parceiro</h2>
         <p className="text-sm text-[#16181b]/65">
-          Remove de uma vez todas as ofertas afiliadas de um parceiro — útil
-          pra recadastrar um lote inteiro com os links corretos.
+          Um botão pra cada parceiro — remove de uma vez só as ofertas dele
+          (útil pra recadastrar um lote inteiro com os links corretos). Pra
+          tirar oferta avulsa, continua usando o &quot;Remover&quot; de cada
+          uma lá embaixo.
         </p>
-        <button
-          onClick={() => handleDeleteAllFromPartner("Mercado Livre")}
-          disabled={removingPartner}
-          className="rounded-lg px-4 py-2 font-medium border border-red-600 text-red-600 hover:bg-red-50 disabled:opacity-60 self-start"
-        >
-          {removingPartner
-            ? "Removendo..."
-            : "Remover todas as ofertas do Mercado Livre"}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {KNOWN_PARTNERS.map((partnerName) => {
+            const count = offers.filter(
+              (o) =>
+                !o.isOwnProduct &&
+                !o.marketplaceProductId &&
+                getPartnerName(o.affiliateUrl) === partnerName
+            ).length;
+            return (
+              <button
+                key={partnerName}
+                onClick={() => handleDeleteAllFromPartner(partnerName)}
+                disabled={removingPartner !== null || count === 0}
+                className="rounded-lg px-3 py-1.5 text-sm font-medium border border-red-600 text-red-600 hover:bg-red-50 disabled:opacity-40 disabled:hover:bg-transparent"
+              >
+                {removingPartner === partnerName
+                  ? "Removendo..."
+                  : `Remover tudo: ${partnerName} (${count})`}
+              </button>
+            );
+          })}
+        </div>
         {removePartnerMsg && (
           <p className="text-sm text-[#16181b]/75">{removePartnerMsg}</p>
         )}
