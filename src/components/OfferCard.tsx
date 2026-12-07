@@ -92,15 +92,24 @@ export default function OfferCard({
       typeof window !== "undefined"
         ? `${window.location.origin}${sharePath}`
         : `https://clickbaixo.com.br${sharePath}`;
-    // Texto padronizado pra compartilhar nos grupos de venda: desconto, preço
-    // antigo riscado, preço novo e o link — não só o preço puro como antes.
-    // "~texto~" e "*texto*" são a formatação de tachado/negrito do próprio
-    // WhatsApp (funciona igual quando colado lá).
+    // Texto padronizado pra compartilhar nos grupos de venda, no estilo que
+    // o Valter pediu (com emoji — esse é só pro texto de divulgação no
+    // WhatsApp, diferente do visual "sem emoji" do site em si): manchete de
+    // desconto, título, preço antigo riscado + preço novo, e o link.
+    // "~texto~" é tachado no próprio WhatsApp.
+    const headline =
+      discount !== null
+        ? `🔥 ${discount}% OFF ${isMarketplace || offer.isOwnProduct ? "NO CLICKBAIXO" : getPartnerNameWithPreposition(offer.affiliateUrl).toUpperCase()}`
+        : `🛒 Oferta ${isMarketplace || offer.isOwnProduct ? "no Clickbaixo" : getPartnerNameWithPreposition(offer.affiliateUrl)}`;
     const priceLine =
       discount !== null && offer.priceOld
-        ? `De ~${formatBRL(offer.priceOld)}~ por *${formatBRL(offer.priceNew)}* (-${discount}% OFF)`
-        : `Por *${formatBRL(offer.priceNew)}*`;
-    const shareText = `*${offer.title}*\n${priceLine}\n\n${shareUrl}`;
+        ? `❌ De ~${formatBRL(offer.priceOld)}~ por ${formatBRL(offer.priceNew)} à vista ou parcelado!`
+        : `💰 ${formatBRL(offer.priceNew)} à vista ou parcelado!`;
+    // Linha fixa (igual pra qualquer produto) no lugar da descrição que
+    // variava por oferta — não dá pra gerar automático um diferencial de
+    // verdade pra cada produto sem inventar informação.
+    const perkLine = "📦 Direto no Clickbaixo, aproveita antes que acabe!";
+    const shareText = `${headline}\n${offer.title}\n${priceLine}\n${perkLine}\n👇 Pegue aqui: ${shareUrl}`;
 
     if (navigator.share) {
       try {
