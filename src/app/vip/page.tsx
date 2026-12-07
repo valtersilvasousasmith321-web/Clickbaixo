@@ -64,8 +64,8 @@ export default function VipPage() {
                 <CheckBadgeIcon className="w-4 h-4" />
               </span>
               <span>
-                <span className="block font-bold text-[#16181b] text-sm">{b.title}</span>
-                <span className="block text-[#16181b]/60 text-xs mt-0.5">{b.desc}</span>
+                <span className="block font-bold text-white text-sm">{b.title}</span>
+                <span className="block text-white/55 text-xs mt-0.5">{b.desc}</span>
               </span>
             </div>
           ))}

@@ -758,12 +758,15 @@ body {
   color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
 
+/* Era um cartão creme/branco (sobrava num fundo que agora é escuro). Vira
+   vidro escuro com borda dourada — mesma família visual do .vip-showcase —
+   pra combinar com o resto da área, que não é mais branca em lugar nenhum. */
 .vip-panel {
   position: relative;
   border-radius: 1rem;
-  border: 1px solid color-mix(in srgb, #ffb703 25%, var(--theme-card-border));
-  background: linear-gradient(165deg, #fffaf0, #ffffff 55%);
-  box-shadow: 0 10px 30px -18px rgba(255, 176, 3, 0.35);
+  border: 1px solid color-mix(in srgb, #ffb703 28%, transparent);
+  background: linear-gradient(165deg, color-mix(in srgb, #2a1f0c 85%, transparent), color-mix(in srgb, #18120a 90%, transparent));
+  box-shadow: 0 10px 30px -18px rgba(255, 176, 3, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .vip-icon-chip {
