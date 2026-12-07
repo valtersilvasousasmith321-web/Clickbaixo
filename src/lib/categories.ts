@@ -23,6 +23,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   calcados: "Calçados",
   roupas: "Roupas",
   casa: "Casa, Cama e Banho",
+  livros: "Livros",
   outro: "Outros Achados",
 };
 
@@ -41,6 +42,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   calcados: "cat-calcados",
   roupas: "cat-roupas",
   casa: "cat-casa",
+  livros: "cat-livros",
   outro: "cat-outro",
 };
 
@@ -80,6 +82,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   calcados: "Chinelos, sandálias e outros calçados confortáveis pro dia a dia, com preço baixo.",
   roupas: "Roupas e peças de vestuário em oferta: moda esportiva, casual e do dia a dia, com preço baixo.",
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
+  livros: "Livros com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee — romance, autoajuda, infantil e muito mais.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
 
@@ -98,6 +101,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "calcados",
   "roupas",
   "casa",
+  "livros",
   "outro",
 ];
 
