@@ -37,7 +37,7 @@ export default function VipEntrarPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="vip-page-bg flex-1 flex flex-col">
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
           <Link href="/" className="font-extrabold text-white text-lg shrink-0">
@@ -46,16 +46,16 @@ export default function VipEntrarPage() {
         </div>
       </nav>
       <main className="flex-1 flex flex-col items-center px-4 py-14 max-w-sm mx-auto w-full">
-      <h1 className="text-2xl font-extrabold text-[#16181b] text-center">Entrar na área VIP</h1>
+      <h1 className="text-2xl font-extrabold text-white text-center">Entrar na área VIP</h1>
 
-      <form onSubmit={handleSubmit} className="mt-6 w-full flex flex-col gap-3">
+      <form onSubmit={handleSubmit} className="vip-panel mt-6 w-full flex flex-col gap-3 p-5">
         <input
           required
           type="email"
           placeholder="Seu e-mail"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+          className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
         />
         <input
           required
@@ -63,7 +63,7 @@ export default function VipEntrarPage() {
           placeholder="Sua senha"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+          className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
         />
 
         {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
@@ -71,13 +71,13 @@ export default function VipEntrarPage() {
         <button
           type="submit"
           disabled={loading}
-          className="btn-primary mt-2 rounded-full py-3 text-sm font-bold disabled:opacity-60"
+          className="btn-vip-gold mt-2 rounded-full py-3 text-sm font-extrabold disabled:opacity-60"
         >
           {loading ? "Entrando…" : "Entrar"}
         </button>
       </form>
 
-      <Link href="/vip/cadastro" className="mt-6 text-sm font-semibold text-[var(--theme-primary)] hover:underline">
+      <Link href="/vip/cadastro" className="mt-6 text-sm font-semibold text-[#ffd166] hover:underline">
         Ainda não sou VIP → assinar
       </Link>
       </main>

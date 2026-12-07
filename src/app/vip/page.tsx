@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
-import { CheckBadgeIcon, BoltIcon, FlameIcon } from "@/components/icons";
+import { CheckBadgeIcon, BoltIcon, CrownIcon, SparkleIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Clickbaixo VIP",
@@ -21,7 +21,7 @@ const BENEFITS = [
 
 export default function VipPage() {
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="vip-page-bg flex-1 flex flex-col">
       <ViewTracker />
 
       <nav className="site-nav sticky top-0 z-40">
@@ -38,27 +38,30 @@ export default function VipPage() {
         </div>
       </nav>
 
-      <main className="flex-1 px-4 sm:px-8 pb-16 max-w-2xl mx-auto w-full pt-12 sm:pt-16 text-center">
-        <span className="prime-banner-badge inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1.5">
-          <FlameIcon className="w-3.5 h-3.5" />
+      <main className="relative flex-1 px-4 sm:px-8 pb-16 max-w-2xl mx-auto w-full pt-12 sm:pt-16 text-center">
+        <span className="vip-hero-blob w-56 h-56 -top-16 left-1/2 -translate-x-1/2" style={{ background: "#ffb703" }} />
+
+        <span className="vip-badge-gold relative z-10 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1.5">
+          <SparkleIcon className="w-3.5 h-3.5" />
           Clickbaixo VIP
         </span>
 
-        <h1 className="mt-4 text-3xl sm:text-4xl font-black text-[#16181b] tracking-tight">
+        <span className="relative z-10 mt-5 inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#ffb703]/15">
+          <CrownIcon className="w-8 h-8 text-[#ffd166]" />
+        </span>
+
+        <h1 className="relative z-10 mt-4 text-3xl sm:text-4xl font-black text-white tracking-tight">
           Veja a oferta antes de todo mundo
         </h1>
-        <p className="mt-3 text-[#16181b]/65 text-sm sm:text-base">
+        <p className="relative z-10 mt-3 text-white/60 text-sm sm:text-base">
           Por R$9,90/mês, sem fidelidade — cancela quando quiser.
         </p>
 
-        <div className="mt-8 grid gap-3 text-left">
+        <div className="relative z-10 mt-8 grid gap-3 text-left">
           {BENEFITS.map((b) => (
-            <div
-              key={b.title}
-              className="flex items-start gap-3 rounded-2xl border border-[#16181b]/10 bg-white p-4 shadow-sm"
-            >
-              <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[color-mix(in_srgb,var(--theme-primary)_14%,white)]">
-                <CheckBadgeIcon className="w-4 h-4 text-[var(--theme-primary)]" />
+            <div key={b.title} className="vip-panel flex items-start gap-3 p-4">
+              <span className="vip-icon-chip">
+                <CheckBadgeIcon className="w-4 h-4" />
               </span>
               <span>
                 <span className="block font-bold text-[#16181b] text-sm">{b.title}</span>
@@ -70,13 +73,13 @@ export default function VipPage() {
 
         <Link
           href="/vip/cadastro"
-          className="btn-primary mt-8 inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm sm:text-base font-bold"
+          className="btn-vip-gold relative z-10 mt-8 inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm sm:text-base font-extrabold"
         >
           <BoltIcon className="w-4 h-4" />
           Quero ser VIP
         </Link>
 
-        <p className="mt-4 text-[#16181b]/45 text-xs">
+        <p className="relative z-10 mt-4 text-white/40 text-xs">
           Pagamento mensal via Pix, processado pelo Mercado Pago.
         </p>
       </main>

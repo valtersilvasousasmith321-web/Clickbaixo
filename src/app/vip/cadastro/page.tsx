@@ -63,17 +63,17 @@ export default function VipCadastroPage() {
 
   if (status === "pix") {
     return (
-      <div className="flex-1 flex flex-col">
+      <div className="vip-page-bg flex-1 flex flex-col">
         <Nav />
         <main className="flex-1 flex flex-col items-center px-4 py-14 max-w-md mx-auto w-full text-center">
-          <h1 className="text-2xl font-extrabold text-[#16181b]">Falta só pagar o Pix</h1>
-          <p className="text-[#16181b]/60 text-sm mt-2">
+          <h1 className="text-2xl font-extrabold text-white">Falta só pagar o Pix</h1>
+          <p className="text-white/55 text-sm mt-2">
             Assim que o pagamento cair, sua conta VIP é ativada automaticamente.
           </p>
 
           {pix ? (
             <>
-              <div className="mt-6 rounded-2xl border border-[#16181b]/10 p-4 bg-white">
+              <div className="vip-panel mt-6 p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- imagem base64 vinda direto da API do Mercado Pago, não é um asset do Next */}
                 <img
                   src={`data:image/png;base64,${pix.qrCodeImage}`}
@@ -85,20 +85,20 @@ export default function VipCadastroPage() {
               <button
                 type="button"
                 onClick={() => navigator.clipboard.writeText(pix.copiaECola)}
-                className="btn-primary mt-4 rounded-full px-5 py-2.5 text-sm font-bold"
+                className="btn-vip-gold mt-4 rounded-full px-5 py-2.5 text-sm font-extrabold"
               >
                 Copiar código Pix
               </button>
             </>
           ) : (
-            <p className="text-[#16181b]/60 text-sm mt-4">
+            <p className="text-white/55 text-sm mt-4">
               Entre na sua área VIP pra ver o código Pix da sua assinatura.
             </p>
           )}
 
           <Link
             href="/vip/entrar"
-            className="mt-8 text-sm font-semibold text-[var(--theme-primary)] hover:underline"
+            className="mt-8 text-sm font-semibold text-[#ffd166] hover:underline"
           >
             Ir pra área VIP →
           </Link>
@@ -108,28 +108,28 @@ export default function VipCadastroPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="vip-page-bg flex-1 flex flex-col">
       <Nav />
       <main className="flex-1 flex flex-col items-center px-4 py-14 max-w-md mx-auto w-full">
-        <h1 className="text-2xl font-extrabold text-[#16181b] text-center">Assinar Clickbaixo VIP</h1>
-        <p className="text-[#16181b]/60 text-sm mt-2 text-center">
+        <h1 className="text-2xl font-extrabold text-white text-center">Assinar Clickbaixo VIP</h1>
+        <p className="text-white/55 text-sm mt-2 text-center">
           R$9,90/mês via Pix — cancele quando quiser.
         </p>
 
         {referralCode && (
-          <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5">
+          <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-3 py-1.5">
             <GiftIcon className="w-3.5 h-3.5 shrink-0" />
             Convite de indicação aplicado — vocês dois ganham 1 mês grátis
           </p>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 w-full flex flex-col gap-3">
+        <form onSubmit={handleSubmit} className="vip-panel mt-6 w-full flex flex-col gap-3 p-5">
           <input
             required
             placeholder="Seu nome completo"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+            className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
           />
           <input
             required
@@ -137,21 +137,21 @@ export default function VipCadastroPage() {
             placeholder="Seu e-mail"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+            className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
           />
           <input
             required
             placeholder="Seu WhatsApp (com DDD)"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+            className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
           />
           <input
             required
             placeholder="Seu CPF"
             value={form.cpfCnpj}
             onChange={(e) => setForm({ ...form, cpfCnpj: e.target.value })}
-            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+            className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
           />
           <input
             required
@@ -160,7 +160,7 @@ export default function VipCadastroPage() {
             placeholder="Crie uma senha"
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
-            className="rounded-lg border border-[#16181b]/15 px-4 py-2.5 text-sm"
+            className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
           />
 
           {status === "error" && <p className="text-xs font-semibold text-red-600">{error}</p>}
@@ -168,13 +168,13 @@ export default function VipCadastroPage() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="btn-primary mt-2 rounded-full py-3 text-sm font-bold disabled:opacity-60"
+            className="btn-vip-gold mt-2 rounded-full py-3 text-sm font-extrabold disabled:opacity-60"
           >
             {status === "loading" ? "Criando assinatura…" : "Continuar pro pagamento"}
           </button>
         </form>
 
-        <p className="text-[#16181b]/45 text-xs mt-6 text-center">
+        <p className="text-white/40 text-xs mt-6 text-center">
           O CPF é exigido pelo Mercado Pago (nosso parceiro de pagamento) pra gerar a cobrança Pix.
         </p>
       </main>

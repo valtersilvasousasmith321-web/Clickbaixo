@@ -778,3 +778,64 @@ body {
   color: #1a1200;
   box-shadow: 0 6px 16px -6px rgba(255, 176, 3, 0.55);
 }
+
+/* Fundo exclusivo da área VIP — em vez do branco/claro do resto do site,
+   a página inteira (não só o cartão do topo) fica num "vitrine" escuro
+   dourado, com textura de pontinhos sutil pra dar profundidade — reforça
+   do início ao fim que é uma área paga/premium. */
+.vip-page-bg {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, #ffb703 16%, transparent) 0%, transparent 42%),
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, #ff9500 13%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, #7c4a00 22%, transparent) 0%, transparent 55%),
+    linear-gradient(170deg, #110d05, #1d160a 45%, #110d05);
+  background-attachment: fixed;
+}
+
+.vip-page-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, #ffb703 22%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* "Vitrine" das ofertas em destaque dentro da área VIP — um painel de
+   vidro escuro com borda dourada e blobs de brilho, pra não parecer um
+   grid de cards jogado direto no fundo (mesma ideia do .vip-hero, só que
+   abraçando a seção inteira de ofertas). */
+.vip-showcase {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, #ffb703 22%, transparent);
+  background: linear-gradient(175deg, color-mix(in srgb, #2a1f0c 88%, transparent), color-mix(in srgb, #18120a 92%, transparent));
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.vip-showcase-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Botão de call-to-action dourado — pras páginas de venda/cadastro do VIP,
+   onde o azul do --theme-primary (usado no resto do site) destoaria da
+   identidade dourada/âmbar da marca VIP. */
+.btn-vip-gold {
+  background: linear-gradient(100deg, #ffd166, #ffb703 55%, #ff9500);
+  color: #1a1200;
+  box-shadow: 0 10px 24px -8px rgba(255, 176, 3, 0.55);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-vip-gold:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -6px rgba(255, 176, 3, 0.65);
+}

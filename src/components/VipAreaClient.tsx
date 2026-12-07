@@ -119,7 +119,7 @@ export default function VipAreaClient({
   }
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="vip-page-bg flex-1 flex flex-col">
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
           <Link href="/" className="font-extrabold text-white text-lg shrink-0">
@@ -318,24 +318,27 @@ export default function VipAreaClient({
         </div>
 
         {offers.length > 0 && (
-          <section className="mt-10">
-            <div className="flex items-end justify-between mb-5">
+          <section className="vip-showcase mt-10 p-5 sm:p-7">
+            <span className="vip-showcase-blob w-56 h-56 -top-20 -right-16" style={{ background: "#ffb703" }} />
+            <span className="vip-showcase-blob w-48 h-48 -bottom-20 -left-16" style={{ background: "#ff9500" }} />
+
+            <div className="relative z-10 flex items-end justify-between mb-5">
               <div className="flex items-center gap-3">
                 <span className="vip-icon-chip">
                   <CrownIcon className="w-5 h-5" />
                 </span>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#16181b] tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                     Promoções em destaque
                   </h2>
-                  <p className="text-[#16181b]/60 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+                  <p className="text-white/55 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
                     Seleção com os melhores descontos do momento, sem anúncio no meio — exclusivo
                     pra quem é VIP.
                   </p>
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
               {offers.map((offer, index) => (
                 <OfferCard key={offer.id} offer={offer} priority={index < 4} />
               ))}
