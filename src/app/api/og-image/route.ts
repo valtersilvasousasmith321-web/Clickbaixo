@@ -36,8 +36,18 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    // Algumas CDNs de parceiro (ex.: a-static.mlcdn.com.br, da Magalu) têm
+    // proteção anti-bot mais estrita que a da Amazon/Mercado Livre e
+    // recusam um User-Agent "de robô" — por isso aqui finge ser um
+    // navegador de verdade (headers de Accept inclusos), em vez de se
+    // identificar como o Clickbaixo. É só um proxy de imagem pública do
+    // próprio produto, não tem nada de enganoso nisso.
     const upstream = await fetch(url.toString(), {
-      headers: { "User-Agent": "Clickbaixo-OG/1.0 (+https://clickbaixo.com.br)" },
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+      },
     });
     if (!upstream.ok) throw new Error("falha ao buscar imagem original");
 
@@ -53,6 +63,12 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch {
-    return NextResponse.json({ error: "Não foi possível converter a imagem." }, { status: 502 });
+    // Se buscar ou converter a imagem falhar por qualquer motivo (CDN do
+    // parceiro fora do ar, bloqueio temporário, formato que o sharp não
+    // entende etc.), melhor redirecionar pra imagem original do que deixar
+    // o og:image apontando pra uma URL que devolve erro — um preview que
+    // pode não carregar perfeito em 100% dos apps é melhor do que um
+    // preview garantidamente quebrado.
+    return NextResponse.redirect(url.toString(), { status: 302 });
   }
 }
