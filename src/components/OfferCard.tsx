@@ -107,8 +107,13 @@ export default function OfferCard({
         : `💰 ${formatBRL(offer.priceNew)} à vista ou parcelado!`;
     // Linha fixa (igual pra qualquer produto) no lugar da descrição que
     // variava por oferta — não dá pra gerar automático um diferencial de
-    // verdade pra cada produto sem inventar informação.
-    const perkLine = "📦 Direto no Clickbaixo, aproveita antes que acabe!";
+    // verdade pra cada produto sem inventar informação. Celular usado tem
+    // uma linha própria, avisando que é seminovo revisado (programa de
+    // troca/trade-in do parceiro) — detalhe que pesa na decisão de compra.
+    const perkLine =
+      offer.category === "celular-usado"
+        ? "✅ Seminovo testado e revisado (programa de troca), com garantia!"
+        : "📦 Direto no Clickbaixo, aproveita antes que acabe!";
     const shareText = `${headline}\n${offer.title}\n${priceLine}\n${perkLine}\n👇 Pegue aqui: ${shareUrl}`;
 
     if (navigator.share) {
@@ -201,10 +206,16 @@ export default function OfferCard({
             Vendido por {offer.marketplaceSellerName}
           </span>
         ) : (
-          offer.isOwnProduct && (
+          offer.isOwnProduct ? (
             <span className="self-start text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-accent/15 text-accent">
               Vendido pelo Clickbaixo
             </span>
+          ) : (
+            offer.category === "celular-usado" && (
+              <span className="self-start text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-accent/15 text-accent">
+                Seminovo testado e revisado
+              </span>
+            )
           )
         )}
         <h3 className="text-[#16181b] font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">

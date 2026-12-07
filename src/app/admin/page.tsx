@@ -25,6 +25,7 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "tv", label: "TV" },
   { value: "monitor-projetor", label: "Monitor/Projetor" },
   { value: "celular", label: "Celular" },
+  { value: "celular-usado", label: "Celular Usado/Seminovo" },
   { value: "notebook", label: "Notebook" },
   { value: "acessorios-pc", label: "Acessório de Informática" },
   { value: "eletrodomestico", label: "Eletrodoméstico" },

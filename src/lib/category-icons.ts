@@ -27,6 +27,7 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   tv: TvIcon,
   "monitor-projetor": MonitorIcon,
   celular: SmartphoneIcon,
+  "celular-usado": SmartphoneIcon,
   notebook: NotebookIcon,
   "acessorios-pc": PlugIcon,
   eletrodomestico: ApplianceIcon,

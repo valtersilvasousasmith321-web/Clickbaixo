@@ -10,6 +10,7 @@ export interface Offer {
     | "tv"
     | "monitor-projetor"
     | "celular"
+    | "celular-usado"
     | "notebook"
     | "acessorios-pc"
     | "eletrodomestico"
