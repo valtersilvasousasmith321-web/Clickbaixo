@@ -53,6 +53,7 @@ export default function VipAreaClient({
   const [status, setStatus] = useState<VipStatus>(initialStatus);
   const [pix, setPix] = useState<Pix | null>(null);
   const [copied, setCopied] = useState(false);
+  const [pixCopied, setPixCopied] = useState(false);
 
   const referralLink = referralCode
     ? `https://clickbaixo.com.br/vip/cadastro?ref=${referralCode}`
@@ -186,10 +187,14 @@ export default function VipAreaClient({
                   />
                   <button
                     type="button"
-                    onClick={() => navigator.clipboard.writeText(pix.copiaECola)}
+                    onClick={() => {
+                      navigator.clipboard.writeText(pix.copiaECola);
+                      setPixCopied(true);
+                      setTimeout(() => setPixCopied(false), 2000);
+                    }}
                     className="btn-vip-gold mt-3 rounded-full px-5 py-2.5 text-xs font-extrabold"
                   >
-                    Copiar código Pix
+                    {pixCopied ? "Copiado ✓" : "Copiar código Pix"}
                   </button>
                 </>
               ) : (
@@ -289,7 +294,7 @@ export default function VipAreaClient({
                   <form onSubmit={handleSearchSubmit} className="flex flex-col gap-2">
                     <textarea
                       required
-                      placeholder="O que você procura? (ex.: TV 50&quot; boa pra jogo)"
+                      placeholder='O que você procura? (ex.: TV 50" boa pra jogo)'
                       value={form.oQueProcura}
                       onChange={(e) => setForm({ ...form, oQueProcura: e.target.value })}
                       rows={2}
@@ -326,34 +331,38 @@ export default function VipAreaClient({
           )}
         </div>
 
-        {offers.length > 0 && (
-          <section className="vip-showcase mt-10 p-5 sm:p-7">
-            <span className="vip-showcase-blob w-56 h-56 -top-20 -right-16" style={{ background: "#ffb703" }} />
-            <span className="vip-showcase-blob w-48 h-48 -bottom-20 -left-16" style={{ background: "#ff9500" }} />
+        <section className="vip-showcase mt-10 p-5 sm:p-7">
+          <span className="vip-showcase-blob w-56 h-56 -top-20 -right-16" style={{ background: "#ffb703" }} />
+          <span className="vip-showcase-blob w-48 h-48 -bottom-20 -left-16" style={{ background: "#ff9500" }} />
 
-            <div className="relative z-10 flex items-end justify-between mb-5">
-              <div className="flex items-center gap-3">
-                <span className="vip-icon-chip">
-                  <CrownIcon className="w-5 h-5" />
-                </span>
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                    Promoções em destaque
-                  </h2>
-                  <p className="text-white/55 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-                    Seleção com os melhores descontos do momento, sem anúncio no meio — exclusivo
-                    pra quem é VIP.
-                  </p>
-                </div>
+          <div className="relative z-10 flex items-end justify-between mb-5">
+            <div className="flex items-center gap-3">
+              <span className="vip-icon-chip">
+                <CrownIcon className="w-5 h-5" />
+              </span>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                  Promoções em destaque
+                </h2>
+                <p className="text-white/55 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+                  Seleção com os melhores descontos do momento, sem anúncio no meio — exclusivo
+                  pra quem é VIP.
+                </p>
               </div>
             </div>
+          </div>
+          {offers.length > 0 ? (
             <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
               {offers.map((offer, index) => (
                 <OfferCard key={offer.id} offer={offer} priority={index < 4} />
               ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <p className="relative z-10 text-white/55 text-sm text-center py-8">
+              Nenhuma promoção em destaque agora — volta aqui daqui a pouco, a vitrine muda sempre.
+            </p>
+          )}
+        </section>
       </main>
     </div>
   );

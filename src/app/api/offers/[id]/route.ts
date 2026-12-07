@@ -12,7 +12,23 @@ export async function PUT(
 
   const { id } = await params;
   const body = await req.json();
-  const updated = await updateOffer(id, body);
+
+  // Só repassa campos conhecidos de Offer (igual já é feito em POST
+  // /api/offers) — o formulário do admin manda também `tagsInput` (texto
+  // bruto antes de virar array), que não é campo da oferta; sem esse
+  // filtro ele ficava gravado pra sempre em toda oferta editada.
+  const patch: Record<string, unknown> = {};
+  if (typeof body.title === "string") patch.title = body.title;
+  if (typeof body.category === "string") patch.category = body.category;
+  if (body.priceOld === null || typeof body.priceOld === "number") patch.priceOld = body.priceOld;
+  if (typeof body.priceNew === "number") patch.priceNew = body.priceNew;
+  if (typeof body.imageUrl === "string") patch.imageUrl = body.imageUrl;
+  if (typeof body.affiliateUrl === "string") patch.affiliateUrl = body.affiliateUrl;
+  if (Array.isArray(body.tags)) patch.tags = body.tags;
+  if (typeof body.isOwnProduct === "boolean") patch.isOwnProduct = body.isOwnProduct;
+  if (typeof body.netPrice === "number") patch.netPrice = body.netPrice;
+
+  const updated = await updateOffer(id, patch);
   if (!updated) {
     return NextResponse.json({ error: "Oferta não encontrada" }, { status: 404 });
   }

@@ -11,9 +11,10 @@ function formatBRL(value: number) {
 
 // Aba separada do marketplace de vendedores terceiros — propositalmente
 // não mistura com as ofertas de afiliado nem com os produtos próprios do
-// Valter (que ficam na grade normal da home/categorias). Por enquanto só
-// o cadastro de vendedor está pronto; a listagem de produtos entra depois
-// que o fluxo de aprovação + split de pagamento estiver validado.
+// Valter (que ficam na grade normal da home/categorias). Cadastro de
+// vendedor, listagem de produtos aprovados e checkout já estão no ar; o
+// split automático de pagamento ainda não (repasse ao vendedor é manual,
+// ver nota em src/lib/marketplace.ts).
 
 export const dynamic = "force-dynamic";
 

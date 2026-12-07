@@ -145,6 +145,12 @@ export default function ProdutosDoVendedorPage() {
         <p className="text-[#16181b]/60 text-sm mt-2 text-center">
           Cada produto passa por uma análise rápida antes de aparecer no marketplace.
         </p>
+        <Link
+          href={`/marketplace/vender/pedidos?seller=${encodeURIComponent(sellerId)}`}
+          className="text-xs font-semibold text-[var(--theme-primary)] hover:underline mt-2"
+        >
+          Ver meus pedidos →
+        </Link>
 
         <form onSubmit={handleSubmit} className="mt-6 w-full flex flex-col gap-3">
           <input

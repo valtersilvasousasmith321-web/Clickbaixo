@@ -36,6 +36,7 @@ export default function PedidosDoVendedorPage() {
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [sellerName, setSellerName] = useState("");
   const [orders, setOrders] = useState<Order[]>([]);
+  const [sellerId, setSellerId] = useState("");
 
   useEffect(() => {
     Promise.resolve().then(async () => {
@@ -44,6 +45,7 @@ export default function PedidosDoVendedorPage() {
         setLoadState("not-found");
         return;
       }
+      setSellerId(sellerId);
       try {
         const res = await fetch(`/api/marketplace/orders?seller=${encodeURIComponent(sellerId)}`);
         if (!res.ok) {
@@ -87,7 +89,15 @@ export default function PedidosDoVendedorPage() {
     <div className="flex-1 flex flex-col">
       <Nav />
       <main className="flex-1 px-4 py-10 max-w-2xl mx-auto w-full">
-        <h1 className="text-xl font-extrabold text-[#16181b]">Olá, {sellerName}! Seus pedidos</h1>
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <h1 className="text-xl font-extrabold text-[#16181b]">Olá, {sellerName}! Seus pedidos</h1>
+          <Link
+            href={`/marketplace/vender/produtos?seller=${encodeURIComponent(sellerId)}`}
+            className="text-xs font-semibold text-[var(--theme-primary)] hover:underline shrink-0"
+          >
+            Cadastrar novo produto →
+          </Link>
+        </div>
         <p className="text-[#16181b]/60 text-sm mt-2">
           Combine a entrega direto com o comprador pelo WhatsApp abaixo. O repasse da sua parte só
           acontece depois que a entrega for confirmada pelo Clickbaixo.

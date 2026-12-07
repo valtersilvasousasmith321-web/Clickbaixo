@@ -66,7 +66,7 @@ export default function VipEntrarPage() {
           className="rounded-lg border border-[#16181b]/15 bg-white px-4 py-2.5 text-sm"
         />
 
-        {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
+        {error && <p className="text-xs font-semibold text-red-400">{error}</p>}
 
         <button
           type="submit"

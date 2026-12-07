@@ -48,7 +48,18 @@ export default function TermosDeUso() {
       <p>{SITE_INFO.aliExpressDisclosure}</p>
       <p>{SITE_INFO.magaluDisclosure}</p>
 
-      <h2 className="text-[#16181b] font-bold text-base mt-2">4. Isenção de responsabilidade</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">4. Assinatura VIP</h2>
+      <p>
+        A assinatura VIP é um plano pago, cobrado via Pix, que dá acesso a uma área
+        exclusiva com ofertas em destaque sem anúncio no meio, alerta de promoção
+        relâmpago, busca personalizada e programa de indicação. A cobrança é recorrente;
+        caso o pagamento de um ciclo não seja identificado, o acesso à área VIP fica
+        suspenso (status &quot;atrasado&quot;/&quot;cancelado&quot;) até a regularização. O cancelamento pode
+        ser solicitado a qualquer momento pelo WhatsApp de suporte — não há fidelidade
+        nem multa de cancelamento.
+      </p>
+
+      <h2 className="text-[#16181b] font-bold text-base mt-2">5. Isenção de responsabilidade</h2>
       <p>
         Nas ofertas afiliadas, o {SITE_INFO.siteName} não se responsabiliza por problemas
         de entrega, qualidade do produto, cobrança, reembolso ou qualquer outra questão
@@ -60,13 +71,13 @@ export default function TermosDeUso() {
         responsabilidade do vendedor terceiro.
       </p>
 
-      <h2 className="text-[#16181b] font-bold text-base mt-2">5. Alterações</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">6. Alterações</h2>
       <p>
         Estes termos podem ser atualizados a qualquer momento, sem aviso prévio. O uso
         contínuo do site após uma alteração implica concordância com os novos termos.
       </p>
 
-      <h2 className="text-[#16181b] font-bold text-base mt-2">6. Contato</h2>
+      <h2 className="text-[#16181b] font-bold text-base mt-2">7. Contato</h2>
       <p>
         Dúvidas sobre estes termos podem ser enviadas para{" "}
         <a href={`mailto:${SITE_INFO.email}`} className="text-accent hover:underline">

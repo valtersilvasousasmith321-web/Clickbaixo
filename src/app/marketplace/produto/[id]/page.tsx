@@ -41,6 +41,7 @@ export default function ProdutoCheckoutPage() {
   const [checkoutState, setCheckoutState] = useState<CheckoutState>("idle");
   const [error, setError] = useState("");
   const [pix, setPix] = useState<{ qrCodeBase64: string; copiaECola: string } | null>(null);
+  const [pixCopied, setPixCopied] = useState(false);
 
   useEffect(() => {
     fetch(`/api/marketplace/products/${params.id}`)
@@ -124,10 +125,14 @@ export default function ProdutoCheckoutPage() {
           </div>
           <button
             type="button"
-            onClick={() => navigator.clipboard.writeText(pix.copiaECola)}
+            onClick={() => {
+              navigator.clipboard.writeText(pix.copiaECola);
+              setPixCopied(true);
+              setTimeout(() => setPixCopied(false), 2000);
+            }}
             className="btn-primary mt-4 rounded-full px-5 py-2.5 text-sm font-bold"
           >
-            Copiar código Pix
+            {pixCopied ? "Copiado ✓" : "Copiar código Pix"}
           </button>
         </main>
       </div>

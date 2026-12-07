@@ -8,8 +8,11 @@ export default function manifest(): MetadataRoute.Manifest {
       "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress e do Magalu.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0f1729",
-    theme_color: "#0f1729",
+    // Mesmo "fundo escuro de marca" usado no rodapé/nav do site (--dark-surface
+    // em globals.css) — antes era um azul-marinho (#0f1729) que não batia com
+    // nenhuma cor real do site.
+    background_color: "#14161a",
+    theme_color: "#14161a",
     lang: "pt-BR",
     categories: ["shopping"],
     icons: [

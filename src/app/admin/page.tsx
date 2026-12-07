@@ -284,15 +284,27 @@ export default function AdminPage() {
     await loadPartners();
   }
 
+  // Feedback visual (ex.: "Copiado ✓" por 1.5s) pros vários botões de
+  // "copiar link" do painel — sem isso, quem clica não sabe se funcionou e
+  // pode acabar clicando de novo sem necessidade. `copiedKey` guarda qual
+  // botão específico foi copiado por último (cada chamador passa uma chave
+  // única, já que tem vários botões parecidos na mesma tela).
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  function copyWithFeedback(key: string, text: string) {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey((k) => (k === key ? null : k)), 1500);
+  }
+
   function copyPartnerLink(partnerId: string, offerId: string) {
     if (!offerId) return;
     const link = `https://clickbaixo.com.br/oferta/${offerId}?p=${partnerId}`;
-    navigator.clipboard.writeText(link);
+    copyWithFeedback(`partner-link-${partnerId}-${offerId}`, link);
   }
 
   function copyPartnerPrimeLink(partnerId: string) {
     const link = `https://clickbaixo.com.br/ir/prime?p=${partnerId}`;
-    navigator.clipboard.writeText(link);
+    copyWithFeedback(`partner-prime-${partnerId}`, link);
   }
 
   async function handleRegisterSale(e: React.FormEvent) {
@@ -355,12 +367,12 @@ export default function AdminPage() {
 
   function copyProductFormLink(sellerId: string) {
     const link = `https://clickbaixo.com.br/marketplace/vender/produtos?seller=${sellerId}`;
-    navigator.clipboard.writeText(link);
+    copyWithFeedback(`seller-products-${sellerId}`, link);
   }
 
   function copySellerOrdersLink(sellerId: string) {
     const link = `https://clickbaixo.com.br/marketplace/vender/pedidos?seller=${sellerId}`;
-    navigator.clipboard.writeText(link);
+    copyWithFeedback(`seller-orders-${sellerId}`, link);
   }
 
   async function loadMarketplaceProducts() {
@@ -1087,7 +1099,7 @@ export default function AdminPage() {
                               onClick={() => copyPartnerLink(p.id, c.offerId)}
                               className="font-semibold text-[var(--theme-primary)] hover:underline"
                             >
-                              Copiar link
+                              {copiedKey === `partner-link-${p.id}-${c.offerId}` ? "Copiado ✓" : "Copiar link"}
                             </button>
                           </div>
                         </li>
@@ -1116,14 +1128,14 @@ export default function AdminPage() {
                       onClick={() => copyPartnerLink(p.id, saleForm.offerId)}
                       className="text-xs font-semibold text-[var(--theme-primary)] hover:underline disabled:opacity-40"
                     >
-                      Copiar link rastreável
+                      {copiedKey === `partner-link-${p.id}-${saleForm.offerId}` ? "Copiado ✓" : "Copiar link rastreável"}
                     </button>
                     <button
                       type="button"
                       onClick={() => copyPartnerPrimeLink(p.id)}
                       className="text-xs font-semibold text-[#00a8e1] hover:underline"
                     >
-                      Copiar link do Amazon Prime
+                      {copiedKey === `partner-prime-${p.id}` ? "Copiado ✓" : "Copiar link do Amazon Prime"}
                     </button>
                   </div>
 
@@ -1244,13 +1256,13 @@ export default function AdminPage() {
                       onClick={() => copyProductFormLink(s.id)}
                       className="self-start rounded-lg px-3 py-1.5 text-xs font-bold border border-[#16181b]/15 text-[#16181b]"
                     >
-                      Copiar link pra anunciar produto
+                      {copiedKey === `seller-products-${s.id}` ? "Copiado ✓" : "Copiar link pra anunciar produto"}
                     </button>
                     <button
                       onClick={() => copySellerOrdersLink(s.id)}
                       className="self-start rounded-lg px-3 py-1.5 text-xs font-bold border border-[#16181b]/15 text-[#16181b]"
                     >
-                      Copiar link de pedidos
+                      {copiedKey === `seller-orders-${s.id}` ? "Copiado ✓" : "Copiar link de pedidos"}
                     </button>
                   </div>
                 )}

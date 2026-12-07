@@ -68,6 +68,14 @@ export function buildProductJsonLd(offer: Offer) {
       "@type": "Offer",
       priceCurrency: "BRL",
       price: offer.priceNew.toFixed(2),
+      // Google recomenda esse campo pro rich snippet de preço aparecer sem
+      // aviso no Rich Results Test. Preço de afiliado pode mudar a qualquer
+      // momento (não controlamos isso), então usamos uma janela curta e
+      // realista (30 dias a partir de quando a página é gerada) em vez de
+      // prometer uma validade que não dá pra garantir.
+      priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 10),
       availability: "https://schema.org/InStock",
       url: offer.marketplaceProductId ? canonicalUrl : offer.affiliateUrl,
       seller: {

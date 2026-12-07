@@ -46,18 +46,26 @@ export async function generateMetadata({
   const offer = offers.find((o) => o.id === id);
   if (!offer) return {};
 
-  const title = `${offer.title} — ${formatBRL(offer.priceNew)}`;
+  // Título completo do produto pra og:image/WhatsApp (compartilhamento não
+  // corta e quanto mais descritivo, melhor). Já o <title> que o Google
+  // mostra no resultado de busca corta por volta de 60 caracteres — como
+  // vários títulos de produto (principalmente Amazon) passam fácil de 90,
+  // sem truncar aqui o Google cortava no meio de qualquer jeito, só que de
+  // forma feia/aleatória em vez de terminar com "…".
+  const fullTitle = `${offer.title} — ${formatBRL(offer.priceNew)}`;
+  const seoTitle =
+    offer.title.length > 55 ? `${offer.title.slice(0, 55).trimEnd()}… — ${formatBRL(offer.priceNew)}` : fullTitle;
   const description = offer.isOwnProduct
     ? `${formatBRL(offer.priceNew)} — confira essa oferta no Clickbaixo.`
     : `${formatBRL(offer.priceNew)} ${getPartnerNameWithPreposition(offer.affiliateUrl)} — confira essa oferta no Clickbaixo.`;
   const url = `${SITE_URL}/oferta/${offer.id}`;
 
   return {
-    title,
+    title: seoTitle,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url,
       siteName: "Clickbaixo",
@@ -67,7 +75,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: offer.imageUrl ? [ogImageUrl(offer.imageUrl)] : undefined,
     },

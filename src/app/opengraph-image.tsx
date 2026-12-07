@@ -15,8 +15,11 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
+          // Mesmo par "fundo escuro de marca + dourado" usado no
+          // rodapé/nav e na área VIP do site de verdade (antes era um
+          // gradiente verde/vermelho que não batia com nenhuma cor real).
           backgroundImage:
-            "radial-gradient(circle at 20% 20%, #ffb020 0%, transparent 40%), radial-gradient(circle at 85% 75%, #ff4d4d 0%, transparent 45%), linear-gradient(135deg, #07271c 0%, #0c3d29 100%)",
+            "radial-gradient(circle at 20% 20%, #c2750a 0%, transparent 40%), radial-gradient(circle at 85% 75%, #ffb703 0%, transparent 45%), linear-gradient(135deg, #14161a 0%, #1f2228 100%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,7 +33,7 @@ export default async function OpengraphImage() {
           }}
         >
           Click
-          <span style={{ color: "#ffb020" }}>baixo</span>
+          <span style={{ color: "#ffb703" }}>baixo</span>
         </div>
         <div
           style={{
