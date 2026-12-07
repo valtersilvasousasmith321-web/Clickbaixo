@@ -696,7 +696,7 @@ export default function AdminPage() {
 
   if (!unlocked) {
     return (
-      <div className="flex flex-1 items-center justify-center p-6">
+      <div className="admin-shell flex flex-1 items-center justify-center p-6">
         <form
           onSubmit={handleUnlock}
           className="offer-card w-full max-w-sm rounded-xl p-6 flex flex-col gap-4"
@@ -730,8 +730,9 @@ export default function AdminPage() {
     .filter((group) => group.items.length > 0);
 
   return (
-    <div className="flex-1 p-6 max-w-4xl mx-auto w-full flex flex-col gap-8">
-      <h1 className="text-2xl font-semibold text-[#16181b]">Painel de ofertas</h1>
+    <div className="admin-shell flex-1 p-6">
+      <div className="max-w-4xl mx-auto w-full flex flex-col gap-8">
+      <h1 className="text-2xl font-semibold text-white">Painel de ofertas</h1>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
@@ -1784,6 +1785,7 @@ export default function AdminPage() {
         {offers.length === 0 && (
           <p className="text-[#16181b]/60 text-sm">Nenhuma oferta cadastrada ainda.</p>
         )}
+      </div>
       </div>
     </div>
   );
