@@ -11,7 +11,6 @@ import {
   BoltIcon,
   ClockIcon,
   WhatsAppIcon,
-  ChevronDownIcon,
   GiftIcon,
 } from "@/components/icons";
 import { Fragment } from "react";
@@ -134,6 +133,11 @@ export default async function Home() {
     .sort((a, b) => discountPercent(b) - discountPercent(a))
     .slice(0, 12);
 
+  // Quem já apareceu em "Promoções Imperdíveis" não repete logo abaixo na
+  // sua própria categoria — senão o mesmo produto (ex.: uma TV com desconto
+  // alto) aparecia duas vezes na mesma página.
+  const destaqueIds = new Set(destaques.map((o) => o.id));
+
   const byCategory = CATEGORY_ORDER.map((key) => ({
     key,
     label: CATEGORY_LABELS[key],
@@ -141,7 +145,7 @@ export default async function Home() {
     colorClass: CATEGORY_CLASS[key],
     description: CATEGORY_DESCRIPTIONS[key],
     items: orderWithNewArrivals(
-      offers.filter((o) => o.category === key),
+      offers.filter((o) => o.category === key && !destaqueIds.has(o.id)),
       HOMEPAGE_CATEGORY_PREVIEW_LIMIT,
       HOMEPAGE_NEW_ARRIVAL_SLOTS
     ),
@@ -417,35 +421,9 @@ export default async function Home() {
         )}
       </main>
 
-      <section
-        id="duvidas"
-        aria-labelledby="duvidas-titulo"
-        className="px-4 sm:px-8 pb-16 max-w-3xl mx-auto w-full scroll-mt-24"
-      >
-        <h2
-          id="duvidas-titulo"
-          className="text-xl sm:text-2xl font-extrabold text-[#16181b] tracking-tight mb-5 text-center"
-        >
-          Perguntas Frequentes
-        </h2>
-        <div className="flex flex-col gap-3">
-          {FAQ_ITEMS.map((item, index) => (
-            <details key={index} className="faq-item rounded-xl px-4 py-3.5 sm:px-5">
-              <summary className="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-semibold text-[#16181b]">
-                {item.question}
-                <ChevronDownIcon className="faq-chevron w-4 h-4 text-[#16181b]/55 shrink-0 transition-transform" />
-              </summary>
-              <p className="text-[#16181b]/75 text-xs sm:text-sm leading-relaxed mt-2.5">
-                {item.answer}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-
       <SubscribeSection />
 
-      <SiteFooter categories={byCategory.map((g) => g.key)} />
+      <SiteFooter categories={byCategory.map((g) => g.key)} faqItems={FAQ_ITEMS} />
     </div>
   );
 }

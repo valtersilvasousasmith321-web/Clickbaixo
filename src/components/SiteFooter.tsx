@@ -1,18 +1,56 @@
 import Link from "next/link";
 import { SITE_INFO } from "@/lib/site-info";
-import { LockIcon } from "@/components/icons";
+import { LockIcon, ChevronDownIcon } from "@/components/icons";
 import { CATEGORY_LABELS, CATEGORY_ORDER, type CategoryKey } from "@/lib/categories";
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
 
 // Rodapé compartilhado entre a home e as páginas de categoria — um só
 // lugar pra manter o aviso de afiliado, os links institucionais e os
-// dados da empresa consistentes em todo o site.
+// dados da empresa consistentes em todo o site. O FAQ (quando passado,
+// hoje só pela home) mora aqui dentro também — um único bloco "Perguntas
+// Frequentes" junto do rodapé, em vez de ficar solto lá em cima com o
+// bloco de assinatura de e-mail no meio, parecendo duas coisas soltas.
 export default function SiteFooter({
   categories = CATEGORY_ORDER,
+  faqItems,
 }: {
   categories?: CategoryKey[];
+  faqItems?: FaqItem[];
 }) {
   return (
     <footer className="site-footer">
+      {faqItems && faqItems.length > 0 && (
+        <div
+          id="duvidas"
+          aria-labelledby="duvidas-titulo"
+          className="max-w-3xl mx-auto px-6 pt-10 scroll-mt-24"
+        >
+          <h2
+            id="duvidas-titulo"
+            className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-5 text-center"
+          >
+            Perguntas Frequentes
+          </h2>
+          <div className="flex flex-col gap-3">
+            {faqItems.map((item, index) => (
+              <details key={index} className="faq-item rounded-xl px-4 py-3.5 sm:px-5">
+                <summary className="flex items-center justify-between gap-3 cursor-pointer text-sm sm:text-base font-semibold text-[#16181b]">
+                  {item.question}
+                  <ChevronDownIcon className="faq-chevron w-4 h-4 text-[#16181b]/55 shrink-0 transition-transform" />
+                </summary>
+                <p className="text-[#16181b]/75 text-xs sm:text-sm leading-relaxed mt-2.5">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
         <div className="col-span-2 sm:col-span-1">
           <span className="font-extrabold text-white text-lg">
