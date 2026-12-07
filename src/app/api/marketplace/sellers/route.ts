@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSeller, getSeller } from "@/lib/marketplace";
+import { checkRateLimit, getClientIp } from "@/lib/login-rate-limit";
 
 // Consulta pública só do status (nunca dos dados pessoais) — usada pela
 // página de cadastro de produto pra saber se o vendedor já foi aprovado.
@@ -17,6 +18,14 @@ export async function GET(req: NextRequest) {
 // enviar, mas o vendedor só consegue anunciar depois de aprovado no /admin
 // (ver src/app/api/admin/marketplace/route.ts).
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  if (!(await checkRateLimit(`sellers:${ip}`, 5, 60 * 60))) {
+    return NextResponse.json(
+      { error: "Muitas tentativas. Aguarde um pouco e tente de novo." },
+      { status: 429 }
+    );
+  }
+
   const body = await req.json().catch(() => null);
 
   const name = typeof body?.name === "string" ? body.name.trim() : "";

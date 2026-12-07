@@ -9,8 +9,15 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Produto não encontrado." }, { status: 404 });
   }
   const seller = await getSeller(product.sellerId);
+  // Nunca devolve product.sellerId cru pro público: esse id também serve
+  // como "senha" de acesso aos pedidos do vendedor (nome/telefone de
+  // compradores, ver /api/marketplace/orders) — expor ele aqui deixaria
+  // qualquer visitante da página do produto puxar os dados de contato dos
+  // clientes desse vendedor.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- descartando sellerId de propósito
+  const { sellerId: _sellerId, ...publicProduct } = product;
   return NextResponse.json({
-    product,
+    product: publicProduct,
     sellerName: seller?.name ?? "Vendedor do marketplace",
   });
 }

@@ -119,7 +119,11 @@ function getClient(): Redis | null {
 }
 
 function randomSellerId(): string {
-  return randomBytes(4).toString("hex");
+  // 16 bytes (não 4 como o ID de produto) porque esse ID também funciona
+  // como "senha" de acesso ao próprio painel de pedidos do vendedor
+  // (/api/marketplace/orders?seller=...), que devolve nome e telefone de
+  // compradores — precisa ser impraticável de adivinhar por força bruta.
+  return randomBytes(16).toString("hex");
 }
 
 export async function createSeller(

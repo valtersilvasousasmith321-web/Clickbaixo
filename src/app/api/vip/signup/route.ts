@@ -11,6 +11,7 @@ import {
   type VipAccount,
 } from "@/lib/vip";
 import { createVipPixCharge, isMercadoPagoConfigured, MercadoPagoError } from "@/lib/mercadopago";
+import { checkRateLimit, getClientIp } from "@/lib/login-rate-limit";
 
 function tomorrowISO(): string {
   const d = new Date();
@@ -19,6 +20,14 @@ function tomorrowISO(): string {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  if (!(await checkRateLimit(`vip-signup:${ip}`, 5, 60 * 60))) {
+    return NextResponse.json(
+      { error: "Muitas tentativas. Aguarde um pouco e tente de novo." },
+      { status: 429 }
+    );
+  }
+
   if (!isVipConfigured()) {
     return NextResponse.json(
       { error: "Cadastro VIP indisponível no momento (banco de dados não configurado)." },

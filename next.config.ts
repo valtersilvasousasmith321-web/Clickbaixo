@@ -56,6 +56,14 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Força HTTPS em toda visita futura (inclusive subdomínios), mesmo
+          // que alguém digite ou clique num link http:// antigo — a Vercel já
+          // só serve HTTPS, isso é um reforço de baixo custo e sem risco de
+          // quebrar nada.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
         ],
       },
     ];

@@ -18,7 +18,7 @@ function configureWebPush(): boolean {
 // "Promoção relâmpago!") pra todo mundo que autorizou notificações no
 // navegador. Remove sozinho quem já desinstalou/revogou (erro 404/410).
 export async function POST(req: NextRequest) {
-  if (!isAdminAuthorized(req)) {
+  if (!(await isAdminAuthorized(req))) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 

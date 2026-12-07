@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addSubscriber, getSubscribers } from "@/lib/subscribers";
 import { isAdminAuthorized } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp } from "@/lib/login-rate-limit";
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  if (!(await checkRateLimit(`subscribers:${ip}`, 5, 10 * 60))) {
+    return NextResponse.json(
+      { error: "Muitas tentativas. Aguarde alguns minutos e tente de novo." },
+      { status: 429 }
+    );
+  }
+
   const body = await req.json().catch(() => ({}));
 
   const result = await addSubscriber({
@@ -18,7 +27,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  if (!isAdminAuthorized(req)) {
+  if (!(await isAdminAuthorized(req))) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
   const subscribers = await getSubscribers();

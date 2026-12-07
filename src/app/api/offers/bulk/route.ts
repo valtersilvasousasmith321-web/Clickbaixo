@@ -3,7 +3,7 @@ import { addOffersBulk } from "@/lib/offers";
 import { isAdminAuthorized } from "@/lib/admin-auth";
 
 export async function POST(req: NextRequest) {
-  if (!isAdminAuthorized(req)) {
+  if (!(await isAdminAuthorized(req))) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
