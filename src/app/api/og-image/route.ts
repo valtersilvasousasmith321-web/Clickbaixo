@@ -1,30 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
+import { isOgImageAllowedHostname } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-// O WhatsApp (e vários outros crawlers de preview de link) não carrega
-// og:image em .webp — formato comum nas fotos do Mercado Livre
-// (mlstatic.com). Em vez de trocar o formato da imagem original (usada
-// também no card do site, onde webp é ótimo), essa rota busca a imagem de
-// verdade e devolve uma versão convertida pra JPEG só pra usar como
-// og:image — ver src/app/oferta/[id]/page.tsx.
+// O WhatsApp (e vários outros crawlers de preview de link) nem sempre
+// carrega a imagem original de um parceiro (ex.: .webp, ou uma CDN como a
+// da Amazon que negocia formato por Accept e pode devolver AVIF/WebP numa
+// URL ".jpg"). Em vez de trocar o formato da imagem original (usada
+// também no card do site, onde webp/avif é ótimo), essa rota busca a
+// imagem de verdade e devolve uma versão convertida pra JPEG só pra usar
+// como og:image — ver src/lib/seo.ts (ogImageUrl) e
+// src/app/oferta/[id]/page.tsx.
 //
 // Só aceita buscar de domínios que a gente já confia (os mesmos CDNs de
-// parceiro liberados em next.config.ts pro componente Image) — sem essa
-// lista, essa rota viraria um proxy aberto pra buscar qualquer URL https.
-const ALLOWED_HOSTNAME_SUFFIXES = [
-  "m.media-amazon.com",
-  "mlstatic.com",
-  "ae-pic-a1.aliexpress-media.com",
-  "mlcdn.com.br",
-];
-
-function isAllowedHostname(hostname: string): boolean {
-  return ALLOWED_HOSTNAME_SUFFIXES.some(
-    (suffix) => hostname === suffix || hostname.endsWith(`.${suffix}`)
-  );
-}
+// parceiro liberados em next.config.ts pro componente Image, lista
+// compartilhada em src/lib/seo.ts) — sem essa lista, essa rota viraria um
+// proxy aberto pra buscar qualquer URL https.
 
 export async function GET(req: NextRequest) {
   const src = req.nextUrl.searchParams.get("src");
@@ -39,7 +31,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "src inválido" }, { status: 400 });
   }
 
-  if (url.protocol !== "https:" || !isAllowedHostname(url.hostname)) {
+  if (url.protocol !== "https:" || !isOgImageAllowedHostname(url.hostname)) {
     return NextResponse.json({ error: "domínio não permitido" }, { status: 400 });
   }
 

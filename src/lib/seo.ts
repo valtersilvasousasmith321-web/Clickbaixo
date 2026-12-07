@@ -8,13 +8,42 @@ import { getPartnerName } from "@/lib/partner-name";
 
 export const SITE_URL = "https://clickbaixo.com.br";
 
+// Domínios de CDN de parceiro que a gente confia pra buscar e converter
+// imagem (mesma lista usada pelo componente Image em next.config.ts) —
+// compartilhada com src/app/api/og-image/route.ts pra nunca ficar
+// dessincronizada.
+export const OG_IMAGE_ALLOWED_HOSTNAME_SUFFIXES = [
+  "m.media-amazon.com",
+  "mlstatic.com",
+  "ae-pic-a1.aliexpress-media.com",
+  "mlcdn.com.br",
+];
+
+export function isOgImageAllowedHostname(hostname: string): boolean {
+  return OG_IMAGE_ALLOWED_HOSTNAME_SUFFIXES.some(
+    (suffix) => hostname === suffix || hostname.endsWith(`.${suffix}`)
+  );
+}
+
 // WhatsApp (e outros crawlers de preview) não carrega og:image em .webp —
-// formato comum nas fotos do Mercado Livre (mlstatic.com). Pro card do
-// site webp é ótimo (menor, mais rápido), então só trocamos a URL usada
-// como og:image/twitter:image pela versão convertida (ver
-// src/app/api/og-image/route.ts), sem mexer na imagem exibida no card.
+// formato comum nas fotos do Mercado Livre (mlstatic.com). Mas o problema
+// não é só URLs com ".webp" na extensão: a CDN da Amazon, por exemplo,
+// negocia o formato pelo header Accept e pode devolver AVIF/WebP mesmo
+// pra uma URL terminada em ".jpg" — o crawler do WhatsApp às vezes cai
+// nessa e a prévia da oferta fica sem foto, de forma imprevisível (parece
+// "aleatório" porque depende de qual formato a CDN decidiu mandar
+// naquele momento). Por isso, pra og:image/twitter:image (nunca pro card
+// do site, onde webp/avif é ótimo: menor e mais rápido), a gente sempre
+// busca e converte pra JPEG — garantindo que toda prévia funcione, não só
+// as que por acaso vieram em webp.
 export function ogImageUrl(imageUrl: string): string {
-  if (!imageUrl.toLowerCase().includes(".webp")) return imageUrl;
+  let hostname: string;
+  try {
+    hostname = new URL(imageUrl).hostname;
+  } catch {
+    return imageUrl;
+  }
+  if (!isOgImageAllowedHostname(hostname)) return imageUrl;
   return `${SITE_URL}/api/og-image?src=${encodeURIComponent(imageUrl)}`;
 }
 
