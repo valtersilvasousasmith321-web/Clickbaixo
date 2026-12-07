@@ -40,9 +40,7 @@ export function getPartnerName(affiliateUrl: string): string {
     if (hostname.endsWith("magazinevoce.com.br") || hostname.endsWith("magazineluiza.onelink.me")) {
       return "Magalu";
     }
-    // Shopee ainda não é parceiro ativo (afiliação em análise), mas a
-    // detecção já cobre o domínio pra não precisar mexer aqui de novo
-    // quando aprovar.
+    // Shopee — parceiro ativo (afiliação aprovada em dez/2026).
     if (hostname.endsWith("shopee.com.br") || hostname === "s.shopee.com.br") {
       return "Shopee";
     }

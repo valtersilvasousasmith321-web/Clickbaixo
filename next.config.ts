@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "*.mlcdn.com.br",
       },
+      {
+        // Fotos de produtos da Shopee (afiliados) — a CDN deles serve as
+        // imagens em vários subdomínios de susercontent.com (ex.:
+        // down-br.img.susercontent.com), daí o wildcard igual fizemos pro
+        // Mercado Livre e pro Magalu.
+        protocol: "https",
+        hostname: "*.susercontent.com",
+      },
     ],
   },
   turbopack: {

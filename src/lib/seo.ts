@@ -17,6 +17,7 @@ export const OG_IMAGE_ALLOWED_HOSTNAME_SUFFIXES = [
   "mlstatic.com",
   "ae-pic-a1.aliexpress-media.com",
   "mlcdn.com.br",
+  "susercontent.com",
 ];
 
 export function isOgImageAllowedHostname(hostname: string): boolean {
