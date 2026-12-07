@@ -22,6 +22,7 @@ export interface Offer {
     | "roupas"
     | "casa"
     | "livros"
+    | "suplementos"
     | "outro";
   priceOld: number | null;
   priceNew: number;

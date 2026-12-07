@@ -37,6 +37,7 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
   { value: "roupas", label: "Roupas" },
   { value: "casa", label: "Casa, Cama e Banho" },
   { value: "livros", label: "Livros" },
+  { value: "suplementos", label: "Suplementos e Fitness" },
   { value: "outro", label: "Outro" },
 ];
 

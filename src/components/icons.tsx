@@ -185,6 +185,18 @@ export function BookIcon({ className }: IconProps) {
   );
 }
 
+export function DumbbellIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6.5 7v10" />
+      <path d="M17.5 7v10" />
+      <path d="M3 9.5v5" />
+      <path d="M21 9.5v5" />
+      <path d="M6.5 12h11" />
+    </svg>
+  );
+}
+
 export function BagIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
