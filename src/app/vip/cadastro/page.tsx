@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { GiftIcon } from "@/components/icons";
 
 type Status = "idle" | "loading" | "pix" | "error";
 
@@ -116,8 +117,9 @@ export default function VipCadastroPage() {
         </p>
 
         {referralCode && (
-          <p className="mt-3 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5">
-            🎁 Convite de indicação aplicado — vocês dois ganham 1 mês grátis
+          <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5">
+            <GiftIcon className="w-3.5 h-3.5 shrink-0" />
+            Convite de indicação aplicado — vocês dois ganham 1 mês grátis
           </p>
         )}
 
