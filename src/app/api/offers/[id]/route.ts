@@ -27,6 +27,9 @@ export async function PUT(
   if (Array.isArray(body.tags)) patch.tags = body.tags;
   if (typeof body.isOwnProduct === "boolean") patch.isOwnProduct = body.isOwnProduct;
   if (typeof body.netPrice === "number") patch.netPrice = body.netPrice;
+  if (body.expiresAt === null || typeof body.expiresAt === "string") {
+    patch.expiresAt = body.expiresAt === null ? undefined : body.expiresAt;
+  }
 
   const updated = await updateOffer(id, patch);
   if (!updated) {

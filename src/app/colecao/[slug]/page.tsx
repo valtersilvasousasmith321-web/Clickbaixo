@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getOffers } from "@/lib/offers";
+import { getActiveOffers } from "@/lib/offers";
 import { getClickCounts } from "@/lib/stats";
 import { getCollectionInfo } from "@/lib/collections";
 import { Section, discountPercent } from "@/components/OfferSection";
@@ -60,7 +60,7 @@ export default async function ColecaoPage({
   const info = getCollectionInfo(slug);
   if (!info) notFound();
 
-  const [offers, clickCounts] = await Promise.all([getOffers(), getClickCounts()]);
+  const [offers, clickCounts] = await Promise.all([getActiveOffers(), getClickCounts()]);
 
   const items = offers
     .filter((o) => o.tags?.includes(slug))

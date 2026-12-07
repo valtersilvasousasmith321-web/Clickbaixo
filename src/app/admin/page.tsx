@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Offer } from "@/lib/offers";
+import { isOfferExpired } from "@/lib/offer-expiry";
 import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
 import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
@@ -60,6 +61,16 @@ function formatBRL(value: number) {
 // Link pronto do WhatsApp pra produtos próprios (sem afiliado Amazon) — já
 // vai com o nome e o preço do produto na mensagem, pra economizar digitação
 // tanto do Valter quanto de quem comprou.
+// Converte um ISO salvo (UTC) pro formato que o <input type="datetime-local">
+// espera ("AAAA-MM-DDTHH:mm", no fuso local do navegador) — usado só pra
+// pré-preencher o campo "Expira em" ao editar uma oferta que já tem prazo.
+function toLocalDatetimeInputValue(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 function buildOwnProductWhatsAppLink(title: string, priceNew: number): string {
   const text = `Oi! Vi o anúncio do "${title}" por ${formatBRL(priceNew)} no Clickbaixo e quero comprar.`;
   return `https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -75,6 +86,7 @@ const EMPTY_FORM = {
   tagsInput: "",
   isOwnProduct: false,
   netPrice: "",
+  expiresAt: "",
 };
 
 export default function AdminPage() {
@@ -155,6 +167,7 @@ export default function AdminPage() {
       tagsInput: "",
       isOwnProduct: false,
       netPrice: "",
+      expiresAt: "",
     });
     setPrefilled(true);
   }, []);
@@ -494,6 +507,10 @@ export default function AdminPage() {
           priceOld: form.priceOld ? Number(form.priceOld) : null,
           priceNew: priceNewNum,
           netPrice: form.isOwnProduct && form.netPrice ? Number(form.netPrice) : undefined,
+          // input type="datetime-local" devolve "AAAA-MM-DDTHH:mm" no fuso
+          // local do navegador — new Date() já interpreta isso como hora
+          // local e converte certo pra ISO/UTC ao gravar.
+          expiresAt: form.expiresAt ? new Date(form.expiresAt).toISOString() : null,
           tags: form.tagsInput
             .split(",")
             .map((t) => t.trim())
@@ -525,6 +542,7 @@ export default function AdminPage() {
       tagsInput: (offer.tags ?? []).join(", "),
       isOwnProduct: Boolean(offer.isOwnProduct),
       netPrice: offer.netPrice != null ? String(offer.netPrice) : "",
+      expiresAt: offer.expiresAt ? toLocalDatetimeInputValue(offer.expiresAt) : "",
     });
     setEditingId(offer.id);
     setError(null);
@@ -1476,6 +1494,17 @@ export default function AdminPage() {
           className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
 
+        <label className="flex flex-col gap-1 text-xs text-[#16181b]/70 sm:col-span-2">
+          Expira em (opcional — pra promoção relâmpago tipo &quot;termina em&quot; da
+          Shopee; depois do prazo a oferta some sozinha das vitrines públicas)
+          <input
+            type="datetime-local"
+            value={form.expiresAt}
+            onChange={(e) => setForm({ ...form, expiresAt: e.target.value })}
+            className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] text-sm"
+          />
+        </label>
+
         {form.isOwnProduct ? (
           <div className="sm:col-span-2 flex flex-col gap-2">
             <input
@@ -1627,7 +1656,14 @@ export default function AdminPage() {
                   className="rounded-lg border border-[#16181b]/10 p-3 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-[#16181b] font-medium truncate">{o.title}</p>
+                    <p className="text-[#16181b] font-medium truncate flex items-center gap-2">
+                      {o.title}
+                      {isOfferExpired(o) && (
+                        <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-red-100 text-red-700">
+                          Expirada
+                        </span>
+                      )}
+                    </p>
                     <p className="text-sm text-[#16181b]/65">
                       R$ {o.priceNew.toFixed(2)}
                       {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getVipAccount, getVipSessionEmail } from "@/lib/vip";
-import { getOffers } from "@/lib/offers";
+import { getActiveOffers } from "@/lib/offers";
 import { balanceByStore } from "@/components/OfferSection";
 import VipAreaClient from "@/components/VipAreaClient";
 
@@ -24,7 +24,7 @@ export default async function VipAreaPage() {
   const account = await getVipAccount(email);
   if (!account) redirect("/vip/entrar");
 
-  const allOffers = await getOffers();
+  const allOffers = await getActiveOffers();
   const highlightOffers = balanceByStore(allOffers).slice(0, VIP_HIGHLIGHT_LIMIT);
 
   return (

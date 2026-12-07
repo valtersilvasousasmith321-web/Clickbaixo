@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getOffers } from "@/lib/offers";
+import { isOfferExpired } from "@/lib/offer-expiry";
 import { ArrowRightIcon, FlameIcon } from "@/components/icons";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
@@ -184,6 +185,12 @@ export default async function OfertaPage({
             <h1 className="text-[#16181b] font-bold text-lg sm:text-xl leading-snug">
               {offer.title}
             </h1>
+
+            {isOfferExpired(offer) && (
+              <span className="self-start text-[11px] font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1 bg-black/10 text-[#16181b]/70">
+                Promoção relâmpago encerrada — preço pode ter mudado
+              </span>
+            )}
 
             <div className="flex flex-col gap-0.5">
               {offer.priceOld && (

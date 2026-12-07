@@ -1947,6 +1947,18 @@
     "priceNew": 50.98,
     "imageUrl": "https://down-bs-br.img.susercontent.com/sg-11134201-8259f-msgkvfvn2sju02.webp",
     "affiliateUrl": "https://s.shopee.com.br/50bDj8c74A",
-    "createdAt": "2026-12-07T15:29:07.631Z"
+    "createdAt": "2026-12-07T15:29:07.631Z",
+    "expiresAt": "2026-12-08T03:00:00.000Z"
+  },
+  {
+    "id": "offer-196",
+    "title": "Kit Calça Jeans Skinny Masculina com Lycra",
+    "category": "roupas",
+    "priceOld": 64.99,
+    "priceNew": 50.49,
+    "imageUrl": "https://down-bs-br.img.susercontent.com/br-11134211-7r98o-lyy5tis0j9n998.webp",
+    "affiliateUrl": "https://s.shopee.com.br/4B26jt7cEk",
+    "createdAt": "2026-12-07T15:36:02.739Z",
+    "expiresAt": "2026-12-08T03:00:00.000Z"
   }
 ]

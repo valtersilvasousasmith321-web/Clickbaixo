@@ -36,6 +36,15 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  let expiresAt: string | undefined;
+  if (body.expiresAt !== null && body.expiresAt !== undefined && body.expiresAt !== "") {
+    const parsed = new Date(body.expiresAt);
+    if (Number.isNaN(parsed.getTime())) {
+      return NextResponse.json({ error: "expiresAt precisa ser uma data válida" }, { status: 400 });
+    }
+    expiresAt = parsed.toISOString();
+  }
+
   const offer = await addOffer({
     title: body.title,
     category: body.category ?? "outro",
@@ -46,6 +55,7 @@ export async function POST(req: NextRequest) {
     tags: Array.isArray(body.tags) && body.tags.length > 0 ? body.tags : undefined,
     isOwnProduct: Boolean(body.isOwnProduct) || undefined,
     netPrice: typeof body.netPrice === "number" ? body.netPrice : undefined,
+    expiresAt,
   });
 
   return NextResponse.json(offer, { status: 201 });

@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { Redis } from "@upstash/redis";
+import { isOfferExpired } from "@/lib/offer-expiry";
 
 export interface Offer {
   id: string;
@@ -59,6 +60,16 @@ export interface Offer {
   // MarketplaceProduct (nunca ficam salvos na lista de ofertas no Redis).
   marketplaceProductId?: string;
   marketplaceSellerName?: string;
+  // Prazo de uma promoção relâmpago (ex.: "termina em 11:28:30" que a
+  // Shopee mostra na página do produto) — timestamp ISO de quando o preço
+  // anunciado deixa de valer. Opcional: a maioria das ofertas não tem prazo.
+  // Depois que passa, a oferta some das vitrines públicas (home, categoria,
+  // coleção, busca, sitemap) sozinha, sem precisar editar nada — assim
+  // nunca fica no ar um preço de promoção que já acabou. Continua visível
+  // e editável no /admin (com um aviso de "expirada"), e a página da oferta
+  // em si continua abrindo normal caso alguém tenha o link salvo/compartilhado,
+  // só com um aviso de que o prazo passou.
+  expiresAt?: string;
 }
 
 // ---- Armazenamento ----
@@ -149,6 +160,16 @@ export async function getOffers(): Promise<Offer[]> {
   return offers.sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
+}
+
+// Mesma lista de getOffers(), mas sem as promoções relâmpago já vencidas —
+// é o que toda vitrine pública (home, categoria, coleção, busca, sitemap)
+// deve usar, pra nunca ficar exibindo/indexando um preço de oferta
+// relâmpago que já acabou. O /admin continua usando getOffers() puro (sem
+// filtrar) porque ele precisa enxergar e poder editar/apagar as expiradas.
+export async function getActiveOffers(): Promise<Offer[]> {
+  const offers = await getOffers();
+  return offers.filter((o) => !isOfferExpired(o));
 }
 
 export async function addOffer(

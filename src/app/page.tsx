@@ -1,5 +1,5 @@
 import { getActiveTheme } from "@/lib/themes";
-import { getOffers, Offer } from "@/lib/offers";
+import { getActiveOffers, Offer } from "@/lib/offers";
 import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 import { getClickCounts } from "@/lib/stats";
 import { SITE_INFO } from "@/lib/site-info";
@@ -112,7 +112,7 @@ function buildFaqJsonLd(items: { question: string; answer: string }[]) {
 
 export default async function Home() {
   const theme = getActiveTheme();
-  const [baseOffers, marketplaceOffers] = await Promise.all([getOffers(), getApprovedProductsAsOffers()]);
+  const [baseOffers, marketplaceOffers] = await Promise.all([getActiveOffers(), getApprovedProductsAsOffers()]);
   const offers = [...baseOffers, ...marketplaceOffers];
   const clickCounts = await getClickCounts();
 

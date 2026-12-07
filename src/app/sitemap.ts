@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getOffers } from "@/lib/offers";
+import { getActiveOffers } from "@/lib/offers";
 import { CATEGORY_ORDER } from "@/lib/categories";
 import { COLLECTIONS } from "@/lib/collections";
 
@@ -7,7 +7,7 @@ const SITE_URL = "https://clickbaixo.com.br";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const offers = await getOffers();
+  const offers = await getActiveOffers();
 
   // Só lista no sitemap as categorias que têm pelo menos uma oferta —
   // uma categoria vazia dá 404 (ver /categoria/[slug]/page.tsx), e não

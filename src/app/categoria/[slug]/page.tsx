@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getOffers, type Offer } from "@/lib/offers";
+import { getActiveOffers, type Offer } from "@/lib/offers";
 import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 import { getClickCounts } from "@/lib/stats";
 import {
@@ -81,7 +81,7 @@ export default async function CategoriaPage({
   if (!isCategoryKey(slug)) notFound();
 
   const [baseOffers, marketplaceOffers, clickCounts] = await Promise.all([
-    getOffers(),
+    getActiveOffers(),
     getApprovedProductsAsOffers(),
     getClickCounts(),
   ]);

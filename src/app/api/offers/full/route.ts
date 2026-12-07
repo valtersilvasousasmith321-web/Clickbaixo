@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getOffers } from "@/lib/offers";
+import { getActiveOffers } from "@/lib/offers";
 import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 
 // Endpoint público e só-leitura com o catálogo completo (ofertas afiliadas +
@@ -11,7 +11,7 @@ import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 // produtos do marketplace numa lista que o admin trata como só-ofertas.
 export async function GET() {
   const [baseOffers, marketplaceOffers] = await Promise.all([
-    getOffers(),
+    getActiveOffers(),
     getApprovedProductsAsOffers(),
   ]);
   return NextResponse.json([...baseOffers, ...marketplaceOffers]);
