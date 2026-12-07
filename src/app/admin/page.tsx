@@ -110,6 +110,11 @@ export default function AdminPage() {
   const [removePartnerMsg, setRemovePartnerMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
+  // por vez, e dentro dele só uma oferta com a prévia expandida por vez —
+  // assim não precisa mais ficar descendo a página procurando.
+  const [openOfferGroup, setOpenOfferGroup] = useState<string | null>(null);
+  const [expandedOfferId, setExpandedOfferId] = useState<string | null>(null);
   const [subscribers, setSubscribers] = useState<Subscriber[] | null>(null);
   const [pushTitle, setPushTitle] = useState("Promoção relâmpago! ⚡");
   const [pushBody, setPushBody] = useState("");
@@ -1641,54 +1646,141 @@ export default function AdminPage() {
         )}
       </div>
 
-      <div className="flex flex-col gap-4">
-        {offerGroups.map((group) => (
-          <details key={group.name} open className="offer-card rounded-lg p-3">
-            <summary className="cursor-pointer text-[#16181b] font-semibold flex items-center gap-2">
-              {group.name}
-              <span className="text-xs font-normal text-[#16181b]/55">
-                ({group.items.length} {group.items.length === 1 ? "oferta" : "ofertas"})
-              </span>
-            </summary>
-            <div className="flex flex-col gap-2.5 mt-3">
-              {group.items.map((o) => (
-                <div
-                  key={o.id}
-                  className="rounded-lg border border-[#16181b]/10 p-3 flex items-center justify-between gap-3"
+      <div className="flex flex-col gap-3">
+        {offerGroups.map((group) => {
+          const isOpen = openOfferGroup === group.name;
+          return (
+            <div key={group.name} className="offer-card rounded-lg p-3">
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenOfferGroup((current) => (current === group.name ? null : group.name))
+                }
+                className="w-full cursor-pointer text-[#16181b] font-semibold flex items-center gap-2"
+              >
+                <span
+                  className={`inline-block transition-transform text-[#16181b]/50 ${isOpen ? "rotate-90" : ""}`}
+                  aria-hidden="true"
                 >
-                  <div className="min-w-0">
-                    <p className="text-[#16181b] font-medium truncate flex items-center gap-2">
-                      {o.title}
-                      {isOfferExpired(o) && (
-                        <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-red-100 text-red-700">
-                          Expirada
-                        </span>
-                      )}
-                    </p>
-                    <p className="text-sm text-[#16181b]/65">
-                      R$ {o.priceNew.toFixed(2)}
-                      {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <button
-                      onClick={() => handleEdit(o)}
-                      className="text-[#16181b]/65 hover:text-[#16181b] text-sm"
-                    >
-                      Editar
-                    </button>
-                    <button
-                      onClick={() => handleDelete(o.id, o.title)}
-                      className="text-red-600 hover:text-red-500 text-sm"
-                    >
-                      Remover
-                    </button>
-                  </div>
+                  ▶
+                </span>
+                {group.name}
+                <span className="text-xs font-normal text-[#16181b]/55">
+                  ({group.items.length} {group.items.length === 1 ? "oferta" : "ofertas"})
+                </span>
+              </button>
+              {isOpen && (
+                <div className="flex flex-col gap-2.5 mt-3">
+                  {group.items.map((o) => {
+                    const isExpanded = expandedOfferId === o.id;
+                    const discount =
+                      o.priceOld && o.priceOld > o.priceNew
+                        ? Math.round(100 - (o.priceNew / o.priceOld) * 100)
+                        : null;
+                    return (
+                      <div
+                        key={o.id}
+                        className="rounded-lg border border-[#16181b]/10 overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedOfferId((current) => (current === o.id ? null : o.id))
+                          }
+                          className="w-full p-3 flex items-center justify-between gap-3 text-left"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-[#16181b] font-medium truncate flex items-center gap-2">
+                              {o.title}
+                              {isOfferExpired(o) && (
+                                <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-red-100 text-red-700">
+                                  Expirada
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-sm text-[#16181b]/65">
+                              R$ {o.priceNew.toFixed(2)}
+                              {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
+                            </p>
+                          </div>
+                          <span
+                            className={`shrink-0 inline-block transition-transform text-[#16181b]/40 ${isExpanded ? "rotate-90" : ""}`}
+                            aria-hidden="true"
+                          >
+                            ▶
+                          </span>
+                        </button>
+
+                        {isExpanded && (
+                          <div className="px-3 pb-3 flex flex-col gap-3 border-t border-[#16181b]/10 pt-3">
+                            {/* Prévia igual à vitrine, pra conferir como o anúncio tá ficando pro cliente */}
+                            <div className="flex gap-3">
+                              <div className="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-[#16181b]/5">
+                                {o.imageUrl ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img
+                                    src={o.imageUrl}
+                                    alt={o.title}
+                                    className="w-full h-full object-contain p-1"
+                                  />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center text-[10px] text-[#16181b]/50">
+                                    sem imagem
+                                  </div>
+                                )}
+                                {discount !== null && (
+                                  <span className="absolute top-1 right-1 bg-accent text-white text-[10px] font-extrabold rounded-full px-1.5 py-0.5">
+                                    -{discount}%
+                                  </span>
+                                )}
+                              </div>
+                              <div className="min-w-0 flex flex-col gap-0.5">
+                                <p className="text-[#16181b] text-sm font-semibold leading-snug line-clamp-2">
+                                  {o.title}
+                                </p>
+                                {o.priceOld && (
+                                  <span className="text-[#16181b]/55 text-xs line-through">
+                                    R$ {o.priceOld.toFixed(2)}
+                                  </span>
+                                )}
+                                <span className="text-accent text-base font-extrabold">
+                                  R$ {o.priceNew.toFixed(2)}
+                                </span>
+                                <a
+                                  href={o.affiliateUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[11px] text-[#16181b]/55 underline truncate max-w-[220px]"
+                                >
+                                  {o.affiliateUrl}
+                                </a>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                              <button
+                                onClick={() => handleEdit(o)}
+                                className="text-[#16181b]/75 hover:text-[#16181b] text-sm font-medium"
+                              >
+                                Editar
+                              </button>
+                              <button
+                                onClick={() => handleDelete(o.id, o.title)}
+                                className="text-red-600 hover:text-red-500 text-sm font-medium"
+                              >
+                                Remover
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+              )}
             </div>
-          </details>
-        ))}
+          );
+        })}
         {offers.length === 0 && (
           <p className="text-[#16181b]/60 text-sm">Nenhuma oferta cadastrada ainda.</p>
         )}
