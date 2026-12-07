@@ -8,6 +8,16 @@ import { getPartnerName } from "@/lib/partner-name";
 
 export const SITE_URL = "https://clickbaixo.com.br";
 
+// WhatsApp (e outros crawlers de preview) não carrega og:image em .webp —
+// formato comum nas fotos do Mercado Livre (mlstatic.com). Pro card do
+// site webp é ótimo (menor, mais rápido), então só trocamos a URL usada
+// como og:image/twitter:image pela versão convertida (ver
+// src/app/api/og-image/route.ts), sem mexer na imagem exibida no card.
+export function ogImageUrl(imageUrl: string): string {
+  if (!imageUrl.toLowerCase().includes(".webp")) return imageUrl;
+  return `${SITE_URL}/api/og-image?src=${encodeURIComponent(imageUrl)}`;
+}
+
 export function buildProductJsonLd(offer: Offer) {
   const canonicalUrl = offer.marketplaceProductId
     ? `${SITE_URL}/marketplace/produto/${offer.marketplaceProductId}`

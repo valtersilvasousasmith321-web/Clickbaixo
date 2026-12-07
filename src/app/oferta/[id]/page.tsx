@@ -8,7 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import PartnerClickTracker from "@/components/PartnerClickTracker";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
-import { buildProductJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildProductJsonLd, buildBreadcrumbJsonLd, ogImageUrl } from "@/lib/seo";
 import { getPartnerName, getPartnerNameWithPreposition } from "@/lib/partner-name";
 
 export const dynamic = "force-dynamic";
@@ -63,13 +63,13 @@ export async function generateMetadata({
       siteName: "Clickbaixo",
       locale: "pt_BR",
       type: "website",
-      images: offer.imageUrl ? [{ url: offer.imageUrl }] : undefined,
+      images: offer.imageUrl ? [{ url: ogImageUrl(offer.imageUrl) }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: offer.imageUrl ? [offer.imageUrl] : undefined,
+      images: offer.imageUrl ? [ogImageUrl(offer.imageUrl)] : undefined,
     },
   };
 }

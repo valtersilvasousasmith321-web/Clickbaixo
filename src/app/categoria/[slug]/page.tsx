@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getOffers } from "@/lib/offers";
+import { getOffers, type Offer } from "@/lib/offers";
 import { getApprovedProductsAsOffers } from "@/lib/marketplace";
 import { getClickCounts } from "@/lib/stats";
 import {
@@ -12,7 +12,7 @@ import {
   type CategoryKey,
 } from "@/lib/categories";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
-import { Section, discountPercent } from "@/components/OfferSection";
+import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
 import SiteFooter from "@/components/SiteFooter";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import ViewTracker from "@/components/ViewTracker";
@@ -36,6 +36,18 @@ const ADSTERRA = {
 
 function isCategoryKey(value: string): value is CategoryKey {
   return (CATEGORY_ORDER as string[]).includes(value);
+}
+
+// Reserva as 2 primeiras posições "de destaque" (dentro de uma janela de 10,
+// perto do topo) pros itens mais recentes que ainda não entrariam aí só pelo
+// desconto — senão um produto recém-cadastrado sem desconto forte fica
+// perdido lá no fim da lista da categoria. O resto continua ordenado só por
+// desconto, igual já era (sem balancear por loja, que é só usado na home).
+const CATEGORY_NEW_ARRIVAL_WINDOW = 10;
+const CATEGORY_NEW_ARRIVAL_SLOTS = 2;
+
+function sortByDiscount(items: Offer[]) {
+  return [...items].sort((a, b) => discountPercent(b) - discountPercent(a));
 }
 
 export async function generateMetadata({
@@ -75,9 +87,12 @@ export default async function CategoriaPage({
   ]);
   const offers = [...baseOffers, ...marketplaceOffers];
 
-  const items = offers
-    .filter((o) => o.category === slug)
-    .sort((a, b) => discountPercent(b) - discountPercent(a));
+  const items = orderWithNewArrivals(
+    offers.filter((o) => o.category === slug),
+    CATEGORY_NEW_ARRIVAL_WINDOW,
+    CATEGORY_NEW_ARRIVAL_SLOTS,
+    sortByDiscount
+  );
 
   if (items.length === 0) notFound();
 

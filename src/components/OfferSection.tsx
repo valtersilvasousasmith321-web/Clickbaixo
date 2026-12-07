@@ -71,18 +71,20 @@ export function balanceByStore(
 export function orderWithNewArrivals(
   items: Offer[],
   previewSlots: number,
-  reserveForNew: number
+  reserveForNew: number,
+  baseOrder: (items: Offer[]) => Offer[] = balanceByStore
 ): Offer[] {
-  const byDiscount = balanceByStore(items);
+  const byDiscount = baseOrder(items);
   if (items.length <= previewSlots || reserveForNew <= 0) return byDiscount;
 
   const topSlots = previewSlots - reserveForNew;
   const head = byDiscount.slice(0, topSlots);
   const headIds = new Set(head.map((o) => o.id));
 
-  const newest = balanceByStore(
-    items.filter((o) => !headIds.has(o.id)),
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  const newest = baseOrder(
+    [...items.filter((o) => !headIds.has(o.id))].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
   ).slice(0, reserveForNew);
   const newestIds = new Set(newest.map((o) => o.id));
 

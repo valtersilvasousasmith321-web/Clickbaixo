@@ -8,6 +8,7 @@ import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
 import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketplace";
 import { SITE_INFO } from "@/lib/site-info";
+import { getPartnerName } from "@/lib/partner-name";
 
 interface VipAccountSummary {
   email: string;
@@ -75,6 +76,8 @@ export default function AdminPage() {
   const [bulkSaving, setBulkSaving] = useState(false);
   const [bulkError, setBulkError] = useState<string | null>(null);
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
+  const [removingPartner, setRemovingPartner] = useState(false);
+  const [removePartnerMsg, setRemovePartnerMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [subscribers, setSubscribers] = useState<Subscriber[] | null>(null);
@@ -547,6 +550,52 @@ export default function AdminPage() {
       headers: { "x-admin-password": adminPassword },
     });
     await loadOffers();
+  }
+
+  // Remove de uma vez todas as ofertas afiliadas de um parceiro específico
+  // (ex.: limpar tudo do Mercado Livre pra recadastrar com os links certos,
+  // em vez de clicar "Remover" oferta por oferta). Não mexe em produto
+  // próprio nem em item do marketplace de terceiros — só olha o link de
+  // afiliado de verdade.
+  async function handleDeleteAllFromPartner(partnerName: string) {
+    const toRemove = offers.filter(
+      (o) =>
+        !o.isOwnProduct &&
+        !o.marketplaceProductId &&
+        getPartnerName(o.affiliateUrl) === partnerName
+    );
+
+    if (toRemove.length === 0) {
+      setRemovePartnerMsg(`Nenhuma oferta do ${partnerName} encontrada.`);
+      return;
+    }
+
+    if (
+      !window.confirm(
+        `Remover permanentemente ${toRemove.length} oferta(s) do ${partnerName}? Essa ação não pode ser desfeita.`
+      )
+    ) {
+      return;
+    }
+
+    setRemovingPartner(true);
+    setRemovePartnerMsg(null);
+    try {
+      let okCount = 0;
+      for (const offer of toRemove) {
+        const res = await fetch(`/api/offers/${offer.id}`, {
+          method: "DELETE",
+          headers: { "x-admin-password": adminPassword },
+        });
+        if (res.ok) okCount++;
+      }
+      await loadOffers();
+      setRemovePartnerMsg(
+        `${okCount} de ${toRemove.length} oferta(s) do ${partnerName} removida(s).`
+      );
+    } finally {
+      setRemovingPartner(false);
+    }
   }
 
   async function handleSendPush() {
@@ -1489,6 +1538,26 @@ export default function AdminPage() {
         >
           {bulkSaving ? "Importando..." : "Importar"}
         </button>
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <h2 className="text-[#16181b] font-semibold">Limpeza por parceiro</h2>
+        <p className="text-sm text-[#16181b]/65">
+          Remove de uma vez todas as ofertas afiliadas de um parceiro — útil
+          pra recadastrar um lote inteiro com os links corretos.
+        </p>
+        <button
+          onClick={() => handleDeleteAllFromPartner("Mercado Livre")}
+          disabled={removingPartner}
+          className="rounded-lg px-4 py-2 font-medium border border-red-600 text-red-600 hover:bg-red-50 disabled:opacity-60 self-start"
+        >
+          {removingPartner
+            ? "Removendo..."
+            : "Remover todas as ofertas do Mercado Livre"}
+        </button>
+        {removePartnerMsg && (
+          <p className="text-sm text-[#16181b]/75">{removePartnerMsg}</p>
+        )}
       </div>
 
       <div className="flex flex-col gap-3">

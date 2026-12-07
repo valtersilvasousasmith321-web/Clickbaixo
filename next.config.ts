@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "ae-pic-a1.aliexpress-media.com",
       },
+      {
+        // Fotos de produtos do Magalu (Influenciador Magalu / Magazine
+        // Você) — CDN própria da Magazine Luiza, também com vários
+        // subdomínios possíveis, daí o wildcard igual fizemos pro Mercado
+        // Livre. Sem isso o Next bloqueia a imagem (não é erro de link
+        // quebrado de verdade, é o otimizador de imagem recusando um
+        // domínio que não está na lista).
+        protocol: "https",
+        hostname: "*.mlcdn.com.br",
+      },
     ],
   },
   turbopack: {

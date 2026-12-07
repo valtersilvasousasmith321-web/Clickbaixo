@@ -16,7 +16,16 @@ export function getPartnerName(affiliateUrl: string): string {
     if (hostname.endsWith("amazon.com.br") || hostname.endsWith("amazon.com")) {
       return "Amazon";
     }
-    if (hostname.endsWith("mercadolivre.com.br") || hostname.endsWith("mercadolibre.com")) {
+    // mercadolivre.com.br/mercadolibre.com é o link direto de produto;
+    // meli.la é o link curto oficial de afiliado (o que o botão
+    // "Compartilhar" do próprio app/site do Mercado Livre gera) — os dois
+    // precisam contar como Mercado Livre.
+    if (
+      hostname.endsWith("mercadolivre.com.br") ||
+      hostname.endsWith("mercadolibre.com") ||
+      hostname === "meli.la" ||
+      hostname.endsWith(".meli.la")
+    ) {
       return "Mercado Livre";
     }
     // Cobre tanto o link curto de rastreamento (s.click.aliexpress.com)
@@ -25,9 +34,17 @@ export function getPartnerName(affiliateUrl: string): string {
       return "AliExpress";
     }
     // Link de afiliado do Influenciador Magalu (antigo Magazine Você):
-    // formato magazinevoce.com.br/<nome-da-loja-do-afiliado>.
-    if (hostname.endsWith("magazinevoce.com.br")) {
+    // formato magazinevoce.com.br/<nome-da-loja-do-afiliado> (o comum), ou
+    // o deep link magazineluiza.onelink.me (usado em alguns links curtos
+    // gerados pelo app/painel do Influenciador Magalu).
+    if (hostname.endsWith("magazinevoce.com.br") || hostname.endsWith("magazineluiza.onelink.me")) {
       return "Magalu";
+    }
+    // Shopee ainda não é parceiro ativo (afiliação em análise), mas a
+    // detecção já cobre o domínio pra não precisar mexer aqui de novo
+    // quando aprovar.
+    if (hostname.endsWith("shopee.com.br") || hostname === "s.shopee.com.br") {
+      return "Shopee";
     }
     return "loja parceira";
   } catch {
