@@ -42,6 +42,16 @@ const CATEGORIES: { value: Offer["category"]; label: string }[] = [
 // usados pra montar um botão de "remover tudo" por parceiro no /admin.
 const KNOWN_PARTNERS = ["Amazon", "Mercado Livre", "Magalu", "AliExpress", "Shopee"];
 
+// Em qual bloco uma oferta cai na lista agrupada por parceiro lá embaixo no
+// /admin — produto próprio tem bloco separado, e um link que o site não
+// reconhece (nenhum dos KNOWN_PARTNERS) cai em "Outros", bem visível, pra
+// não passar batido que aquele link ainda precisa ser corrigido.
+function partnerGroupOf(o: Offer): string {
+  if (o.isOwnProduct) return "Produto próprio";
+  const partner = getPartnerName(o.affiliateUrl);
+  return KNOWN_PARTNERS.includes(partner) ? partner : "Outros / link não reconhecido";
+}
+
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -674,6 +684,13 @@ export default function AdminPage() {
       </div>
     );
   }
+
+  // Agrupa a lista de ofertas por parceiro (Amazon, Mercado Livre, Magalu,
+  // AliExpress, Shopee, produto próprio e "Outros" pra link não reconhecido),
+  // cada um com seu bloco e contagem, em vez de uma lista única gigante.
+  const offerGroups = [...KNOWN_PARTNERS, "Produto próprio", "Outros / link não reconhecido"]
+    .map((name) => ({ name, items: offers.filter((o) => partnerGroupOf(o) === name) }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <div className="flex-1 p-6 max-w-4xl mx-auto w-full flex flex-col gap-8">
@@ -1581,34 +1598,46 @@ export default function AdminPage() {
         )}
       </div>
 
-      <div className="flex flex-col gap-3">
-        {offers.map((o) => (
-          <div
-            key={o.id}
-            className="offer-card rounded-lg p-3 flex items-center justify-between gap-3"
-          >
-            <div className="min-w-0">
-              <p className="text-[#16181b] font-medium truncate">{o.title}</p>
-              <p className="text-sm text-[#16181b]/65">
-                R$ {o.priceNew.toFixed(2)}
-                {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
-              </p>
+      <div className="flex flex-col gap-4">
+        {offerGroups.map((group) => (
+          <details key={group.name} open className="offer-card rounded-lg p-3">
+            <summary className="cursor-pointer text-[#16181b] font-semibold flex items-center gap-2">
+              {group.name}
+              <span className="text-xs font-normal text-[#16181b]/55">
+                ({group.items.length} {group.items.length === 1 ? "oferta" : "ofertas"})
+              </span>
+            </summary>
+            <div className="flex flex-col gap-2.5 mt-3">
+              {group.items.map((o) => (
+                <div
+                  key={o.id}
+                  className="rounded-lg border border-[#16181b]/10 p-3 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[#16181b] font-medium truncate">{o.title}</p>
+                    <p className="text-sm text-[#16181b]/65">
+                      R$ {o.priceNew.toFixed(2)}
+                      {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <button
+                      onClick={() => handleEdit(o)}
+                      className="text-[#16181b]/65 hover:text-[#16181b] text-sm"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      onClick={() => handleDelete(o.id, o.title)}
+                      className="text-red-600 hover:text-red-500 text-sm"
+                    >
+                      Remover
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                onClick={() => handleEdit(o)}
-                className="text-[#16181b]/65 hover:text-[#16181b] text-sm"
-              >
-                Editar
-              </button>
-              <button
-                onClick={() => handleDelete(o.id, o.title)}
-                className="text-red-600 hover:text-red-500 text-sm"
-              >
-                Remover
-              </button>
-            </div>
-          </div>
+          </details>
         ))}
         {offers.length === 0 && (
           <p className="text-[#16181b]/60 text-sm">Nenhuma oferta cadastrada ainda.</p>
