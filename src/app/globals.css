@@ -608,6 +608,15 @@ body {
   color: color-mix(in srgb, var(--ink) 60%, transparent);
 }
 
+/* Variante mais compacta do .ad-slot, só pro banner novo do topo do hero
+   (antes da badge "Ofertas de Natal") — ali o espaçamento padrão de
+   1.75rem em cima/embaixo deixava um vão grande antes do resto do hero.
+   Os outros ad-slots do site continuam com o .ad-slot padrão. */
+.ad-slot-tight {
+  margin: 0.25rem auto;
+  padding: 0.4rem;
+}
+
 /* ---- Painel de administrador (/admin) ----
    Antes o painel só herdava o fundo quase-branco do site público, o que
    deixava a tela de administração sem nenhum contraste — parecia uma

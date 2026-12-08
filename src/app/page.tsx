@@ -224,6 +224,7 @@ export default async function Home() {
                 height={ADSTERRA.topDesktop.height}
                 adKey={ADSTERRA.topDesktop.key}
                 scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+                className="ad-slot-tight"
               />
             </div>
             <div className="sm:hidden relative">
@@ -232,6 +233,7 @@ export default async function Home() {
                 height={ADSTERRA.topMobile.height}
                 adKey={ADSTERRA.topMobile.key}
                 scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+                className="ad-slot-tight"
               />
             </div>
           </>
