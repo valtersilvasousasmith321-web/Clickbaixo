@@ -117,6 +117,8 @@ export default function AdminPage() {
   const [diagnosticsMsg, setDiagnosticsMsg] = useState<string | null>(null);
   const [selectedDiagnosticIds, setSelectedDiagnosticIds] = useState<Set<string>>(new Set());
   const [purgingDiagnostics, setPurgingDiagnostics] = useState(false);
+  const [syncingCategories, setSyncingCategories] = useState(false);
+  const [syncCategoriesMsg, setSyncCategoriesMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
@@ -725,6 +727,40 @@ export default function AdminPage() {
       await handleCheckDiagnostics();
     } finally {
       setPurgingDiagnostics(false);
+    }
+  }
+
+  // Corrige, no site ao vivo, a categoria de ofertas que já estavam
+  // sincronizadas e tiveram a categoria mudada só em data/offers.json (ex.:
+  // uma recategorização feita direto no arquivo não aparece sozinha — essa
+  // ação força a atualização do campo categoria no Redis).
+  async function handleSyncCategories() {
+    setSyncingCategories(true);
+    setSyncCategoriesMsg(null);
+    try {
+      const res = await fetch("/api/admin/sync-categories", {
+        method: "POST",
+        headers: { "x-admin-password": adminPassword },
+      });
+      if (!res.ok) {
+        setSyncCategoriesMsg("Não consegui sincronizar agora. Tenta de novo.");
+        return;
+      }
+      const data = await res.json();
+      const changes: { id: string; title: string; from: string; to: string }[] =
+        data.changes ?? [];
+      setSyncCategoriesMsg(
+        changes.length === 0
+          ? "Nada pra corrigir — todas as categorias já batem com o arquivo."
+          : `${changes.length} oferta(s) corrigida(s): ${changes
+              .map((c) => `"${c.title}" (${c.from} → ${c.to})`)
+              .join(", ")}`
+      );
+      if (changes.length > 0) {
+        await loadOffers();
+      }
+    } finally {
+      setSyncingCategories(false);
     }
   }
 
@@ -1740,6 +1776,23 @@ export default function AdminPage() {
         >
           {diagnosticsLoading ? "Verificando..." : "Verificar problemas"}
         </button>
+        <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
+          <p className="text-sm text-[#16181b]/76">
+            Mudou a categoria de uma oferta direto no arquivo (não pelo
+            /admin)? Isso sozinho não aparece no site — clica aqui pra
+            aplicar a correção nas ofertas que já estão no ar.
+          </p>
+          <button
+            onClick={handleSyncCategories}
+            disabled={syncingCategories}
+            className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60 self-start"
+          >
+            {syncingCategories ? "Sincronizando..." : "Sincronizar categorias do arquivo"}
+          </button>
+          {syncCategoriesMsg && (
+            <p className="text-sm text-[#16181b]/82">{syncCategoriesMsg}</p>
+          )}
+        </div>
         {diagnosticsMsg && (
           <p className="text-sm text-[#16181b]/82">{diagnosticsMsg}</p>
         )}

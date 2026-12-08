@@ -464,3 +464,51 @@ export async function purgeOffer(id: string): Promise<void> {
   }
   await markAsDeleted(kv, id);
 }
+
+// Corrige uma oferta já sincronizada sem precisar editar pelo /admin:
+// quando uma oferta é movida de categoria direto em data/offers.json (ex.:
+// uma recategorização em lote), isso sozinho NÃO muda nada no ar — o
+// readAll() só adiciona itens NOVOS do arquivo, nunca atualiza um que já
+// está no Redis (de propósito, pra não sobrescrever preço/edições feitas
+// pelo /admin). Essa função varre as ofertas já sincronizadas e, pra cada
+// uma que também existe no arquivo com uma categoria diferente, atualiza
+// só o campo "category" no Redis — sem tocar em preço, título ou qualquer
+// outro dado editado manualmente depois da sincronização.
+export interface CategorySyncResult {
+  id: string;
+  title: string;
+  from: Offer["category"];
+  to: Offer["category"];
+}
+
+export async function syncCategoriesFromFile(): Promise<CategorySyncResult[]> {
+  const kv = getClient();
+  if (!kv) return [];
+
+  const [stored, fileOffers] = await Promise.all([
+    kv.get<Offer[]>(REDIS_KEY),
+    readFile(),
+  ]);
+  const current = stored ?? [];
+  const fileById = new Map(fileOffers.map((o) => [o.id, o]));
+
+  const changes: CategorySyncResult[] = [];
+  const next = current.map((offer) => {
+    const fileOffer = fileById.get(offer.id);
+    if (fileOffer && fileOffer.category !== offer.category) {
+      changes.push({
+        id: offer.id,
+        title: offer.title,
+        from: offer.category,
+        to: fileOffer.category,
+      });
+      return { ...offer, category: fileOffer.category };
+    }
+    return offer;
+  });
+
+  if (changes.length > 0) {
+    await kv.set(REDIS_KEY, next);
+  }
+  return changes;
+}
