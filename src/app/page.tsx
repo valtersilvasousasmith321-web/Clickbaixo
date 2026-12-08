@@ -23,6 +23,7 @@ import MercadoPagoBanners from "@/components/MercadoPagoBanners";
 import SiteFooter from "@/components/SiteFooter";
 import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
 import PrimeBanner from "@/components/PrimeBanner";
+import RecommendedSection from "@/components/RecommendedSection";
 import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS } from "@/lib/categories";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { cookies } from "next/headers";
@@ -317,6 +318,7 @@ export default async function Home() {
               prioritizeFirst
               clickCounts={clickCounts}
             />
+            <RecommendedSection clickCounts={clickCounts} />
             <PrimeBanner />
             {byCategory.map((group, index) => (
               <Fragment key={group.key}>
