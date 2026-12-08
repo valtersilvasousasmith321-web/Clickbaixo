@@ -17,6 +17,7 @@ import Link from "next/link";
 import ViewTracker from "@/components/ViewTracker";
 import SearchFilter from "@/components/SearchFilter";
 import SubscribeSection from "@/components/SubscribeSection";
+import SiteMenu from "@/components/SiteMenu";
 import MercadoPagoBanners from "@/components/MercadoPagoBanners";
 import SiteFooter from "@/components/SiteFooter";
 import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
@@ -172,36 +173,17 @@ export default async function Home() {
         }}
       />
       <ViewTracker />
-      {/* Navbar fixa */}
+      {/* Navbar fixa — as categorias saíram daqui (já tem a mesma lista de
+          filtro logo abaixo, no SearchFilter — ficava repetido). No lugar
+          entrou o menu de 3 barrinhas, que guarda o link de cadastro do
+          marketplace de vendedores (e outras coisas que não precisam
+          aparecer toda hora pra todo mundo). */}
       <nav className="site-nav sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4 overflow-x-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
           <span className="font-extrabold text-white text-lg shrink-0">
             Click<span className="text-accent">baixo</span>
           </span>
-          <div className="site-nav-scroll flex items-center gap-2 overflow-x-auto">
-            {destaques.length > 0 && (
-              <a
-                href="#promocoes"
-                className="nav-pill nav-pill-colored cat-promocoes text-xs sm:text-sm font-semibold rounded-full pl-2.5 pr-3.5 py-1.5 flex items-center gap-1.5"
-              >
-                <FlameIcon className="w-3.5 h-3.5" />
-                Promoções
-              </a>
-            )}
-            {byCategory.map((group) => {
-              const Icon = group.Icon;
-              return (
-                <a
-                  key={group.key}
-                  href={`#${group.key}`}
-                  className={`nav-pill nav-pill-colored ${group.colorClass} text-xs sm:text-sm font-semibold rounded-full pl-2.5 pr-3.5 py-1.5 flex items-center gap-1.5`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  {group.label}
-                </a>
-              );
-            })}
-          </div>
+          <SiteMenu />
         </div>
       </nav>
 
