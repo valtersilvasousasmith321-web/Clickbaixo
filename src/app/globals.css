@@ -432,6 +432,26 @@ body {
   transform: translateY(0) scale(0.99);
 }
 
+/* Banner da coleção sazonal ativa (ver src/lib/active-collection.ts) —
+   mesmo tratamento de destaque do CTA do WhatsApp (gradiente + sombra
+   colorida), mas na cor "accent" do tema ativo, pra acompanhar a paleta de
+   cada época (Natal fica verde/vermelho, Black Friday fica no tom do tema
+   padrão, etc.) sem precisar de CSS por coleção. */
+.active-collection-banner {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.active-collection-banner:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.active-collection-banner:active {
+  transform: translateY(0) scale(0.99);
+}
+
 /* ---- Cartões de indicação do Mercado Pago (bloco separado, perto do
    rodapé) ---- */
 /* Cartão horizontal com ícone + título + descrição + botão próprio —

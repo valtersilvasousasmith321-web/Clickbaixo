@@ -24,6 +24,8 @@ import SiteFooter from "@/components/SiteFooter";
 import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
 import PrimeBanner from "@/components/PrimeBanner";
 import RecommendedSection from "@/components/RecommendedSection";
+import ActiveCollectionBanner from "@/components/ActiveCollectionBanner";
+import { pickActiveCollectionWithOffers } from "@/lib/active-collection";
 import { CATEGORY_LABELS, CATEGORY_CLASS, CATEGORY_ORDER, CATEGORY_DESCRIPTIONS } from "@/lib/categories";
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { cookies } from "next/headers";
@@ -140,6 +142,8 @@ export default async function Home() {
   // sua própria categoria — senão o mesmo produto (ex.: uma TV com desconto
   // alto) aparecia duas vezes na mesma página.
   const destaqueIds = new Set(destaques.map((o) => o.id));
+
+  const activeCollection = pickActiveCollectionWithOffers(offers);
 
   const byCategory = CATEGORY_ORDER.map((key) => ({
     key,
@@ -278,6 +282,10 @@ export default async function Home() {
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           Receba as ofertas no seu WhatsApp
         </a>
+
+        {activeCollection && (
+          <ActiveCollectionBanner collection={activeCollection.info} count={activeCollection.count} />
+        )}
       </header>
 
       {!isVip && (
