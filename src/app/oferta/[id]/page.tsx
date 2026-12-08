@@ -152,7 +152,7 @@ export default async function OfertaPage({
       </div>
 
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-2xl mx-auto w-full pt-10">
-        <div className="rounded-2xl border border-[#16181b]/10 overflow-hidden shadow-sm bg-white">
+        <div className="relative z-[51] rounded-2xl border border-[#16181b]/10 overflow-hidden shadow-sm bg-white">
           <div className="relative aspect-square bg-white">
             {offer.imageUrl ? (
               <Image

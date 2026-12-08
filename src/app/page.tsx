@@ -11,6 +11,7 @@ import {
   BoltIcon,
   ClockIcon,
   WhatsAppIcon,
+  ArrowRightIcon,
 } from "@/components/icons";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -347,12 +348,17 @@ export default async function Home() {
                   limit={HOMEPAGE_CATEGORY_PREVIEW_LIMIT}
                 />
                 {group.items.length > HOMEPAGE_CATEGORY_PREVIEW_LIMIT && (
-                  <div className="-mt-6 mb-10 flex justify-end">
+                  <div className="relative z-[51] -mt-6 mb-10 flex justify-end">
+                    {/* Era um linkzinho pequeno e apagado — fácil de passar
+                        batido que dava pra clicar e ver o resto da vitrine.
+                        Agora é maior, com fundo e borda, parecendo um botão
+                        de verdade. */}
                     <Link
                       href={`/categoria/${group.key}`}
-                      className="text-xs sm:text-sm font-semibold text-[var(--theme-primary)] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold rounded-full pl-4 pr-3.5 py-2.5 bg-[var(--theme-primary)]/12 border border-[var(--theme-primary)]/25 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)]/20 transition-colors"
                     >
-                      Ver todas as ofertas de {group.label} →
+                      Ver todas as ofertas de {group.label}
+                      <ArrowRightIcon className="w-4 h-4" />
                     </Link>
                   </div>
                 )}
