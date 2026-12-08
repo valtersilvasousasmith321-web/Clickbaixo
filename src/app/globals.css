@@ -432,24 +432,89 @@ body {
   transform: translateY(0) scale(0.99);
 }
 
-/* Banner da coleção sazonal ativa (ver src/lib/active-collection.ts) —
-   mesmo tratamento de destaque do CTA do WhatsApp (gradiente + sombra
-   colorida), mas na cor "accent" do tema ativo, pra acompanhar a paleta de
-   cada época (Natal fica verde/vermelho, Black Friday fica no tom do tema
-   padrão, etc.) sem precisar de CSS por coleção. */
-.active-collection-banner {
-  background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
-  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+/* Banner da coleção sazonal ativa (ver src/lib/active-collection.ts e
+   ActiveCollectionBanner.tsx) — vitrine de verdade da época, com selo
+   flutuante, brilho animado passando por cima e anel colorido pulsante
+   atrás do ícone, pra chamar atenção sem precisar de imagem/foto. */
+.collection-spotlight {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  animation: spotlight-pulse 2.6s ease-in-out infinite;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.active-collection-banner:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px) scale(1.01);
+.collection-spotlight:hover {
+  transform: translateY(-2px) scale(1.01);
 }
 
-.active-collection-banner:active {
+.collection-spotlight:active {
   transform: translateY(0) scale(0.99);
+}
+
+@keyframes spotlight-pulse {
+  0%,
+  100% {
+    box-shadow: 0 14px 36px -10px var(--ring-color, rgba(0, 0, 0, 0.35)), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  }
+  50% {
+    box-shadow: 0 14px 44px -6px var(--ring-color, rgba(0, 0, 0, 0.35)), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+  }
+}
+
+/* Brilho diagonal que varre o banner da esquerda pra direita, em loop —
+   efeito "vitrine" sem precisar de nenhuma imagem. */
+.collection-spotlight-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    75deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: spotlight-sheen 3.2s ease-in-out infinite;
+}
+
+@keyframes spotlight-sheen {
+  0% {
+    background-position: 140% 0;
+  }
+  55%,
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+.collection-spotlight-badge {
+  background: #fff;
+  color: #16181b;
+  box-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.35);
+}
+
+.collection-spotlight-icon {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid var(--ring-color, rgba(255, 255, 255, 0.4));
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.collection-spotlight-cta {
+  background: #fff;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.collection-spotlight:hover .collection-spotlight-cta {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-spotlight,
+  .collection-spotlight-sheen {
+    animation: none;
+  }
 }
 
 /* Cartão de link na página índice de guias de compra (/guia) — mesmo
