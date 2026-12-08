@@ -1770,11 +1770,21 @@ export default function AdminPage() {
                           Não aparece no ar
                         </span>
                       )}
+                      {d.reasons.includes("dados-invalidos") && (
+                        <span className="text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-purple-100 text-purple-700">
+                          Dado suspeito
+                        </span>
+                      )}
                     </span>
                     <span className="block text-xs text-[#16181b]/55 mt-0.5">
                       R$ {d.priceNew.toFixed(2)} · {d.category}
                       {d.keepInstead && " · mantendo a cópia mais antiga"}
                     </span>
+                    {d.details && d.details.length > 0 && (
+                      <span className="block text-xs text-purple-700 mt-0.5">
+                        {d.details.join(" · ")}
+                      </span>
+                    )}
                   </span>
                 </label>
               ))}

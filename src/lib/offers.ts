@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { Redis } from "@upstash/redis";
 import { isOfferExpired } from "@/lib/offer-expiry";
+import { getPartnerName } from "@/lib/partner-name";
 
 export interface Offer {
   id: string;
@@ -292,9 +293,35 @@ export interface OfferDiagnostic {
   category: string;
   priceNew: number;
   createdAt: string;
-  reasons: ("duplicada" | "nao-sincronizada")[];
+  reasons: ("duplicada" | "nao-sincronizada" | "dados-invalidos")[];
   keepInstead?: string;
+  // Detalhe do que especificamente está errado quando reasons inclui
+  // "dados-invalidos" (ex.: "preço antigo menor que o novo", "imagem de
+  // host inesperado pra Amazon") — mostrado no /admin pra não precisar
+  // adivinhar o motivo.
+  details?: string[];
 }
+
+const VALID_CATEGORIES = new Set<Offer["category"]>([
+  "tv", "monitor-projetor", "celular", "celular-usado", "notebook", "acessorios-pc",
+  "eletrodomestico", "beleza", "ferramentas-utilidades", "smartwatch", "bolsas-mochilas",
+  "bijuterias-acessorios", "calcados", "roupas", "casa", "livros", "suplementos", "outro",
+]);
+
+// CDN de imagem esperado por parceiro — uma oferta com link de afiliado de
+// um parceiro mas imagem hospedada em outro domínio é sinal forte de foto
+// trocada (colou a imagem errada, ou o link errado) na hora do cadastro.
+const EXPECTED_IMAGE_HOSTS: Record<string, string[]> = {
+  "Amazon": ["m.media-amazon.com"],
+  "Mercado Livre": ["http2.mlstatic.com"],
+  "AliExpress": ["ae-pic-a1.aliexpress-media.com"],
+  "Magalu": ["a-static.mlcdn.com.br"],
+  "Shopee": [
+    "down-zl-br.img.susercontent.com",
+    "down-tx-br.img.susercontent.com",
+    "down-bs-br.img.susercontent.com",
+  ],
+};
 
 export async function diagnoseOffers(): Promise<OfferDiagnostic[]> {
   const kv = getClient();
@@ -305,11 +332,16 @@ export async function diagnoseOffers(): Promise<OfferDiagnostic[]> {
   const liveIds = new Set(liveOffers.map((o) => o.id));
   const problems = new Map<string, OfferDiagnostic>();
 
-  function flag(o: Offer, reason: "duplicada" | "nao-sincronizada", keepInstead?: string) {
+  function flag(
+    o: Offer,
+    reason: "duplicada" | "nao-sincronizada" | "dados-invalidos",
+    opts?: { keepInstead?: string; detail?: string }
+  ) {
     const existing = problems.get(o.id);
     if (existing) {
       if (!existing.reasons.includes(reason)) existing.reasons.push(reason);
-      if (keepInstead) existing.keepInstead = keepInstead;
+      if (opts?.keepInstead) existing.keepInstead = opts.keepInstead;
+      if (opts?.detail) existing.details = [...(existing.details ?? []), opts.detail];
     } else {
       problems.set(o.id, {
         id: o.id,
@@ -318,7 +350,8 @@ export async function diagnoseOffers(): Promise<OfferDiagnostic[]> {
         priceNew: o.priceNew,
         createdAt: o.createdAt,
         reasons: [reason],
-        keepInstead,
+        keepInstead: opts?.keepInstead,
+        details: opts?.detail ? [opts.detail] : undefined,
       });
     }
   }
@@ -331,33 +364,82 @@ export async function diagnoseOffers(): Promise<OfferDiagnostic[]> {
     }
   }
 
-  // 2) Duplicatas por título (ignorando maiúsculas/espaços nas pontas),
-  // olhando tudo que existe (ao vivo + só no arquivo), menos o que já foi
-  // excluído.
+  // Base de comparação pro resto do diagnóstico: tudo que existe (ao vivo +
+  // só no arquivo), menos o que já foi excluído.
   const all: Offer[] = [...liveOffers];
   for (const o of fileOffers) {
     if (deletedIds.has(o.id)) continue;
     if (!all.some((x) => x.id === o.id)) all.push(o);
   }
-  const byTitle = new Map<string, Offer[]>();
-  for (const o of all) {
-    const key = o.title.trim().toLowerCase();
-    if (!byTitle.has(key)) byTitle.set(key, []);
-    byTitle.get(key)!.push(o);
+
+  // Agrupa um conjunto de ofertas por uma chave e marca "duplicada" em
+  // todo mundo do grupo menos a que vai ficar (prioriza a que já está no
+  // ar, e entre essas a mais antiga).
+  function flagDuplicateGroups(keyOf: (o: Offer) => string | null) {
+    const byKey = new Map<string, Offer[]>();
+    for (const o of all) {
+      const key = keyOf(o);
+      if (!key) continue;
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key)!.push(o);
+    }
+    for (const group of byKey.values()) {
+      if (group.length < 2) continue;
+      const sorted = [...group].sort(
+        (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+      const liveOnes = sorted.filter((o) => liveIds.has(o.id));
+      const keep = (liveOnes[0] ?? sorted[0]).id;
+      for (const o of sorted) {
+        if (o.id === keep) continue;
+        flag(o, "duplicada", { keepInstead: keep });
+      }
+    }
   }
-  for (const group of byTitle.values()) {
-    if (group.length < 2) continue;
-    const sorted = [...group].sort(
-      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-    );
-    // Prioriza manter a que já está no ar (e, entre as que estão no ar, a
-    // mais antiga); se nenhuma estiver no ar ainda, mantém a mais antiga
-    // mesmo assim — vai ser a próxima a sincronizar.
-    const liveOnes = sorted.filter((o) => liveIds.has(o.id));
-    const keep = (liveOnes[0] ?? sorted[0]).id;
-    for (const o of sorted) {
-      if (o.id === keep) continue;
-      flag(o, "duplicada", keep);
+
+  // 2) Duplicatas por título (ignorando maiúsculas/espaços nas pontas) —
+  // pega o caso óbvio de cadastrar o mesmo produto duas vezes com o mesmo
+  // texto.
+  flagDuplicateGroups((o) => o.title.trim().toLowerCase());
+
+  // 3) Duplicatas por link de afiliado — mais confiável que o título,
+  // porque pega o mesmo produto cadastrado com títulos ligeiramente
+  // diferentes (ex.: um com "NanoCell" no nome e outro sem).
+  flagDuplicateGroups((o) => o.affiliateUrl || null);
+
+  // 4) Dados inconsistentes: campo obrigatório vazio, preço sem sentido,
+  // categoria que não existe mais, ou imagem hospedada num domínio que não
+  // bate com o parceiro do link — sinal de foto trocada no cadastro.
+  for (const o of all) {
+    const details: string[] = [];
+    if (!o.title || o.title.trim().length < 3) details.push("título vazio ou curto demais");
+    if (!o.imageUrl) details.push("sem imagem");
+    if (!o.affiliateUrl) details.push("sem link de afiliado/parceiro");
+    if (typeof o.priceNew !== "number" || !(o.priceNew > 0)) {
+      details.push("preço atual inválido");
+    }
+    if (o.priceOld != null && o.priceOld <= o.priceNew) {
+      details.push("preço antigo não é maior que o novo (desconto não faz sentido)");
+    }
+    if (!VALID_CATEGORIES.has(o.category)) {
+      details.push(`categoria "${o.category}" não existe mais`);
+    }
+    if (o.affiliateUrl && o.imageUrl) {
+      const partner = getPartnerName(o.affiliateUrl);
+      const expectedHosts = EXPECTED_IMAGE_HOSTS[partner];
+      if (expectedHosts) {
+        try {
+          const actualHost = new URL(o.imageUrl).hostname;
+          if (!expectedHosts.includes(actualHost)) {
+            details.push(`imagem de host inesperado pra ${partner} (${actualHost}) — confira se é a foto certa`);
+          }
+        } catch {
+          details.push("link de imagem inválido");
+        }
+      }
+    }
+    if (details.length > 0) {
+      for (const d of details) flag(o, "dados-invalidos", { detail: d });
     }
   }
 
