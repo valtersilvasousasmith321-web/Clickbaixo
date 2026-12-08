@@ -275,9 +275,9 @@ export default async function Home() {
 
         <Link
           href={isVip ? "/vip/area" : "/vip"}
-          className="prime-banner-badge relative text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1.5 flex items-center gap-1.5"
+          className="prime-banner-badge hero-vip-cta relative text-xs sm:text-sm font-extrabold uppercase tracking-wide rounded-full px-4 py-2 flex items-center gap-1.5"
         >
-          <FlameIcon className="w-3 h-3" />
+          <FlameIcon className="w-3.5 h-3.5" />
           {isVip ? "Área VIP" : "Seja VIP"}
         </Link>
 
