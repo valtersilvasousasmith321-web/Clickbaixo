@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
-import { CheckBadgeIcon, BoltIcon, CrownIcon, SparkleIcon } from "@/components/icons";
+import { CheckBadgeIcon, BoltIcon, CrownIcon, SparkleIcon, BrandMarkIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Clickbaixo VIP",
@@ -26,7 +26,8 @@ export default function VipPage() {
 
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
-          <Link href="/" className="font-extrabold text-white text-lg shrink-0">
+          <Link href="/" className="inline-flex items-center gap-1.5 font-extrabold text-white text-lg shrink-0">
+            <BrandMarkIcon className="w-5 h-5 shrink-0" />
             Click<span className="text-accent">baixo</span>
           </Link>
           <Link

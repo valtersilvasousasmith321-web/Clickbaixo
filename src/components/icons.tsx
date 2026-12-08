@@ -13,6 +13,25 @@ export function FlameIcon({ className }: IconProps) {
   );
 }
 
+// Mesma "setinha" (cursor de clique) do ícone/favicon do site — fundo
+// quadrado arredondado em degradê azul->laranja (as mesmas cores do tema
+// padrão) com a setinha branca por cima. Usado do lado do nome
+// "Clickbaixo" no cabeçalho/rodapé pra reforçar a marca.
+export function BrandMarkIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="brandMarkGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#3b63e0" />
+          <stop offset="100%" stopColor="#d98a0a" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="24" height="24" rx="6.5" fill="url(#brandMarkGrad)" />
+      <path d="M7 5.2v13.6l2.9-3.3 1.9 4.4 2.1-0.9-1.9-4.4 4.2-0.5L7 5.2z" fill="#fff" />
+    </svg>
+  );
+}
+
 export function MenuIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

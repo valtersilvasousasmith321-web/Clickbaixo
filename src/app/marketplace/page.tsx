@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import ViewTracker from "@/components/ViewTracker";
 import { getApprovedProducts } from "@/lib/marketplace";
+import { BrandMarkIcon } from "@/components/icons";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -40,7 +41,8 @@ export default async function MarketplacePage() {
 
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
-          <Link href="/" className="font-extrabold text-white text-lg shrink-0">
+          <Link href="/" className="inline-flex items-center gap-1.5 font-extrabold text-white text-lg shrink-0">
+            <BrandMarkIcon className="w-5 h-5 shrink-0" />
             Click<span className="text-accent">baixo</span>
           </Link>
           <span className="text-white/70 text-xs sm:text-sm font-semibold">Marketplace</span>

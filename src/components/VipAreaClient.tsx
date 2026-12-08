@@ -15,6 +15,7 @@ import {
   SearchIcon,
   LockIcon,
   SparkleIcon,
+  BrandMarkIcon,
 } from "@/components/icons";
 
 const STATUS_LABEL: Record<VipStatus, string> = {
@@ -123,7 +124,8 @@ export default function VipAreaClient({
     <div className="vip-page-bg flex-1 flex flex-col">
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
-          <Link href="/" className="font-extrabold text-white text-lg shrink-0">
+          <Link href="/" className="inline-flex items-center gap-1.5 font-extrabold text-white text-lg shrink-0">
+            <BrandMarkIcon className="w-5 h-5 shrink-0" />
             Click<span className="text-accent">baixo</span>
           </Link>
         </div>

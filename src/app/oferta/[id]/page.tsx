@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getOffers } from "@/lib/offers";
 import { isOfferExpired } from "@/lib/offer-expiry";
-import { ArrowRightIcon, FlameIcon } from "@/components/icons";
+import { ArrowRightIcon, FlameIcon, BrandMarkIcon } from "@/components/icons";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import PartnerClickTracker from "@/components/PartnerClickTracker";
@@ -122,7 +122,8 @@ export default async function OfertaPage({
 
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
-          <Link href="/" className="font-extrabold text-white text-lg shrink-0">
+          <Link href="/" className="inline-flex items-center gap-1.5 font-extrabold text-white text-lg shrink-0">
+            <BrandMarkIcon className="w-5 h-5 shrink-0" />
             Click<span className="text-accent">baixo</span>
           </Link>
           <Link

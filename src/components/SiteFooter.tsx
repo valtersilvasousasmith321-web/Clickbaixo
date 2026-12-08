@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE_INFO } from "@/lib/site-info";
-import { LockIcon, ChevronDownIcon } from "@/components/icons";
+import { LockIcon, ChevronDownIcon, BrandMarkIcon } from "@/components/icons";
 import { CATEGORY_LABELS, CATEGORY_ORDER, type CategoryKey } from "@/lib/categories";
 
 export interface FaqItem {
@@ -53,7 +53,8 @@ export default function SiteFooter({
 
       <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
         <div className="col-span-2 sm:col-span-1">
-          <span className="font-extrabold text-white text-lg">
+          <span className="inline-flex items-center gap-1.5 font-extrabold text-white text-lg">
+            <BrandMarkIcon className="w-5 h-5 shrink-0" />
             Click<span className="text-accent">baixo</span>
           </span>
           <p className="text-white/40 mt-2 text-xs leading-relaxed">

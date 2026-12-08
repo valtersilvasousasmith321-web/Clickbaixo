@@ -2,6 +2,8 @@
 // cada visita (dados sempre atualizados), então esse esqueleto aparece por
 // uma fração de segundo enquanto os dados são buscados — melhora a sensação
 // de velocidade em vez de mostrar uma tela em branco.
+import { BrandMarkIcon } from "@/components/icons";
+
 function CardSkeleton() {
   return (
     <div
@@ -26,7 +28,8 @@ export default function Loading() {
     <div className="flex-1 flex flex-col" aria-hidden="true">
       <div className="sticky top-0 z-40 site-nav">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
-          <span className="font-extrabold text-white text-lg shrink-0">
+          <span className="inline-flex items-center gap-1.5 font-extrabold text-white text-lg shrink-0">
+            <BrandMarkIcon className="w-5 h-5 shrink-0" />
             Click<span className="text-accent">baixo</span>
           </span>
         </div>
