@@ -238,6 +238,15 @@ export default function OfferCard({
                 ? "Combina no WhatsApp · Clickbaixo"
                 : `à vista ou em parcelas · ${partnerName}`}
           </span>
+          {/* AliExpress roda ofertas-relâmpago que mudam de preço depois de
+              publicadas aqui; esse aviso deixa claro pra quem visita (e pro
+              próprio programa de afiliados) que o valor exibido é uma
+              referência do momento da publicação, não um preço fixo. */}
+          {!isMarketplace && !offer.isOwnProduct && partnerName === "AliExpress" && (
+            <span className="text-[#16181b]/45 text-[10px] italic">
+              Preço pode variar · confira o valor atual na loja
+            </span>
+          )}
           <span className="flex items-center gap-1 text-[#16181b]/50 text-[10px] mt-0.5">
             <ClockIcon className="w-3 h-3 shrink-0" />
             {relativeTimeFromNow(offer.createdAt)}
