@@ -730,15 +730,19 @@ export default function AdminPage() {
     }
   }
 
-  // Corrige, no site ao vivo, a categoria de ofertas que já estavam
-  // sincronizadas e tiveram a categoria mudada só em data/offers.json (ex.:
-  // uma recategorização feita direto no arquivo não aparece sozinha — essa
-  // ação força a atualização do campo categoria no Redis).
+  // Corrige, no site ao vivo, a categoria e/ou as tags de ofertas que já
+  // estavam sincronizadas e tiveram um desses dois campos mudado só em
+  // data/offers.json (ex.: marcar uma oferta antiga como "natal" direto no
+  // arquivo) — sem isso essas mudanças ficam "entaladas": salvas no
+  // arquivo, mas nunca aparecem no site, porque a sincronização normal só
+  // traz ofertas NOVAS. Esse botão força a atualização desses dois campos
+  // no Redis pra bater com o arquivo, sem precisar editar cada oferta uma
+  // por uma no painel.
   async function handleSyncCategories() {
     setSyncingCategories(true);
     setSyncCategoriesMsg(null);
     try {
-      const res = await fetch("/api/admin/sync-categories", {
+      const res = await fetch("/api/admin/sync-pendencias", {
         method: "POST",
         headers: { "x-admin-password": adminPassword },
       });
@@ -747,14 +751,14 @@ export default function AdminPage() {
         return;
       }
       const data = await res.json();
-      const changes: { id: string; title: string; from: string; to: string }[] =
+      const changes: { id: string; title: string; field: "category" | "tags"; from: string; to: string }[] =
         data.changes ?? [];
       setSyncCategoriesMsg(
         changes.length === 0
-          ? "Nada pra corrigir — todas as categorias já batem com o arquivo."
-          : `${changes.length} oferta(s) corrigida(s): ${changes
-              .map((c) => `"${c.title}" (${c.from} → ${c.to})`)
-              .join(", ")}`
+          ? "Nada pendente — categoria e tags já batem com o arquivo em todas as ofertas."
+          : `${changes.length} correção(ões) aplicada(s): ${changes
+              .map((c) => `"${c.title}" — ${c.field === "category" ? "categoria" : "tags"}: ${c.from} → ${c.to}`)
+              .join("; ")}`
       );
       if (changes.length > 0) {
         await loadOffers();
@@ -1778,16 +1782,19 @@ export default function AdminPage() {
         </button>
         <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
           <p className="text-sm text-[#16181b]/76">
-            Mudou a categoria de uma oferta direto no arquivo (não pelo
-            /admin)? Isso sozinho não aparece no site — clica aqui pra
-            aplicar a correção nas ofertas que já estão no ar.
+            <strong>Pendências travadas:</strong> mudou a categoria ou marcou
+            uma oferta numa coleção (tag, tipo &quot;natal&quot;) direto no
+            arquivo, numa oferta que já estava no ar? Isso sozinho não
+            aparece no site — clica aqui pra destravar e aplicar essas
+            correções nas ofertas que já estão publicadas, sem precisar
+            editar uma por uma no painel.
           </p>
           <button
             onClick={handleSyncCategories}
             disabled={syncingCategories}
             className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60 self-start"
           >
-            {syncingCategories ? "Sincronizando..." : "Sincronizar categorias do arquivo"}
+            {syncingCategories ? "Verificando e corrigindo..." : "Corrigir pendências (categoria/tags)"}
           </button>
           {syncCategoriesMsg && (
             <p className="text-sm text-[#16181b]/82">{syncCategoriesMsg}</p>

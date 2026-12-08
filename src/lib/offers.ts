@@ -465,23 +465,31 @@ export async function purgeOffer(id: string): Promise<void> {
   await markAsDeleted(kv, id);
 }
 
-// Corrige uma oferta já sincronizada sem precisar editar pelo /admin:
-// quando uma oferta é movida de categoria direto em data/offers.json (ex.:
-// uma recategorização em lote), isso sozinho NÃO muda nada no ar — o
-// readAll() só adiciona itens NOVOS do arquivo, nunca atualiza um que já
-// está no Redis (de propósito, pra não sobrescrever preço/edições feitas
-// pelo /admin). Essa função varre as ofertas já sincronizadas e, pra cada
-// uma que também existe no arquivo com uma categoria diferente, atualiza
-// só o campo "category" no Redis — sem tocar em preço, título ou qualquer
-// outro dado editado manualmente depois da sincronização.
-export interface CategorySyncResult {
+// Corrige uma oferta já sincronizada sem precisar editar pelo /admin, pra
+// nenhuma "pendência" ficar entalada depois que uma oferta já foi pro ar:
+// quando uma oferta tem a categoria OU as tags mudadas direto em
+// data/offers.json (ex.: marcar uma oferta antiga numa coleção sazonal
+// como "natal", feito batendo no arquivo em vez de editar pelo painel),
+// isso sozinho NÃO muda nada no ar — o readAll() só adiciona itens NOVOS
+// do arquivo, nunca atualiza um que já está no Redis (de propósito, pra
+// não sobrescrever preço/edições feitas pelo /admin). Essa função varre as
+// ofertas já sincronizadas e, pra cada uma que também existe no arquivo
+// com categoria ou tags diferentes, atualiza só esses dois campos no
+// Redis — nunca mexe em preço, título, imagem ou qualquer outro dado que
+// só deve mudar por edição manual no painel.
+export interface PendingSyncResult {
   id: string;
   title: string;
-  from: Offer["category"];
-  to: Offer["category"];
+  field: "category" | "tags";
+  from: string;
+  to: string;
 }
 
-export async function syncCategoriesFromFile(): Promise<CategorySyncResult[]> {
+function tagsKey(tags: string[] | undefined): string {
+  return JSON.stringify([...(tags ?? [])].sort());
+}
+
+export async function syncPendingFileChanges(): Promise<PendingSyncResult[]> {
   const kv = getClient();
   if (!kv) return [];
 
@@ -492,19 +500,36 @@ export async function syncCategoriesFromFile(): Promise<CategorySyncResult[]> {
   const current = stored ?? [];
   const fileById = new Map(fileOffers.map((o) => [o.id, o]));
 
-  const changes: CategorySyncResult[] = [];
+  const changes: PendingSyncResult[] = [];
   const next = current.map((offer) => {
     const fileOffer = fileById.get(offer.id);
-    if (fileOffer && fileOffer.category !== offer.category) {
+    if (!fileOffer) return offer;
+
+    let updated = offer;
+
+    if (fileOffer.category !== offer.category) {
       changes.push({
         id: offer.id,
         title: offer.title,
+        field: "category",
         from: offer.category,
         to: fileOffer.category,
       });
-      return { ...offer, category: fileOffer.category };
+      updated = { ...updated, category: fileOffer.category };
     }
-    return offer;
+
+    if (tagsKey(fileOffer.tags) !== tagsKey(offer.tags)) {
+      changes.push({
+        id: offer.id,
+        title: offer.title,
+        field: "tags",
+        from: (offer.tags ?? []).join(", ") || "(nenhuma)",
+        to: (fileOffer.tags ?? []).join(", ") || "(nenhuma)",
+      });
+      updated = { ...updated, tags: fileOffer.tags };
+    }
+
+    return updated;
   });
 
   if (changes.length > 0) {
