@@ -274,13 +274,22 @@ export default async function Home() {
           </span>
         </div>
 
+        <Link
+          href={isVip ? "/vip/area" : "/vip"}
+          className="prime-banner-badge relative text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1.5 flex items-center gap-1.5"
+        >
+          <FlameIcon className="w-3 h-3" />
+          {isVip ? "Área VIP" : "Seja VIP"}
+        </Link>
+
         {/* Banners de indicação do Mercado Pago, em formato de cartões
             quadrados lado a lado (grade) em vez de pílulas empilhadas —
             cada um só aparece com o respectivo link preenchido em
             site-info.ts (mercadoPagoIndiqueGanheUrl / mercadoPagoContaNovaUrl
             / mercadoPagoLinkPagamentoUrl), pra não exibir link quebrado.
-            Todos têm validade (ofertas por tempo limitado) — conferir/
-            trocar os links quando expirarem. */}
+            Posicionado logo acima do botão "Receba as ofertas no seu
+            WhatsApp", a pedido do usuário. Todos têm validade (ofertas por
+            tempo limitado) — conferir/trocar os links quando expirarem. */}
         {(SITE_INFO.mercadoPagoIndiqueGanheUrl ||
           SITE_INFO.mercadoPagoContaNovaUrl ||
           SITE_INFO.mercadoPagoLinkPagamentoUrl) && (
@@ -332,14 +341,6 @@ export default async function Home() {
             )}
           </div>
         )}
-
-        <Link
-          href={isVip ? "/vip/area" : "/vip"}
-          className="prime-banner-badge relative text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1.5 flex items-center gap-1.5"
-        >
-          <FlameIcon className="w-3 h-3" />
-          {isVip ? "Área VIP" : "Seja VIP"}
-        </Link>
 
         <a
           href={`https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(
