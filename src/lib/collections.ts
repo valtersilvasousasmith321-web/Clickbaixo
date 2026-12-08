@@ -30,6 +30,18 @@ export const COLLECTIONS: CollectionInfo[] = [
     label: "Dia das Crianças",
     description: "Brinquedos e produtos infantis em oferta pro Dia das Crianças, selecionados do catálogo Clickbaixo.",
   },
+  {
+    slug: "12-12",
+    label: "Ofertas do 12.12",
+    description:
+      "As melhores ofertas da data 12.12 no Clickbaixo — descontos selecionados na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee.",
+  },
+  {
+    slug: "11-11",
+    label: "Dia do Solteiro (11.11)",
+    description:
+      "Ofertas da data 11.11, o Dia do Solteiro — descontos selecionados do catálogo Clickbaixo, com destaque pra AliExpress.",
+  },
 ];
 
 export function getCollectionInfo(slug: string): CollectionInfo | undefined {
