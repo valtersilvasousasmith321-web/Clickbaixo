@@ -12,7 +12,7 @@
   {
     "id": "offer-2",
     "title": "Kit Potes Herméticos Electrolux, 12 unidades, cinza",
-    "category": "eletrodomestico",
+    "category": "casa",
     "priceOld": 129.9,
     "priceNew": 92.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51uccv-jBiL._AC_SL1000_.jpg",
@@ -22,7 +22,7 @@
   {
     "id": "offer-3",
     "title": "Conjunto de Bowls Tigelas de Inox com Tampa Plástica Electrolux, 3 peças",
-    "category": "eletrodomestico",
+    "category": "casa",
     "priceOld": 159.9,
     "priceNew": 89.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mDXbMLe4L._AC_SL1000_.jpg",
@@ -72,7 +72,7 @@
   {
     "id": "offer-8",
     "title": "Stanley Garrafa Térmica Quick Flip Black 710ml",
-    "category": "outro",
+    "category": "casa",
     "priceOld": 269,
     "priceNew": 141.65,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51pimE-7XRL._AC_SL1500_.jpg",
@@ -92,7 +92,7 @@
   {
     "id": "offer-10",
     "title": "Kit com 5 Potes de Vidro Gato Panda, 640ml, Retangular, com Tampa Hermética, Azul",
-    "category": "eletrodomestico",
+    "category": "casa",
     "priceOld": 99,
     "priceNew": 61.99,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/814oRtHfLLL._AC_SL1500_.jpg",
@@ -242,7 +242,7 @@
   {
     "id": "offer-25",
     "title": "Fone de Ouvido Intra-Auricular com Microfone ELG STR05RB, Graves Marcantes, Preto/Vermelho",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 39.9,
     "priceNew": 24.02,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/515A40+OETL._AC_SL1000_.jpg",
@@ -292,7 +292,7 @@
   {
     "id": "offer-30",
     "title": "JBL Endurance Run 3 Fone de Ouvido Esportivo com Fio P2 Preto",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 118.97,
     "priceNew": 95,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51o9sLBNz4L._AC_SL1500_.jpg",
@@ -302,7 +302,7 @@
   {
     "id": "offer-31",
     "title": "soundcore Space 2 da Anker, ANC Fone de Ouvido Bluetooth Over-Ear, Cancelamento Ativo de Ruído, 70H de Bateria, Áudio Hi-Res LDAC",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 1059,
     "priceNew": 759.05,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61A6MCCa5sL._AC_SL1500_.jpg",
@@ -342,7 +342,7 @@
   {
     "id": "offer-35",
     "title": "Lemorele Adaptador Hub 10 em 1 USB-C com Ethernet Gigabit, HDMI 4K, 4 Portas USB 3.0, PD 100W e Leitor SD/TF",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": null,
     "priceNew": 303.99,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Sfe8k5HfL._AC_SL1500_.jpg",
@@ -502,7 +502,7 @@
   {
     "id": "offer-51",
     "title": "JBL Tune 530BT Fone Bluetooth Over-Ear Sem Fio Preto - Até 76h de Bateria, Drivers de 33mm, JBL Pure Bass, Carga Rápida, 2 Microfones",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 299,
     "priceNew": 178,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61TNh5cVcsL._AC_SL1500_.jpg",
@@ -512,7 +512,7 @@
   {
     "id": "offer-52",
     "title": "soundcore P30i da Anker, Fone de Ouvido Bluetooth 5.4 ANC Sem Fio, TWS 45H, Cancelamento de Ruído Adaptativo, Graves Poderosos, Estojo 2-em-1 com Suporte para Celular, IP54 - Verde",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 369,
     "priceNew": 179.55,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/518zpITOCHL._AC_SL1500_.jpg",
@@ -522,7 +522,7 @@
   {
     "id": "offer-53",
     "title": "Havit Fone de Ouvido Headset Gamer Fuxi-H3 Black Com Fio e Sem Fio, Wireless 2,4GHz, Bluetooth, Cabo USB-C",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 265.45,
     "priceNew": 169.99,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71g1gS6qGmL._AC_SL1500_.jpg",
@@ -562,7 +562,7 @@
   {
     "id": "offer-57",
     "title": "Luz de Leitura de Pescoço Recarregável, Luminária LED Flexível com 3 Cores e 3 Níveis de Brilho, 2 Luzes Independentes, Bateria 1000mAh, Mãos Livres para Ler, Crochê, Tricô e Costura",
-    "category": "outro",
+    "category": "casa",
     "priceOld": 89,
     "priceNew": 65.55,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bob9cDdML._AC_SL1500_.jpg",
@@ -572,7 +572,7 @@
   {
     "id": "offer-58",
     "title": "Carregador Turbo 40W Porta Dupla (USB-A + USB-C) + Cabo Ultra Rápido de 1M Premium®, Compatível com iPhone 15, 15 Pro, 15 Pro Max, iPhone 16, 16 Pro, 16 Pro Max, Samsung Galaxy, IOS/Android",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 39.89,
     "priceNew": 37.89,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/513GnJmwTPL._AC_SL1000_.jpg",
@@ -582,7 +582,7 @@
   {
     "id": "offer-59",
     "title": "Processador de Alimentos Mini 3 Lâminas Aço Inoxidável 500ml Manual - Sem Energia Elétrica, Fácil de Limpar, Peças Removíveis",
-    "category": "eletrodomestico",
+    "category": "casa",
     "priceOld": 27.9,
     "priceNew": 25.11,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61P-nEymE+L._AC_SL1254_.jpg",
@@ -592,7 +592,7 @@
   {
     "id": "offer-60",
     "title": "Kit 3 Tomada Universal Padrão Internacional Adaptador Para Mais de 150 Países - Adaptador Portátil Para Viagem Bivolt",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 49.9,
     "priceNew": 42.66,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51aVLmdq5RL._AC_SL1000_.jpg",
@@ -612,7 +612,7 @@
   {
     "id": "offer-62",
     "title": "Processador de Alimentos Mini 3 Lâminas Aço Inoxidável 500ml Manual - Dresz",
-    "category": "eletrodomestico",
+    "category": "casa",
     "priceOld": 19,
     "priceNew": 14.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51gUvi66i5L._AC_SL1500_.jpg",
@@ -692,7 +692,7 @@
   {
     "id": "offer-70",
     "title": "Kit 12 Cuecas Boxer Reebok Masculinas Microfibra Adulto, Sem Costura",
-    "category": "outro",
+    "category": "roupas",
     "priceOld": 184,
     "priceNew": 94.5,
     "imageUrl": "https://m.media-amazon.com/images/I/61vNRjm1dHL._AC_SL1500_.jpg",
@@ -702,7 +702,7 @@
   {
     "id": "offer-71",
     "title": "Chinelo Havaianas Brasil Masculino, Branco",
-    "category": "outro",
+    "category": "calcados",
     "priceOld": null,
     "priceNew": 56.99,
     "imageUrl": "https://m.media-amazon.com/images/I/61C29XgjRKL._AC_SL1500_.jpg",
@@ -712,7 +712,7 @@
   {
     "id": "offer-72",
     "title": "Romantic Crown Mochila Feminino Masculino Viagem Expansível para Notebook",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 129.99,
     "priceNew": 104.49,
     "imageUrl": "https://m.media-amazon.com/images/I/61ov9flqL+L._AC_SL1500_.jpg",
@@ -722,7 +722,7 @@
   {
     "id": "offer-73",
     "title": "Chinelo Havaianas Top Feminino, Preto",
-    "category": "outro",
+    "category": "calcados",
     "priceOld": null,
     "priceNew": 31.49,
     "imageUrl": "https://m.media-amazon.com/images/I/61FKTXJTgBL._AC_SL1500_.jpg",
@@ -732,7 +732,7 @@
   {
     "id": "offer-74",
     "title": "Chinelo Havaianas Top Max Comfort Masculino, Preto",
-    "category": "outro",
+    "category": "calcados",
     "priceOld": null,
     "priceNew": 61.73,
     "imageUrl": "https://m.media-amazon.com/images/I/610UhbK6xXL._AC_SL1500_.jpg",
@@ -762,7 +762,7 @@
   {
     "id": "offer-77",
     "title": "Bike Ergométrica Spinning Silenciosa Vertical MAAT, Modelo Premium",
-    "category": "outro",
+    "category": "suplementos",
     "priceOld": null,
     "priceNew": 431.1,
     "imageUrl": "https://m.media-amazon.com/images/I/61CctRbg8wL._AC_SL1024_.jpg",
@@ -792,7 +792,7 @@
   {
     "id": "offer-80",
     "title": "Relógio de Pulso Masculino com Pulseira de Aço Inoxidável, Mostrador Digital e Analógico",
-    "category": "outro",
+    "category": "bijuterias-acessorios",
     "priceOld": 89.99,
     "priceNew": 68.87,
     "imageUrl": "https://m.media-amazon.com/images/I/51Yy5uTbykL._AC_SL1500_.jpg",
@@ -802,7 +802,7 @@
   {
     "id": "offer-81",
     "title": "Relógio Casio A158WA Digital Unissex Vintage, Prata",
-    "category": "outro",
+    "category": "bijuterias-acessorios",
     "priceOld": null,
     "priceNew": 165.83,
     "imageUrl": "https://m.media-amazon.com/images/I/719bhXz4vvL._AC_SL1500_.jpg",
@@ -812,7 +812,7 @@
   {
     "id": "offer-82",
     "title": "Smartwatch Samsung Galaxy Fit3 Display 1.6\", Prata",
-    "category": "outro",
+    "category": "smartwatch",
     "priceOld": 549,
     "priceNew": 179.1,
     "imageUrl": "https://m.media-amazon.com/images/I/51It6ch5f7L._AC_SL1500_.jpg",
@@ -822,7 +822,7 @@
   {
     "id": "offer-83",
     "title": "Smartwatch Samsung Galaxy Fit3 Display 1.6\", Rosé",
-    "category": "outro",
+    "category": "smartwatch",
     "priceOld": 549,
     "priceNew": 195,
     "imageUrl": "https://m.media-amazon.com/images/I/61q0Aiz1nXL._AC_SL1500_.jpg",
@@ -832,7 +832,7 @@
   {
     "id": "offer-84",
     "title": "Relógio Feminino Analógico Elegante à Prova d'Água em Aço Inoxidável, Prata",
-    "category": "outro",
+    "category": "bijuterias-acessorios",
     "priceOld": 99.99,
     "priceNew": 67.42,
     "imageUrl": "https://m.media-amazon.com/images/I/61QXlFNopQL._AC_SL1500_.jpg",
@@ -842,7 +842,7 @@
   {
     "id": "offer-85",
     "title": "Relógio Masculino Casio Digital W-59-1VQ, Preto",
-    "category": "outro",
+    "category": "bijuterias-acessorios",
     "priceOld": 149,
     "priceNew": 109.24,
     "imageUrl": "https://m.media-amazon.com/images/I/51BWG-28uEL._AC_SL1318_.jpg",
@@ -852,7 +852,7 @@
   {
     "id": "offer-86",
     "title": "Relógio Feminino Analógico Elegante à Prova d'Água em Aço Inoxidável, Ouro",
-    "category": "outro",
+    "category": "bijuterias-acessorios",
     "priceOld": 99.99,
     "priceNew": 74.93,
     "imageUrl": "https://m.media-amazon.com/images/I/615b-9xF4rL._AC_SL1500_.jpg",
@@ -862,7 +862,7 @@
   {
     "id": "offer-87",
     "title": "Lanterna Tática Militar Manual LED P90 com Zoom Recarga USB Longo Alcance Potente",
-    "category": "outro",
+    "category": "ferramentas-utilidades",
     "priceOld": null,
     "priceNew": 75.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mjkQ6OK3L._AC_SL1200_.jpg",
@@ -872,7 +872,7 @@
   {
     "id": "offer-88",
     "title": "Colar Feminino Classic Colors Coração Cravejado Multicor Folheado Ouro 18k, Corrente Veneziana 45cm",
-    "category": "outro",
+    "category": "bijuterias-acessorios",
     "priceOld": 52.99,
     "priceNew": 42.74,
     "imageUrl": "https://m.media-amazon.com/images/I/41gCHVslgTL._AC_SL1018_.jpg",
@@ -1012,7 +1012,7 @@
   {
     "id": "offer-102",
     "title": "Lanterna Solar LED à Prova d'Água Camping Recarregável Tática Super Potente",
-    "category": "outro",
+    "category": "ferramentas-utilidades",
     "priceOld": null,
     "priceNew": 150.1,
     "imageUrl": "https://m.media-amazon.com/images/I/71pHWv2mfKL._AC_SL1200_.jpg",
@@ -1182,7 +1182,7 @@
   {
     "id": "offer-119",
     "title": "Soarfly Lavadora De Alta Pressão Portátil 12 L/min 2800 W",
-    "category": "casa",
+    "category": "ferramentas-utilidades",
     "priceOld": 1299.8,
     "priceNew": 630.48,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_998180-MLB117995940155_092026-F-soarfly-lavadora-de-alta-pressao-portatil-12-lmin-2800-w.webp",
@@ -1212,7 +1212,7 @@
   {
     "id": "offer-122",
     "title": "Short Duplo Feminino 2 Em 1 Academia Com Bolso Cintura Alta",
-    "category": "outro",
+    "category": "roupas",
     "priceOld": 54.9,
     "priceNew": 37.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_966232-MLB117247640590_102026-F-short-duplo-feminino-2-em-1-academia-com-bolso-cintura-alta.webp",
@@ -1282,7 +1282,7 @@
   {
     "id": "offer-129",
     "title": "O Boticário Glamour Midnight Feminino Colônia Desodorante Spray 75ml",
-    "category": "outro",
+    "category": "beleza",
     "priceOld": 199.9,
     "priceNew": 99.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_803193-MLA84540272032_052025-F.webp",
@@ -1302,7 +1302,7 @@
   {
     "id": "offer-131",
     "title": "Gabinete Gamer Hayom Gb1759 3 Fans Rgb Vidro Temperado",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": null,
     "priceNew": 159.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_959859-MLA120722247560_112026-F.webp",
@@ -1312,7 +1312,7 @@
   {
     "id": "offer-132",
     "title": "Fone de Ouvido Bluetooth Dapon H02D, Bluetooth 5.1, Dobrável, Microfone Integrado, Carregamento Tipo-C Preto",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 149,
     "priceNew": 71.01,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_673950-MLA99394598783_112025-F.webp",
@@ -1342,7 +1342,7 @@
   {
     "id": "offer-135",
     "title": "Mochila Dapon DP8042 Executiva Elite Para Notebook 15,6\" Compacta",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 189,
     "priceNew": 61.02,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_964216-MLA101918426393_122025-F.webp",
@@ -1352,7 +1352,7 @@
   {
     "id": "offer-136",
     "title": "Impressora 3D Creality K2 Pro Combo Nivelamento Automático Bivolt",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 16869,
     "priceNew": 7000,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_721392-MLA106301411173_012026-F.webp",
@@ -1382,7 +1382,7 @@
   {
     "id": "offer-139",
     "title": "Starlink Mini X Internet Via Satélite Com Antena Mini E Roteador Wi-fi 6",
-    "category": "eletrodomestico",
+    "category": "acessorios-pc",
     "priceOld": 599,
     "priceNew": 439,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_906463-MLA118742749100_102026-F.webp",
@@ -1392,7 +1392,7 @@
   {
     "id": "offer-140",
     "title": "Kit Suporte Haste Telhado Starlink Mini 4ª Geração Ajustável",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 150,
     "priceNew": 99,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_856628-MLB111743000711_052026-F-kit-suporte-haste-telhado-starlink-mini-4a-geracao-ajustavel.webp",
@@ -1402,7 +1402,7 @@
   {
     "id": "offer-141",
     "title": "Luminária Light Bar Diggicom LED para Monitor de 50cm com 3 Cores e Brilho Regulável",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 216.51,
     "priceNew": 78.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_827722-MLA99598341726_122025-F.webp",
@@ -1452,7 +1452,7 @@
   {
     "id": "offer-146",
     "title": "Power Bank 10000mAh Carregador Portátil Turbo Rápido Universal - Bahrein",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 62.9,
     "priceNew": 42.58,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_774733-MLA115141469339_072026-F.webp",
@@ -1472,7 +1472,7 @@
   {
     "id": "offer-148",
     "title": "Gabinete Gamer GBT GA650BK Em Vidro 5 Fans Rainbow Preto",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": null,
     "priceNew": 169,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_872144-MLB119947675906_112026-F-gabinete-gamer-gbt-ga650bk-em-vidro-5fans-rainbow-preto.webp",
@@ -1512,7 +1512,7 @@
   {
     "id": "offer-152",
     "title": "Fone De Ouvido Sem Fio Bluetooth M25 TWS Com Controle De Toque, Redução De Ruído, Estéreo Para Jogos e Microfone",
-    "category": "celular",
+    "category": "acessorios-pc",
     "priceOld": null,
     "priceNew": 116.11,
     "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Aade43780bdc44ecd9a6293d1e1aada200.png",
@@ -1892,7 +1892,7 @@
   {
     "id": "offer-190",
     "title": "Kit Estética Automotiva Vonixx V-Floc Tok Final Intense 240ml, Pneu Pretinho, Pano e Aplicador",
-    "category": "outro",
+    "category": "ferramentas-utilidades",
     "priceOld": 104.11,
     "priceNew": 89.41,
     "imageUrl": "https://down-tx-br.img.susercontent.com/br-11134207-820l7-mwblzncd45xc0a.webp",
@@ -2125,7 +2125,7 @@
   {
     "id": "offer-213",
     "title": "Kit 2 Bermuda Masculina Jeans Preta Lisa E Azul Bigode",
-    "category": "outro",
+    "category": "roupas",
     "priceOld": 129.9,
     "priceNew": 77.94,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_602231-MLB117725603364_102026-F-kit-2-bermuda-masculina-jeans-preta-lisa-e-azul-bigode.webp",
@@ -2155,7 +2155,7 @@
   {
     "id": "offer-216",
     "title": "Kit 5 Potes Vidro 640ml Hermético Marmita Forno Refratário",
-    "category": "eletrodomestico",
+    "category": "casa",
     "priceOld": 69.99,
     "priceNew": 48.99,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_907345-MLB111624761534_062026-F-kit-5-potes-vidro-640ml-hermetico-marmita-forno-refratario.webp",
@@ -2165,7 +2165,7 @@
   {
     "id": "offer-217",
     "title": "Fita Teste Ph Cloro Alcalinidade Dureza Pooltest 25 Tiras",
-    "category": "outro",
+    "category": "ferramentas-utilidades",
     "priceOld": null,
     "priceNew": 25.52,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_968463-MLA107894338900_032026-F.webp",
@@ -2195,7 +2195,7 @@
   {
     "id": "offer-220",
     "title": "Roku Streaming Stick Para TV HD/FHD Controle Por Voz",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 399.9,
     "priceNew": 189.91,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_947612-MLA99369632726_112025-F.webp",
@@ -2215,7 +2215,7 @@
   {
     "id": "offer-222",
     "title": "Tênis Esportivo Masculino Voa 2 Olympikus",
-    "category": "outro",
+    "category": "calcados",
     "priceOld": 329.99,
     "priceNew": 187.14,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_758819-MLB82785016095_022025-F-tenis-esportivo-masculino-voa-2-olympikus.webp",
@@ -2225,7 +2225,7 @@
   {
     "id": "offer-223",
     "title": "O Boticário Glamour Midnight Feminino Colônia Desodorante Spray 75ml",
-    "category": "outro",
+    "category": "beleza",
     "priceOld": 199.9,
     "priceNew": 99.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_803193-MLA84540272032_052025-F.webp",
@@ -2245,7 +2245,7 @@
   {
     "id": "offer-225",
     "title": "Fone de Ouvido Headphone AIWA HP-02-B Bluetooth ANC Alta Definição",
-    "category": "outro",
+    "category": "acessorios-pc",
     "priceOld": 399.9,
     "priceNew": 119,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_799382-MLA100027685329_122025-F.webp",
@@ -2625,7 +2625,7 @@
   {
     "id": "offer-263",
     "title": "Fone De Ouvido Sem Fio Bluetooth M25 TWS Com Controle De Toque, Redução De Ruído, Estéreo Para Jogos e Microfone",
-    "category": "celular",
+    "category": "acessorios-pc",
     "priceOld": null,
     "priceNew": 116.11,
     "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Aade43780bdc44ecd9a6293d1e1aada200.png",
@@ -2876,8 +2876,8 @@
     "id": "offer-288",
     "title": "Relógio Digital Sport LED Homens Mulheres, Adulto e Infantil",
     "category": "bijuterias-acessorios",
-    "priceOld": 19.90,
-    "priceNew": 12.50,
+    "priceOld": 19.9,
+    "priceNew": 12.5,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_970293-MLB116544157340_092026-F-relogio-digital-sport-led-homens-mulheres-adulto-infantil-nf.webp",
     "affiliateUrl": "https://meli.la/1y9W6k6",
     "createdAt": "2026-12-08T05:22:00.000Z"
@@ -2896,7 +2896,7 @@
     "id": "offer-290",
     "title": "Camiseta Dry Fit UV Masculina Manga Curta",
     "category": "roupas",
-    "priceOld": 49.90,
+    "priceOld": 49.9,
     "priceNew": 17.28,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_610708-MLB113392224436_072026-F-mm-camiseta-dry-fit-uv-masculina-g1-g2.webp",
     "affiliateUrl": "https://meli.la/2CWEddT",
@@ -2907,7 +2907,7 @@
     "title": "Kit 12 Prendedor de Cabelo Presilha Bico de Pato Colorido, Profissional para Cabeleireira",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 9.90,
+    "priceNew": 9.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_739959-MLA99587538742_122025-F.webp",
     "affiliateUrl": "https://meli.la/1urXAoU",
     "createdAt": "2026-12-08T05:28:00.000Z"
@@ -2926,8 +2926,8 @@
     "id": "offer-293",
     "title": "Kit Viagem 11 Itens Frascos Potes Spray Cremes Shampoo Cores Sortidas",
     "category": "beleza",
-    "priceOld": 33.90,
-    "priceNew": 22.30,
+    "priceOld": 33.9,
+    "priceNew": 22.3,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_945097-MLA113973610895_062026-F.webp",
     "affiliateUrl": "https://meli.la/2vFBpik",
     "createdAt": "2026-12-08T05:31:00.000Z"
@@ -2936,7 +2936,7 @@
     "id": "offer-294",
     "title": "Cinto Social Masculino Em Couro Legítimo Fivela Automática",
     "category": "roupas",
-    "priceOld": 39.90,
+    "priceOld": 39.9,
     "priceNew": 22.94,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_900947-MLB111309082328_052026-F-cinto-social-masculino-em-couro-legitimo-fivela-automatica.webp",
     "affiliateUrl": "https://meli.la/2oeCjrz",
@@ -2946,7 +2946,7 @@
     "id": "offer-295",
     "title": "Chinelo Masculino Confortável Anatômico Antiderrapante Leve",
     "category": "calcados",
-    "priceOld": 39.90,
+    "priceOld": 39.9,
     "priceNew": 26.49,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_902843-MLB94801734258_102025-F-chinelo-masculino-confortavel-anatmico-antiderrapante-leve.webp",
     "affiliateUrl": "https://meli.la/19fobRn",
@@ -2956,7 +2956,7 @@
     "id": "offer-296",
     "title": "Óculos De Sol Feminino Oval Blogueira Retro Vintage Y2k Moda Marrom",
     "category": "bijuterias-acessorios",
-    "priceOld": 49.90,
+    "priceOld": 49.9,
     "priceNew": 26.99,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_672746-MLB106178969009_012026-F-oculos-de-sol-feminino-oval-blogueira-retro-vintage-y2k-moda.webp",
     "affiliateUrl": "https://meli.la/2SZf4ei",
@@ -2977,7 +2977,7 @@
     "title": "Leque Dobrável Grande Com Glitter Brilhante",
     "category": "outro",
     "priceOld": null,
-    "priceNew": 28.00,
+    "priceNew": 28,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_841949-MLA117103954628_102026-F-leque-dobravel-grande-com-glitter-brilhante.webp",
     "affiliateUrl": "https://meli.la/2Szi8q4",
     "createdAt": "2026-12-08T05:37:00.000Z"
@@ -2986,7 +2986,7 @@
     "id": "offer-299",
     "title": "Necessaire Viagem Trabalho Organizador Masculino Feminino Impermeável Unissex Estojo Preto",
     "category": "bolsas-mochilas",
-    "priceOld": 42.90,
+    "priceOld": 42.9,
     "priceNew": 28.89,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_978095-MLA113612661155_062026-F.webp",
     "affiliateUrl": "https://meli.la/2M8BxiS",
@@ -2996,7 +2996,7 @@
     "id": "offer-300",
     "title": "Top Cropped Fitness Feminino Alça Suplex Zero Transparência",
     "category": "roupas",
-    "priceOld": 39.90,
+    "priceOld": 39.9,
     "priceNew": 28.72,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_730121-MLB119678223757_102026-F-top-cropped-fitness-feminino-alca-suplex-zero-trasnparncia.webp",
     "affiliateUrl": "https://meli.la/2cbqqVj",
@@ -3026,8 +3026,8 @@
     "id": "offer-303",
     "title": "Calça Feminina Alfaiataria Wide Leg Social Pantalona",
     "category": "roupas",
-    "priceOld": 49.90,
-    "priceNew": 29.10,
+    "priceOld": 49.9,
+    "priceNew": 29.1,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_965013-MLB86293986380_062025-F-calca-feminina-alfaiataria-wide-leg-social-pantalona.webp",
     "affiliateUrl": "https://meli.la/2s8PtD9",
     "createdAt": "2026-12-08T05:42:00.000Z"
@@ -3036,8 +3036,8 @@
     "id": "offer-304",
     "title": "Shorts Saia Academia Cós Modelador Tecido Respirável P Ao GG",
     "category": "roupas",
-    "priceOld": 60.50,
-    "priceNew": 29.00,
+    "priceOld": 60.5,
+    "priceNew": 29,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_777000-MLB110673629267_042026-F-shorts-saia-academia-cos-modelador-tecido-respiravel-p-ao-gg.webp",
     "affiliateUrl": "https://meli.la/1zGftVC",
     "createdAt": "2026-12-08T05:48:00.000Z"
@@ -3046,8 +3046,8 @@
     "id": "offer-305",
     "title": "Conjunto Roupa Infantil Menino Masculino Verão Barato 1 Ao 8",
     "category": "roupas",
-    "priceOld": 37.90,
-    "priceNew": 29.90,
+    "priceOld": 37.9,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_669304-MLB79081651421_092024-F-conjunto-roupa-infantil-menino-masculino-vero-barato-1-ao-8.webp",
     "affiliateUrl": "https://meli.la/1QqoFHm",
     "createdAt": "2026-12-08T05:49:00.000Z"
@@ -3056,8 +3056,8 @@
     "id": "offer-306",
     "title": "Short Masculino Bermuda Elastano Praia Mauricinho Premium",
     "category": "roupas",
-    "priceOld": 32.90,
-    "priceNew": 29.90,
+    "priceOld": 32.9,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_831355-MLB96663301785_102025-F-short-masculino-bermuda-elastano-praia-mauricinho-premium.webp",
     "affiliateUrl": "https://meli.la/1hKu4Tt",
     "createdAt": "2026-12-08T05:51:00.000Z"
@@ -3066,8 +3066,8 @@
     "id": "offer-307",
     "title": "Kit 2 Pares Chinelo Feminino Estampado Macio Confortável",
     "category": "calcados",
-    "priceOld": 39.90,
-    "priceNew": 29.90,
+    "priceOld": 39.9,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_647196-MLB111945181039_052026-F-kit-2-pares-chinelo-feminino-estampado-macio-confortavel.webp",
     "affiliateUrl": "https://meli.la/1cT4GFu",
     "createdAt": "2026-12-08T05:52:00.000Z"
@@ -3076,8 +3076,8 @@
     "id": "offer-308",
     "title": "Óculos De Sol Blogueira Oval Tartaruga Vintage Unissex Retro",
     "category": "bijuterias-acessorios",
-    "priceOld": 79.90,
-    "priceNew": 29.90,
+    "priceOld": 79.9,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_931542-MLB112594354673_062026-F-oculos-de-sol-blogueira-oval-tartaruga-vintage-unissex-retro.webp",
     "affiliateUrl": "https://meli.la/2npN2Hq",
     "createdAt": "2026-12-08T05:53:00.000Z"
@@ -3086,8 +3086,8 @@
     "id": "offer-309",
     "title": "Bolsa Térmica Marmiteira Para Transportar Alimentos Quentes",
     "category": "bolsas-mochilas",
-    "priceOld": 49.90,
-    "priceNew": 29.90,
+    "priceOld": 49.9,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_919006-MLA100068699385_122025-F.webp",
     "affiliateUrl": "https://meli.la/1CoSREU",
     "createdAt": "2026-12-08T05:54:00.000Z"
@@ -3097,7 +3097,7 @@
     "title": "Kit Necessaire Impermeável 3 Peças Organizador Feminino Cosméticos Mala Viagem Praia",
     "category": "bolsas-mochilas",
     "priceOld": 35.99,
-    "priceNew": 29.90,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_887232-MLA114297441969_072026-F.webp",
     "affiliateUrl": "https://meli.la/1TWpRCm",
     "createdAt": "2026-12-08T05:55:00.000Z"
@@ -3107,7 +3107,7 @@
     "title": "Kit 2 Blusa Feminina Top Halter Frente Única Halter Neck",
     "category": "roupas",
     "priceOld": 49.99,
-    "priceNew": 29.90,
+    "priceNew": 29.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_836279-MLB112756556483_062026-F-kit-2-blusa-feminina-top-halter-frente-unica-halter-neck.webp",
     "affiliateUrl": "https://meli.la/185Ay2t",
     "createdAt": "2026-12-08T05:56:00.000Z"
@@ -3116,7 +3116,7 @@
     "id": "offer-312",
     "title": "Sandália Feminina Anabela Confortável Pingente Maçã",
     "category": "calcados",
-    "priceOld": 32.90,
+    "priceOld": 32.9,
     "priceNew": 29.92,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_677506-MLB120088520783_102026-F-sandalia-feminina-anabela-confortavel-pingente-mac-cod-133.webp",
     "affiliateUrl": "https://meli.la/1hQWXUw",
