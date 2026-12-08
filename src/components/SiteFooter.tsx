@@ -80,6 +80,17 @@ export default function SiteFooter({
               </li>
             ))}
           </ul>
+
+          <h4 className="text-white/80 font-semibold mb-2 mt-5 text-xs uppercase tracking-wide">
+            Guias de Compra
+          </h4>
+          <ul className="space-y-1.5 text-white/45">
+            <li>
+              <Link href="/guia" className="hover:text-white/80 transition-colors">
+                Ver todos os guias
+              </Link>
+            </li>
+          </ul>
         </div>
 
         <div>

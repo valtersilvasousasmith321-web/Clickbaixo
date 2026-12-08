@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getActiveOffers } from "@/lib/offers";
 import { CATEGORY_ORDER } from "@/lib/categories";
 import { COLLECTIONS } from "@/lib/collections";
+import { GUIDES, getGuideOffers } from "@/lib/guides";
 
 const SITE_URL = "https://clickbaixo.com.br";
 
@@ -32,6 +33,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  // Guias de compra (conteúdo evergreen, ver lib/guides.ts): mesma regra —
+  // só entra no sitemap quem já tem produto de verdade encaixando no
+  // critério (categoria + teto de preço).
+  const guideUrls = GUIDES.filter((g) => getGuideOffers(g, offers).length > 0).map((g) => ({
+    url: `${SITE_URL}/guia/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
   // Página individual de cada oferta (existe pra compartilhamento mostrar a
   // foto do produto) — também vale a pena indexar, já que é conteúdo único
   // por produto.
@@ -44,8 +55,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/guia`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     ...categoryUrls,
     ...collectionUrls,
+    ...guideUrls,
     ...offerUrls,
     {
       url: `${SITE_URL}/politica-de-privacidade`,
