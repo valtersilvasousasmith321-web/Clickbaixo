@@ -211,6 +211,32 @@ export default async function Home() {
         <span className="hero-blob w-80 h-80 -bottom-16 -right-10" style={{ background: "var(--theme-accent)" }} />
         <span className="hero-blob w-64 h-64 top-1/3 left-1/2 -translate-x-1/2" style={{ background: "#3b82f6", opacity: 0.18 }} />
 
+        {/* Espaço de publicidade novo, bem no topo do hero (antes até da
+            badge "Ofertas de Natal") — separado do banner que já existia
+            mais abaixo (depois do hero inteiro), que continua no lugar
+            de sempre. Esse aqui é só pra quem abre o site já ver uma
+            publicidade antes de rolar qualquer coisa. */}
+        {!isVip && (
+          <>
+            <div className="hidden sm:block relative">
+              <AdSlotAdsterra
+                width={ADSTERRA.topDesktop.width}
+                height={ADSTERRA.topDesktop.height}
+                adKey={ADSTERRA.topDesktop.key}
+                scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+              />
+            </div>
+            <div className="sm:hidden relative">
+              <AdSlotAdsterra
+                width={ADSTERRA.topMobile.width}
+                height={ADSTERRA.topMobile.height}
+                adKey={ADSTERRA.topMobile.key}
+                scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+              />
+            </div>
+          </>
+        )}
+
         <span className="hero-badge relative text-xs sm:text-sm font-bold rounded-full px-4 py-1.5 tracking-wide inline-flex items-center gap-1.5">
           <FlameIcon className="w-3.5 h-3.5 shrink-0" />
           {theme.banner}
