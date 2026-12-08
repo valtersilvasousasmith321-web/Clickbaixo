@@ -217,7 +217,7 @@ export default async function Home() {
             de sempre. Esse aqui é só pra quem abre o site já ver uma
             publicidade antes de rolar qualquer coisa. */}
         {!isVip && (
-          <>
+          <div className="-mt-8 sm:-mt-12">
             <div className="hidden sm:block relative">
               <AdSlotAdsterra
                 width={ADSTERRA.topDesktop.width}
@@ -236,7 +236,7 @@ export default async function Home() {
                 className="ad-slot-tight"
               />
             </div>
-          </>
+          </div>
         )}
 
         <span className="hero-badge relative text-xs sm:text-sm font-bold rounded-full px-4 py-1.5 tracking-wide inline-flex items-center gap-1.5">
