@@ -58,10 +58,13 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
 //   num anúncio de TV — vão pra "monitor-projetor" ou "acessorios-pc".
 // - monitor-projetor: só monitor de PC e projetor como aparelho. Uma TV
 //   usada como monitor continua sendo "tv".
-// - celular: só o aparelho celular/smartphone em si, e acessório feito
-//   especificamente pra celular (capinha, película, tripé/bastão de selfie,
-//   suporte de celular). Cabo ou carregador genérico (serve em vários
-//   aparelhos, não só celular) vai pra "acessorios-pc".
+// - celular: só o aparelho celular/smartphone em si (novo). Qualquer
+//   acessório — capinha, película, tripé/bastão de selfie, suporte de
+//   celular (carro, bike, mesa), cabo ou carregador — vai pra
+//   "acessorios-pc", mesmo quando é feito especificamente pra celular.
+// - celular-usado: celular/smartphone usado, seminovo ou recondicionado
+//   (ex. programa de troca/trade-in). Acessório de celular usado ainda
+//   vai pra "acessorios-pc", não pra "celular-usado".
 // - notebook: só o notebook/laptop como aparelho. Mochila, cooler, mouse ou
 //   qualquer acessório de notebook vai pra "acessorios-pc".
 // - acessorios-pc: mouse, teclado, cabo/carregador genérico, hub USB,
