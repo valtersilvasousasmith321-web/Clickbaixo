@@ -238,11 +238,16 @@ export default function OfferCard({
                 ? "Combina no WhatsApp · Clickbaixo"
                 : `à vista ou em parcelas · ${partnerName}`}
           </span>
-          {/* AliExpress roda ofertas-relâmpago que mudam de preço depois de
-              publicadas aqui; esse aviso deixa claro pra quem visita (e pro
-              próprio programa de afiliados) que o valor exibido é uma
-              referência do momento da publicação, não um preço fixo. */}
-          {!isMarketplace && !offer.isOwnProduct && partnerName === "AliExpress" && (
+          {/* Qualquer parceiro de afiliado pode mudar o preço depois que a
+              oferta é publicada aqui (promoção relâmpago, fim de cupom etc.)
+              — a AliExpress e a Shopee são as que mais fazem isso, mas
+              Amazon e Mercado Livre também mudam preço com o tempo. Esse
+              aviso deixa claro pra quem visita (e pro programa de afiliados
+              de cada parceiro) que o valor exibido é uma referência do
+              momento da publicação, não um preço fixo — reduz o risco de
+              penalidade por "informação do site" desatualizada em qualquer
+              um dos parceiros, não só na AliExpress. */}
+          {!isMarketplace && !offer.isOwnProduct && (
             <span className="text-[#16181b]/45 text-[10px] italic">
               Preço pode variar · confira o valor atual na loja
             </span>
