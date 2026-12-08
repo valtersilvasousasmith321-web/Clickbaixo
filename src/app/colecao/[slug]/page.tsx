@@ -139,7 +139,7 @@ export default async function ColecaoPage({
 
         <Link
           href="/"
-          className="relative z-[51] inline-flex items-center gap-1.5 text-sm sm:text-base font-bold rounded-full pl-4 pr-3.5 py-2.5 bg-[var(--theme-primary)]/12 border border-[var(--theme-primary)]/25 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)]/20 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--theme-primary)] hover:underline"
         >
           Ver todas as ofertas <ArrowRightIcon className="w-4 h-4" />
         </Link>

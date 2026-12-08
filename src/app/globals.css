@@ -256,11 +256,6 @@ body {
 
 .offer-card {
   position: relative;
-  /* Acima do enfeite sazonal (.seasonal-effect, z-index: 50) — sem isso, o
-     floco de neve/bastão de doce caindo passava por CIMA do card (imagem,
-     preço, botão "Ver oferta"), ficando com uma cara de quebrado,
-     principalmente no celular onde o card ocupa quase a tela toda. */
-  z-index: 51;
   background: var(--theme-card-bg);
   border: 1px solid var(--theme-card-border);
   box-shadow: 0 10px 24px -16px rgba(16, 20, 30, 0.35);
@@ -382,12 +377,6 @@ body {
 }
 
 .btn-primary {
-  /* Mesmo motivo do .offer-card acima: fica acima do enfeite sazonal pra
-     não ter floco de neve/bastão de doce passando em cima do texto do
-     botão — ele já fica dentro de um card com esse z-index na maioria dos
-     casos, mas isso cobre também onde o botão aparece sozinho. */
-  position: relative;
-  z-index: 51;
   background: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-hover));
   color: var(--theme-text-on-primary);
   box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--theme-primary) 70%, transparent);
