@@ -172,6 +172,31 @@ export default async function Home() {
         }}
       />
       <ViewTracker />
+
+      {/* Tarja de publicidade antes de tudo (antes até da navbar/logo), pra
+          já aparecer assim que o site abre, sem precisar rolar nem esperar
+          o resto da página carregar. */}
+      {!isVip && (
+        <>
+          <div className="hidden sm:block">
+            <AdSlotAdsterra
+              width={ADSTERRA.topDesktop.width}
+              height={ADSTERRA.topDesktop.height}
+              adKey={ADSTERRA.topDesktop.key}
+              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+            />
+          </div>
+          <div className="sm:hidden">
+            <AdSlotAdsterra
+              width={ADSTERRA.topMobile.width}
+              height={ADSTERRA.topMobile.height}
+              adKey={ADSTERRA.topMobile.key}
+              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+            />
+          </div>
+        </>
+      )}
+
       {/* Navbar fixa */}
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4 overflow-x-auto">
@@ -325,27 +350,6 @@ export default async function Home() {
           Receba as ofertas no seu WhatsApp
         </a>
       </header>
-
-      {!isVip && (
-        <>
-          <div className="hidden sm:block">
-            <AdSlotAdsterra
-              width={ADSTERRA.topDesktop.width}
-              height={ADSTERRA.topDesktop.height}
-              adKey={ADSTERRA.topDesktop.key}
-              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
-            />
-          </div>
-          <div className="sm:hidden">
-            <AdSlotAdsterra
-              width={ADSTERRA.topMobile.width}
-              height={ADSTERRA.topMobile.height}
-              adKey={ADSTERRA.topMobile.key}
-              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
-            />
-          </div>
-        </>
-      )}
 
       <main id="conteudo-principal" className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full">
         {offers.length > 0 && <SearchFilter clickCounts={clickCounts} />}
