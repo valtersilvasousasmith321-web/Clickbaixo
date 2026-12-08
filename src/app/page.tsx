@@ -17,6 +17,7 @@ import Link from "next/link";
 import ViewTracker from "@/components/ViewTracker";
 import SearchFilter from "@/components/SearchFilter";
 import SubscribeSection from "@/components/SubscribeSection";
+import MercadoPagoBanners from "@/components/MercadoPagoBanners";
 import SiteFooter from "@/components/SiteFooter";
 import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
 import PrimeBanner from "@/components/PrimeBanner";
@@ -394,6 +395,7 @@ export default async function Home() {
       </main>
 
       <SubscribeSection />
+      <MercadoPagoBanners />
 
       <SiteFooter categories={byCategory.map((g) => g.key)} faqItems={FAQ_ITEMS} />
     </div>
