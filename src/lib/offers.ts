@@ -99,7 +99,11 @@ export interface Offer {
 
 const DATA_FILE = path.join(process.cwd(), "data", "offers.json");
 const REDIS_KEY = "offers:data";
-const REDIS_SEED_COUNT_KEY = "offers:file-seed-count";
+// Ofertas que já foram excluídas pelo /admin (ou pelo diagnóstico de
+// duplicadas/não-sincronizadas) — guardamos os ids aqui pra NUNCA
+// resincronizar essas de volta, mesmo que elas continuem no arquivo (o
+// arquivo é append-only por natureza, nunca apagamos linha de lá).
+const REDIS_DELETED_IDS_KEY = "offers:deleted-ids";
 
 function getClient(): Redis | null {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
@@ -122,29 +126,59 @@ async function writeFile(offers: Offer[]): Promise<void> {
   await fs.writeFile(DATA_FILE, JSON.stringify(offers, null, 2), "utf-8");
 }
 
+async function getDeletedIds(kv: Redis): Promise<Set<string>> {
+  const ids = (await kv.get<string[]>(REDIS_DELETED_IDS_KEY)) ?? [];
+  return new Set(ids);
+}
+
+async function markAsDeleted(kv: Redis, id: string): Promise<void> {
+  const ids = (await kv.get<string[]>(REDIS_DELETED_IDS_KEY)) ?? [];
+  if (!ids.includes(id)) {
+    ids.push(id);
+    await kv.set(REDIS_DELETED_IDS_KEY, ids);
+  }
+}
+
+// Sincroniza o arquivo local com o Redis por ID, não por posição/contagem.
+//
+// Antes disso comparava só o TAMANHO do arquivo com uma contagem salva
+// ("já sincronizei os primeiros N") e copiava o resto a partir dali. Isso
+// parecia funcionar, mas tinha um furo sério: se em algum momento uma
+// função serverless antiga (de um deploy anterior, ainda "quente" na
+// Vercel) rodasse essa sincronização com uma cópia do arquivo mais curta
+// do que a realidade, ela travava a contagem num número menor — e qualquer
+// oferta que ficasse "no meio do caminho" entre essa contagem errada e o
+// tamanho real nunca mais era adicionada, porque a lógica só olhava pra
+// frente a partir da contagem salva. Foi exatamente isso que fez só
+// aparecer 234 das 314 ofertas no ar.
+//
+// Agora comparamos por ID: qualquer oferta do arquivo cujo id ainda não
+// está no Redis (e que não foi excluída manualmente, ver REDIS_DELETED_IDS_KEY)
+// é adicionada. Não importa a ordem, não importa se um deploy antigo rodou
+// fora de hora — cada oferta só precisa aparecer no Redis uma vez, e o
+// próprio sistema se corrige sozinho na primeira leitura seguinte.
 async function readAll(): Promise<Offer[]> {
   const kv = getClient();
   if (!kv) return readFile();
 
-  const [stored, seededCount, fileOffers] = await Promise.all([
+  const [stored, fileOffers, deletedIds] = await Promise.all([
     kv.get<Offer[]>(REDIS_KEY),
-    kv.get<number>(REDIS_SEED_COUNT_KEY),
     readFile(),
+    getDeletedIds(kv),
   ]);
 
   const current = stored ?? [];
-  const alreadySeeded = seededCount ?? 0;
-  const newFromFile = fileOffers.slice(alreadySeeded);
+  const currentIds = new Set(current.map((o) => o.id));
+  const newFromFile = fileOffers.filter(
+    (o) => !currentIds.has(o.id) && !deletedIds.has(o.id)
+  );
 
   if (newFromFile.length === 0) {
     return current;
   }
 
   const merged = [...current, ...newFromFile];
-  await Promise.all([
-    kv.set(REDIS_KEY, merged),
-    kv.set(REDIS_SEED_COUNT_KEY, fileOffers.length),
-  ]);
+  await kv.set(REDIS_KEY, merged);
   return merged;
 }
 
@@ -234,5 +268,117 @@ export async function deleteOffer(id: string): Promise<boolean> {
   const next = offers.filter((o) => o.id !== id);
   if (next.length === offers.length) return false;
   await writeAll(next);
+  // Marca como excluída pra readAll() nunca mais trazer ela de volta do
+  // arquivo (o arquivo nunca é limpo, então sem isso ela "ressuscitaria"
+  // na próxima leitura).
+  const kv = getClient();
+  if (kv) await markAsDeleted(kv, id);
   return true;
+}
+
+// ---- Diagnóstico: duplicadas e "fantasmas" (no arquivo, nunca sincronizadas) ----
+//
+// Ferramenta de autodefesa do /admin: compara o arquivo local com o que
+// está realmente no ar (Redis) e aponta dois tipos de problema —
+// 1) "nao-sincronizada": está no arquivo mas nunca chegou no Redis (era
+//    exatamente o bug corrigido acima; depois do conserto isso deve ficar
+//    sempre vazio, mas a checagem continua existindo como alarme).
+// 2) "duplicada": duas ou mais ofertas (no ar ou só no arquivo) com o
+//    mesmo título — guarda a mais antiga (priorizando a que já está no ar)
+//    e aponta as outras pra remoção.
+export interface OfferDiagnostic {
+  id: string;
+  title: string;
+  category: string;
+  priceNew: number;
+  createdAt: string;
+  reasons: ("duplicada" | "nao-sincronizada")[];
+  keepInstead?: string;
+}
+
+export async function diagnoseOffers(): Promise<OfferDiagnostic[]> {
+  const kv = getClient();
+  const fileOffers = await readFile();
+  const liveOffers = kv ? (await kv.get<Offer[]>(REDIS_KEY)) ?? [] : fileOffers;
+  const deletedIds = kv ? await getDeletedIds(kv) : new Set<string>();
+
+  const liveIds = new Set(liveOffers.map((o) => o.id));
+  const problems = new Map<string, OfferDiagnostic>();
+
+  function flag(o: Offer, reason: "duplicada" | "nao-sincronizada", keepInstead?: string) {
+    const existing = problems.get(o.id);
+    if (existing) {
+      if (!existing.reasons.includes(reason)) existing.reasons.push(reason);
+      if (keepInstead) existing.keepInstead = keepInstead;
+    } else {
+      problems.set(o.id, {
+        id: o.id,
+        title: o.title,
+        category: o.category,
+        priceNew: o.priceNew,
+        createdAt: o.createdAt,
+        reasons: [reason],
+        keepInstead,
+      });
+    }
+  }
+
+  // 1) No arquivo, não excluída, mas nunca sincronizada pro Redis.
+  if (kv) {
+    for (const o of fileOffers) {
+      if (deletedIds.has(o.id)) continue;
+      if (!liveIds.has(o.id)) flag(o, "nao-sincronizada");
+    }
+  }
+
+  // 2) Duplicatas por título (ignorando maiúsculas/espaços nas pontas),
+  // olhando tudo que existe (ao vivo + só no arquivo), menos o que já foi
+  // excluído.
+  const all: Offer[] = [...liveOffers];
+  for (const o of fileOffers) {
+    if (deletedIds.has(o.id)) continue;
+    if (!all.some((x) => x.id === o.id)) all.push(o);
+  }
+  const byTitle = new Map<string, Offer[]>();
+  for (const o of all) {
+    const key = o.title.trim().toLowerCase();
+    if (!byTitle.has(key)) byTitle.set(key, []);
+    byTitle.get(key)!.push(o);
+  }
+  for (const group of byTitle.values()) {
+    if (group.length < 2) continue;
+    const sorted = [...group].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+    // Prioriza manter a que já está no ar (e, entre as que estão no ar, a
+    // mais antiga); se nenhuma estiver no ar ainda, mantém a mais antiga
+    // mesmo assim — vai ser a próxima a sincronizar.
+    const liveOnes = sorted.filter((o) => liveIds.has(o.id));
+    const keep = (liveOnes[0] ?? sorted[0]).id;
+    for (const o of sorted) {
+      if (o.id === keep) continue;
+      flag(o, "duplicada", keep);
+    }
+  }
+
+  return Array.from(problems.values());
+}
+
+// Apaga de vez uma oferta diagnosticada — tanto do Redis (se ela chegou a
+// ficar no ar) quanto marcando como excluída (pra nunca mais resincronizar
+// do arquivo, mesmo que a linha continue lá). Usada pelo botão "Excluir"
+// do diagnóstico no /admin.
+export async function purgeOffer(id: string): Promise<void> {
+  const kv = getClient();
+  if (!kv) {
+    const fileOffers = await readFile();
+    await writeFile(fileOffers.filter((o) => o.id !== id));
+    return;
+  }
+  const stored = (await kv.get<Offer[]>(REDIS_KEY)) ?? [];
+  const next = stored.filter((o) => o.id !== id);
+  if (next.length !== stored.length) {
+    await kv.set(REDIS_KEY, next);
+  }
+  await markAsDeleted(kv, id);
 }

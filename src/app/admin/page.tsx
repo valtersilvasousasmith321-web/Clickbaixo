@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Offer } from "@/lib/offers";
+import type { Offer, OfferDiagnostic } from "@/lib/offers";
 import { isOfferExpired } from "@/lib/offer-expiry";
 import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
@@ -109,6 +109,14 @@ export default function AdminPage() {
   // botão está processando agora (só esse botão fica desabilitado/"Removendo...").
   const [removingPartner, setRemovingPartner] = useState<string | null>(null);
   const [removePartnerMsg, setRemovePartnerMsg] = useState<string | null>(null);
+  // Diagnóstico de ofertas duplicadas/não-sincronizadas (ver
+  // src/lib/offers.ts -> diagnoseOffers). null = ainda não verificou nesta
+  // sessão do /admin.
+  const [diagnostics, setDiagnostics] = useState<OfferDiagnostic[] | null>(null);
+  const [diagnosticsLoading, setDiagnosticsLoading] = useState(false);
+  const [diagnosticsMsg, setDiagnosticsMsg] = useState<string | null>(null);
+  const [selectedDiagnosticIds, setSelectedDiagnosticIds] = useState<Set<string>>(new Set());
+  const [purgingDiagnostics, setPurgingDiagnostics] = useState(false);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
@@ -649,6 +657,74 @@ export default function AdminPage() {
       );
     } finally {
       setRemovingPartner(null);
+    }
+  }
+
+  // Checa ofertas duplicadas (mesmo título cadastrado mais de uma vez) ou
+  // "fantasmas" (no arquivo local, mas que nunca apareceram de verdade no
+  // site). Já marca tudo pra excluir por padrão — o admin só desmarca o
+  // que quiser manter.
+  async function handleCheckDiagnostics() {
+    setDiagnosticsLoading(true);
+    setDiagnosticsMsg(null);
+    try {
+      const res = await fetch("/api/admin/diagnostics", {
+        headers: { "x-admin-password": adminPassword },
+      });
+      if (!res.ok) {
+        setDiagnosticsMsg("Não consegui verificar agora. Tenta de novo.");
+        return;
+      }
+      const data = await res.json();
+      const problems: OfferDiagnostic[] = data.problems ?? [];
+      setDiagnostics(problems);
+      setSelectedDiagnosticIds(new Set(problems.map((p) => p.id)));
+      setDiagnosticsMsg(
+        problems.length === 0
+          ? "Nenhum problema encontrado — tudo certo."
+          : null
+      );
+    } finally {
+      setDiagnosticsLoading(false);
+    }
+  }
+
+  function toggleDiagnosticSelected(id: string) {
+    setSelectedDiagnosticIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  async function handlePurgeSelectedDiagnostics() {
+    if (selectedDiagnosticIds.size === 0) return;
+    if (
+      !window.confirm(
+        `Excluir ${selectedDiagnosticIds.size} oferta(s) selecionada(s)? Essa ação não pode ser desfeita.`
+      )
+    ) {
+      return;
+    }
+    setPurgingDiagnostics(true);
+    try {
+      const res = await fetch("/api/admin/diagnostics", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": adminPassword,
+        },
+        body: JSON.stringify({ ids: Array.from(selectedDiagnosticIds) }),
+      });
+      if (!res.ok) {
+        setDiagnosticsMsg("Não consegui excluir agora. Tenta de novo.");
+        return;
+      }
+      await loadOffers();
+      await handleCheckDiagnostics();
+    } finally {
+      setPurgingDiagnostics(false);
     }
   }
 
@@ -1645,6 +1721,74 @@ export default function AdminPage() {
         </div>
         {removePartnerMsg && (
           <p className="text-sm text-[#16181b]/75">{removePartnerMsg}</p>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <h2 className="text-[#16181b] font-semibold">Diagnóstico: duplicadas e não sincronizadas</h2>
+        <p className="text-sm text-[#16181b]/65">
+          Verifica se tem oferta cadastrada duas vezes (mesmo título) ou
+          oferta que está no arquivo mas nunca apareceu de verdade no site
+          (ficou &quot;presa&quot; antes de sincronizar). Marca tudo pra
+          excluir por padrão — só desmarca o que quiser manter antes de
+          confirmar.
+        </p>
+        <button
+          onClick={handleCheckDiagnostics}
+          disabled={diagnosticsLoading}
+          className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60 self-start"
+        >
+          {diagnosticsLoading ? "Verificando..." : "Verificar problemas"}
+        </button>
+        {diagnosticsMsg && (
+          <p className="text-sm text-[#16181b]/75">{diagnosticsMsg}</p>
+        )}
+        {diagnostics && diagnostics.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2 max-h-96 overflow-y-auto rounded-lg border border-[#16181b]/10 p-2">
+              {diagnostics.map((d) => (
+                <label
+                  key={d.id}
+                  className="flex items-start gap-2.5 rounded-lg p-2 hover:bg-[#16181b]/5 cursor-pointer"
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedDiagnosticIds.has(d.id)}
+                    onChange={() => toggleDiagnosticSelected(d.id)}
+                    className="mt-1 shrink-0"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[#16181b] font-medium">{d.title}</span>
+                      {d.reasons.includes("duplicada") && (
+                        <span className="text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-amber-100 text-amber-700">
+                          Duplicada
+                        </span>
+                      )}
+                      {d.reasons.includes("nao-sincronizada") && (
+                        <span className="text-[10px] font-extrabold uppercase tracking-wide rounded-full px-2 py-0.5 bg-red-100 text-red-700">
+                          Não aparece no ar
+                        </span>
+                      )}
+                    </span>
+                    <span className="block text-xs text-[#16181b]/55 mt-0.5">
+                      R$ {d.priceNew.toFixed(2)} · {d.category}
+                      {d.keepInstead && " · mantendo a cópia mais antiga"}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <button
+              onClick={handlePurgeSelectedDiagnostics}
+              disabled={purgingDiagnostics || selectedDiagnosticIds.size === 0}
+              className="rounded-lg px-4 py-2 font-medium border border-red-600 text-red-600 hover:bg-red-50 disabled:opacity-40 disabled:hover:bg-transparent self-start"
+            >
+              {purgingDiagnostics
+                ? "Excluindo..."
+                : `Excluir selecionadas (${selectedDiagnosticIds.size})`}
+            </button>
+          </div>
         )}
       </div>
 
