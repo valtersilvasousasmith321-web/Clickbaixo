@@ -5,7 +5,6 @@ import {
   SparkleIcon,
   GiftIcon,
   CheckBadgeIcon,
-  ClockIcon,
 } from "@/components/icons";
 
 /**
@@ -74,13 +73,11 @@ export const PROGRAMS = [
     description: "Cartão de crédito Amazon com cashback e vantagens em todas as compras.",
     cta: "Pedir o cartão",
   },
-  {
-    url: "https://www.primevideo.com/addons",
-    icon: ClockIcon,
-    title: "Prime Video Channels",
-    description: "Canais extras como HBO e Telecine dentro do Prime Video — teste grátis pra quem já é Prime.",
-    cta: "Testar grátis",
-  },
+  // "Prime Video Channels" (Teste Grátis / Assinatura paga) ficou de fora:
+  // a própria tabela de comissões da Amazon não dá um link único pra esse
+  // programa — manda pra uma "Tabela A" com um link específico por canal
+  // (HBO, Telecine etc.) que a gente ainda não tem. Sem link certo, sem
+  // card — card de link inventado não gera comissão garantida.
 ] as const;
 
 export default function AmazonProgramsSection() {
