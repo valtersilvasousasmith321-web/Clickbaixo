@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
+import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { CheckBadgeIcon, BoltIcon, CrownIcon, SparkleIcon, BrandMarkIcon } from "@/components/icons";
+
+const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
+const ADSTERRA = {
+  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
+  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+} as const;
 
 export const metadata: Metadata = {
   title: "Clickbaixo VIP",
@@ -84,6 +91,23 @@ export default function VipPage() {
           Pagamento mensal via Pix, processado pelo Mercado Pago.
         </p>
       </main>
+
+      <div className="hidden sm:block">
+        <AdSlotAdsterra
+          width={ADSTERRA.bottomDesktop.width}
+          height={ADSTERRA.bottomDesktop.height}
+          adKey={ADSTERRA.bottomDesktop.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+        />
+      </div>
+      <div className="sm:hidden">
+        <AdSlotAdsterra
+          width={ADSTERRA.bottomMobile.width}
+          height={ADSTERRA.bottomMobile.height}
+          adKey={ADSTERRA.bottomMobile.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+        />
+      </div>
 
       <SiteFooter />
     </div>
