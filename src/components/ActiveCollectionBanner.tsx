@@ -75,7 +75,7 @@ export default function ActiveCollectionBanner({
   return (
     <Link
       href={`/colecao/${collection.slug}`}
-      className="collection-spotlight relative mt-3 flex items-center gap-4 rounded-3xl px-5 py-4 sm:px-7 sm:py-5 w-full max-w-2xl mx-auto overflow-hidden"
+      className="collection-spotlight relative mt-3 flex items-center gap-4 rounded-3xl px-5 py-4 sm:px-7 sm:py-5 w-full max-w-2xl mx-auto"
       style={
         {
           background: style.gradient,
@@ -84,7 +84,13 @@ export default function ActiveCollectionBanner({
         } as CSSProperties
       }
     >
-      <span className="collection-spotlight-sheen" aria-hidden="true" />
+      {/* overflow-hidden fica só aqui, num wrapper interno do brilho —
+          antes estava no Link inteiro e cortava o topo do selo "Ofertas
+          da Época" (que fica de propósito um pouco pra fora da caixa,
+          com -top-2.5, pra parecer uma etiqueta por cima do banner). */}
+      <span className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none" aria-hidden="true">
+        <span className="collection-spotlight-sheen" />
+      </span>
 
       <span className="collection-spotlight-badge absolute -top-2.5 left-5 sm:left-7 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide rounded-full px-3 py-1">
         {style.eyebrow}
