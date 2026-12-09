@@ -980,16 +980,6 @@
     "createdAt": "2026-12-05T01:06:00.000Z"
   },
   {
-    "id": "offer-100",
-    "title": "Kit 3 Luminária de Energia Solar para Parede, 100 LED, Sensor de Presença, 3 Funções",
-    "category": "casa",
-    "priceOld": null,
-    "priceNew": 45.12,
-    "imageUrl": "https://m.media-amazon.com/images/I/51eW3p-eQKL._AC_SL1000_.jpg",
-    "affiliateUrl": "https://www.amazon.com.br/dp/B08KGZSCWD?tag=valterviagens-20",
-    "createdAt": "2026-12-05T01:08:00.000Z"
-  },
-  {
     "id": "offer-101",
     "title": "Holofote Solar para Exterior à Prova d'Água, 1000LM, Ajustável, 10 Horas de Autonomia",
     "category": "casa",
@@ -1431,16 +1421,6 @@
     "createdAt": "2026-12-07T17:40:26.452Z"
   },
   {
-    "id": "offer-207",
-    "title": "Jogo de Lençol Queen 3 Peças 400 Fios com Elástico Hotel Cereja Vermelha",
-    "category": "casa",
-    "priceOld": 49.9,
-    "priceNew": 34.9,
-    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_930649-MLA118979603571_102026-F.webp",
-    "affiliateUrl": "https://meli.la/2VUqk9c",
-    "createdAt": "2026-12-07T17:41:22.999Z"
-  },
-  {
     "id": "offer-208",
     "title": "Micro-ondas Electrolux de Embutir Painel Digital Tira Odor Preto 34L 127V ME3EP",
     "category": "eletrodomestico",
@@ -1549,16 +1529,6 @@
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_606234-MLB119488175186_112026-F-bicicleta-eletrica-s9-750w-freio--nfc-45km-2026-lancamento.webp",
     "affiliateUrl": "https://meli.la/14ZhTbU",
     "createdAt": "2026-12-07T18:08:23.520Z"
-  },
-  {
-    "id": "offer-219",
-    "title": "Cafeteira Filtro Arno Preferita CFPF Inox 750ml",
-    "category": "eletrodomestico",
-    "priceOld": 299.99,
-    "priceNew": 149.99,
-    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_768991-MLA99989609387_112025-F.webp",
-    "affiliateUrl": "https://meli.la/1Q4fYza",
-    "createdAt": "2026-12-07T18:09:25.444Z"
   },
   {
     "id": "offer-220",
