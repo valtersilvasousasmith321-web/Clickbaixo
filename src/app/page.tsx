@@ -21,6 +21,7 @@ import SubscribeSection from "@/components/SubscribeSection";
 import SiteMenu from "@/components/SiteMenu";
 import MercadoPagoBanners from "@/components/MercadoPagoBanners";
 import AdGridSquares from "@/components/AdGridSquares";
+import AmazonProgramsSection from "@/components/AmazonProgramsSection";
 import SiteFooter from "@/components/SiteFooter";
 import { Section, discountPercent, orderWithNewArrivals } from "@/components/OfferSection";
 import PrimeBanner from "@/components/PrimeBanner";
@@ -412,6 +413,8 @@ export default async function Home() {
           <AdGridSquares />
         </>
       )}
+
+      <AmazonProgramsSection />
 
       <SiteFooter categories={byCategory.map((g) => g.key)} faqItems={FAQ_ITEMS} />
     </div>
