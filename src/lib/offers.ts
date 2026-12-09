@@ -209,6 +209,18 @@ export async function getActiveOffers(): Promise<Offer[]> {
   return offers.filter((o) => !isOfferExpired(o));
 }
 
+// Lista só-leitura: entradas que ainda existem no arquivo histórico
+// (data/offers.json) mas já foram apagadas de vez do ar há algum tempo
+// (estão em REDIS_DELETED_IDS_KEY). Não mexe em nada, só mostra quais
+// linhas do arquivo já são "peso morto" e podem ser removidas com
+// segurança do histórico — usada pelo botão de limpeza no /admin.
+export async function getGhostFileEntries(): Promise<Offer[]> {
+  const kv = getClient();
+  if (!kv) return [];
+  const [fileOffers, deletedIds] = await Promise.all([readFile(), getDeletedIds(kv)]);
+  return fileOffers.filter((o) => deletedIds.has(o.id));
+}
+
 export async function addOffer(
   input: Omit<Offer, "id" | "createdAt">
 ): Promise<Offer> {

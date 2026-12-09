@@ -116,6 +116,12 @@ export default function AdminPage() {
   const [diagnosticsLoading, setDiagnosticsLoading] = useState(false);
   const [diagnosticsMsg, setDiagnosticsMsg] = useState<string | null>(null);
   const [selectedDiagnosticIds, setSelectedDiagnosticIds] = useState<Set<string>>(new Set());
+  // Linhas do arquivo histórico (data/offers.json) que já foram apagadas de
+  // vez do ar há algum tempo e continuam escritas lá à toa — só pra
+  // conferir e mandar limpar o arquivo. Não afeta o site ao vivo.
+  const [ghostFileEntries, setGhostFileEntries] = useState<{ id: string; title: string }[] | null>(
+    null
+  );
   const [purgingDiagnostics, setPurgingDiagnostics] = useState(false);
   const [syncingCategories, setSyncingCategories] = useState(false);
   const [syncCategoriesMsg, setSyncCategoriesMsg] = useState<string | null>(null);
@@ -681,6 +687,7 @@ export default function AdminPage() {
       const problems: OfferDiagnostic[] = data.problems ?? [];
       setDiagnostics(problems);
       setSelectedDiagnosticIds(new Set(problems.map((p) => p.id)));
+      setGhostFileEntries(data.deletedFileEntries ?? []);
       setDiagnosticsMsg(
         problems.length === 0
           ? "Nenhum problema encontrado — tudo certo."
@@ -1858,6 +1865,36 @@ export default function AdminPage() {
                 ? "Excluindo..."
                 : `Excluir selecionadas (${selectedDiagnosticIds.size})`}
             </button>
+          </div>
+        )}
+        {ghostFileEntries !== null && (
+          <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
+            <p className="text-sm text-[#16181b]/76">
+              <strong>Peso morto no histórico:</strong> {ghostFileEntries.length === 0
+                ? "nenhuma — o arquivo não tem nada apagado sobrando."
+                : `${ghostFileEntries.length} oferta(s) já apagada(s) de vez do ar há algum tempo, mas que ainda continuam escritas no arquivo histórico à toa (não aparecem no site, não afetam nada — é só limpeza).`}
+            </p>
+            {ghostFileEntries.length > 0 && (
+              <>
+                <div className="max-h-40 overflow-y-auto rounded-lg border border-[#16181b]/10 p-2 text-xs text-[#16181b]/72">
+                  {ghostFileEntries.map((g) => (
+                    <div key={g.id}>
+                      {g.id} — {g.title}
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const list = ghostFileEntries.map((g) => g.id).join(", ");
+                    navigator.clipboard?.writeText(list);
+                  }}
+                  className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 self-start"
+                >
+                  Copiar lista de ids
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
