@@ -3574,5 +3574,15 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Z-rd+PWgL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Apple-iPhone-16-128-GB/dp/B0DGMCCGX5?tag=valterviagens-20",
     "createdAt": "2026-12-09T00:03:21.074Z"
+  },
+  {
+    "id": "offer-439",
+    "title": "Apple iPhone 16 (128 GB) – Ultramarino",
+    "category": "celular",
+    "priceOld": 5110,
+    "priceNew": 4699,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Q3GA4-J9L._AC_SL1500_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/Apple-iPhone-16-128-Ultramarino/dp/B0DGLZRT9Z?tag=valterviagens-20",
+    "createdAt": "2026-12-09T00:04:02.639Z"
   }
 ]
