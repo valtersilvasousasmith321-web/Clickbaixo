@@ -51,13 +51,33 @@ export default function AdSlotAdsterra({
     iframe.style.border = "0";
     iframe.style.overflow = "hidden";
     iframe.title = "Publicidade";
-    el.appendChild(iframe);
-
-    const doc = iframe.contentWindow?.document;
-    if (!doc) return;
-
-    doc.open();
-    doc.write(`<!DOCTYPE html><html><head><style>
+    // Barreira de segurança/privacidade: sem "allow-same-origin", o
+    // navegador trata o conteúdo desse iframe (o script de terceiro da
+    // Adsterra) como se fosse de uma origem totalmente diferente e isolada
+    // — mesmo escrevendo o HTML aqui dentro via JS. Na prática, isso
+    // impede o anúncio de ler ou mexer em qualquer coisa da nossa página
+    // (cookies, sessão do VIP, localStorage, o resto do DOM) e impede que
+    // ele redirecione a aba inteira sozinho (sem "allow-top-navigation").
+    // Só libera o mínimo pra ele funcionar: rodar o script dele e abrir
+    // link em nova aba quando a pessoa clica no anúncio.
+    iframe.sandbox.add(
+      "allow-scripts",
+      "allow-popups",
+      "allow-popups-to-escape-sandbox",
+      // Alguns formatos de banner abrem o link clicando na própria aba (não
+      // numa aba nova) — isso só é permitido quando é resultado de um clique
+      // de verdade da pessoa, nunca um redirecionamento automático sozinho.
+      "allow-top-navigation-by-user-activation"
+    );
+    // Usa "srcdoc" (em vez de document.open/write pelo lado de fora) pra
+    // entregar o conteúdo: com "sandbox" sem "allow-same-origin", o
+    // documento do iframe passa a ter uma origem própria e isolada, e o
+    // navegador não deixaria mais a gente (a página de fora) acessar
+    // `iframe.contentWindow.document` depois de criado — exatamente o
+    // comportamento que queremos (o anúncio isolado), mas que quebraria
+    // o document.write antigo. "srcdoc" entrega o HTML sem precisar
+    // desse acesso.
+    iframe.srcdoc = `<!DOCTYPE html><html><head><style>
       html,body{margin:0;padding:0;overflow:hidden;background:transparent;}
     </style></head><body>
       <script type="text/javascript">
@@ -70,8 +90,8 @@ export default function AdSlotAdsterra({
         };
       </script>
       <script data-cfasync="false" type="text/javascript" src=${JSON.stringify(scriptSrc)}></script>
-    </body></html>`);
-    doc.close();
+    </body></html>`;
+    el.appendChild(iframe);
 
     return () => {
       el.innerHTML = "";
