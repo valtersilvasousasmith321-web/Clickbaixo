@@ -19,15 +19,19 @@ import {
  *
  * affiliateUrl() repete o padrão usado nos links de produto: anexa
  * tag=valterviagens-20 na URL do programa.
+ *
+ * PROGRAMS e affiliateUrl são exportados também pra alimentar o bloco de
+ * "Compartilhar promoções" no /admin (mesma lista, mesmo link, sem duplicar
+ * os dados em dois arquivos).
  */
 const AFFILIATE_TAG = "valterviagens-20";
 
-function affiliateUrl(url: string) {
+export function affiliateUrl(url: string) {
   const separator = url.includes("?") ? "&" : "?";
   return `${url}${separator}tag=${AFFILIATE_TAG}`;
 }
 
-const PROGRAMS = [
+export const PROGRAMS = [
   {
     url: "https://www.amazon.com.br/associadosprime",
     icon: CrownIcon,

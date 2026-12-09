@@ -10,6 +10,8 @@ import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners
 import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketplace";
 import { SITE_INFO } from "@/lib/site-info";
 import { getPartnerName } from "@/lib/partner-name";
+import { CARDS as MERCADO_PAGO_CARDS } from "@/components/MercadoPagoBanners";
+import { PROGRAMS as AMAZON_PROGRAMS, affiliateUrl as amazonAffiliateUrl } from "@/components/AmazonProgramsSection";
 
 interface VipAccountSummary {
   email: string;
@@ -77,6 +79,28 @@ function buildOwnProductWhatsAppLink(title: string, priceNew: number): string {
   const text = `Oi! Vi o anúncio do "${title}" por ${formatBRL(priceNew)} no Clickbaixo e quero comprar.`;
   return `https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
+
+// Lista pronta pra divulgar nas redes do Valter (WhatsApp, Instagram,
+// Facebook etc.) — junta os links do Mercado Pago (MercadoPagoBanners) e
+// dos programas da Amazon (AmazonProgramsSection) numa mensagem já formatada
+// pronta pra colar, sem precisar digitar nada. Só aparece no /admin, não no
+// site público.
+type ShareItem = { key: string; title: string; url: string; message: string };
+
+const SHARE_ITEMS: ShareItem[] = [
+  ...MERCADO_PAGO_CARDS.filter((c) => c.url).map((c) => ({
+    key: `mp-${c.title}`,
+    title: `Mercado Pago — ${c.title}`,
+    url: c.url as string,
+    message: `💳 *${c.title}* (${c.discount})\n${c.description}\n\n👉 ${c.url}`,
+  })),
+  ...AMAZON_PROGRAMS.map((p) => ({
+    key: `amz-${p.title}`,
+    title: `Amazon — ${p.title}`,
+    url: amazonAffiliateUrl(p.url),
+    message: `🛒 *${p.title}*\n${p.description}\n\n👉 ${amazonAffiliateUrl(p.url)}`,
+  })),
+];
 
 const EMPTY_FORM = {
   title: "",
@@ -943,6 +967,45 @@ export default function AdminPage() {
             </div>
           </>
         )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <h2 className="text-[#16181b] font-semibold">📣 Compartilhar promoções</h2>
+        <p className="text-[#16181b]/72 text-xs leading-relaxed">
+          Mensagem já pronta com o link de cada promoção (Mercado Pago, programas da
+          Amazon) pra você colar direto numa conversa do WhatsApp, num story ou num
+          post. Clique em &quot;Copiar mensagem&quot; e cole onde quiser — só aparece
+          aqui no painel, ninguém mais vê essa lista.
+        </p>
+        <div className="flex flex-col gap-2">
+          {SHARE_ITEMS.map((item) => (
+            <div
+              key={item.key}
+              className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="text-[#16181b] text-sm font-semibold truncate">{item.title}</p>
+                <p className="text-[#16181b]/60 text-xs truncate">{item.url}</p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => copyWithFeedback(`share-${item.key}`, item.message)}
+                  className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
+                >
+                  {copiedKey === `share-${item.key}` ? "Copiado ✓" : "Copiar mensagem"}
+                </button>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(item.message)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-[#16181b] bg-[#16181b]/10 hover:bg-[#16181b]/15 rounded-lg px-3 py-1.5 whitespace-nowrap"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">

@@ -13,8 +13,11 @@ import { GiftIcon } from "@/components/icons";
  * contexto (o que é a oferta) e um botão de ação próprio, bem mais fácil
  * de entender de cara. Todos têm validade (ofertas por tempo limitado) —
  * conferir/trocar os links quando expirarem.
+ *
+ * CARDS é exportado também pro bloco de "Compartilhar promoções" no /admin
+ * (mesma lista, mesmo link, sem duplicar os dados em dois arquivos).
  */
-const CARDS = [
+export const CARDS = [
   {
     url: SITE_INFO.mercadoPagoIndiqueGanheUrl,
     title: "Maquininha Point Pro 3",
