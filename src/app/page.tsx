@@ -391,7 +391,27 @@ export default async function Home() {
 
       <SubscribeSection />
       <MercadoPagoBanners />
-      {!isVip && <AdGridSquares />}
+      {!isVip && (
+        <>
+          <div className="hidden sm:block">
+            <AdSlotAdsterra
+              width={ADSTERRA.bottomDesktop.width}
+              height={ADSTERRA.bottomDesktop.height}
+              adKey={ADSTERRA.bottomDesktop.key}
+              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
+            />
+          </div>
+          <div className="sm:hidden">
+            <AdSlotAdsterra
+              width={ADSTERRA.bottomMobile.width}
+              height={ADSTERRA.bottomMobile.height}
+              adKey={ADSTERRA.bottomMobile.key}
+              scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+            />
+          </div>
+          <AdGridSquares />
+        </>
+      )}
 
       <SiteFooter categories={byCategory.map((g) => g.key)} faqItems={FAQ_ITEMS} />
     </div>
