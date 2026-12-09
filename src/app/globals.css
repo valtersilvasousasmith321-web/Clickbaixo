@@ -750,12 +750,37 @@ body {
   padding: 0.4rem;
 }
 
-/* Quadradinho vazio da vitrine de publicidade perto do rodapé (AdGridSquares)
-   — reserva o espaço 300x250 até ter um código de anúncio de verdade pra
-   colocar ali, sem parecer quebrado. */
-.ad-slot-square-placeholder {
-  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  background: color-mix(in srgb, var(--ink) 3%, transparent);
+/* Vitrine de publicidade perto do rodapé (AdGridSquares) — 4 espaços num
+   grid igual ao dos cards de oferta: cada um é um .offer-card quadrado,
+   com etiqueta da rede em cima e o anúncio centralizado embaixo, em vez
+   de ficar solto/jogado na página. */
+.ad-square-card {
+  aspect-ratio: 1 / 1;
+  min-height: 160px;
+}
+
+.ad-square-card-label {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  border-color: var(--theme-card-border);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+/* O conteúdo do anúncio (iframe/ins com largura/altura fixas em px) nunca
+   pode estourar o card quadrado — encolhe proporcionalmente. Remove o
+   chrome próprio do .ad-slot (borda/fundo/padding) aqui dentro, porque
+   quem já dá a borda e o fundo é o .ad-square-card por fora — senão fica
+   caixa dentro de caixa. */
+.ad-square-card .ad-slot {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  border: none;
+  background: transparent;
+}
+
+.ad-square-card .ad-slot-label {
+  display: none;
 }
 
 /* ---- Painel de administrador (/admin) ----

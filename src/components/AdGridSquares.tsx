@@ -4,19 +4,22 @@ import AdSlot from "@/components/AdSlot";
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 
 /**
- * Vitrine de 3 quadradinhos de publicidade (300x250), colocada perto do
- * rodapé, depois dos banners do Mercado Pago — a pedido do usuário.
+ * Vitrine de publicidade perto do rodapé, depois dos banners do Mercado
+ * Pago — a pedido do usuário.
  *
- * Diferente dos ad-slots de banner (728x90 / 320x50) espalhados pelo resto
- * do site, aqui é formato "quadrado" (medium rectangle), lado a lado em 3
- * colunas no desktop e empilhado no celular.
+ * São 4 espaços (não 3), organizados num grid de verdade igual ao dos
+ * cards de oferta (grid-cols-2 no celular, 4 numa linha só a partir do
+ * tablet) — cada espaço dentro do seu próprio "quadrado-card", com
+ * cantos arredondados, fundo e borda iguais aos .offer-card, e uma
+ * etiqueta em cima dizendo qual rede está ali. Nada solto/jogado: cada
+ * anúncio fica contido dentro do card, centralizado.
  *
- * Primeiro quadrado: Adsterra (reaproveita a key "midFeed" 300x250 já usada
- * no meio do feed). Segundo quadrado: código da Advertica que já existia no
- * site antes (removido em 2026-12-04 por fill rate baixo — restaurado aqui
- * a pedido do usuário, que ainda tinha o código). Terceiro quadrado fica
- * como placeholder "Espaço disponível" até surgir mais uma rede pra
- * preencher.
+ * Ocupação atual:
+ * 1. Adsterra — reaproveita a key "midFeed" 300x250 já usada no meio do feed.
+ * 2. Advertica — código que já existia no site antes (removido em
+ *    2026-12-04 por fill rate baixo), restaurado aqui a pedido do usuário.
+ * 3 e 4. Placeholder "Espaço disponível" até surgir mais rede pra preencher
+ *    — é só trocar o conteúdo de `slots` abaixo quando tiver o código.
  */
 const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
@@ -31,32 +34,40 @@ const ADVERTICA_SQUARE = {
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
-function AdSquarePlaceholder() {
+type AdSquareSlot = {
+  label: string;
+  content: React.ReactNode;
+};
+
+function AdSquareCard({ label, content }: AdSquareSlot) {
   return (
-    <div
-      className="ad-slot-square-placeholder flex items-center justify-center rounded-xl border border-dashed text-center"
-      style={{ width: SQUARE_SIZE.width, height: SQUARE_SIZE.height, maxWidth: "100%" }}
-    >
-      <span className="text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3">
-        Espaço disponível
+    <div className="ad-square-card offer-card rounded-2xl overflow-hidden flex flex-col items-center">
+      <span className="ad-square-card-label w-full text-center text-[10px] font-bold uppercase tracking-wide py-1.5 border-b">
+        {label}
       </span>
+      <div className="flex-1 w-full flex items-center justify-center p-2">
+        {content}
+      </div>
     </div>
   );
 }
 
 export default function AdGridSquares() {
-  return (
-    <section
-      aria-label="Publicidade"
-      className="px-4 sm:px-8 pb-10 max-w-5xl mx-auto w-full"
-    >
-      <div className="flex flex-wrap items-start justify-center gap-4">
+  const slots: AdSquareSlot[] = [
+    {
+      label: "Publicidade",
+      content: (
         <AdSlotAdsterra
           width={SQUARE_SIZE.width}
           height={SQUARE_SIZE.height}
           adKey={ADSTERRA_SQUARE.key}
           scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA_SQUARE.key}`}
         />
+      ),
+    },
+    {
+      label: "Publicidade",
+      content: (
         <AdSlot
           width={SQUARE_SIZE.width}
           height={SQUARE_SIZE.height}
@@ -65,7 +76,35 @@ export default function AdGridSquares() {
           affQuery={ADVERTICA_SQUARE.affQuery}
           scriptSrc={ADVERTICA_SQUARE.scriptSrc}
         />
-        <AdSquarePlaceholder />
+      ),
+    },
+    {
+      label: "Em breve",
+      content: (
+        <span className="text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center">
+          Espaço disponível
+        </span>
+      ),
+    },
+    {
+      label: "Em breve",
+      content: (
+        <span className="text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center">
+          Espaço disponível
+        </span>
+      ),
+    },
+  ];
+
+  return (
+    <section
+      aria-label="Publicidade"
+      className="px-4 sm:px-8 pb-10 max-w-5xl mx-auto w-full"
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+        {slots.map((slot, i) => (
+          <AdSquareCard key={i} {...slot} />
+        ))}
       </div>
     </section>
   );
