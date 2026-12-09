@@ -46,6 +46,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    // Verificação de propriedade do site pra rede de anúncios Monetag
+    // (cadastro feito em 2026-12-09).
+    monetag: "8aedcae7bed786f8b9987c47d7ba1dae",
+  },
 };
 
 export function generateViewport(): Viewport {
