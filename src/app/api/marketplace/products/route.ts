@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createProduct, getSeller } from "@/lib/marketplace";
 import { CATEGORY_ORDER } from "@/lib/categories";
 import type { Offer } from "@/lib/offers";
+import { checkRateLimit, getClientIp } from "@/lib/login-rate-limit";
 
 function isCategoryKey(value: string): value is Offer["category"] {
   return (CATEGORY_ORDER as string[]).includes(value);
@@ -11,6 +12,14 @@ function isCategoryKey(value: string): value is Offer["category"] {
 // nasce "pending" e só aparece em /marketplace depois que o admin aprovar
 // (ver src/app/api/admin/marketplace/products/route.ts).
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  if (!(await checkRateLimit(`products:${ip}`, 20, 60 * 60))) {
+    return NextResponse.json(
+      { error: "Muitas tentativas. Aguarde um pouco e tente de novo." },
+      { status: 429 }
+    );
+  }
+
   const body = await req.json().catch(() => null);
 
   const sellerId = typeof body?.sellerId === "string" ? body.sellerId.trim() : "";

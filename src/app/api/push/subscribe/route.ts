@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { removePushSubscription, savePushSubscription } from "@/lib/push-subscriptions";
 import { getVipAccount, getVipSessionEmail } from "@/lib/vip";
+import { checkRateLimit, getClientIp } from "@/lib/login-rate-limit";
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  if (!(await checkRateLimit(`push-sub:${ip}`, 20, 60 * 60))) {
+    return NextResponse.json({ error: "Muitas tentativas. Aguarde um pouco." }, { status: 429 });
+  }
+
   const body = await req.json().catch(() => null);
 
   if (
