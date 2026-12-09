@@ -1,4 +1,5 @@
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
+import AdSlot from "@/components/AdSlot";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 
@@ -10,17 +11,24 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * do site, aqui é formato "quadrado" (medium rectangle), lado a lado em 3
  * colunas no desktop e empilhado no celular.
  *
- * Por enquanto só o primeiro quadrado tem um bloco da Adsterra de verdade
- * (reaproveita a key "midFeed" 300x250 já usada no meio do feed). Os outros
- * dois ficam como placeholder "Espaço disponível" até o usuário conseguir
- * mais códigos de rede de anúncio pra preencher — é só trocar o `slots`
- * abaixo por outro <AdSlotAdsterra .../> (ou outro componente de rede)
- * quando tiver o código.
+ * Primeiro quadrado: Adsterra (reaproveita a key "midFeed" 300x250 já usada
+ * no meio do feed). Segundo quadrado: código da Advertica que já existia no
+ * site antes (removido em 2026-12-04 por fill rate baixo — restaurado aqui
+ * a pedido do usuário, que ainda tinha o código). Terceiro quadrado fica
+ * como placeholder "Espaço disponível" até surgir mais uma rede pra
+ * preencher.
  */
 const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
-const SQUARE_ADS = {
+const ADSTERRA_SQUARE = {
   key: "11cc98364254e7ad3808c8caa67068ad", // mesma key do midFeed (300x250)
+} as const;
+
+const ADVERTICA_SQUARE = {
+  adClass: "g7b4452281c",
+  domain: "//data527.click",
+  affQuery: "/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo",
+  scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
 function AdSquarePlaceholder() {
@@ -46,10 +54,17 @@ export default function AdGridSquares() {
         <AdSlotAdsterra
           width={SQUARE_SIZE.width}
           height={SQUARE_SIZE.height}
-          adKey={SQUARE_ADS.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${SQUARE_ADS.key}`}
+          adKey={ADSTERRA_SQUARE.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA_SQUARE.key}`}
         />
-        <AdSquarePlaceholder />
+        <AdSlot
+          width={SQUARE_SIZE.width}
+          height={SQUARE_SIZE.height}
+          adClass={ADVERTICA_SQUARE.adClass}
+          domain={ADVERTICA_SQUARE.domain}
+          affQuery={ADVERTICA_SQUARE.affQuery}
+          scriptSrc={ADVERTICA_SQUARE.scriptSrc}
+        />
         <AdSquarePlaceholder />
       </div>
     </section>
