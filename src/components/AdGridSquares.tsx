@@ -18,8 +18,9 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  *
  * Ocupação atual:
  * 1. Adsterra — reaproveita a key "midFeed" 300x250 já usada no meio do feed.
- * 2. Advertica — código que já existia no site antes (removido em
- *    2026-12-04 por fill rate baixo), restaurado aqui a pedido do usuário.
+ * 2. Advertica — código novo (bloco "u6475295c50") enviado pelo usuário em
+ *    2026-12-09, depois que o bloco antigo (removido em 2026-12-04 por fill
+ *    rate baixo) não estava preenchendo nada.
  * 3 e 4. Placeholder "Espaço disponível" até surgir mais rede pra preencher
  *    — é só trocar o conteúdo de `slots` abaixo quando tiver o código.
  */
@@ -30,9 +31,9 @@ const ADSTERRA_SQUARE = {
 } as const;
 
 const ADVERTICA_SQUARE = {
-  adClass: "g7b4452281c",
+  adClass: "u6475295c50",
   domain: "//data527.click",
-  affQuery: "/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo",
+  affQuery: "/f0ed67e60ca0a73206da/6475295c50/?placementName=MetaDocExpress",
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
