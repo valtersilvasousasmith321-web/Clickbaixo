@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Desligado temporariamente (09/12/2026): o otimizador de imagens da
+    // Vercel (/_next/image) começou a dar erro em QUALQUER imagem externa,
+    // inclusive fotos antigas que já funcionavam há dias — sinal clássico
+    // de ter estourado a cota mensal de "Image Optimization" do plano da
+    // Vercel. Com unoptimized:true o Next para de passar as fotos pelo
+    // otimizador e serve o link original da Amazon/Mercado Livre/AliExpress/
+    // Magalu/Shopee direto, sem depender dessa cota — assim as fotos voltam
+    // a aparecer imediatamente. Custo: perde o redimensionamento/compressão
+    // automática (fotos um pouco mais pesadas pro visitante carregar). Depois
+    // que o Valter conferir no painel da Vercel (Usage → Image Optimization)
+    // se a cota resetou ou se precisa de upgrade de plano, dá pra reverter
+    // isso (apagar essa linha) com segurança.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
