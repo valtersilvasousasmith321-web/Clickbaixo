@@ -45,15 +45,9 @@ export default function AdSlotAdsterra({
     // Isola em um iframe próprio: evita que o atOptions de um slot
     // sobrescreva o de outro slot da Adsterra na mesma página.
     const iframe = document.createElement("iframe");
-    // Largura em 100% + max-width em px (não o contrário) — assim o
-    // iframe NUNCA fica mais largo que o espaço real disponível, mesmo
-    // em telas estreitas onde "max-width: 100%" sozinho (resolvido
-    // contra um ancestral com largura "auto"/shrink-to-fit, como o
-    // header do hero) podia passar alguns pixels do que cabia e
-    // empurrar a página inteira pros lados no celular.
-    iframe.style.width = "100%";
-    iframe.style.maxWidth = `${width}px`;
+    iframe.style.width = `${width}px`;
     iframe.style.height = `${height}px`;
+    iframe.style.maxWidth = "100%";
     iframe.style.border = "0";
     iframe.style.overflow = "hidden";
     iframe.title = "Publicidade";
@@ -87,7 +81,7 @@ export default function AdSlotAdsterra({
   return (
     <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: height }}>
       <span className="ad-slot-label">Publicidade</span>
-      <div ref={ref} style={{ width: "100%", maxWidth: width, height, overflow: "hidden" }} />
+      <div ref={ref} style={{ width, height, maxWidth: "100%", overflow: "hidden" }} />
     </div>
   );
 }
