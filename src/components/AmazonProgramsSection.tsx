@@ -5,6 +5,7 @@ import {
   SparkleIcon,
   GiftIcon,
   CheckBadgeIcon,
+  ClockIcon,
 } from "@/components/icons";
 
 /**
@@ -68,6 +69,13 @@ const PROGRAMS = [
     title: "Cartão Amazon Prime",
     description: "Cartão de crédito Amazon com cashback e vantagens em todas as compras.",
     cta: "Pedir o cartão",
+  },
+  {
+    url: "https://www.primevideo.com/addons",
+    icon: ClockIcon,
+    title: "Prime Video Channels",
+    description: "Canais extras como HBO e Telecine dentro do Prime Video — teste grátis pra quem já é Prime.",
+    cta: "Testar grátis",
   },
 ] as const;
 
