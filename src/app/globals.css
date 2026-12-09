@@ -751,12 +751,13 @@ body {
 }
 
 /* Vitrine de publicidade perto do rodapé (AdGridSquares) — 4 espaços num
-   grid igual ao dos cards de oferta: cada um é um .offer-card quadrado,
-   com etiqueta da rede em cima e o anúncio centralizado embaixo, em vez
-   de ficar solto/jogado na página. */
+   grid de 2 colunas (2 em cima, 2 embaixo) igual ao dos cards de oferta:
+   cada um é um .offer-card no tamanho grande do anúncio real (300x250,
+   igual ao do meio do feed), com etiqueta da rede em cima e o anúncio
+   centralizado embaixo — sem espremer/cortar em quadradinho pequeno. */
 .ad-square-card {
-  aspect-ratio: 1 / 1;
-  min-height: 160px;
+  width: 100%;
+  max-width: 300px;
 }
 
 .ad-square-card-label {

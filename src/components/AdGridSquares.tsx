@@ -8,11 +8,13 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * Pago — a pedido do usuário.
  *
  * São 4 espaços (não 3), organizados num grid de verdade igual ao dos
- * cards de oferta (grid-cols-2 no celular, 4 numa linha só a partir do
- * tablet) — cada espaço dentro do seu próprio "quadrado-card", com
- * cantos arredondados, fundo e borda iguais aos .offer-card, e uma
- * etiqueta em cima dizendo qual rede está ali. Nada solto/jogado: cada
- * anúncio fica contido dentro do card, centralizado.
+ * cards de oferta — SEMPRE 2 colunas (2 em cima, 2 embaixo), nunca 4 numa
+ * linha só, pra cada quadrado ficar no tamanho grande do anúncio do meio
+ * do feed (300x250), e não um quadradinho espremido. Cada espaço fica
+ * dentro do seu próprio card, com cantos arredondados, fundo e borda
+ * iguais aos .offer-card, e uma etiqueta em cima dizendo qual rede está
+ * ali. Nada solto/jogado: cada anúncio fica contido dentro do card,
+ * centralizado.
  *
  * Ocupação atual:
  * 1. Adsterra — reaproveita a key "midFeed" 300x250 já usada no meio do feed.
@@ -41,11 +43,11 @@ type AdSquareSlot = {
 
 function AdSquareCard({ label, content }: AdSquareSlot) {
   return (
-    <div className="ad-square-card offer-card rounded-2xl overflow-hidden flex flex-col items-center">
+    <div className="ad-square-card offer-card rounded-2xl overflow-hidden flex flex-col items-center mx-auto">
       <span className="ad-square-card-label w-full text-center text-[10px] font-bold uppercase tracking-wide py-1.5 border-b">
         {label}
       </span>
-      <div className="flex-1 w-full flex items-center justify-center p-2">
+      <div className="w-full flex items-center justify-center p-2">
         {content}
       </div>
     </div>
@@ -81,7 +83,10 @@ export default function AdGridSquares() {
     {
       label: "Em breve",
       content: (
-        <span className="text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center">
+        <span
+          className="ad-square-placeholder flex items-center justify-center text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center"
+          style={{ width: SQUARE_SIZE.width, height: SQUARE_SIZE.height, maxWidth: "100%" }}
+        >
           Espaço disponível
         </span>
       ),
@@ -89,7 +94,10 @@ export default function AdGridSquares() {
     {
       label: "Em breve",
       content: (
-        <span className="text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center">
+        <span
+          className="ad-square-placeholder flex items-center justify-center text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center"
+          style={{ width: SQUARE_SIZE.width, height: SQUARE_SIZE.height, maxWidth: "100%" }}
+        >
           Espaço disponível
         </span>
       ),
@@ -101,7 +109,7 @@ export default function AdGridSquares() {
       aria-label="Publicidade"
       className="px-4 sm:px-8 pb-10 max-w-5xl mx-auto w-full"
     >
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-2 gap-4 sm:gap-5">
         {slots.map((slot, i) => (
           <AdSquareCard key={i} {...slot} />
         ))}
