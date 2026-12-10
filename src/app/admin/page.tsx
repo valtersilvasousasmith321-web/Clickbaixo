@@ -125,11 +125,50 @@ const EMPTY_FORM = {
   expiresAt: "",
 };
 
+// Sessão do /admin guardada no sessionStorage (não no localStorage): assim
+// o Valter não precisa digitar a senha de novo toda vez que atualiza a aba,
+// mas também não fica "aberto pra sempre" — o sessionStorage some sozinho
+// quando a aba/janela é fechada, e além disso essa sessão expira sozinha
+// depois de algumas horas mesmo que a aba fique aberta o dia todo.
+const ADMIN_SESSION_KEY = "clickbaixo-admin-session";
+const ADMIN_SESSION_MAX_AGE_MS = 12 * 60 * 60 * 1000; // 12 horas
+
+function readStoredAdminSession(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(ADMIN_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { password: string; savedAt: number };
+    if (!parsed?.password || !parsed?.savedAt) return null;
+    if (Date.now() - parsed.savedAt > ADMIN_SESSION_MAX_AGE_MS) {
+      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      return null;
+    }
+    return parsed.password;
+  } catch {
+    return null;
+  }
+}
+
+function storeAdminSession(password: string) {
+  if (typeof window === "undefined") return;
+  window.sessionStorage.setItem(
+    ADMIN_SESSION_KEY,
+    JSON.stringify({ password, savedAt: Date.now() })
+  );
+}
+
+function clearAdminSession() {
+  if (typeof window === "undefined") return;
+  window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+}
+
 export default function AdminPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
   const [unlocking, setUnlocking] = useState(false);
+  const [checkingStoredSession, setCheckingStoredSession] = useState(true);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -208,6 +247,36 @@ export default function AdminPage() {
   const [productActionId, setProductActionId] = useState<string | null>(null);
   const [marketplaceOrders, setMarketplaceOrders] = useState<MarketplaceOrder[] | null>(null);
   const [orderActionId, setOrderActionId] = useState<string | null>(null);
+
+  // Ao carregar a página, verifica se já existe uma sessão salva (ver
+  // ADMIN_SESSION_KEY acima). Se tiver, confirma com o servidor que a senha
+  // ainda é válida (ex.: caso tenha sido trocada na Vercel) antes de liberar
+  // o painel sem pedir a senha de novo.
+  useEffect(() => {
+    const stored = readStoredAdminSession();
+    if (!stored) {
+      setCheckingStoredSession(false);
+      return;
+    }
+    fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: stored }),
+    })
+      .then((res) => {
+        if (res.ok) {
+          setAdminPassword(stored);
+          setUnlocked(true);
+        } else {
+          clearAdminSession();
+        }
+      })
+      .catch(() => {
+        // Sem internet/erro de rede: mantém a sessão guardada e deixa a
+        // pessoa tentar de novo manualmente, em vez de apagar o que já tinha.
+      })
+      .finally(() => setCheckingStoredSession(false));
+  }, []);
 
   // Lê os dados vindos do bookmarklet (?prefill=1&title=...&imageUrl=...&
   // priceNew=...&priceOld=...&affiliateUrl=...) e já preenche o formulário.
@@ -534,6 +603,7 @@ export default function AdminPage() {
       }
       setAdminPassword(passwordInput);
       setUnlocked(true);
+      storeAdminSession(passwordInput);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Senha incorreta");
     } finally {
@@ -852,6 +922,20 @@ export default function AdminPage() {
     }
   }
 
+  function handleLogout() {
+    clearAdminSession();
+    setAdminPassword("");
+    setPasswordInput("");
+    setUnlocked(false);
+  }
+
+  // Enquanto confere se já existe uma sessão salva (ver useEffect acima),
+  // não mostra nem o formulário de senha nem o painel — evita o "flash" de
+  // pedir senha de novo pra depois destravar sozinho um instante depois.
+  if (checkingStoredSession) {
+    return <div className="admin-shell flex-1" />;
+  }
+
   if (!unlocked) {
     return (
       <div className="admin-shell flex flex-1 items-center justify-center p-6">
@@ -890,7 +974,15 @@ export default function AdminPage() {
   return (
     <div className="admin-shell flex-1 p-6">
       <div className="max-w-4xl mx-auto w-full flex flex-col gap-8">
-      <h1 className="text-2xl font-semibold text-white">Painel de ofertas</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold text-white">Painel de ofertas</h1>
+        <button
+          onClick={handleLogout}
+          className="text-xs font-semibold text-white/80 hover:text-white border border-white/25 hover:border-white/40 rounded-lg px-3 py-1.5"
+        >
+          Sair
+        </button>
+      </div>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
