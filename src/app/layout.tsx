@@ -4,12 +4,31 @@ import SeasonalEffect from "@/components/SeasonalEffect";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BackToTopButton from "@/components/BackToTopButton";
 import NotificationOptIn from "@/components/NotificationOptIn";
+// Troca a fonte do sistema (Segoe UI/Roboto/Arial, que era o padrão até
+// aqui) por duas fontes de verdade: Inter pro texto corrido — bem legível
+// em telas pequenas — e Plus Jakarta Sans, mais geométrica e com mais
+// personalidade, só pros títulos/headings — dá hierarquia e um ar mais de
+// "site de verdade" em vez do visual genérico de fonte do sistema.
+// Usamos @fontsource (arquivo de fonte empacotado via npm, servido pelo
+// próprio site) em vez de next/font/google porque o ambiente de build
+// aqui não tem acesso direto ao fonts.googleapis.com — assim a fonte é
+// buscada do registro do npm (sempre acessível) e fica 100% auto-hospedada,
+// sem depender de uma rede externa também em produção.
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/inter/900.css";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
 
 const SITE_URL = "https://clickbaixo.com.br";
 const TITLE = "Clickbaixo — Ofertas de verdade";
 const DESCRIPTION =
-  "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress e do Magalu.";
+  "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress, do Magalu e da Shopee.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,6 +43,7 @@ export const metadata: Metadata = {
   keywords: [
     "ofertas amazon",
     "promoções amazon brasil",
+    "ofertas shopee",
     "achadinhos",
     "eletrônicos em oferta",
     "celulares baratos",

@@ -47,6 +47,7 @@ export default function TermosDeUso() {
       <p>{SITE_INFO.mercadoLivreDisclosure}</p>
       <p>{SITE_INFO.aliExpressDisclosure}</p>
       <p>{SITE_INFO.magaluDisclosure}</p>
+      <p>{SITE_INFO.shopeeDisclosure}</p>
 
       <h2 className="text-[#16181b] font-bold text-base mt-2">4. Assinatura VIP</h2>
       <p>

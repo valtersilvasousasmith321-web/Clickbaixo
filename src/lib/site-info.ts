@@ -38,6 +38,14 @@ export const SITE_INFO = {
     "Magazine Luiza. Como afiliado, o Clickbaixo recebe uma comissão sobre " +
     "compras qualificadas feitas através dos links de produtos do Magalu " +
     "deste site, sem nenhum custo adicional para você.",
+  // Mesma lógica dos disclosures acima, agora pro Programa de Afiliados da
+  // Shopee — adicionado quando passamos a divulgar produtos de afiliado de
+  // lá também (afiliação aprovada em 2026-12).
+  shopeeDisclosure:
+    "O Clickbaixo também participa do Programa de Afiliados da Shopee. " +
+    "Como afiliado, o Clickbaixo recebe uma comissão sobre compras " +
+    "qualificadas feitas através dos links de produtos da Shopee deste " +
+    "site, sem nenhum custo adicional para você.",
   // Link de indicação do "Indique e Ganhe" do Mercado Pago (maquininha Point
   // Pro 3), gerado no app do Mercado Pago. Se trocar a maquininha divulgada
   // ou o link expirar/mudar, é só atualizar essa linha.

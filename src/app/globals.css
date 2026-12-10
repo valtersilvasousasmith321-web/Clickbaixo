@@ -38,6 +38,15 @@
   --color-foreground: var(--foreground);
 }
 
+/* Títulos/headings usam uma fonte com mais personalidade (Plus Jakarta
+   Sans) que o texto corrido (Inter) — dá hierarquia visual real em vez
+   de tudo na mesma fonte só com peso diferente. Aplicado no elemento, não
+   precisa mexer em cada componente, e nada aqui tinha font-family próprio
+   antes pra conflitar. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+}
+
 html {
   /* Trava a rolagem horizontal do site inteiro — sem isso, qualquer
      elemento que vaze uns pixels pra fora da tela (banner, badge,
@@ -53,7 +62,7 @@ body {
   overflow-x: hidden;
   max-width: 100vw;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
   /* Fundo branco/claro, com um toque bem sutil das cores do tema sazonal
      ativo nos cantos de cima — um realce discreto, não uma nuvem de cor
      cobrindo a tela toda nem uma mistura de tons opostos no degradê. */

@@ -64,6 +64,7 @@ export default function PoliticaDePrivacidade() {
       <p>{SITE_INFO.mercadoLivreDisclosure}</p>
       <p>{SITE_INFO.aliExpressDisclosure}</p>
       <p>{SITE_INFO.magaluDisclosure}</p>
+      <p>{SITE_INFO.shopeeDisclosure}</p>
       <p>
         Ao clicar em um link de produto dessas ofertas, você é redirecionado para o site
         do parceiro correspondente (Amazon, Mercado Livre, AliExpress ou Magalu, conforme indicado
