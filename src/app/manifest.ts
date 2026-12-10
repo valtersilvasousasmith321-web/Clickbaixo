@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Clickbaixo — Ofertas de verdade",
     short_name: "Clickbaixo",
     description:
-      "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress e do Magalu.",
+      "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress, do Magalu e da Shopee.",
     start_url: "/",
     display: "standalone",
     // Mesmo "fundo escuro de marca" usado no rodapé/nav do site (--dark-surface
