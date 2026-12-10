@@ -897,13 +897,13 @@ export default function AdminPage() {
           <h2 className="text-[#16181b] font-semibold">Estatísticas do site</h2>
           <button
             onClick={loadStats}
-            className="text-xs text-[#16181b]/74 hover:text-[#16181b]/85"
+            className="text-xs text-[#16181b]/92 hover:text-[#16181b]/92"
           >
             Atualizar
           </button>
         </div>
 
-        {!stats && <p className="text-[#16181b]/74 text-sm">Carregando...</p>}
+        {!stats && <p className="text-[#16181b]/92 text-sm">Carregando...</p>}
 
         {stats && !stats.configured && (
           <p className="text-sm text-amber-700 leading-relaxed">
@@ -917,59 +917,59 @@ export default function AdminPage() {
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
-                <p className="text-[#16181b]/74 text-xs">Visitas (hoje)</p>
+                <p className="text-[#16181b]/92 text-xs">Visitas (hoje)</p>
                 <p className="text-[#16181b] text-xl font-bold">{stats.viewsToday}</p>
               </div>
               <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
-                <p className="text-[#16181b]/74 text-xs">Visitas (total)</p>
+                <p className="text-[#16181b]/92 text-xs">Visitas (total)</p>
                 <p className="text-[#16181b] text-xl font-bold">{stats.totalViews}</p>
               </div>
               <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
-                <p className="text-[#16181b]/74 text-xs">Cliques em ofertas (hoje)</p>
+                <p className="text-[#16181b]/92 text-xs">Cliques em ofertas (hoje)</p>
                 <p className="text-[#16181b] text-xl font-bold">{stats.clicksToday}</p>
               </div>
               <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
-                <p className="text-[#16181b]/74 text-xs">Cliques em ofertas (total)</p>
+                <p className="text-[#16181b]/92 text-xs">Cliques em ofertas (total)</p>
                 <p className="text-[#16181b] text-xl font-bold">{stats.totalClicks}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <h3 className="text-[#16181b]/80 text-sm font-semibold mb-2">
+                <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">
                   De onde vieram os visitantes
                 </h3>
                 {stats.topReferrers.length === 0 && (
-                  <p className="text-[#16181b]/72 text-sm">Sem dados ainda.</p>
+                  <p className="text-[#16181b]/92 text-sm">Sem dados ainda.</p>
                 )}
                 <ul className="flex flex-col gap-1">
                   {stats.topReferrers.map((r) => (
                     <li
                       key={r.label}
-                      className="flex items-center justify-between text-sm text-[#16181b]/85"
+                      className="flex items-center justify-between text-sm text-[#16181b]/92"
                     >
                       <span>{r.label}</span>
-                      <span className="text-[#16181b]/74">{r.count}</span>
+                      <span className="text-[#16181b]/92">{r.count}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-[#16181b]/80 text-sm font-semibold mb-2">
+                <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">
                   Ofertas mais clicadas
                 </h3>
                 {stats.topOffers.length === 0 && (
-                  <p className="text-[#16181b]/72 text-sm">Sem dados ainda.</p>
+                  <p className="text-[#16181b]/92 text-sm">Sem dados ainda.</p>
                 )}
                 <ul className="flex flex-col gap-1">
                   {stats.topOffers.map((o) => (
                     <li
                       key={o.id}
-                      className="flex items-center justify-between gap-3 text-sm text-[#16181b]/85"
+                      className="flex items-center justify-between gap-3 text-sm text-[#16181b]/92"
                     >
                       <span className="truncate">{o.title}</span>
-                      <span className="text-[#16181b]/74 shrink-0">{o.count}</span>
+                      <span className="text-[#16181b]/92 shrink-0">{o.count}</span>
                     </li>
                   ))}
                 </ul>
@@ -981,7 +981,7 @@ export default function AdminPage() {
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">📣 Compartilhar promoções</h2>
-        <p className="text-[#16181b]/72 text-xs leading-relaxed">
+        <p className="text-[#16181b]/92 text-xs leading-relaxed">
           Mensagem já pronta com o link de cada promoção (Mercado Pago, programas da
           Amazon) pra você colar direto numa conversa do WhatsApp, num story ou num
           post. Clique em &quot;Copiar mensagem&quot; e cole onde quiser — só aparece
@@ -995,7 +995,7 @@ export default function AdminPage() {
             >
               <div className="min-w-0 flex-1">
                 <p className="text-[#16181b] text-sm font-semibold truncate">{item.title}</p>
-                <p className="text-[#16181b]/60 text-xs truncate">{item.url}</p>
+                <p className="text-[#16181b]/92 text-xs truncate">{item.url}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -1022,14 +1022,14 @@ export default function AdminPage() {
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-[#16181b] font-semibold">
             Interessados em ofertas{" "}
-            <span className="text-[#16181b]/70 font-normal text-sm">
+            <span className="text-[#16181b]/92 font-normal text-sm">
               ({subscribers?.length ?? 0})
             </span>
           </h2>
           <div className="flex items-center gap-3">
             <button
               onClick={loadSubscribers}
-              className="text-xs text-[#16181b]/74 hover:text-[#16181b]/85"
+              className="text-xs text-[#16181b]/92 hover:text-[#16181b]/92"
             >
               Atualizar
             </button>
@@ -1042,7 +1042,7 @@ export default function AdminPage() {
             </button>
           </div>
         </div>
-        <p className="text-[#16181b]/72 text-xs leading-relaxed">
+        <p className="text-[#16181b]/92 text-xs leading-relaxed">
           Pessoas que deixaram e-mail ou WhatsApp no site pra receber aviso de ofertas
           relâmpago. Exporta em CSV pra usar numa lista de transmissão do WhatsApp ou
           numa ferramenta de e-mail marketing.
@@ -1052,10 +1052,10 @@ export default function AdminPage() {
             {subscribers.slice(0, 20).map((s) => (
               <li
                 key={s.id}
-                className="flex items-center justify-between gap-3 text-[#16181b]/85 border-b border-[#16181b]/5 py-1 last:border-0"
+                className="flex items-center justify-between gap-3 text-[#16181b]/92 border-b border-[#16181b]/5 py-1 last:border-0"
               >
                 <span className="truncate">{s.email ?? s.whatsapp}</span>
-                <span className="text-[#16181b]/68 text-xs shrink-0">
+                <span className="text-[#16181b]/92 text-xs shrink-0">
                   {new Date(s.createdAt).toLocaleDateString("pt-BR")}
                 </span>
               </li>
@@ -1066,7 +1066,7 @@ export default function AdminPage() {
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">Notificação push (promoção relâmpago)</h2>
-        <p className="text-[#16181b]/72 text-xs leading-relaxed">
+        <p className="text-[#16181b]/92 text-xs leading-relaxed">
           Manda um aviso instantâneo pra todo mundo que autorizou notificações no navegador do
           Clickbaixo — sem precisar de e-mail nem WhatsApp. Bom pra avisar de oferta relâmpago ou
           produto novo quente.
@@ -1121,7 +1121,7 @@ export default function AdminPage() {
           >
             {pushSending ? "Enviando..." : "Enviar notificação"}
           </button>
-          {pushResult && <span className="text-xs text-[#16181b]/74">{pushResult}</span>}
+          {pushResult && <span className="text-xs text-[#16181b]/92">{pushResult}</span>}
         </div>
       </div>
 
@@ -1129,11 +1129,11 @@ export default function AdminPage() {
         <h2 className="text-[#16181b] font-semibold">Clickbaixo VIP</h2>
 
         <div>
-          <h3 className="text-[#16181b]/80 text-xs font-semibold uppercase tracking-wide mb-2">
+          <h3 className="text-[#16181b]/92 text-xs font-semibold uppercase tracking-wide mb-2">
             Buscas personalizadas pendentes
           </h3>
           {!vipSearchRequests || vipSearchRequests.filter((r) => r.status === "pendente").length === 0 ? (
-            <p className="text-[#16181b]/70 text-xs">Nenhum pedido pendente.</p>
+            <p className="text-[#16181b]/92 text-xs">Nenhum pedido pendente.</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {vipSearchRequests
@@ -1141,9 +1141,9 @@ export default function AdminPage() {
                 .map((r) => (
                   <li key={r.id} className="rounded-lg border border-[#16181b]/10 p-3 text-xs">
                     <p className="font-semibold text-[#16181b]">{r.name} · {r.email}</p>
-                    <p className="text-[#16181b]/80 mt-1">{r.oQueProcura}</p>
-                    {r.faixaPreco && <p className="text-[#16181b]/72 mt-0.5">Faixa: {r.faixaPreco}</p>}
-                    {r.observacoes && <p className="text-[#16181b]/72 mt-0.5">Obs: {r.observacoes}</p>}
+                    <p className="text-[#16181b]/92 mt-1">{r.oQueProcura}</p>
+                    {r.faixaPreco && <p className="text-[#16181b]/92 mt-0.5">Faixa: {r.faixaPreco}</p>}
+                    {r.observacoes && <p className="text-[#16181b]/92 mt-0.5">Obs: {r.observacoes}</p>}
                     <button
                       onClick={() => handleResolveSearchRequest(r.id)}
                       className="mt-2 text-xs font-semibold text-[var(--theme-primary)] hover:underline"
@@ -1157,19 +1157,19 @@ export default function AdminPage() {
         </div>
 
         <div>
-          <h3 className="text-[#16181b]/80 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
+          <h3 className="text-[#16181b]/92 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
             Assinantes ({vipAccounts?.length ?? 0})
           </h3>
           {!vipAccounts || vipAccounts.length === 0 ? (
-            <p className="text-[#16181b]/70 text-xs">Nenhum assinante ainda.</p>
+            <p className="text-[#16181b]/92 text-xs">Nenhum assinante ainda.</p>
           ) : (
             <ul className="flex flex-col gap-1.5">
               {vipAccounts.map((a) => (
-                <li key={a.email} className="text-xs text-[#16181b]/85 flex justify-between gap-2">
+                <li key={a.email} className="text-xs text-[#16181b]/92 flex justify-between gap-2">
                   <span>
                     {a.name} · {a.email}
                     {a.referredBy && (
-                      <span className="text-[#16181b]/68"> (indicado por {a.referredBy})</span>
+                      <span className="text-[#16181b]/92"> (indicado por {a.referredBy})</span>
                     )}
                   </span>
                   <span className="font-semibold shrink-0">{a.status}</span>
@@ -1180,15 +1180,15 @@ export default function AdminPage() {
         </div>
 
         <div>
-          <h3 className="text-[#16181b]/80 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
+          <h3 className="text-[#16181b]/92 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
             Indicações ({vipReferralRewards?.length ?? 0})
           </h3>
           {!vipReferralRewards || vipReferralRewards.length === 0 ? (
-            <p className="text-[#16181b]/70 text-xs">Nenhuma indicação convertida ainda.</p>
+            <p className="text-[#16181b]/92 text-xs">Nenhuma indicação convertida ainda.</p>
           ) : (
             <ul className="flex flex-col gap-1.5">
               {vipReferralRewards.map((r) => (
-                <li key={r.id} className="text-xs text-[#16181b]/85 flex justify-between gap-2">
+                <li key={r.id} className="text-xs text-[#16181b]/92 flex justify-between gap-2">
                   <span>
                     {r.referrerEmail} → {r.referredEmail}
                   </span>
@@ -1207,13 +1207,13 @@ export default function AdminPage() {
           <h2 className="text-[#16181b] font-semibold">Parceiros (indicadores externos)</h2>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex items-center gap-2">
-              <label className="text-xs text-[#16181b]/74">Comissão (ofertas afiliadas):</label>
+              <label className="text-xs text-[#16181b]/92">Comissão (ofertas afiliadas):</label>
               <input
                 value={commissionInput}
                 onChange={(e) => setCommissionInput(e.target.value)}
                 className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
               />
-              <span className="text-xs text-[#16181b]/74">%</span>
+              <span className="text-xs text-[#16181b]/92">%</span>
               <button
                 onClick={handleSaveCommissionPercent}
                 className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
@@ -1222,13 +1222,13 @@ export default function AdminPage() {
               </button>
             </div>
             <div className="flex items-center gap-2">
-              <label className="text-xs text-[#16181b]/74">Comissão (produtos próprios):</label>
+              <label className="text-xs text-[#16181b]/92">Comissão (produtos próprios):</label>
               <input
                 value={ownProductCommissionInput}
                 onChange={(e) => setOwnProductCommissionInput(e.target.value)}
                 className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
               />
-              <span className="text-xs text-[#16181b]/74">%</span>
+              <span className="text-xs text-[#16181b]/92">%</span>
               <button
                 onClick={handleSaveOwnProductCommissionPercent}
                 className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
@@ -1238,7 +1238,7 @@ export default function AdminPage() {
             </div>
           </div>
         </div>
-        <p className="text-[#16181b]/70 text-xs -mt-2">
+        <p className="text-[#16181b]/92 text-xs -mt-2">
           Cada % é aplicada sobre o valor da venda pra calcular a comissão — hoje {commissionPercent}%
           nas ofertas afiliadas (Amazon, Mercado Livre etc.) e {ownProductCommissionPercent}% nos seus
           produtos próprios (sem a loja parceira tirando a parte dela, dá pra repassar mais). Não existe confirmação
@@ -1272,7 +1272,7 @@ export default function AdminPage() {
         {partnerError && <p className="text-xs font-semibold text-red-600">{partnerError}</p>}
 
         {!partners || partners.length === 0 ? (
-          <p className="text-[#16181b]/70 text-xs">Nenhum parceiro cadastrado ainda.</p>
+          <p className="text-[#16181b]/92 text-xs">Nenhum parceiro cadastrado ainda.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {partners.map((p) => {
@@ -1287,7 +1287,7 @@ export default function AdminPage() {
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div>
                       <span className="text-sm font-bold text-[#16181b]">{p.name}</span>
-                      <span className="text-xs text-[#16181b]/72 ml-2">{p.contact}</span>
+                      <span className="text-xs text-[#16181b]/92 ml-2">{p.contact}</span>
                       {!p.active && (
                         <span className="text-xs font-semibold text-red-600 ml-2">(inativo)</span>
                       )}
@@ -1300,7 +1300,7 @@ export default function AdminPage() {
                     </button>
                   </div>
 
-                  <div className="text-xs text-[#16181b]/80 flex flex-wrap gap-x-4 gap-y-1">
+                  <div className="text-xs text-[#16181b]/92 flex flex-wrap gap-x-4 gap-y-1">
                     <span>{totalClicks} clique{totalClicks === 1 ? "" : "s"} nos links</span>
                     <span>
                       {sales.length} venda{sales.length === 1 ? "" : "s"} confirmada
@@ -1312,7 +1312,7 @@ export default function AdminPage() {
                   </div>
 
                   {clicks.length > 0 && (
-                    <ul className="text-xs text-[#16181b]/72 flex flex-col gap-0.5">
+                    <ul className="text-xs text-[#16181b]/92 flex flex-col gap-0.5">
                       {clicks.slice(0, 5).map((c) => (
                         <li key={c.offerId} className="flex items-center justify-between gap-2">
                           <span className="truncate">{c.offerTitle || c.offerId}</span>
@@ -1402,16 +1402,16 @@ export default function AdminPage() {
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-[#16181b] font-semibold">Marketplace (vendedores terceiros)</h2>
-          <p className="text-xs text-[#16181b]/70">
+          <p className="text-xs text-[#16181b]/92">
             Cadastro público em /marketplace/vender — ainda sem anúncio de produto nem split de
             pagamento, só a aprovação de perfil.
           </p>
         </div>
 
         {sellers === null ? (
-          <p className="text-sm text-[#16181b]/70">Carregando…</p>
+          <p className="text-sm text-[#16181b]/92">Carregando…</p>
         ) : sellers.length === 0 ? (
-          <p className="text-sm text-[#16181b]/70">Nenhum cadastro de vendedor ainda.</p>
+          <p className="text-sm text-[#16181b]/92">Nenhum cadastro de vendedor ainda.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {sellers.map((s) => (
@@ -1422,16 +1422,16 @@ export default function AdminPage() {
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <p className="text-sm font-semibold text-[#16181b]">{s.name}</p>
-                    <p className="text-xs text-[#16181b]/70">
+                    <p className="text-xs text-[#16181b]/92">
                       {s.email} · {s.whatsapp}
                       {s.city ? ` · ${s.city}` : ""}
                     </p>
-                    <p className="text-xs text-[#16181b]/70">
+                    <p className="text-xs text-[#16181b]/92">
                       CPF/CNPJ: {s.cpfCnpj} · Nasc.: {s.birthDate}
                     </p>
-                    <p className="text-xs text-[#16181b]/70">Pix: {s.pixKey}</p>
+                    <p className="text-xs text-[#16181b]/92">Pix: {s.pixKey}</p>
                     {(s.instagram || s.facebook) && (
-                      <p className="text-xs text-[#16181b]/70">
+                      <p className="text-xs text-[#16181b]/92">
                         {s.instagram ? `Instagram: ${s.instagram}` : ""}
                         {s.instagram && s.facebook ? " · " : ""}
                         {s.facebook ? `Facebook: ${s.facebook}` : ""}
@@ -1501,13 +1501,13 @@ export default function AdminPage() {
             Marketplace (produtos) · comissão atual: {marketplaceCommissionPercent}%
           </h2>
           <div className="flex items-center gap-2">
-            <label className="text-xs text-[#16181b]/74">Comissão do Clickbaixo:</label>
+            <label className="text-xs text-[#16181b]/92">Comissão do Clickbaixo:</label>
             <input
               value={marketplaceCommissionInput}
               onChange={(e) => setMarketplaceCommissionInput(e.target.value)}
               className="w-16 rounded-lg bg-white border border-[#16181b]/15 px-2 py-1 text-xs text-[#16181b]"
             />
-            <span className="text-xs text-[#16181b]/74">%</span>
+            <span className="text-xs text-[#16181b]/92">%</span>
             <button
               onClick={handleSaveMarketplaceCommissionPercent}
               className="text-xs font-semibold text-[var(--theme-primary)] hover:underline"
@@ -1518,9 +1518,9 @@ export default function AdminPage() {
         </div>
 
         {marketplaceProducts === null ? (
-          <p className="text-sm text-[#16181b]/70">Carregando…</p>
+          <p className="text-sm text-[#16181b]/92">Carregando…</p>
         ) : marketplaceProducts.length === 0 ? (
-          <p className="text-sm text-[#16181b]/70">Nenhum produto enviado ainda.</p>
+          <p className="text-sm text-[#16181b]/92">Nenhum produto enviado ainda.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {marketplaceProducts.map((p) => (
@@ -1528,7 +1528,7 @@ export default function AdminPage() {
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <p className="text-sm font-semibold text-[#16181b]">{p.title}</p>
-                    <p className="text-xs text-[#16181b]/70">{formatBRL(p.price)}</p>
+                    <p className="text-xs text-[#16181b]/92">{formatBRL(p.price)}</p>
                   </div>
                   <span
                     className={`text-xs font-bold px-2 py-1 rounded-full ${
@@ -1568,16 +1568,16 @@ export default function AdminPage() {
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <h2 className="text-[#16181b] font-semibold">Marketplace (pedidos)</h2>
-        <p className="text-xs text-[#16181b]/70 -mt-2">
+        <p className="text-xs text-[#16181b]/92 -mt-2">
           Pedido pago fica &quot;aguardando entrega&quot; — confirme a entrega quando o comprador
           avisar que recebeu, e só depois repasse a parte do vendedor via Pix na chave mostrada
           aqui.
         </p>
 
         {marketplaceOrders === null ? (
-          <p className="text-sm text-[#16181b]/70">Carregando…</p>
+          <p className="text-sm text-[#16181b]/92">Carregando…</p>
         ) : marketplaceOrders.length === 0 ? (
-          <p className="text-sm text-[#16181b]/70">Nenhum pedido pago ainda.</p>
+          <p className="text-sm text-[#16181b]/92">Nenhum pedido pago ainda.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {marketplaceOrders.map((o) => {
@@ -1587,15 +1587,15 @@ export default function AdminPage() {
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div>
                       <p className="text-sm font-semibold text-[#16181b]">{o.productTitle}</p>
-                      <p className="text-xs text-[#16181b]/70">
+                      <p className="text-xs text-[#16181b]/92">
                         Comprador: {o.buyerName} · {o.buyerPhone}
                       </p>
-                      <p className="text-xs text-[#16181b]/70">
+                      <p className="text-xs text-[#16181b]/92">
                         Venda: {formatBRL(o.saleValue)} · Comissão Clickbaixo ({o.commissionPercent}%):{" "}
                         {formatBRL(o.commissionValue)} · Repasse ao vendedor: {formatBRL(o.sellerPayout)}
                       </p>
                       {seller && (
-                        <p className="text-xs text-[#16181b]/70">
+                        <p className="text-xs text-[#16181b]/92">
                           Vendedor: {seller.name} · Pix: {seller.pixKey}
                         </p>
                       )}
@@ -1698,7 +1698,7 @@ export default function AdminPage() {
           className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b]"
         />
 
-        <label className="flex flex-col gap-1 text-xs text-[#16181b]/80 sm:col-span-2">
+        <label className="flex flex-col gap-1 text-xs text-[#16181b]/92 sm:col-span-2">
           Expira em (opcional — pra promoção relâmpago tipo &quot;termina em&quot; da
           Shopee; depois do prazo a oferta some sozinha das vitrines públicas)
           <input
@@ -1720,7 +1720,7 @@ export default function AdminPage() {
               className="rounded-lg bg-white border border-[#16181b]/15 px-3 py-2 text-[#16181b] w-full"
             />
             {form.netPrice && Number(form.netPrice) > 0 && (
-              <p className="text-xs text-[#16181b]/74">
+              <p className="text-xs text-[#16181b]/92">
                 Pra ficar com {formatBRL(Number(form.netPrice))} líquido depois de pagar{" "}
                 {ownProductCommissionPercent}% de comissão, anuncie por{" "}
                 <strong>
@@ -1777,7 +1777,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleCancelEdit}
-              className="rounded-lg px-4 py-2 font-medium text-[#16181b]/76 hover:text-[#16181b] border border-[#16181b]/15"
+              className="rounded-lg px-4 py-2 font-medium text-[#16181b]/92 hover:text-[#16181b] border border-[#16181b]/15"
             >
               Cancelar edição
             </button>
@@ -1787,7 +1787,7 @@ export default function AdminPage() {
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">Importar vários de uma vez</h2>
-        <p className="text-sm text-[#16181b]/76">
+        <p className="text-sm text-[#16181b]/92">
           Cola aqui o bloco que o Claude te mandar no chat (uma lista de
           ofertas em JSON) e clica em Importar.
         </p>
@@ -1811,7 +1811,7 @@ export default function AdminPage() {
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">Limpeza por parceiro</h2>
-        <p className="text-sm text-[#16181b]/76">
+        <p className="text-sm text-[#16181b]/92">
           Um botão pra cada parceiro — remove de uma vez só as ofertas dele
           (útil pra recadastrar um lote inteiro com os links corretos). Pra
           tirar oferta avulsa, continua usando o &quot;Remover&quot; de cada
@@ -1840,13 +1840,13 @@ export default function AdminPage() {
           })}
         </div>
         {removePartnerMsg && (
-          <p className="text-sm text-[#16181b]/82">{removePartnerMsg}</p>
+          <p className="text-sm text-[#16181b]/92">{removePartnerMsg}</p>
         )}
       </div>
 
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">Diagnóstico: duplicadas e não sincronizadas</h2>
-        <p className="text-sm text-[#16181b]/76">
+        <p className="text-sm text-[#16181b]/92">
           Verifica se tem oferta cadastrada duas vezes (mesmo título) ou
           oferta que está no arquivo mas nunca apareceu de verdade no site
           (ficou &quot;presa&quot; antes de sincronizar). Marca tudo pra
@@ -1861,7 +1861,7 @@ export default function AdminPage() {
           {diagnosticsLoading ? "Verificando..." : "Verificar problemas"}
         </button>
         <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
-          <p className="text-sm text-[#16181b]/76">
+          <p className="text-sm text-[#16181b]/92">
             <strong>Pendências travadas:</strong> mudou a categoria ou marcou
             uma oferta numa coleção (tag, tipo &quot;natal&quot;) direto no
             arquivo, numa oferta que já estava no ar? Isso sozinho não
@@ -1877,11 +1877,11 @@ export default function AdminPage() {
             {syncingCategories ? "Verificando e corrigindo..." : "Corrigir pendências (categoria/tags)"}
           </button>
           {syncCategoriesMsg && (
-            <p className="text-sm text-[#16181b]/82">{syncCategoriesMsg}</p>
+            <p className="text-sm text-[#16181b]/92">{syncCategoriesMsg}</p>
           )}
         </div>
         {diagnosticsMsg && (
-          <p className="text-sm text-[#16181b]/82">{diagnosticsMsg}</p>
+          <p className="text-sm text-[#16181b]/92">{diagnosticsMsg}</p>
         )}
         {diagnostics && diagnostics.length > 0 && (
           <div className="flex flex-col gap-3">
@@ -1916,7 +1916,7 @@ export default function AdminPage() {
                         </span>
                       )}
                     </span>
-                    <span className="block text-xs text-[#16181b]/72 mt-0.5">
+                    <span className="block text-xs text-[#16181b]/92 mt-0.5">
                       R$ {d.priceNew.toFixed(2)} · {d.category}
                       {d.keepInstead && " · mantendo a cópia mais antiga"}
                     </span>
@@ -1942,14 +1942,14 @@ export default function AdminPage() {
         )}
         {ghostFileEntries !== null && (
           <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
-            <p className="text-sm text-[#16181b]/76">
+            <p className="text-sm text-[#16181b]/92">
               <strong>Peso morto no histórico:</strong> {ghostFileEntries.length === 0
                 ? "nenhuma — o arquivo não tem nada apagado sobrando."
                 : `${ghostFileEntries.length} oferta(s) já apagada(s) de vez do ar há algum tempo, mas que ainda continuam escritas no arquivo histórico à toa (não aparecem no site, não afetam nada — é só limpeza).`}
             </p>
             {ghostFileEntries.length > 0 && (
               <>
-                <div className="max-h-40 overflow-y-auto rounded-lg border border-[#16181b]/10 p-2 text-xs text-[#16181b]/72">
+                <div className="max-h-40 overflow-y-auto rounded-lg border border-[#16181b]/10 p-2 text-xs text-[#16181b]/92">
                   {ghostFileEntries.map((g) => (
                     <div key={g.id}>
                       {g.id} — {g.title}
@@ -1991,7 +1991,7 @@ export default function AdminPage() {
                   ▶
                 </span>
                 <span className="text-base sm:text-lg font-bold text-[#16181b]">{group.name}</span>
-                <span className="text-sm font-semibold text-[#16181b]/80">
+                <span className="text-sm font-semibold text-[#16181b]/92">
                   ({group.items.length} {group.items.length === 1 ? "oferta" : "ofertas"})
                 </span>
               </button>
@@ -2024,13 +2024,13 @@ export default function AdminPage() {
                                 </span>
                               )}
                             </p>
-                            <p className="text-sm text-[#16181b]/76">
+                            <p className="text-sm text-[#16181b]/92">
                               R$ {o.priceNew.toFixed(2)}
                               {o.priceOld ? ` (de R$ ${o.priceOld.toFixed(2)})` : ""}
                             </p>
                           </div>
                           <span
-                            className={`shrink-0 inline-block transition-transform text-[#16181b]/68 ${isExpanded ? "rotate-90" : ""}`}
+                            className={`shrink-0 inline-block transition-transform text-[#16181b]/92 ${isExpanded ? "rotate-90" : ""}`}
                             aria-hidden="true"
                           >
                             ▶
@@ -2050,7 +2050,7 @@ export default function AdminPage() {
                                     className="w-full h-full object-contain p-1"
                                   />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-[10px] text-[#16181b]/70">
+                                  <div className="w-full h-full flex items-center justify-center text-[10px] text-[#16181b]/92">
                                     sem imagem
                                   </div>
                                 )}
@@ -2065,7 +2065,7 @@ export default function AdminPage() {
                                   {o.title}
                                 </p>
                                 {o.priceOld && (
-                                  <span className="text-[#16181b]/72 text-xs line-through">
+                                  <span className="text-[#16181b]/92 text-xs line-through">
                                     R$ {o.priceOld.toFixed(2)}
                                   </span>
                                 )}
@@ -2076,7 +2076,7 @@ export default function AdminPage() {
                                   href={o.affiliateUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[11px] text-[#16181b]/72 underline truncate max-w-[220px]"
+                                  className="text-[11px] text-[#16181b]/92 underline truncate max-w-[220px]"
                                 >
                                   {o.affiliateUrl}
                                 </a>
@@ -2086,7 +2086,7 @@ export default function AdminPage() {
                             <div className="flex items-center gap-4">
                               <button
                                 onClick={() => handleEdit(o)}
-                                className="text-[#16181b]/82 hover:text-[#16181b] text-sm font-medium"
+                                className="text-[#16181b]/92 hover:text-[#16181b] text-sm font-medium"
                               >
                                 Editar
                               </button>
@@ -2108,7 +2108,7 @@ export default function AdminPage() {
           );
         })}
         {offers.length === 0 && (
-          <p className="text-[#16181b]/74 text-sm">Nenhuma oferta cadastrada ainda.</p>
+          <p className="text-[#16181b]/92 text-sm">Nenhuma oferta cadastrada ainda.</p>
         )}
       </div>
       </div>
