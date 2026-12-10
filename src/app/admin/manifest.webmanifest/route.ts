@@ -15,6 +15,13 @@ import { NextResponse } from "next/server";
 export function GET() {
   return NextResponse.json(
     {
+      // O campo "id" dá uma identidade própria pra esse app instalável,
+      // diferente do app do site público (que tem "id": "/" no manifest da
+      // raiz) — sem isso, o Android/Chrome pode entender que o /admin é só
+      // parte do mesmo app já instalado (scope de "/" do manifest público
+      // inclui "/admin") e reaproveitar o mesmo atalho em vez de criar um
+      // segundo ícone separado.
+      id: "/admin",
       name: "Clickbaixo — Painel Admin",
       short_name: "CB Admin",
       description: "Painel administrativo do Clickbaixo.",

@@ -2,11 +2,17 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    // Identidade própria desse app instalável, diferente da do painel admin
+    // (que tem "id": "/admin" no manifest dele) — garante que os dois
+    // fiquem como atalhos separados na tela inicial do celular, mesmo os
+    // dois sendo do mesmo domínio.
+    id: "/",
     name: "Clickbaixo — Ofertas de verdade",
     short_name: "Clickbaixo",
     description:
       "Ofertas de eletrônicos, celulares e eletrodomésticos com preços realmente baixos, direto da Amazon, do Mercado Livre, da AliExpress, do Magalu e da Shopee.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
     // Mesmo "fundo escuro de marca" usado no rodapé/nav do site (--dark-surface
     // em globals.css) — antes era um azul-marinho (#0f1729) que não batia com
