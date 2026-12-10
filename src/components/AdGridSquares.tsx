@@ -31,8 +31,12 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * 3. Banner próprio (não é anúncio de terceiro) divulgando o grupo de
  *    WhatsApp de ofertas do Clickbaixo — a pedido do usuário, aproveitando
  *    um dos espaços que ainda estava vazio.
- * 4. Placeholder "Espaço disponível" até surgir mais rede pra preencher
- *    — é só trocar o conteúdo de `slots` abaixo quando tiver o código.
+ * 4. Advertica de novo — bloco "g7b4452281c" (placementName=clickbaixo),
+ *    o código ORIGINAL de 300x250 que já tinha sido usado antes de a
+ *    Advertica ser removida em 2026-12-04 por fill rate baixo (diferente
+ *    do bloco "u6475295c50" do espaço 2, que é o novo, placementName=
+ *    MetaDocExpress). A pedido do usuário: colocar de volta pra ver se
+ *    esse também passa a preencher.
  */
 const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
@@ -44,6 +48,15 @@ const ADVERTICA_SQUARE = {
   adClass: "u6475295c50",
   domain: "//data527.click",
   affQuery: "/f0ed67e60ca0a73206da/6475295c50/?placementName=MetaDocExpress",
+  scriptSrc: "//data527.click/js/responsive.js",
+} as const;
+
+// Bloco original da Advertica (300x250), de antes de ela ter sido removida
+// em 2026-12-04 — voltando pro 4º espaço a pedido do usuário.
+const ADVERTICA_SQUARE_2 = {
+  adClass: "g7b4452281c",
+  domain: "//data527.click",
+  affQuery: "/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo",
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
@@ -134,14 +147,16 @@ export default function AdGridSquares() {
       ),
     },
     {
-      label: "Em breve",
+      label: "Publicidade",
       content: (
-        <span
-          className="ad-square-placeholder flex items-center justify-center text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center"
-          style={{ width: SQUARE_SIZE.width, height: SQUARE_SIZE.height, maxWidth: "100%" }}
-        >
-          Espaço disponível
-        </span>
+        <AdSlot
+          width={SQUARE_SIZE.width}
+          height={SQUARE_SIZE.height}
+          adClass={ADVERTICA_SQUARE_2.adClass}
+          domain={ADVERTICA_SQUARE_2.domain}
+          affQuery={ADVERTICA_SQUARE_2.affQuery}
+          scriptSrc={ADVERTICA_SQUARE_2.scriptSrc}
+        />
       ),
     },
   ];
