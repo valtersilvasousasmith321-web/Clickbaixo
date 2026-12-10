@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CloseIcon, SmartphoneIcon } from "@/components/icons";
 
@@ -39,6 +39,7 @@ function isIos(): boolean {
 
 export default function InstallPromptBanner() {
   const pathname = usePathname();
+  const barRef = useRef<HTMLDivElement>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<
     (Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }) | null
   >(null);
@@ -102,11 +103,41 @@ export default function InstallPromptBanner() {
     setDeferredPrompt(null);
   }
 
-  if (dismissed || pathname?.startsWith("/admin")) return null;
-  if (!deferredPrompt && !showIosHint) return null;
+  const visible = !dismissed && !pathname?.startsWith("/admin") && (!!deferredPrompt || showIosHint);
+
+  // Esse banner fica "fixed" grudado na base da tela, o que por padrão
+  // sobrepõe (tapa visualmente) qualquer coisa que esteja ali embaixo no
+  // conteúdo normal da página — incluindo o anúncio da Adsterra que fica
+  // perto do rodapé. Pra nunca cobrir nada (anúncio, rodapé, botão), a
+  // gente empurra o conteúdo da página pra cima reservando um espaço do
+  // tamanho exato do banner (medido de verdade, não um valor fixo chutado,
+  // já que o texto pode quebrar linha diferente em telas menores).
+  useEffect(() => {
+    if (!visible) {
+      document.body.style.paddingBottom = "";
+      return;
+    }
+    const el = barRef.current;
+    if (!el) return;
+    const apply = () => {
+      document.body.style.paddingBottom = `${el.offsetHeight}px`;
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      document.body.style.paddingBottom = "";
+    };
+  }, [visible]);
+
+  if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[var(--dark-surface)] px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.25)] sm:px-6">
+    <div
+      ref={barRef}
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[var(--dark-surface)] px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.25)] sm:px-6"
+    >
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
           <SmartphoneIcon className="h-5 w-5 text-white" />
