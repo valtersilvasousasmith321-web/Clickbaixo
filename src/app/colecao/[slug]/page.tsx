@@ -7,6 +7,7 @@ import { getCollectionInfo } from "@/lib/collections";
 import { Section, discountPercent } from "@/components/OfferSection";
 import SiteFooter from "@/components/SiteFooter";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
+import SocialBarAd from "@/components/SocialBarAd";
 import ViewTracker from "@/components/ViewTracker";
 import { FlameIcon, ArrowRightIcon, BrandMarkIcon } from "@/components/icons";
 import { buildItemListJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -22,6 +23,13 @@ const ADSTERRA = {
   bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
   bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
 } as const;
+
+// Teste do formato Social Bar (notificações/widgets flutuantes, às vezes
+// com vídeo) — a pedido do usuário, só nessa coleção específica ("Ofertas
+// de Natal"), pra não arriscar a aparência do resto do site enquanto ele
+// avalia se vale a pena manter.
+const SOCIAL_BAR_SCRIPT_SRC = "https://bauval.org/14/45b4842cd0eae67ebc0e6df9aba2b8a9";
+const SOCIAL_BAR_COLLECTION_SLUG = "natal";
 
 export async function generateMetadata({
   params,
@@ -85,6 +93,9 @@ export default async function ColecaoPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ViewTracker />
+      {slug === SOCIAL_BAR_COLLECTION_SLUG && (
+        <SocialBarAd scriptSrc={SOCIAL_BAR_SCRIPT_SRC} />
+      )}
 
       <nav className="site-nav sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-4">
