@@ -59,7 +59,7 @@ export default function SiteFooter({
           </span>
           <p className="text-white/40 mt-2 text-xs leading-relaxed">
             Curadoria diária das melhores ofertas de eletrônicos e casa na Amazon, no
-            Mercado Livre, na AliExpress, no Magalu e em vendedores verificados.
+            Mercado Livre, na AliExpress, no Magalu, na Shopee e em vendedores verificados.
           </p>
           <div className="flex items-center gap-1.5 mt-3 text-white/40 text-[11px]">
             <LockIcon className="w-3.5 h-3.5 text-accent shrink-0" />
@@ -132,9 +132,10 @@ export default function SiteFooter({
           </h4>
           <p className="text-white/40 text-xs leading-relaxed">
             O {SITE_INFO.siteName} participa do Programa de Associados da Amazon, do Programa
-            de Afiliados e Criadores do Mercado Livre, do Programa de Afiliados da AliExpress
-            e do Influenciador Magalu, recebendo uma comissão por compras qualificadas feitas
-            através dos links deste site, sem custo adicional para você.
+            de Afiliados e Criadores do Mercado Livre, do Programa de Afiliados da AliExpress,
+            do Influenciador Magalu e do Programa de Afiliados da Shopee, recebendo uma comissão
+            por compras qualificadas feitas através dos links deste site, sem custo adicional
+            para você.
             Preços e disponibilidade podem mudar a qualquer momento no site do parceiro.
           </p>
         </div>
