@@ -6,6 +6,7 @@ import {
   GiftIcon,
   CheckBadgeIcon,
   PlayCircleIcon,
+  ArrowRightIcon,
 } from "@/components/icons";
 
 /**
@@ -134,6 +135,9 @@ export default function AmazonProgramsSection() {
 
               <span className="amz-program-cta shrink-0 hidden sm:inline-flex items-center justify-center text-xs font-bold rounded-full px-3.5 py-2.5 whitespace-nowrap group-hover:brightness-110 transition-all">
                 {program.cta}
+              </span>
+              <span className="amz-program-arrow shrink-0 sm:hidden inline-flex items-center justify-center w-8 h-8 rounded-full">
+                <ArrowRightIcon className="w-4 h-4" />
               </span>
             </a>
           );

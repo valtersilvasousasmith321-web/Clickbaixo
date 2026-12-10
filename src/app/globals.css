@@ -609,6 +609,20 @@ body {
   box-shadow: 0 4px 12px -2px rgba(255, 153, 0, 0.45);
 }
 
+/* Versão compacta (só seta) do CTA acima, pro card no celular — sem isso o
+   card ficava sem nenhuma indicação visual de ação no formato mobile
+   (o botão com texto só aparece a partir do sm:). */
+.amz-program-arrow {
+  background: linear-gradient(135deg, #ff9900, #e47911);
+  color: #131921;
+  box-shadow: 0 3px 10px -2px rgba(255, 153, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+
+.group:active .amz-program-arrow {
+  transform: scale(0.92);
+}
+
 /* Mini-cards de canal dentro do card "Prime Video Channels" (Tabela A da
    Amazon) — ícone + nome + selinho "Teste grátis", no mesmo espírito dos
    cards grandes de cima (ícone em círculo degradê preto/laranja), só que
