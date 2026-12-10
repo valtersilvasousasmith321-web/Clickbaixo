@@ -14,9 +14,10 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * Pago — a pedido do usuário.
  *
  * São 4 espaços (não 3), organizados num grid de verdade igual ao dos
- * cards de oferta — SEMPRE 2 colunas (2 em cima, 2 embaixo), nunca 4 numa
- * linha só, pra cada quadrado ficar no tamanho grande do anúncio do meio
- * do feed (300x250), e não um quadradinho espremido. Cada espaço fica
+ * cards de oferta — 2 colunas (2 em cima, 2 embaixo) no computador/tablet,
+ * mas empilhados numa coluna só (um embaixo do outro) no celular, pra cada
+ * quadrado ficar no tamanho grande do anúncio do meio do feed (300x250)
+ * sem espremer dois lado a lado numa tela estreita. Cada espaço fica
  * dentro do seu próprio card, com cantos arredondados, fundo e borda
  * iguais aos .offer-card, e uma etiqueta em cima dizendo qual rede está
  * ali. Nada solto/jogado: cada anúncio fica contido dentro do card,
@@ -137,7 +138,7 @@ export default function AdGridSquares() {
       aria-label="Publicidade"
       className="px-4 sm:px-8 pb-10 max-w-5xl mx-auto w-full"
     >
-      <div className="grid grid-cols-2 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         {slots.map((slot, i) => (
           <AdSquareCard key={i} {...slot} />
         ))}
