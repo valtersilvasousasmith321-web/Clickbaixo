@@ -22,18 +22,45 @@ export function isStatsConfigured(): boolean {
   return getClient() !== null;
 }
 
-/** Normaliza o referrer (document.referrer) num rótulo curto e legível. */
-export function labelReferrer(referrer: string | null | undefined): string {
+function labelKnownSource(source: string): string | null {
+  const s = source.toLowerCase();
+  if (s.includes("whatsapp")) return "WhatsApp";
+  if (s.includes("instagram")) return "Instagram";
+  if (s.includes("facebook")) return "Facebook";
+  if (s.includes("tiktok")) return "TikTok";
+  if (s.includes("google")) return "Google";
+  if (s.includes("twitter") || s === "x") return "Twitter/X";
+  return null;
+}
+
+/**
+ * Normaliza a origem da visita num rótulo curto e legível pro painel.
+ *
+ * "explicitSource" é o parâmetro ?origem=... que a gente mesmo cola nos
+ * links que o site gera pra compartilhar (botão de compartilhar do
+ * OfferCard, por ex.) — tem prioridade sobre o document.referrer porque o
+ * app do WhatsApp (e o do Instagram, Facebook etc.) abre links no navegador
+ * interno dele, que na maioria das vezes NÃO manda o referrer pro site de
+ * destino (não é um bug nosso, é assim em qualquer site). Sem esse
+ * parâmetro, uma visita vinda do WhatsApp cai como "Direto/desconhecido"
+ * mesmo a gente já sabendo reconhecer "whatsapp.com"/"wa.me" no referrer
+ * (que só aparece quando o link é aberto fora do app, ex. copiado e colado
+ * direto no Chrome).
+ */
+export function labelReferrer(
+  referrer: string | null | undefined,
+  explicitSource?: string | null
+): string {
+  if (explicitSource) {
+    const known = labelKnownSource(explicitSource);
+    if (known) return known;
+  }
   if (!referrer) return "Direto / desconhecido";
   try {
     const host = new URL(referrer).hostname.replace(/^www\./, "");
-    if (host.includes("google.")) return "Google";
-    if (host.includes("instagram.")) return "Instagram";
-    if (host.includes("facebook.") || host.includes("fb.")) return "Facebook";
-    if (host.includes("whatsapp.") || host.includes("wa.me")) return "WhatsApp";
-    if (host.includes("tiktok.")) return "TikTok";
-    if (host.includes("t.co") || host.includes("twitter.") || host.includes("x.com"))
-      return "Twitter/X";
+    if (host.includes("wa.me")) return "WhatsApp"; // domínio curto do WhatsApp, não contém "whatsapp"
+    const known = labelKnownSource(host);
+    if (known) return known;
     return host;
   } catch {
     return "Direto / desconhecido";

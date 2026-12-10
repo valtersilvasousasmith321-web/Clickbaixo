@@ -88,10 +88,16 @@ export default function OfferCard({
     // ignoram a âncora e sempre leem o og:image da URL, que na home é a
     // logo do site.
     const sharePath = isMarketplace ? `/marketplace/produto/${offer.marketplaceProductId}` : `/oferta/${offer.id}`;
+    // "?origem=whatsapp" marca esse link pro painel de estatísticas saber
+    // que a visita veio daqui quando alguém clicar — esse botão foi feito
+    // pra compartilhar nos grupos de venda do WhatsApp (texto e formatação
+    // pensados pra lá), e o navegador interno do WhatsApp normalmente não
+    // manda o referrer pro site, então sem essa marcação a visita cairia
+    // como "Direto/desconhecido" em vez de aparecer como WhatsApp.
     const shareUrl =
       typeof window !== "undefined"
-        ? `${window.location.origin}${sharePath}`
-        : `https://clickbaixo.com.br${sharePath}`;
+        ? `${window.location.origin}${sharePath}?origem=whatsapp`
+        : `https://clickbaixo.com.br${sharePath}?origem=whatsapp`;
     // Texto padronizado pra compartilhar nos grupos de venda, no estilo que
     // o Valter pediu (com emoji — esse é só pro texto de divulgação no
     // WhatsApp, diferente do visual "sem emoji" do site em si): manchete de
