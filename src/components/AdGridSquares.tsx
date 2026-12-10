@@ -25,18 +25,16 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  *
  * Ocupação atual:
  * 1. Adsterra — reaproveita a key "midFeed" 300x250 já usada no meio do feed.
- * 2. Advertica — código novo (bloco "u6475295c50") enviado pelo usuário em
- *    2026-12-09, depois que o bloco antigo (removido em 2026-12-04 por fill
- *    rate baixo) não estava preenchendo nada.
+ * 2. Advertica — bloco "v2e00ffcf92" (conta nova "MetaDoc express" [605215]
+ *    no publisher.advertica.com), gerado em 2026-12-10 depois que o bloco
+ *    anterior desse espaço ("u6475295c50") não estava preenchendo nada.
  * 3. Banner próprio (não é anúncio de terceiro) divulgando o grupo de
  *    WhatsApp de ofertas do Clickbaixo — a pedido do usuário, aproveitando
  *    um dos espaços que ainda estava vazio.
  * 4. Advertica de novo — bloco "g7b4452281c" (placementName=clickbaixo),
  *    o código ORIGINAL de 300x250 que já tinha sido usado antes de a
- *    Advertica ser removida em 2026-12-04 por fill rate baixo (diferente
- *    do bloco "u6475295c50" do espaço 2, que é o novo, placementName=
- *    MetaDocExpress). A pedido do usuário: colocar de volta pra ver se
- *    esse também passa a preencher.
+ *    Advertica ser removida em 2026-12-04 por fill rate baixo. Mantido como
+ *    está — só o espaço 2 foi trocado pelo código novo.
  */
 const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
@@ -45,9 +43,9 @@ const ADSTERRA_SQUARE = {
 } as const;
 
 const ADVERTICA_SQUARE = {
-  adClass: "u6475295c50",
+  adClass: "v2e00ffcf92",
   domain: "//data527.click",
-  affQuery: "/f0ed67e60ca0a73206da/6475295c50/?placementName=MetaDocExpress",
+  affQuery: "/b5a9907e48b3917d265c/2e00ffcf92/?placementName=default",
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
