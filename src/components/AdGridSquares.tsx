@@ -31,10 +31,10 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * 3. Banner próprio (não é anúncio de terceiro) divulgando o grupo de
  *    WhatsApp de ofertas do Clickbaixo — a pedido do usuário, aproveitando
  *    um dos espaços que ainda estava vazio.
- * 4. Advertica de novo — bloco "g7b4452281c" (placementName=clickbaixo),
- *    o código ORIGINAL de 300x250 que já tinha sido usado antes de a
- *    Advertica ser removida em 2026-12-04 por fill rate baixo. Mantido como
- *    está — só o espaço 2 foi trocado pelo código novo.
+ * 4. Advertica de novo — bloco "bc3ce661bec", segundo código gerado na
+ *    mesma conta nova "MetaDoc express" [605215], substituindo o código
+ *    ORIGINAL ("g7b4452281c") que estava aqui antes e também não estava
+ *    preenchendo. Agora os dois espaços de Advertica usam a conta nova.
  */
 const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
@@ -49,12 +49,10 @@ const ADVERTICA_SQUARE = {
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
-// Bloco original da Advertica (300x250), de antes de ela ter sido removida
-// em 2026-12-04 — voltando pro 4º espaço a pedido do usuário.
 const ADVERTICA_SQUARE_2 = {
-  adClass: "g7b4452281c",
+  adClass: "bc3ce661bec",
   domain: "//data527.click",
-  affQuery: "/2d7ad2d5af92a38fd92e/7b4452281c/?placementName=clickbaixo",
+  affQuery: "/006ec010c629a6cd4b94/c3ce661bec/?placementName=default",
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
