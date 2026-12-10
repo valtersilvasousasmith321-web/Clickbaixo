@@ -838,6 +838,47 @@ body {
   display: none;
 }
 
+/* Banner próprio (não é anúncio de terceiro) divulgando o grupo de
+   WhatsApp de ofertas, dentro de um dos espaços da vitrine acima
+   (AdGridSquares) — mesmo verde do WhatsApp (.whatsapp-cta), com um
+   brilho radial sutil atrás do ícone pra dar profundidade sem precisar
+   de foto/imagem, igual ao espírito do .collection-spotlight. */
+.whatsapp-group-banner {
+  background: linear-gradient(145deg, #25d366, #128c7e 70%, #075e54);
+  box-shadow: 0 10px 26px -10px rgba(7, 94, 84, 0.65), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.whatsapp-group-banner:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 32px -8px rgba(7, 94, 84, 0.75), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  filter: brightness(1.05);
+}
+
+.whatsapp-group-banner-glow {
+  position: absolute;
+  inset: -20% -20% auto -20%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.whatsapp-group-icon {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+.whatsapp-group-cta {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: background 0.15s ease;
+}
+
+.whatsapp-group-banner:hover .whatsapp-group-cta {
+  background: rgba(255, 255, 255, 0.26);
+}
+
 /* ---- Painel de administrador (/admin) ----
    Antes o painel só herdava o fundo quase-branco do site público, o que
    deixava a tela de administração sem nenhum contraste — parecia uma

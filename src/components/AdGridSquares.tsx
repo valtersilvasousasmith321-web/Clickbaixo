@@ -1,5 +1,11 @@
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import AdSlot from "@/components/AdSlot";
+import { WhatsAppIcon } from "@/components/icons";
+
+// Link de convite do grupo de WhatsApp de ofertas do Clickbaixo — enviado
+// pelo usuário em 2026-12-09. Troca aqui se o link do grupo mudar (ex.:
+// grupo lotou e precisou criar um novo).
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/LgshlBUCCtNDKCiPMKPVrc?s=cl&p=a&iam=2";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 
@@ -21,7 +27,10 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * 2. Advertica — código novo (bloco "u6475295c50") enviado pelo usuário em
  *    2026-12-09, depois que o bloco antigo (removido em 2026-12-04 por fill
  *    rate baixo) não estava preenchendo nada.
- * 3 e 4. Placeholder "Espaço disponível" até surgir mais rede pra preencher
+ * 3. Banner próprio (não é anúncio de terceiro) divulgando o grupo de
+ *    WhatsApp de ofertas do Clickbaixo — a pedido do usuário, aproveitando
+ *    um dos espaços que ainda estava vazio.
+ * 4. Placeholder "Espaço disponível" até surgir mais rede pra preencher
  *    — é só trocar o conteúdo de `slots` abaixo quando tiver o código.
  */
 const SQUARE_SIZE = { width: 300, height: 250 } as const;
@@ -82,14 +91,32 @@ export default function AdGridSquares() {
       ),
     },
     {
-      label: "Em breve",
+      label: "Comunidade Clickbaixo",
       content: (
-        <span
-          className="ad-square-placeholder flex items-center justify-center text-[11px] font-semibold uppercase tracking-wide opacity-50 px-3 text-center"
+        <a
+          href={WHATSAPP_GROUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whatsapp-group-banner relative flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl px-4 py-5 text-center"
           style={{ width: SQUARE_SIZE.width, height: SQUARE_SIZE.height, maxWidth: "100%" }}
         >
-          Espaço disponível
-        </span>
+          <span className="whatsapp-group-banner-glow" aria-hidden="true" />
+          <span className="whatsapp-group-icon relative flex items-center justify-center w-14 h-14 rounded-full shrink-0">
+            <WhatsAppIcon className="w-8 h-8 text-white" />
+          </span>
+          <span className="relative flex flex-col gap-1">
+            <span className="text-white font-extrabold text-base leading-tight">
+              Entre no grupo do WhatsApp
+            </span>
+            <span className="text-white/85 text-xs leading-snug px-2">
+              Ofertas, cupons e promoções relâmpago direto no seu celular — antes de todo mundo.
+            </span>
+          </span>
+          <span className="whatsapp-group-cta relative mt-0.5 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-white">
+            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+            Entrar no grupo
+          </span>
+        </a>
       ),
     },
     {
