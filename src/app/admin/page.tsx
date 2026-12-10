@@ -90,7 +90,14 @@ function buildOwnProductWhatsAppLink(title: string, priceNew: number): string {
 // dos programas da Amazon (AmazonProgramsSection) numa mensagem já formatada
 // pronta pra colar, sem precisar digitar nada. Só aparece no /admin, não no
 // site público.
-type ShareItem = { key: string; title: string; url: string; message: string };
+// `group` separa a lista em seções no painel (Grupo do WhatsApp / Mercado
+// Pago / Amazon), em vez de uma lista única misturando tudo — a pedido do
+// usuário, que achou confuso ter tudo junto.
+type ShareItem = { key: string; title: string; url: string; message: string; group: string };
+
+const SHARE_GROUP_WHATSAPP = "Grupo do WhatsApp";
+const SHARE_GROUP_MERCADO_PAGO = "Mercado Pago";
+const SHARE_GROUP_AMAZON = "Amazon";
 
 const SHARE_ITEMS: ShareItem[] = [
   {
@@ -98,24 +105,28 @@ const SHARE_ITEMS: ShareItem[] = [
     title: "Grupo do WhatsApp — Clickbaixo",
     url: WHATSAPP_GROUP_URL,
     message: `📲 *Entra no grupo de ofertas do Clickbaixo!*\nPromoções relâmpago e cupons exclusivos direto no seu WhatsApp, 100% grátis.\n\n👉 ${WHATSAPP_GROUP_URL}`,
+    group: SHARE_GROUP_WHATSAPP,
   },
   ...MERCADO_PAGO_CARDS.filter((c) => c.url).map((c) => ({
     key: `mp-${c.title}`,
-    title: `Mercado Pago — ${c.title}`,
+    title: c.title,
     url: c.url as string,
     message: `💳 *${c.title}* (${c.discount})\n${c.description}\n\n👉 ${c.url}`,
+    group: SHARE_GROUP_MERCADO_PAGO,
   })),
   ...AMAZON_PROGRAMS.map((p) => ({
     key: `amz-${p.title}`,
-    title: `Amazon — ${p.title}`,
+    title: p.title,
     url: amazonAffiliateUrl(p.url),
     message: `🛒 *${p.title}*\n${p.description}\n\n👉 ${amazonAffiliateUrl(p.url)}`,
+    group: SHARE_GROUP_AMAZON,
   })),
   ...PRIME_VIDEO_CHANNELS.map((ch) => ({
     key: `amz-pvc-${ch.name}`,
-    title: `Amazon — Prime Video Channels: ${ch.name}`,
+    title: `Prime Video Channels: ${ch.name}`,
     url: amazonAffiliateUrl(ch.url),
     message: `📺 *${ch.name} no Prime Video Channels*\nTeste grátis pra quem já é Prime.\n\n👉 ${amazonAffiliateUrl(ch.url)}`,
+    group: SHARE_GROUP_AMAZON,
   })),
 ];
 
@@ -978,6 +989,13 @@ export default function AdminPage() {
     .map((name) => ({ name, items: offers.filter((o) => partnerGroupOf(o) === name) }))
     .filter((group) => group.items.length > 0);
 
+  // Mesma lógica do offerGroups acima, mas pro bloco "Compartilhar
+  // promoções": separa por seção (Grupo do WhatsApp / Mercado Pago / Amazon)
+  // em vez de uma lista única misturando tudo.
+  const shareGroups = [SHARE_GROUP_WHATSAPP, SHARE_GROUP_MERCADO_PAGO, SHARE_GROUP_AMAZON]
+    .map((name) => ({ name, items: SHARE_ITEMS.filter((i) => i.group === name) }))
+    .filter((group) => group.items.length > 0);
+
   return (
     <div className="admin-shell flex-1 p-6">
       <div className="max-w-4xl mx-auto w-full flex flex-col gap-8">
@@ -1086,34 +1104,55 @@ export default function AdminPage() {
           post. Clique em &quot;Copiar mensagem&quot; e cole onde quiser — só aparece
           aqui no painel, ninguém mais vê essa lista.
         </p>
-        <div className="flex flex-col gap-2">
-          {SHARE_ITEMS.map((item) => (
-            <div
-              key={item.key}
-              className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="text-[#16181b] text-sm font-semibold truncate">{item.title}</p>
-                <p className="text-[#16181b]/92 text-xs truncate">{item.url}</p>
+        <div className="flex flex-col gap-5">
+          {shareGroups.map((group) => {
+            const isWhatsappGroup = group.name === SHARE_GROUP_WHATSAPP;
+            return (
+              <div key={group.name} className="flex flex-col gap-2">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-[11px] font-extrabold uppercase tracking-wide text-[#16181b]/92">
+                    {group.name}
+                  </h3>
+                  <span className="text-[10px] font-semibold text-[#16181b]/92 bg-[#16181b]/8 rounded-full px-2 py-0.5">
+                    {group.items.length}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {group.items.map((item) => (
+                    <div
+                      key={item.key}
+                      className={
+                        isWhatsappGroup
+                          ? "rounded-lg p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 border border-[#25D366]/30 bg-[#25D366]/8"
+                          : "rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3"
+                      }
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[#16181b] text-sm font-semibold truncate">{item.title}</p>
+                        <p className="text-[#16181b]/92 text-xs truncate">{item.url}</p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          onClick={() => copyWithFeedback(`share-${item.key}`, item.message)}
+                          className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
+                        >
+                          {copiedKey === `share-${item.key}` ? "Copiado ✓" : "Copiar mensagem"}
+                        </button>
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(item.message)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-[#16181b] bg-[#16181b]/10 hover:bg-[#16181b]/15 rounded-lg px-3 py-1.5 whitespace-nowrap"
+                        >
+                          WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => copyWithFeedback(`share-${item.key}`, item.message)}
-                  className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
-                >
-                  {copiedKey === `share-${item.key}` ? "Copiado ✓" : "Copiar mensagem"}
-                </button>
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(item.message)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-semibold text-[#16181b] bg-[#16181b]/10 hover:bg-[#16181b]/15 rounded-lg px-3 py-1.5 whitespace-nowrap"
-                >
-                  WhatsApp
-                </a>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
