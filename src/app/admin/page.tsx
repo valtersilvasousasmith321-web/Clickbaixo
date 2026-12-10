@@ -16,6 +16,7 @@ import {
   PRIME_VIDEO_CHANNELS,
   affiliateUrl as amazonAffiliateUrl,
 } from "@/components/AmazonProgramsSection";
+import { WHATSAPP_GROUP_URL } from "@/components/AdGridSquares";
 
 interface VipAccountSummary {
   email: string;
@@ -92,6 +93,12 @@ function buildOwnProductWhatsAppLink(title: string, priceNew: number): string {
 type ShareItem = { key: string; title: string; url: string; message: string };
 
 const SHARE_ITEMS: ShareItem[] = [
+  {
+    key: "grupo-whatsapp",
+    title: "Grupo do WhatsApp — Clickbaixo",
+    url: WHATSAPP_GROUP_URL,
+    message: `📲 *Entra no grupo de ofertas do Clickbaixo!*\nPromoções relâmpago e cupons exclusivos direto no seu WhatsApp, 100% grátis.\n\n👉 ${WHATSAPP_GROUP_URL}`,
+  },
   ...MERCADO_PAGO_CARDS.filter((c) => c.url).map((c) => ({
     key: `mp-${c.title}`,
     title: `Mercado Pago — ${c.title}`,

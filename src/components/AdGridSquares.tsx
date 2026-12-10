@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/icons";
 // Link de convite do grupo de WhatsApp de ofertas do Clickbaixo — enviado
 // pelo usuário em 2026-12-09. Troca aqui se o link do grupo mudar (ex.:
 // grupo lotou e precisou criar um novo).
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/LgshlBUCCtNDKCiPMKPVrc?s=cl&p=a&iam=2";
+export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/LgshlBUCCtNDKCiPMKPVrc?s=cl&p=a&iam=2";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 
