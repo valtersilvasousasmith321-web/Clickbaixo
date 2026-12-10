@@ -575,6 +575,18 @@ export function ClockIcon({ className }: IconProps) {
   );
 }
 
+// Círculo com "play" — usado nos botõezinhos de canal do Prime Video
+// Channels (STARZPLAY, Paramount+ etc.), um ícone genérico de "assistir",
+// sem logo de nenhuma marca específica.
+export function PlayCircleIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 8.5v7l6-3.5-6-3.5Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function ChevronDownIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">

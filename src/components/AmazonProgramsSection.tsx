@@ -5,6 +5,7 @@ import {
   SparkleIcon,
   GiftIcon,
   CheckBadgeIcon,
+  PlayCircleIcon,
 } from "@/components/icons";
 
 /**
@@ -144,16 +145,22 @@ export default function AmazonProgramsSection() {
         <p className="text-xs sm:text-sm text-[#16181b]/60 mt-0.5 mb-3 leading-snug">
           Canais extras dentro do Prime Video — teste grátis pra quem já é assinante Prime. Escolha o canal:
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
           {PRIME_VIDEO_CHANNELS.map((channel) => (
             <a
               key={channel.name}
               href={affiliateUrl(channel.url)}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="amz-channel-chip text-xs font-bold rounded-full px-3.5 py-2 whitespace-nowrap hover:brightness-110 transition-all"
+              className="amz-channel-chip group flex items-center gap-2 rounded-xl px-3 py-2.5 transition-all"
             >
-              {channel.name}
+              <span className="amz-channel-icon shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full">
+                <PlayCircleIcon className="w-4 h-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold text-[#16181b] truncate">{channel.name}</span>
+                <span className="amz-channel-badge block text-[10px] font-bold mt-0.5">Teste grátis</span>
+              </span>
             </a>
           ))}
         </div>

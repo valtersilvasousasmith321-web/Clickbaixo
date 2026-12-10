@@ -609,19 +609,30 @@ body {
   box-shadow: 0 4px 12px -2px rgba(255, 153, 0, 0.45);
 }
 
-/* Botõezinhos de canal dentro do card "Prime Video Channels" (Tabela A da
-   Amazon) — mais discretos que o CTA principal, já que são vários juntos. */
+/* Mini-cards de canal dentro do card "Prime Video Channels" (Tabela A da
+   Amazon) — ícone + nome + selinho "Teste grátis", no mesmo espírito dos
+   cards grandes de cima (ícone em círculo degradê preto/laranja), só que
+   compactos porque são vários juntos. */
 .amz-channel-chip {
-  background: #16181b0d;
-  color: #16181b;
-  border: 1px solid #16181b1a;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  background: #16181b0a;
+  border: 1px solid #16181b14;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .amz-channel-chip:hover {
-  background: linear-gradient(135deg, #ff9900, #e47911);
-  color: #131921;
-  border-color: transparent;
+  transform: translateY(-1px);
+  background: #fff;
+  border-color: #ff990055;
+  box-shadow: 0 6px 16px -6px rgba(255, 153, 0, 0.35);
+}
+
+.amz-channel-icon {
+  background: linear-gradient(135deg, #232f3e, #131921);
+  color: #ff9900;
+}
+
+.amz-channel-badge {
+  color: #c46a00;
 }
 
 /* ---- Rodapé ---- */
