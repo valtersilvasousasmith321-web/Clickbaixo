@@ -98,24 +98,37 @@ export default function AdGridSquares() {
           href={WHATSAPP_GROUP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="whatsapp-group-banner relative flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl px-4 py-5 text-center"
+          className="whatsapp-group-banner relative flex flex-col items-center justify-center gap-2 overflow-hidden rounded-xl px-4 py-5 text-center"
           style={{ width: SQUARE_SIZE.width, height: SQUARE_SIZE.height, maxWidth: "100%" }}
         >
+          <span className="whatsapp-group-banner-dots" aria-hidden="true" />
           <span className="whatsapp-group-banner-glow" aria-hidden="true" />
-          <span className="whatsapp-group-icon relative flex items-center justify-center w-14 h-14 rounded-full shrink-0">
-            <WhatsAppIcon className="w-8 h-8 text-white" />
+          <span className="whatsapp-group-banner-sheen" aria-hidden="true" />
+
+          <span className="whatsapp-group-badge relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide">
+            🔥 100% grátis
           </span>
+
+          <span className="whatsapp-group-icon-wrap relative mt-1 flex items-center justify-center w-16 h-16 rounded-full shrink-0">
+            <span className="whatsapp-group-icon-ring" aria-hidden="true" />
+            <span className="whatsapp-group-icon relative flex items-center justify-center w-14 h-14 rounded-full">
+              <WhatsAppIcon className="w-8 h-8 text-white" />
+            </span>
+          </span>
+
           <span className="relative flex flex-col gap-1">
-            <span className="text-white font-extrabold text-base leading-tight">
-              Entre no grupo do WhatsApp
+            <span className="text-white font-extrabold text-lg leading-tight drop-shadow-sm">
+              Entre no grupo <span className="whatsapp-group-highlight">VIP</span>
             </span>
-            <span className="text-white/85 text-xs leading-snug px-2">
-              Ofertas, cupons e promoções relâmpago direto no seu celular — antes de todo mundo.
+            <span className="text-white/90 text-xs leading-snug px-1 font-medium">
+              Promoções relâmpago e cupons exclusivos direto no seu WhatsApp
             </span>
           </span>
-          <span className="whatsapp-group-cta relative mt-0.5 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-white">
-            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
-            Entrar no grupo
+
+          <span className="whatsapp-group-cta relative mt-1.5 inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-extrabold">
+            <WhatsAppIcon className="w-4 h-4 shrink-0" />
+            Entrar agora
+            <span aria-hidden="true">→</span>
           </span>
         </a>
       ),

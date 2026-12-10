@@ -840,43 +840,138 @@ body {
 
 /* Banner próprio (não é anúncio de terceiro) divulgando o grupo de
    WhatsApp de ofertas, dentro de um dos espaços da vitrine acima
-   (AdGridSquares) — mesmo verde do WhatsApp (.whatsapp-cta), com um
-   brilho radial sutil atrás do ícone pra dar profundidade sem precisar
-   de foto/imagem, igual ao espírito do .collection-spotlight. */
+   (AdGridSquares) — visual de "arte de anúncio" de verdade: gradiente
+   diagonal da marca do WhatsApp, textura de bolinhas sutil atrás,
+   brilho pulsante (igual ao .collection-spotlight) + brilho diagonal
+   passando por cima em loop, selo "100% grátis" no canto, ícone com
+   anel pulsante atrás, palavra de destaque em amarelo e botão branco
+   sólido (alto contraste) — tudo só com CSS, sem precisar de foto.
+   Pedido do usuário: mais chamativo, "mais arte", estilo publicidade. */
 .whatsapp-group-banner {
-  background: linear-gradient(145deg, #25d366, #128c7e 70%, #075e54);
-  box-shadow: 0 10px 26px -10px rgba(7, 94, 84, 0.65), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  background: linear-gradient(145deg, #25d366, #128c7e 65%, #075e54);
+  animation: whatsapp-group-pulse 2.6s ease-in-out infinite;
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .whatsapp-group-banner:hover {
   transform: translateY(-2px) scale(1.015);
-  box-shadow: 0 14px 32px -8px rgba(7, 94, 84, 0.75), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
   filter: brightness(1.05);
+}
+
+.whatsapp-group-banner:active {
+  transform: translateY(0) scale(0.99);
+}
+
+@keyframes whatsapp-group-pulse {
+  0%,
+  100% {
+    box-shadow: 0 14px 32px -10px rgba(7, 94, 84, 0.65), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  }
+  50% {
+    box-shadow: 0 16px 40px -6px rgba(37, 211, 102, 0.55), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  }
+}
+
+/* Textura de bolinhas bem sutil espalhada atrás de tudo, pra não ficar
+   uma chapa de cor lisa — típico de arte de banner publicitário. */
+.whatsapp-group-banner-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  opacity: 0.6;
 }
 
 .whatsapp-group-banner-glow {
   position: absolute;
-  inset: -20% -20% auto -20%;
-  height: 60%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
+  inset: -25% -25% auto -25%;
+  height: 65%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
   pointer-events: none;
+}
+
+/* Brilho diagonal varrendo o banner, igual ao .collection-spotlight-sheen. */
+.whatsapp-group-banner-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    75deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: whatsapp-group-sheen 3.4s ease-in-out infinite;
+}
+
+@keyframes whatsapp-group-sheen {
+  0% {
+    background-position: 140% 0;
+  }
+  55%,
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+.whatsapp-group-badge {
+  background: #fff;
+  color: #075e54;
+  box-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-group-icon-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  animation: whatsapp-group-ring 2.2s ease-out infinite;
+}
+
+@keyframes whatsapp-group-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 
 .whatsapp-group-icon {
   background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
 }
 
+.whatsapp-group-highlight {
+  color: #ffe135;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
 .whatsapp-group-cta {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  transition: background 0.15s ease;
+  background: #fff;
+  color: #075e54;
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .whatsapp-group-banner:hover .whatsapp-group-cta {
-  background: rgba(255, 255, 255, 0.26);
+  transform: translateX(2px) scale(1.03);
+  box-shadow: 0 6px 18px -3px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-group-banner,
+  .whatsapp-group-banner-sheen,
+  .whatsapp-group-icon-ring {
+    animation: none;
+  }
 }
 
 /* ---- Painel de administrador (/admin) ----
