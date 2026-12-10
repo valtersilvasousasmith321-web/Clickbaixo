@@ -73,11 +73,25 @@ export const PROGRAMS = [
     description: "Cartão de crédito Amazon com cashback e vantagens em todas as compras.",
     cta: "Pedir o cartão",
   },
-  // "Prime Video Channels" (Teste Grátis / Assinatura paga) ficou de fora:
-  // a própria tabela de comissões da Amazon não dá um link único pra esse
-  // programa — manda pra uma "Tabela A" com um link específico por canal
-  // (HBO, Telecine etc.) que a gente ainda não tem. Sem link certo, sem
-  // card — card de link inventado não gera comissão garantida.
+] as const;
+
+// "Tabela A" da Amazon — links oficiais de cada canal do Prime Video
+// Channels disponível no Brasil (R$5 de comissão por teste grátis ou
+// assinatura paga). Cada canal tem o próprio link com "benefitId", por
+// isso não dá pra usar um card igual aos de cima — vira uma lista de
+// botões compactos dentro de um card só, pra não lotar a vitrine.
+export const PRIME_VIDEO_CHANNELS = [
+  { name: "STARZPLAY", url: "https://www.primevideo.com/offers/?benefitId=starzplaybr" },
+  { name: "Noggin", url: "https://www.primevideo.com/offers/?benefitId=nogginbr" },
+  { name: "Paramount+", url: "https://www.primevideo.com/offers/?benefitId=paramountplusbr" },
+  { name: "MGM", url: "https://www.primevideo.com/offers/?benefitId=mgmbr" },
+  { name: "Looke", url: "https://www.primevideo.com/offers/?benefitId=lookebr" },
+  { name: "Premiere", url: "https://www.primevideo.com/offers/?benefitId=premierefcbr" },
+  { name: "Reserva Imovision", url: "https://www.primevideo.com/offers/?benefitId=imovisionbr" },
+  { name: "Discovery+", url: "https://www.primevideo.com/offers/?benefitId=discoveryplusbr" },
+  { name: "Stingray", url: "https://www.primevideo.com/offers/?benefitId=stingraybr" },
+  { name: "Adrenalina Pura", url: "https://www.primevideo.com/offers/?benefitId=adrenalinapurabr" },
+  { name: "Love Nature", url: "https://www.primevideo.com/offers/?benefitId=lovenaturebr" },
 ] as const;
 
 export default function AmazonProgramsSection() {
@@ -123,6 +137,26 @@ export default function AmazonProgramsSection() {
             </a>
           );
         })}
+      </div>
+
+      <div className="amz-program-card rounded-2xl px-4 py-4 sm:px-5 sm:py-5 mt-3">
+        <p className="font-extrabold text-sm sm:text-base text-[#16181b]">Prime Video Channels</p>
+        <p className="text-xs sm:text-sm text-[#16181b]/60 mt-0.5 mb-3 leading-snug">
+          Canais extras dentro do Prime Video — teste grátis pra quem já é assinante Prime. Escolha o canal:
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {PRIME_VIDEO_CHANNELS.map((channel) => (
+            <a
+              key={channel.name}
+              href={affiliateUrl(channel.url)}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="amz-channel-chip text-xs font-bold rounded-full px-3.5 py-2 whitespace-nowrap hover:brightness-110 transition-all"
+            >
+              {channel.name}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

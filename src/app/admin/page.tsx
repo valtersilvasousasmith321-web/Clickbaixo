@@ -11,7 +11,11 @@ import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketp
 import { SITE_INFO } from "@/lib/site-info";
 import { getPartnerName } from "@/lib/partner-name";
 import { CARDS as MERCADO_PAGO_CARDS } from "@/components/MercadoPagoBanners";
-import { PROGRAMS as AMAZON_PROGRAMS, affiliateUrl as amazonAffiliateUrl } from "@/components/AmazonProgramsSection";
+import {
+  PROGRAMS as AMAZON_PROGRAMS,
+  PRIME_VIDEO_CHANNELS,
+  affiliateUrl as amazonAffiliateUrl,
+} from "@/components/AmazonProgramsSection";
 
 interface VipAccountSummary {
   email: string;
@@ -99,6 +103,12 @@ const SHARE_ITEMS: ShareItem[] = [
     title: `Amazon — ${p.title}`,
     url: amazonAffiliateUrl(p.url),
     message: `🛒 *${p.title}*\n${p.description}\n\n👉 ${amazonAffiliateUrl(p.url)}`,
+  })),
+  ...PRIME_VIDEO_CHANNELS.map((ch) => ({
+    key: `amz-pvc-${ch.name}`,
+    title: `Amazon — Prime Video Channels: ${ch.name}`,
+    url: amazonAffiliateUrl(ch.url),
+    message: `📺 *${ch.name} no Prime Video Channels*\nTeste grátis pra quem já é Prime.\n\n👉 ${amazonAffiliateUrl(ch.url)}`,
   })),
 ];
 
