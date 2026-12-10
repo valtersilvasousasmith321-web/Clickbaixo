@@ -52,6 +52,24 @@ export async function trackView(referrerLabel: string): Promise<void> {
   ]);
 }
 
+/**
+ * Registra quando alguém instala o PWA do site (evento "appinstalled" do
+ * navegador, disparado só depois que a instalação realmente é concluída —
+ * não quando só aparece o botão/banner). "platform" é "android" ou "ios"
+ * (o iOS não tem esse evento nativo, então o próprio componente do banner
+ * manda esse valor quando detecta que a pessoa seguiu o passo a passo
+ * manual de "Adicionar à Tela de Início").
+ */
+export async function trackInstall(platform: string): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  await Promise.all([
+    kv.incr("stats:installs:total"),
+    kv.incr(`stats:installs:day:${today()}`),
+    kv.hincrby("stats:installs:by-platform", platform, 1),
+  ]);
+}
+
 export async function trackClick(offerId: string, offerTitle: string): Promise<void> {
   const kv = getClient();
   if (!kv) return;
@@ -85,6 +103,9 @@ export interface StatsSummary {
   totalClicks: number;
   viewsToday: number;
   clicksToday: number;
+  totalInstalls: number;
+  installsToday: number;
+  installsByPlatform: { platform: string; count: number }[];
   topReferrers: { label: string; count: number }[];
   topOffers: { id: string; title: string; count: number }[];
 }
@@ -98,21 +119,41 @@ export async function getStatsSummary(): Promise<StatsSummary> {
       totalClicks: 0,
       viewsToday: 0,
       clicksToday: 0,
+      totalInstalls: 0,
+      installsToday: 0,
+      installsByPlatform: [],
       topReferrers: [],
       topOffers: [],
     };
   }
 
-  const [totalViews, totalClicks, viewsToday, clicksToday, referrers, clicksByOffer, offerTitles] =
-    await Promise.all([
-      kv.get<number>("stats:views:total"),
-      kv.get<number>("stats:clicks:total"),
-      kv.get<number>(`stats:views:day:${today()}`),
-      kv.get<number>(`stats:clicks:day:${today()}`),
-      kv.hgetall<Record<string, number>>("stats:views:referrers"),
-      kv.hgetall<Record<string, number>>("stats:clicks:by-offer"),
-      kv.hgetall<Record<string, string>>("stats:offer-titles"),
-    ]);
+  const [
+    totalViews,
+    totalClicks,
+    viewsToday,
+    clicksToday,
+    totalInstalls,
+    installsToday,
+    installsByPlatformRaw,
+    referrers,
+    clicksByOffer,
+    offerTitles,
+  ] = await Promise.all([
+    kv.get<number>("stats:views:total"),
+    kv.get<number>("stats:clicks:total"),
+    kv.get<number>(`stats:views:day:${today()}`),
+    kv.get<number>(`stats:clicks:day:${today()}`),
+    kv.get<number>("stats:installs:total"),
+    kv.get<number>(`stats:installs:day:${today()}`),
+    kv.hgetall<Record<string, number>>("stats:installs:by-platform"),
+    kv.hgetall<Record<string, number>>("stats:views:referrers"),
+    kv.hgetall<Record<string, number>>("stats:clicks:by-offer"),
+    kv.hgetall<Record<string, string>>("stats:offer-titles"),
+  ]);
+
+  const installsByPlatform = Object.entries(installsByPlatformRaw ?? {})
+    .map(([platform, count]) => ({ platform, count: Number(count) }))
+    .sort((a, b) => b.count - a.count);
 
   const topReferrers = Object.entries(referrers ?? {})
     .map(([label, count]) => ({ label, count: Number(count) }))
@@ -134,6 +175,9 @@ export async function getStatsSummary(): Promise<StatsSummary> {
     totalClicks: totalClicks ?? 0,
     viewsToday: viewsToday ?? 0,
     clicksToday: clicksToday ?? 0,
+    totalInstalls: totalInstalls ?? 0,
+    installsToday: installsToday ?? 0,
+    installsByPlatform,
     topReferrers,
     topOffers,
   };

@@ -1049,6 +1049,21 @@ export default function AdminPage() {
                 <p className="text-[#16181b]/92 text-xs">Cliques em ofertas (total)</p>
                 <p className="text-[#16181b] text-xl font-bold">{stats.totalClicks}</p>
               </div>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/92 text-xs">Instalaram o app (hoje)</p>
+                <p className="text-[#16181b] text-xl font-bold">{stats.installsToday}</p>
+              </div>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/92 text-xs">Instalaram o app (total)</p>
+                <p className="text-[#16181b] text-xl font-bold">{stats.totalInstalls}</p>
+                {stats.installsByPlatform.length > 0 && (
+                  <p className="text-[#16181b]/60 text-[11px] mt-0.5">
+                    {stats.installsByPlatform
+                      .map((p) => `${p.platform}: ${p.count}`)
+                      .join(" · ")}
+                  </p>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

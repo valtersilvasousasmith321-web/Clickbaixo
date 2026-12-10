@@ -4,6 +4,7 @@ import SeasonalEffect from "@/components/SeasonalEffect";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BackToTopButton from "@/components/BackToTopButton";
 import NotificationOptIn from "@/components/NotificationOptIn";
+import InstallPromptBanner from "@/components/InstallPromptBanner";
 // Troca a fonte do sistema (Segoe UI/Roboto/Arial, que era o padrão até
 // aqui) por duas fontes de verdade: Inter pro texto corrido — bem legível
 // em telas pequenas — e Plus Jakarta Sans, mais geométrica e com mais
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         <BackToTopButton />
         <NotificationOptIn />
+        <InstallPromptBanner />
       </body>
     </html>
   );
