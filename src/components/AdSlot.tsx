@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 export interface AdSlotProps {
-  /** Largura do banner em px (ex: 728) */
+  /** Largura do banner em px (ex: 728). Use 0 para uma tag "responsiva" da Advertica (ela mesma ajusta o tamanho). */
   width: number;
-  /** Altura do banner em px (ex: 90) */
+  /** Altura do banner em px (ex: 90). Use 0 junto com width 0 para o modo responsivo. */
   height: number;
   /** Classe gerada pela rede de anúncios (ex: "yefb7afed5c") */
   adClass: string;
@@ -33,6 +33,9 @@ export default function AdSlot({
   className,
 }: AdSlotProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // Tag "responsiva" da Advertica: ela mesma define o tamanho em tempo
+  // real via script, então não forçamos width/height fixos em px.
+  const isResponsive = width === 0 && height === 0;
 
   useEffect(() => {
     const el = ref.current;
@@ -40,8 +43,8 @@ export default function AdSlot({
     el.innerHTML = "";
 
     const ins = document.createElement("ins");
-    ins.style.width = `${width}px`;
-    ins.style.height = `${height}px`;
+    ins.style.width = isResponsive ? "100%" : `${width}px`;
+    ins.style.height = isResponsive ? "auto" : `${height}px`;
     ins.style.maxWidth = "100%";
     ins.style.overflow = "hidden";
     ins.style.display = "block";
@@ -60,12 +63,19 @@ export default function AdSlot({
     return () => {
       el.innerHTML = "";
     };
-  }, [width, height, adClass, domain, affQuery, scriptSrc]);
+  }, [width, height, adClass, domain, affQuery, scriptSrc, isResponsive]);
 
   return (
-    <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: height }}>
+    <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: isResponsive ? undefined : height }}>
       <span className="ad-slot-label">Publicidade</span>
-      <div ref={ref} style={{ width, height, maxWidth: "100%", overflow: "hidden" }} />
+      <div
+        ref={ref}
+        style={
+          isResponsive
+            ? { width: "100%", maxWidth: "100%", overflow: "hidden" }
+            : { width, height, maxWidth: "100%", overflow: "hidden" }
+        }
+      />
     </div>
   );
 }

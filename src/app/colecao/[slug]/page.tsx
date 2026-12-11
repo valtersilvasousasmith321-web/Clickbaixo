@@ -30,9 +30,10 @@ const SITE_URL = "https://clickbaixo.com.br";
 // espaços da vitrine principal (AdGridSquares, na home), o teste fica
 // isolado só aqui: tira a Adsterra dessa página inteira e usa só
 // Advertica.
-// - cabeçalho/topo: banner 728x90 (desktop) — "ea1159d36dd", gerado pelo
-//   usuário na hora, dedicado a essa página. Ainda falta a versão mobile
-//   (320x50); até ela chegar, esse espaço só aparece no desktop.
+// - cabeçalho/topo: banner 728x90 (desktop) — "ea1159d36dd" — e no
+//   mobile a tag "Responsivo Horizontal" — "1f2116ffb39" (width/height 0,
+//   ela mesma ajusta o tamanho). Ambas geradas pelo usuário na hora,
+//   dedicadas a essa página.
 // - vitrine/rodapé: igual à vitrine de 4 quadrados da home
 //   (AdGridSquares), só que sem o quadrado da Adsterra — no lugar dele
 //   entra o 3º código da Advertica ("xc15238caba") que o usuário gerou
@@ -46,6 +47,16 @@ const ADVERTICA_TEST_TOP_DESKTOP = {
   scriptSrc: "//data527.click/js/responsive.js",
   width: 728,
   height: 90,
+} as const;
+// Versão mobile do banner do topo: tag "Responsivo Horizontal" da
+// Advertica — ela mesma ajusta o tamanho (por isso width/height 0).
+const ADVERTICA_TEST_TOP_MOBILE = {
+  adClass: "1f2116ffb39",
+  domain: "//data527.click",
+  affQuery: "/6c56a94576d5ec14a938/f2116ffb39/?placementName=default",
+  scriptSrc: "//data527.click/js/responsive.js",
+  width: 0,
+  height: 0,
 } as const;
 
 const ADVERTICA_SQUARE_1 = {
@@ -228,7 +239,7 @@ export default async function ColecaoPage({
         </div>
       </nav>
 
-      {/* Topo: banner 728x90 só no desktop até termos a versão 320x50 mobile */}
+      {/* Topo: banner 728x90 no desktop, responsivo horizontal no mobile */}
       <div className="hidden sm:flex justify-center py-3">
         <AdSlot
           width={ADVERTICA_TEST_TOP_DESKTOP.width}
@@ -237,6 +248,16 @@ export default async function ColecaoPage({
           domain={ADVERTICA_TEST_TOP_DESKTOP.domain}
           affQuery={ADVERTICA_TEST_TOP_DESKTOP.affQuery}
           scriptSrc={ADVERTICA_TEST_TOP_DESKTOP.scriptSrc}
+        />
+      </div>
+      <div className="sm:hidden px-4 py-3">
+        <AdSlot
+          width={ADVERTICA_TEST_TOP_MOBILE.width}
+          height={ADVERTICA_TEST_TOP_MOBILE.height}
+          adClass={ADVERTICA_TEST_TOP_MOBILE.adClass}
+          domain={ADVERTICA_TEST_TOP_MOBILE.domain}
+          affQuery={ADVERTICA_TEST_TOP_MOBILE.affQuery}
+          scriptSrc={ADVERTICA_TEST_TOP_MOBILE.scriptSrc}
         />
       </div>
 
