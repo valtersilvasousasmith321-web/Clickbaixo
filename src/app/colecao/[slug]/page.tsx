@@ -20,26 +20,31 @@ const SITE_URL = "https://clickbaixo.com.br";
 // "MetaDoc express" [605215]) pediu pra desativar temporariamente outros
 // scripts de anúncio pra ver se a Advertica passa a preencher sem
 // "concorrência" de outra rede na mesma página. Em vez de mexer nos 4
-// espaços da vitrine principal (AdGridSquares, na home), o usuário pediu
-// pra testar só aqui: tira a Adsterra dessa página inteira e usa só os 2
-// blocos da Advertica (os mesmos "v2e00ffcf92" e "bc3ce661bec" já usados
-// na home) no lugar. Os blocos da Advertica foram gerados como banner
-// 300x250 — por isso os 2 espaços aqui usam esse tamanho, em vez do
-// 728x90/320x50 que a Adsterra usava (um anúncio 300x250 não rende certo
-// forçado num espaço de leaderboard).
-const ADVERTICA_TEST_SQUARE = {
-  adClass: "v2e00ffcf92",
+// espaços da vitrine principal (AdGridSquares, na home), o teste fica
+// isolado só aqui: tira a Adsterra dessa página inteira e usa só
+// Advertica, com tags geradas na hora pelo usuário, dedicadas a essa
+// página (diferentes das 2 que já rodam na home):
+// - cabeçalho/topo: banner 728x90 (desktop) — "ea1159d36dd"
+// - vitrine/rodapé: quadrado 300x250 — "xc15238caba"
+// Ainda falta o usuário gerar a versão mobile do banner do topo
+// (320x50), então por enquanto esse espaço de cima só aparece no
+// desktop; no mobile a página fica só com o quadrado de baixo.
+const ADVERTICA_TEST_TOP_DESKTOP = {
+  adClass: "ea1159d36dd",
   domain: "//data527.click",
-  affQuery: "/b5a9907e48b3917d265c/2e00ffcf92/?placementName=default",
+  affQuery: "/ffd3bf2312217ed2751b/a1159d36dd/?placementName=default",
   scriptSrc: "//data527.click/js/responsive.js",
+  width: 728,
+  height: 90,
 } as const;
-const ADVERTICA_TEST_SQUARE_2 = {
-  adClass: "bc3ce661bec",
+const ADVERTICA_TEST_BOTTOM_SQUARE = {
+  adClass: "xc15238caba",
   domain: "//data527.click",
-  affQuery: "/006ec010c629a6cd4b94/c3ce661bec/?placementName=default",
+  affQuery: "/006ec010c629a6cd4b94/c15238caba/?placementName=default",
   scriptSrc: "//data527.click/js/responsive.js",
+  width: 300,
+  height: 250,
 } as const;
-const ADVERTICA_TEST_SIZE = { width: 300, height: 250 } as const;
 
 export async function generateMetadata({
   params,
@@ -118,14 +123,15 @@ export default async function ColecaoPage({
         </div>
       </nav>
 
-      <div className="flex justify-center py-3">
+      {/* Topo: banner 728x90 só no desktop até termos a versão 320x50 mobile */}
+      <div className="hidden sm:flex justify-center py-3">
         <AdSlot
-          width={ADVERTICA_TEST_SIZE.width}
-          height={ADVERTICA_TEST_SIZE.height}
-          adClass={ADVERTICA_TEST_SQUARE.adClass}
-          domain={ADVERTICA_TEST_SQUARE.domain}
-          affQuery={ADVERTICA_TEST_SQUARE.affQuery}
-          scriptSrc={ADVERTICA_TEST_SQUARE.scriptSrc}
+          width={ADVERTICA_TEST_TOP_DESKTOP.width}
+          height={ADVERTICA_TEST_TOP_DESKTOP.height}
+          adClass={ADVERTICA_TEST_TOP_DESKTOP.adClass}
+          domain={ADVERTICA_TEST_TOP_DESKTOP.domain}
+          affQuery={ADVERTICA_TEST_TOP_DESKTOP.affQuery}
+          scriptSrc={ADVERTICA_TEST_TOP_DESKTOP.scriptSrc}
         />
       </div>
 
@@ -158,12 +164,12 @@ export default async function ColecaoPage({
 
         <div className="flex justify-center mt-10">
           <AdSlot
-            width={ADVERTICA_TEST_SIZE.width}
-            height={ADVERTICA_TEST_SIZE.height}
-            adClass={ADVERTICA_TEST_SQUARE_2.adClass}
-            domain={ADVERTICA_TEST_SQUARE_2.domain}
-            affQuery={ADVERTICA_TEST_SQUARE_2.affQuery}
-            scriptSrc={ADVERTICA_TEST_SQUARE_2.scriptSrc}
+            width={ADVERTICA_TEST_BOTTOM_SQUARE.width}
+            height={ADVERTICA_TEST_BOTTOM_SQUARE.height}
+            adClass={ADVERTICA_TEST_BOTTOM_SQUARE.adClass}
+            domain={ADVERTICA_TEST_BOTTOM_SQUARE.domain}
+            affQuery={ADVERTICA_TEST_BOTTOM_SQUARE.affQuery}
+            scriptSrc={ADVERTICA_TEST_BOTTOM_SQUARE.scriptSrc}
           />
         </div>
       </main>
