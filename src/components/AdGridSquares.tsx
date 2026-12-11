@@ -1,5 +1,4 @@
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
-import AdSlot from "@/components/AdSlot";
 import { WhatsAppIcon } from "@/components/icons";
 
 // Link de convite do grupo de WhatsApp de ofertas do Clickbaixo — enviado
@@ -23,37 +22,20 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  * ali. Nada solto/jogado: cada anúncio fica contido dentro do card,
  * centralizado.
  *
- * Ocupação atual:
- * 1. Adsterra — reaproveita a key "midFeed" 300x250 já usada no meio do feed.
- * 2. Advertica — bloco "v2e00ffcf92" (conta nova "MetaDoc express" [605215]
- *    no publisher.advertica.com), gerado em 2026-12-10 depois que o bloco
- *    anterior desse espaço ("u6475295c50") não estava preenchendo nada.
+ * Ocupação atual (2026-12-11): a pedido do usuário, essa vitrine da home
+ * ficou só com Adsterra (os 2 espaços que eram da Advertica foram pra lá
+ * — ver página de coleção, ex. /colecao/natal — pra isolar cada rede numa
+ * página diferente e testar se é conflito entre as duas que impedia a
+ * Advertica de preencher).
+ * 1, 2 e 4. Adsterra — reaproveitam a mesma key "midFeed" 300x250 já
+ *    usada no meio do feed (igual já era feito no espaço 1).
  * 3. Banner próprio (não é anúncio de terceiro) divulgando o grupo de
- *    WhatsApp de ofertas do Clickbaixo — a pedido do usuário, aproveitando
- *    um dos espaços que ainda estava vazio.
- * 4. Advertica de novo — bloco "bc3ce661bec", segundo código gerado na
- *    mesma conta nova "MetaDoc express" [605215], substituindo o código
- *    ORIGINAL ("g7b4452281c") que estava aqui antes e também não estava
- *    preenchendo. Agora os dois espaços de Advertica usam a conta nova.
+ *    WhatsApp de ofertas do Clickbaixo.
  */
 export const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
 const ADSTERRA_SQUARE = {
   key: "11cc98364254e7ad3808c8caa67068ad", // mesma key do midFeed (300x250)
-} as const;
-
-const ADVERTICA_SQUARE = {
-  adClass: "v2e00ffcf92",
-  domain: "//data527.click",
-  affQuery: "/b5a9907e48b3917d265c/2e00ffcf92/?placementName=default",
-  scriptSrc: "//data527.click/js/responsive.js",
-} as const;
-
-const ADVERTICA_SQUARE_2 = {
-  adClass: "bc3ce661bec",
-  domain: "//data527.click",
-  affQuery: "/006ec010c629a6cd4b94/c3ce661bec/?placementName=default",
-  scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
 export type AdSquareSlot = {
@@ -90,13 +72,11 @@ export default function AdGridSquares() {
     {
       label: "Publicidade",
       content: (
-        <AdSlot
+        <AdSlotAdsterra
           width={SQUARE_SIZE.width}
           height={SQUARE_SIZE.height}
-          adClass={ADVERTICA_SQUARE.adClass}
-          domain={ADVERTICA_SQUARE.domain}
-          affQuery={ADVERTICA_SQUARE.affQuery}
-          scriptSrc={ADVERTICA_SQUARE.scriptSrc}
+          adKey={ADSTERRA_SQUARE.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA_SQUARE.key}`}
         />
       ),
     },
@@ -145,13 +125,11 @@ export default function AdGridSquares() {
     {
       label: "Publicidade",
       content: (
-        <AdSlot
+        <AdSlotAdsterra
           width={SQUARE_SIZE.width}
           height={SQUARE_SIZE.height}
-          adClass={ADVERTICA_SQUARE_2.adClass}
-          domain={ADVERTICA_SQUARE_2.domain}
-          affQuery={ADVERTICA_SQUARE_2.affQuery}
-          scriptSrc={ADVERTICA_SQUARE_2.scriptSrc}
+          adKey={ADSTERRA_SQUARE.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA_SQUARE.key}`}
         />
       ),
     },
