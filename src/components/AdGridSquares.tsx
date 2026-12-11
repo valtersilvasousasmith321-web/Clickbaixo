@@ -36,7 +36,7 @@ const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
  *    ORIGINAL ("g7b4452281c") que estava aqui antes e também não estava
  *    preenchendo. Agora os dois espaços de Advertica usam a conta nova.
  */
-const SQUARE_SIZE = { width: 300, height: 250 } as const;
+export const SQUARE_SIZE = { width: 300, height: 250 } as const;
 
 const ADSTERRA_SQUARE = {
   key: "11cc98364254e7ad3808c8caa67068ad", // mesma key do midFeed (300x250)
@@ -56,12 +56,12 @@ const ADVERTICA_SQUARE_2 = {
   scriptSrc: "//data527.click/js/responsive.js",
 } as const;
 
-type AdSquareSlot = {
+export type AdSquareSlot = {
   label: string;
   content: React.ReactNode;
 };
 
-function AdSquareCard({ label, content }: AdSquareSlot) {
+export function AdSquareCard({ label, content }: AdSquareSlot) {
   return (
     <div className="ad-square-card offer-card rounded-2xl overflow-hidden flex flex-col items-center mx-auto">
       <span className="ad-square-card-label w-full text-center text-[10px] font-bold uppercase tracking-wide py-1.5 border-b">
