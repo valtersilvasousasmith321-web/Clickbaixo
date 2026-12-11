@@ -76,6 +76,7 @@ const BY_REFERRAL_CODE_KEY = "vip:accounts-by-referral-code"; // hash: código -
 const REFERRAL_REWARDS_KEY = "vip:referral-rewards"; // lista: histórico de recompensas concedidas
 const SESSION_PREFIX = "vip:session:"; // string: token -> email (com TTL)
 const SEARCH_REQUESTS_KEY = "vip:buscas"; // lista: pedidos de busca personalizada
+const AD_CHECKS_KEY = "vip:verificacoes-anuncio"; // lista: verificações de anúncio/link de terceiro
 
 const SESSION_TTL_SECONDS = 60 * 24 * 60 * 60; // 60 dias
 
@@ -286,6 +287,64 @@ export async function markSearchRequestResolved(id: string): Promise<void> {
   if (index === -1) return;
   const updated: VipSearchRequest = { ...list[index], status: "respondido" };
   await kv.lset(SEARCH_REQUESTS_KEY, index, updated);
+}
+
+// ---- Verificação de anúncio/link de terceiro ("Verificar anúncio") ----
+//
+// Ferramenta pedida pelo usuário (2026-12-11): assinante VIP cola um link
+// de anúncio que viu em outro lugar (não é da base de ofertas do
+// Clickbaixo) e o sistema roda uma checagem automática na hora (ver
+// checkAdLink em lib/ad-fraud-check.ts) — sinal de golpe, preço batendo,
+// página existindo de verdade. O resultado já volta na hora pro
+// assinante, e cada verificação fica guardada aqui pra revisão manual
+// depois (o usuário pode corrigir o veredito se achar que o robô errou).
+
+export type AdCheckVerdict = "confiavel" | "atencao" | "alto_risco";
+
+export interface VipAdCheck {
+  id: string;
+  email: string;
+  url: string;
+  precoInformado?: string;
+  observacoes?: string;
+  verdict: AdCheckVerdict;
+  signals: string[];
+  checkedDomain: string | null;
+  finalUrl: string | null;
+  fetchOk: boolean;
+  reviewed: boolean;
+  createdAt: string;
+}
+
+export async function addAdCheck(
+  input: Omit<VipAdCheck, "id" | "reviewed" | "createdAt">
+): Promise<VipAdCheck> {
+  const check: VipAdCheck = {
+    ...input,
+    id: `adcheck-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    reviewed: false,
+    createdAt: new Date().toISOString(),
+  };
+  const kv = getClient();
+  if (kv) await kv.rpush(AD_CHECKS_KEY, check);
+  return check;
+}
+
+export async function getAdChecks(): Promise<VipAdCheck[]> {
+  const kv = getClient();
+  if (!kv) return [];
+  const list = await kv.lrange<VipAdCheck>(AD_CHECKS_KEY, 0, -1);
+  return list.reverse();
+}
+
+export async function markAdCheckReviewed(id: string): Promise<void> {
+  const kv = getClient();
+  if (!kv) return;
+  const list = await kv.lrange<VipAdCheck>(AD_CHECKS_KEY, 0, -1);
+  const index = list.findIndex((c) => c.id === id);
+  if (index === -1) return;
+  const updated: VipAdCheck = { ...list[index], reviewed: true };
+  await kv.lset(AD_CHECKS_KEY, index, updated);
 }
 
 // ---- Ciclo da assinatura (quem controla a data agora somos nós, não o

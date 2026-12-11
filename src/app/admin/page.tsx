@@ -5,7 +5,7 @@ import type { Offer, OfferDiagnostic } from "@/lib/offers";
 import { isOfferExpired } from "@/lib/offer-expiry";
 import type { StatsSummary } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
-import type { VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
+import type { VipAdCheck, VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
 import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketplace";
 import { SITE_INFO } from "@/lib/site-info";
@@ -234,6 +234,7 @@ export default function AdminPage() {
   const [vipAccounts, setVipAccounts] = useState<VipAccountSummary[] | null>(null);
   const [vipSearchRequests, setVipSearchRequests] = useState<VipSearchRequest[] | null>(null);
   const [vipReferralRewards, setVipReferralRewards] = useState<VipReferralReward[] | null>(null);
+  const [vipAdChecks, setVipAdChecks] = useState<VipAdCheck[] | null>(null);
 
   // Parceiros/indicadores externos (ver src/lib/partners.ts).
   const [partners, setPartners] = useState<Partner[] | null>(null);
@@ -363,13 +364,23 @@ export default function AdminPage() {
     setVipAccounts(data.accounts);
     setVipSearchRequests(data.searchRequests);
     setVipReferralRewards(data.referralRewards);
+    setVipAdChecks(data.adChecks);
   }
 
   async function handleResolveSearchRequest(id: string) {
     await fetch("/api/admin/vip", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
-      body: JSON.stringify({ id }),
+      body: JSON.stringify({ id, kind: "busca" }),
+    });
+    await loadVip();
+  }
+
+  async function handleReviewAdCheck(id: string) {
+    await fetch("/api/admin/vip", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ id, kind: "adcheck" }),
     });
     await loadVip();
   }
@@ -1305,6 +1316,56 @@ export default function AdminPage() {
                     </button>
                   </li>
                 ))}
+            </ul>
+          )}
+        </div>
+
+        <div>
+          <h3 className="text-[#16181b]/92 text-xs font-semibold uppercase tracking-wide mb-2 mt-2">
+            Verificações de anúncio ({vipAdChecks?.filter((c) => !c.reviewed).length ?? 0} não revisadas)
+          </h3>
+          {!vipAdChecks || vipAdChecks.length === 0 ? (
+            <p className="text-[#16181b]/92 text-xs">Nenhuma verificação ainda.</p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {vipAdChecks.slice(0, 30).map((c) => (
+                <li
+                  key={c.id}
+                  className={`rounded-lg border p-3 text-xs ${
+                    c.reviewed
+                      ? "border-[#16181b]/10 opacity-60"
+                      : c.verdict === "alto_risco"
+                        ? "border-red-400/50 bg-red-50"
+                        : c.verdict === "atencao"
+                          ? "border-amber-400/50 bg-amber-50"
+                          : "border-emerald-400/50 bg-emerald-50"
+                  }`}
+                >
+                  <p className="font-semibold text-[#16181b]">
+                    {c.email} · <span className="uppercase">{c.verdict.replace("_", " ")}</span>
+                  </p>
+                  <p className="text-[#16181b]/92 mt-1 break-all">{c.url}</p>
+                  {c.precoInformado && (
+                    <p className="text-[#16181b]/92 mt-0.5">Preço informado: {c.precoInformado}</p>
+                  )}
+                  {c.observacoes && <p className="text-[#16181b]/92 mt-0.5">Obs: {c.observacoes}</p>}
+                  <ul className="mt-1.5 flex flex-col gap-0.5">
+                    {c.signals.map((s, i) => (
+                      <li key={i} className="text-[#16181b]/92">
+                        • {s}
+                      </li>
+                    ))}
+                  </ul>
+                  {!c.reviewed && (
+                    <button
+                      onClick={() => handleReviewAdCheck(c.id)}
+                      className="mt-2 text-xs font-semibold text-[var(--theme-primary)] hover:underline"
+                    >
+                      Marcar como revisado
+                    </button>
+                  )}
+                </li>
+              ))}
             </ul>
           )}
         </div>

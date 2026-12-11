@@ -16,6 +16,7 @@ import {
   LockIcon,
   SparkleIcon,
   BrandMarkIcon,
+  ShieldCheckIcon,
 } from "@/components/icons";
 
 const STATUS_LABEL: Record<VipStatus, string> = {
@@ -328,6 +329,24 @@ export default function VipAreaClient({
                     </button>
                   </form>
                 )}
+              </section>
+
+              <section className="vip-panel p-4 flex flex-col gap-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="vip-icon-chip">
+                    <ShieldCheckIcon className="w-4 h-4" />
+                  </span>
+                  <h2 className="font-bold text-sm text-white">Verificar anúncio</h2>
+                </div>
+                <p className="text-white/55 text-xs leading-relaxed">
+                  Viu uma oferta suspeita em outro lugar? Cola o link aqui e a gente checa sinal de golpe na hora.
+                </p>
+                <Link
+                  href="/vip/area/verificar-anuncio"
+                  className="btn-vip-gold mt-auto rounded-full px-4 py-2 text-xs font-extrabold text-center"
+                >
+                  Verificar um link
+                </Link>
               </section>
             </>
           )}
