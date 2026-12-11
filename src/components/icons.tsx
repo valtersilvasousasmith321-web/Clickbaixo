@@ -241,6 +241,18 @@ export function BagIcon({ className }: IconProps) {
   );
 }
 
+export function PawIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="7" cy="8" r="1.6" />
+      <circle cx="12" cy="6" r="1.6" />
+      <circle cx="17" cy="8" r="1.6" />
+      <circle cx="19" cy="12.5" r="1.6" />
+      <path d="M12 11c-3 0-5.5 2.1-5.5 4.6 0 1.7 1.4 2.9 3 2.9.9 0 1.6-.3 2.5-.3s1.6.3 2.5.3c1.6 0 3-1.2 3-2.9 0-2.5-2.5-4.6-5.5-4.6Z" />
+    </svg>
+  );
+}
+
 export function CheckBadgeIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

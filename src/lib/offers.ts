@@ -25,6 +25,7 @@ export interface Offer {
     | "casa"
     | "livros"
     | "suplementos"
+    | "pet"
     | "outro";
   priceOld: number | null;
   priceNew: number;
@@ -317,7 +318,7 @@ export interface OfferDiagnostic {
 const VALID_CATEGORIES = new Set<Offer["category"]>([
   "tv", "monitor-projetor", "celular", "celular-usado", "notebook", "acessorios-pc",
   "eletrodomestico", "beleza", "ferramentas-utilidades", "smartwatch", "bolsas-mochilas",
-  "bijuterias-acessorios", "calcados", "roupas", "casa", "livros", "suplementos", "outro",
+  "bijuterias-acessorios", "calcados", "roupas", "casa", "livros", "suplementos", "pet", "outro",
 ]);
 
 // CDN de imagem esperado por parceiro — uma oferta com link de afiliado de

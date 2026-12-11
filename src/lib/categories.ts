@@ -26,6 +26,7 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   casa: "Casa, Cama e Banho",
   livros: "Livros",
   suplementos: "Suplementos e Fitness",
+  pet: "Pet Shop",
   outro: "Outros Achados",
 };
 
@@ -47,6 +48,7 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   casa: "cat-casa",
   livros: "cat-livros",
   suplementos: "cat-suplementos",
+  pet: "cat-pet",
   outro: "cat-outro",
 };
 
@@ -92,6 +94,7 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   casa: "Itens de casa, cama e banho em oferta — enxoval, decoração e utilidades domésticas com os melhores preços.",
   livros: "Livros com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee — romance, autoajuda, infantil e muito mais.",
   suplementos: "Suplementos, whey, creatina e itens de fitness com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee.",
+  pet: "Produtos pet em oferta: ração, antipulgas e carrapatos, vermífugos e outros cuidados pra cães e gatos, com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
 
@@ -113,6 +116,7 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "casa",
   "livros",
   "suplementos",
+  "pet",
   "outro",
 ];
 
