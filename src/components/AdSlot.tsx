@@ -66,13 +66,20 @@ export default function AdSlot({
   }, [width, height, adClass, domain, affQuery, scriptSrc, isResponsive]);
 
   return (
-    <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: isResponsive ? undefined : height }}>
+    <div
+      className={`ad-slot ${className ?? ""}`}
+      style={
+        isResponsive
+          ? { width: "100%", minHeight: 50 }
+          : { minHeight: height }
+      }
+    >
       <span className="ad-slot-label">Publicidade</span>
       <div
         ref={ref}
         style={
           isResponsive
-            ? { width: "100%", maxWidth: "100%", overflow: "hidden" }
+            ? { width: "100%", minHeight: 50, maxWidth: "100%", overflow: "hidden" }
             : { width, height, maxWidth: "100%", overflow: "hidden" }
         }
       />
