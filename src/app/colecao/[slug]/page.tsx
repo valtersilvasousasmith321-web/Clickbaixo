@@ -6,7 +6,7 @@ import { getClickCounts } from "@/lib/stats";
 import { getCollectionInfo } from "@/lib/collections";
 import { Section, discountPercent } from "@/components/OfferSection";
 import SiteFooter from "@/components/SiteFooter";
-import AdSlotAdsterra from "@/components/AdSlotAdsterra";
+import AdSlot from "@/components/AdSlot";
 import ViewTracker from "@/components/ViewTracker";
 import { FlameIcon, ArrowRightIcon, BrandMarkIcon } from "@/components/icons";
 import { buildItemListJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -15,13 +15,31 @@ export const dynamic = "force-dynamic";
 
 const SITE_URL = "https://clickbaixo.com.br";
 
-const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
-const ADSTERRA = {
-  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
-  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
-  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
-  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
+// TESTE A PEDIDO DO USUÁRIO (2026-12-11), isolado só nessa página de
+// coleção (ex.: /colecao/natal): o suporte da Advertica (Andreas, conta
+// "MetaDoc express" [605215]) pediu pra desativar temporariamente outros
+// scripts de anúncio pra ver se a Advertica passa a preencher sem
+// "concorrência" de outra rede na mesma página. Em vez de mexer nos 4
+// espaços da vitrine principal (AdGridSquares, na home), o usuário pediu
+// pra testar só aqui: tira a Adsterra dessa página inteira e usa só os 2
+// blocos da Advertica (os mesmos "v2e00ffcf92" e "bc3ce661bec" já usados
+// na home) no lugar. Os blocos da Advertica foram gerados como banner
+// 300x250 — por isso os 2 espaços aqui usam esse tamanho, em vez do
+// 728x90/320x50 que a Adsterra usava (um anúncio 300x250 não rende certo
+// forçado num espaço de leaderboard).
+const ADVERTICA_TEST_SQUARE = {
+  adClass: "v2e00ffcf92",
+  domain: "//data527.click",
+  affQuery: "/b5a9907e48b3917d265c/2e00ffcf92/?placementName=default",
+  scriptSrc: "//data527.click/js/responsive.js",
 } as const;
+const ADVERTICA_TEST_SQUARE_2 = {
+  adClass: "bc3ce661bec",
+  domain: "//data527.click",
+  affQuery: "/006ec010c629a6cd4b94/c3ce661bec/?placementName=default",
+  scriptSrc: "//data527.click/js/responsive.js",
+} as const;
+const ADVERTICA_TEST_SIZE = { width: 300, height: 250 } as const;
 
 export async function generateMetadata({
   params,
@@ -100,20 +118,14 @@ export default async function ColecaoPage({
         </div>
       </nav>
 
-      <div className="hidden sm:block">
-        <AdSlotAdsterra
-          width={ADSTERRA.topDesktop.width}
-          height={ADSTERRA.topDesktop.height}
-          adKey={ADSTERRA.topDesktop.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
-        />
-      </div>
-      <div className="sm:hidden">
-        <AdSlotAdsterra
-          width={ADSTERRA.topMobile.width}
-          height={ADSTERRA.topMobile.height}
-          adKey={ADSTERRA.topMobile.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+      <div className="flex justify-center py-3">
+        <AdSlot
+          width={ADVERTICA_TEST_SIZE.width}
+          height={ADVERTICA_TEST_SIZE.height}
+          adClass={ADVERTICA_TEST_SQUARE.adClass}
+          domain={ADVERTICA_TEST_SQUARE.domain}
+          affQuery={ADVERTICA_TEST_SQUARE.affQuery}
+          scriptSrc={ADVERTICA_TEST_SQUARE.scriptSrc}
         />
       </div>
 
@@ -144,20 +156,14 @@ export default async function ColecaoPage({
           Ver todas as ofertas <ArrowRightIcon className="w-4 h-4" />
         </Link>
 
-        <div className="hidden sm:block mt-10">
-          <AdSlotAdsterra
-            width={ADSTERRA.bottomDesktop.width}
-            height={ADSTERRA.bottomDesktop.height}
-            adKey={ADSTERRA.bottomDesktop.key}
-            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
-          />
-        </div>
-        <div className="sm:hidden mt-10">
-          <AdSlotAdsterra
-            width={ADSTERRA.bottomMobile.width}
-            height={ADSTERRA.bottomMobile.height}
-            adKey={ADSTERRA.bottomMobile.key}
-            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
+        <div className="flex justify-center mt-10">
+          <AdSlot
+            width={ADVERTICA_TEST_SIZE.width}
+            height={ADVERTICA_TEST_SIZE.height}
+            adClass={ADVERTICA_TEST_SQUARE_2.adClass}
+            domain={ADVERTICA_TEST_SQUARE_2.domain}
+            affQuery={ADVERTICA_TEST_SQUARE_2.affQuery}
+            scriptSrc={ADVERTICA_TEST_SQUARE_2.scriptSrc}
           />
         </div>
       </main>
