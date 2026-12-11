@@ -6,6 +6,19 @@ import { GiftIcon, BrandMarkIcon } from "@/components/icons";
 
 type Status = "idle" | "loading" | "pix" | "error";
 
+// Mesma promoção de Natal de src/lib/vip.ts (preço real cobrado no
+// servidor), só que repetida aqui em vez de importada: esse componente é
+// client-side ("use client") e lib/vip.ts puxa @upstash/redis + crypto do
+// Node, que não rodam no navegador. Se mudar a janela/preço lá, espelhar
+// aqui também.
+const CHRISTMAS_PROMO_PRICE = 1.99;
+const CHRISTMAS_PROMO_START = new Date("2026-12-11T00:00:00-03:00");
+const CHRISTMAS_PROMO_END = new Date("2026-12-25T23:59:59-03:00");
+function isChristmasPromoActive(): boolean {
+  const now = new Date();
+  return now >= CHRISTMAS_PROMO_START && now <= CHRISTMAS_PROMO_END;
+}
+
 function Nav() {
   return (
     <nav className="site-nav sticky top-0 z-40">
@@ -113,9 +126,15 @@ export default function VipCadastroPage() {
       <Nav />
       <main className="flex-1 flex flex-col items-center px-4 py-14 max-w-md mx-auto w-full">
         <h1 className="text-2xl font-extrabold text-white text-center">Assinar Clickbaixo VIP</h1>
-        <p className="text-white/55 text-sm mt-2 text-center">
-          R$9,90/mês via Pix — cancele quando quiser.
-        </p>
+        {isChristmasPromoActive() ? (
+          <p className="text-white/55 text-sm mt-2 text-center">
+            🎄 1º mês por <span className="text-white font-bold">R${CHRISTMAS_PROMO_PRICE.toFixed(2).replace(".", ",")}</span>, depois R$9,90/mês via Pix — cancele quando quiser.
+          </p>
+        ) : (
+          <p className="text-white/55 text-sm mt-2 text-center">
+            R$9,90/mês via Pix — cancele quando quiser.
+          </p>
+        )}
 
         {referralCode && (
           <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-3 py-1.5">

@@ -1,10 +1,12 @@
 import { randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
+  CHRISTMAS_PROMO_PRICE,
   createUniqueReferralCode,
   getVipAccount,
   getVipAccountByReferralCode,
   hashPassword,
+  isChristmasPromoActive,
   isVipConfigured,
   normalizeEmail,
   saveVipAccount,
@@ -18,6 +20,7 @@ function tomorrowISO(): string {
   d.setDate(d.getDate() + 1);
   return d.toISOString().slice(0, 10);
 }
+
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
@@ -82,9 +85,15 @@ export async function POST(req: NextRequest) {
   }
 
   const mpSubscriptionId = randomBytes(8).toString("hex");
+  const promoActive = isChristmasPromoActive();
 
   try {
-    const pix = await createVipPixCharge({ mpSubscriptionId, payerEmail: email, payerCpfCnpj: cpfCnpj });
+    const pix = await createVipPixCharge({
+      mpSubscriptionId,
+      payerEmail: email,
+      payerCpfCnpj: cpfCnpj,
+      amount: promoActive ? CHRISTMAS_PROMO_PRICE : undefined,
+    });
 
     const account: VipAccount = {
       email,
@@ -100,6 +109,7 @@ export async function POST(req: NextRequest) {
       updatedAt: new Date().toISOString(),
       referralCode: await createUniqueReferralCode(),
       referredBy,
+      firstCyclePromoPrice: promoActive ? CHRISTMAS_PROMO_PRICE : undefined,
     };
     await saveVipAccount(account);
 

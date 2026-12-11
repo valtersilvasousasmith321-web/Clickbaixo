@@ -49,11 +49,15 @@ export async function GET(req: NextRequest) {
       if (payment.pix) {
         pix = { qrCodeImage: payment.pix.qrCodeBase64, copiaECola: payment.pix.copiaECola, expirationDate: null };
       } else {
-        // Expirou ou foi cancelado — gera um Pix novo pro mesmo ciclo.
+        // Expirou ou foi cancelado — gera um Pix novo pro mesmo ciclo. Se
+        // ainda é o 1º ciclo (nunca ativou) e a conta tem preço promocional
+        // guardado, mantém esse preço — nunca cobra o cheio por causa de o
+        // Pix anterior ter expirado.
         const charge = await createVipPixCharge({
           mpSubscriptionId: account.mpSubscriptionId,
           payerEmail: account.email,
           payerCpfCnpj: account.cpfCnpj,
+          amount: account.status === "pendente" ? account.firstCyclePromoPrice : undefined,
         });
         account = { ...account, lastPaymentId: charge.paymentId, updatedAt: new Date().toISOString() };
         await saveVipAccount(account);

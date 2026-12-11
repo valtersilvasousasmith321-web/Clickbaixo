@@ -43,6 +43,31 @@ export interface VipAccount {
   referralCode: string;
   referredBy?: string;
   referralRewardGrantedAt?: string;
+  // Preço promocional do 1º ciclo (ex.: promoção de Natal, R$1,99), só pra
+  // quem se cadastrou dentro da janela da promoção. Guardado na conta pra
+  // se o Pix do 1º ciclo expirar e precisar gerar de novo (ver
+  // /api/vip/me), a cobrança nova continue no mesmo preço — nunca recalcula
+  // pela data atual, porque a promoção pode já ter acabado nesse meio
+  // tempo. A partir do 2º ciclo (renovação mensal) sempre cobra o preço
+  // cheio, independente desse campo.
+  firstCyclePromoPrice?: number;
+}
+
+// Promoção de Natal 2026, a pedido do usuário: quem assina o VIP dentro
+// dessa janela paga só R$1,99 no 1º mês (em vez dos R$9,90 normais). Do 2º
+// mês em diante (renovação) sempre volta pro preço cheio — ver
+// handleVipPaymentApproved no webhook do marketplace, que nunca usa esse
+// preço promocional. Janela: do dia 2026-12-11 até o fim do dia de Natal
+// (2026-12-25), horário de Brasília. Usado tanto no servidor (preço real
+// cobrado) quanto na página de cadastro (texto exibido) — se quiser
+// estender/encerrar a promoção antes, é só mudar as datas aqui.
+export const CHRISTMAS_PROMO_PRICE = 1.99;
+const CHRISTMAS_PROMO_START = new Date("2026-12-11T00:00:00-03:00");
+const CHRISTMAS_PROMO_END = new Date("2026-12-25T23:59:59-03:00");
+
+export function isChristmasPromoActive(): boolean {
+  const now = new Date();
+  return now >= CHRISTMAS_PROMO_START && now <= CHRISTMAS_PROMO_END;
 }
 
 const ACCOUNTS_KEY = "vip:accounts"; // hash: email -> VipAccount (JSON)

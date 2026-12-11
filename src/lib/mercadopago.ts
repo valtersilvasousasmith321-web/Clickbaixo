@@ -160,10 +160,17 @@ export async function createVipPixCharge(input: {
   mpSubscriptionId: string;
   payerEmail: string;
   payerCpfCnpj?: string;
+  // Preço diferente do padrão (R$9,90) — usado só no 1º ciclo de quem
+  // entrou numa promoção (ex.: promoção de Natal, R$1,99). Omitido = preço
+  // cheio normal.
+  amount?: number;
 }): Promise<PixPaymentResult> {
   return createPixPayment({
-    amount: 9.9,
-    description: "Assinatura Clickbaixo VIP",
+    amount: input.amount ?? 9.9,
+    description:
+      input.amount !== undefined
+        ? `Assinatura Clickbaixo VIP (promoção)`
+        : "Assinatura Clickbaixo VIP",
     payerEmail: input.payerEmail,
     payerCpfCnpj: input.payerCpfCnpj,
     externalReference: `vip-${input.mpSubscriptionId}`,

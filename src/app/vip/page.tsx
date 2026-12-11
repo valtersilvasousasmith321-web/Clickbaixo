@@ -4,6 +4,11 @@ import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { CheckBadgeIcon, BoltIcon, CrownIcon, SparkleIcon, BrandMarkIcon } from "@/components/icons";
+import { CHRISTMAS_PROMO_PRICE, isChristmasPromoActive } from "@/lib/vip";
+
+// Página renderizada por requisição (não estática) pra promoção de Natal
+// aparecer/sumir sozinha nas datas certas, sem precisar de novo deploy.
+export const dynamic = "force-dynamic";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 const ADSTERRA = {
@@ -27,6 +32,8 @@ const BENEFITS = [
 ];
 
 export default function VipPage() {
+  const promoActive = isChristmasPromoActive();
+
   return (
     <div className="vip-page-bg flex-1 flex flex-col">
       <ViewTracker />
@@ -61,9 +68,19 @@ export default function VipPage() {
         <h1 className="relative z-10 mt-4 text-3xl sm:text-4xl font-black text-white tracking-tight">
           Veja a oferta antes de todo mundo
         </h1>
-        <p className="relative z-10 mt-3 text-white/60 text-sm sm:text-base">
-          Por R$9,90/mês, sem fidelidade — cancela quando quiser.
-        </p>
+        {promoActive ? (
+          <p className="relative z-10 mt-3 text-white/60 text-sm sm:text-base">
+            <span className="vip-badge-gold inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide rounded-full px-2.5 py-1 mr-1.5 align-middle">
+              🎄 Promoção de Natal
+            </span>
+            1º mês por <span className="text-white font-extrabold">R${CHRISTMAS_PROMO_PRICE.toFixed(2).replace(".", ",")}</span>,
+            depois R$9,90/mês — sem fidelidade, cancela quando quiser.
+          </p>
+        ) : (
+          <p className="relative z-10 mt-3 text-white/60 text-sm sm:text-base">
+            Por R$9,90/mês, sem fidelidade — cancela quando quiser.
+          </p>
+        )}
 
         <div className="relative z-10 mt-8 grid gap-3 text-left">
           {BENEFITS.map((b) => (
