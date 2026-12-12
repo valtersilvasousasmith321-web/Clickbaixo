@@ -114,54 +114,137 @@ async function makeQrDataUri(text: string): Promise<string> {
   });
 }
 
+const PAPER = "#f3f4f8";
+const SAVINGS_RED = "#dc2626";
+
 const styles = StyleSheet.create({
   page: {
-    paddingTop: 28,
-    paddingBottom: 36,
-    paddingHorizontal: 24,
+    paddingTop: 26,
+    paddingBottom: 40,
+    paddingHorizontal: 26,
     fontFamily: "Helvetica",
-    backgroundColor: "#ffffff",
+    backgroundColor: PAPER,
   },
   coverPage: {
     backgroundColor: INK,
     padding: 0,
   },
+  coverSwooshBig: {
+    position: "absolute",
+    top: -220,
+    right: -160,
+    width: 560,
+    height: 560,
+    borderRadius: 280,
+    backgroundColor: ACCENT,
+    opacity: 0.16,
+  },
+  coverSwooshSmall: {
+    position: "absolute",
+    bottom: -140,
+    left: -120,
+    width: 360,
+    height: 360,
+    borderRadius: 180,
+    backgroundColor: "#2a6df0",
+    opacity: 0.14,
+  },
+  coverDiagStripe: {
+    position: "absolute",
+    top: 210,
+    left: -80,
+    width: 760,
+    height: 86,
+    backgroundColor: ACCENT,
+    opacity: 0.9,
+    transform: "rotate(-7deg)",
+  },
   coverInner: {
     flex: 1,
     justifyContent: "space-between",
-    padding: 40,
+    padding: 42,
   },
   coverTopRow: {
     flexDirection: "row",
     alignItems: "center",
   },
   coverLogoMark: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  coverLogoMarkText: {
+    color: "#ffffff",
+    fontSize: 20,
+    fontFamily: "Helvetica-Bold",
   },
   coverWordmark: {
     color: "#ffffff",
-    fontSize: 42,
+    fontSize: 34,
     fontFamily: "Helvetica-Bold",
     marginLeft: 14,
+  },
+  coverEditionPill: {
+    marginLeft: "auto",
+    backgroundColor: "rgba(255,255,255,0.14)",
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  coverEditionPillText: {
+    color: "#ffffff",
+    fontSize: 8.5,
+    fontFamily: "Helvetica-Bold",
   },
   coverMiddle: {
     alignItems: "center",
   },
-  coverTagline: {
-    color: ACCENT,
-    fontSize: 22,
+  coverKicker: {
+    color: "#ffffff",
+    fontSize: 11,
     fontFamily: "Helvetica-Bold",
-    marginBottom: 10,
+    letterSpacing: 2,
+    marginBottom: 8,
     textAlign: "center",
   },
+  coverTagline: {
+    color: "#ffffff",
+    fontSize: 40,
+    fontFamily: "Helvetica-Bold",
+    marginBottom: 14,
+    textAlign: "center",
+  },
+  coverTaglineAccent: {
+    color: ACCENT,
+  },
   coverSubtitle: {
-    color: "#c7cad1",
+    color: "#d7dae1",
     fontSize: 12,
     textAlign: "center",
-    maxWidth: 360,
-    lineHeight: 1.5,
+    maxWidth: 380,
+    lineHeight: 1.6,
+    marginBottom: 20,
+  },
+  partnerStrip: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 8,
+  },
+  partnerPill: {
+    backgroundColor: "rgba(255,255,255,0.12)",
+    borderRadius: 999,
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.25)",
+  },
+  partnerPillText: {
+    color: "#ffffff",
+    fontSize: 8.5,
+    fontFamily: "Helvetica-Bold",
   },
   coverBottomRow: {
     flexDirection: "row",
@@ -170,85 +253,125 @@ const styles = StyleSheet.create({
   },
   coverEdition: {
     color: "#9aa0ab",
-    fontSize: 9,
+    fontSize: 8.5,
     maxWidth: 300,
-    lineHeight: 1.4,
+    lineHeight: 1.5,
   },
   coverQrBox: {
     backgroundColor: "#ffffff",
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
     alignItems: "center",
+    borderWidth: 3,
+    borderColor: ACCENT,
   },
   coverQrImg: {
-    width: 86,
-    height: 86,
+    width: 84,
+    height: 84,
   },
   coverQrCaption: {
     fontSize: 8,
     color: INK,
+    fontFamily: "Helvetica-Bold",
     marginTop: 6,
     textAlign: "center",
-    maxWidth: 90,
+    maxWidth: 96,
   },
   categoryBand: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-    marginBottom: 14,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    marginBottom: 16,
+  },
+  categoryBandLeft: {
+    flexDirection: "column",
   },
   categoryBandTitle: {
     color: "#ffffff",
-    fontSize: 16,
+    fontSize: 20,
     fontFamily: "Helvetica-Bold",
   },
   categoryBandBrand: {
     color: "#ffffff",
     fontSize: 9,
     opacity: 0.85,
+    marginTop: 2,
+  },
+  categoryBandCountPill: {
+    backgroundColor: "rgba(255,255,255,0.22)",
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  categoryBandCountText: {
+    color: "#ffffff",
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
   },
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 10,
+    gap: 14,
   },
   card: {
     width: "48%",
+    backgroundColor: "#ffffff",
     borderWidth: 1,
-    borderColor: "#e5e7eb",
-    borderRadius: 8,
-    padding: 10,
+    borderColor: "#e8e9ee",
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 14,
+  },
+  cardTopBar: {
+    height: 4,
+    borderRadius: 2,
     marginBottom: 10,
+    marginHorizontal: -2,
   },
   cardImageBox: {
     width: "100%",
-    height: 110,
+    height: 150,
     backgroundColor: "#f4f6fb",
-    borderRadius: 6,
+    borderRadius: 7,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 8,
+    marginBottom: 10,
+    position: "relative",
   },
   cardImage: {
     width: "100%",
-    height: 110,
+    height: 150,
     objectFit: "contain",
-    borderRadius: 6,
+    borderRadius: 7,
   },
   cardImagePlaceholder: {
     fontSize: 8,
     color: MUTED,
     textAlign: "center",
   },
+  discountBadge: {
+    position: "absolute",
+    top: 6,
+    right: 6,
+    backgroundColor: SAVINGS_RED,
+    borderRadius: 5,
+    paddingVertical: 3,
+    paddingHorizontal: 6,
+  },
+  discountBadgeText: {
+    color: "#ffffff",
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
+  },
   cardTitle: {
-    fontSize: 9.5,
+    fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
     color: INK,
-    marginBottom: 6,
-    lineHeight: 1.3,
+    marginBottom: 8,
+    lineHeight: 1.35,
   },
   cardBottomRow: {
     flexDirection: "row",
@@ -257,41 +380,62 @@ const styles = StyleSheet.create({
   },
   priceBlock: { flexGrow: 1 },
   priceOld: {
-    fontSize: 8,
+    fontSize: 8.5,
     color: MUTED,
     textDecoration: "line-through",
   },
   priceNew: {
-    fontSize: 13,
+    fontSize: 16,
     fontFamily: "Helvetica-Bold",
     color: "#15803d",
+    marginTop: 1,
   },
   partnerLabel: {
-    fontSize: 7,
-    color: MUTED,
-    marginTop: 2,
+    fontSize: 7.5,
+    color: "#ffffff",
+    backgroundColor: "#475569",
+    borderRadius: 4,
+    paddingVertical: 2,
+    paddingHorizontal: 5,
+    marginTop: 4,
+    alignSelf: "flex-start",
+  },
+  qrBlock: {
+    alignItems: "center",
+    backgroundColor: "#f4f6fb",
+    borderRadius: 8,
+    padding: 5,
   },
   qrMini: {
-    width: 46,
-    height: 46,
-    marginLeft: 6,
+    width: 48,
+    height: 48,
   },
   qrMiniCaption: {
     fontSize: 6,
-    color: MUTED,
+    color: INK,
+    fontFamily: "Helvetica-Bold",
     textAlign: "center",
-    width: 46,
-    marginTop: 2,
+    width: 52,
+    marginTop: 3,
+    lineHeight: 1.2,
   },
   footer: {
     position: "absolute",
-    bottom: 14,
-    left: 24,
-    right: 24,
+    bottom: 16,
+    left: 26,
+    right: 26,
+    borderTopWidth: 1.4,
+    borderTopColor: "#d8dae3",
+    paddingTop: 8,
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems: "center",
     fontSize: 8,
     color: MUTED,
+  },
+  footerBrand: {
+    fontFamily: "Helvetica-Bold",
+    color: INK,
   },
 });
 
@@ -301,7 +445,13 @@ interface PreparedOffer {
   qrDataUri: string;
 }
 
-function ProductCard({ item }: { item: PreparedOffer }) {
+function ProductCard({
+  item,
+  color,
+}: {
+  item: PreparedOffer;
+  color: string;
+}) {
   const { offer, imageDataUri, qrDataUri } = item;
   const discountPct =
     offer.priceOld && offer.priceOld > offer.priceNew
@@ -309,6 +459,7 @@ function ProductCard({ item }: { item: PreparedOffer }) {
       : null;
   return (
     <View style={styles.card} wrap={false}>
+      <View style={[styles.cardTopBar, { backgroundColor: color }]} />
       <View style={styles.cardImageBox}>
         {imageDataUri ? (
           // eslint-disable-next-line jsx-a11y/alt-text
@@ -316,75 +467,116 @@ function ProductCard({ item }: { item: PreparedOffer }) {
         ) : (
           <Text style={styles.cardImagePlaceholder}>Foto indisponível</Text>
         )}
+        {discountPct ? (
+          <View style={styles.discountBadge}>
+            <Text style={styles.discountBadgeText}>-{discountPct}%</Text>
+          </View>
+        ) : null}
       </View>
       <Text style={styles.cardTitle}>
-        {offer.title.length > 70 ? `${offer.title.slice(0, 68)}…` : offer.title}
+        {offer.title.length > 76 ? `${offer.title.slice(0, 74)}…` : offer.title}
       </Text>
       <View style={styles.cardBottomRow}>
         <View style={styles.priceBlock}>
           {offer.priceOld && discountPct ? (
             <Text style={styles.priceOld}>De {formatBRL(offer.priceOld)}</Text>
           ) : null}
-          <Text style={styles.priceNew}>
-            {formatBRL(offer.priceNew)}
-            {discountPct ? ` · -${discountPct}%` : ""}
-          </Text>
+          <Text style={styles.priceNew}>{formatBRL(offer.priceNew)}</Text>
           <Text style={styles.partnerLabel}>{getPartnerName(offer.affiliateUrl)}</Text>
         </View>
-        <View>
+        <View style={styles.qrBlock}>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <Image src={qrDataUri} style={styles.qrMini} />
-          <Text style={styles.qrMiniCaption}>Escaneie p/ comprar</Text>
+          <Text style={styles.qrMiniCaption}>Escaneie{"\n"}e compre</Text>
         </View>
       </View>
     </View>
   );
 }
 
+// Uma única <Page> por categoria — mesmo que tenha 40 produtos. O
+// react-pdf quebra sozinho em quantas páginas físicas forem precisas,
+// preenchendo cada uma até onde os cards cabem de verdade (em vez da
+// divisão manual "de 6 em 6" que deixava folha pela metade quando o
+// card real era mais alto do que a conta). A faixa colorida e o rodapé
+// são `fixed`, então repetem em toda página física que essa categoria
+// ocupar; cada card tem `wrap={false}` pra nunca ser cortado ao meio
+// entre duas páginas.
 function CategoryPage({
   category,
   items,
-  pageLabel,
 }: {
   category: CategoryKey;
   items: PreparedOffer[];
-  pageLabel: string;
 }) {
   const color = CATEGORY_COLORS[category];
+  const total = items.length;
   return (
     <Page size="A4" style={styles.page}>
-      <View style={[styles.categoryBand, { backgroundColor: color }]}>
-        <Text style={styles.categoryBandTitle}>{CATEGORY_LABELS[category]}</Text>
-        <Text style={styles.categoryBandBrand}>clickbaixo.com.br</Text>
+      <View style={[styles.categoryBand, { backgroundColor: color }]} fixed>
+        <View style={styles.categoryBandLeft}>
+          <Text style={styles.categoryBandTitle}>{CATEGORY_LABELS[category]}</Text>
+          <Text style={styles.categoryBandBrand}>clickbaixo.com.br</Text>
+        </View>
+        <View style={styles.categoryBandCountPill}>
+          <Text style={styles.categoryBandCountText}>
+            {total} {total === 1 ? "oferta" : "ofertas"}
+          </Text>
+        </View>
       </View>
       <View style={styles.grid}>
         {items.map((item) => (
-          <ProductCard key={item.offer.id} item={item} />
+          <ProductCard key={item.offer.id} item={item} color={color} />
         ))}
       </View>
       <View style={styles.footer} fixed>
-        <Text>Clickbaixo — catálogo de ofertas</Text>
-        <Text render={() => pageLabel} />
+        <Text style={styles.footerBrand}>Clickbaixo — catálogo de ofertas</Text>
+        <Text
+          render={({ pageNumber, totalPages }) => `Página ${pageNumber} de ${totalPages}`}
+        />
       </View>
     </Page>
   );
 }
 
 function CoverPage({ editionLabel, homeQr }: { editionLabel: string; homeQr: string }) {
+  const partners = ["Amazon", "Mercado Livre", "AliExpress", "Magalu", "Shopee"];
   return (
     <Page size="A4" style={[styles.page, styles.coverPage]}>
+      <View style={styles.coverSwooshBig} />
+      <View style={styles.coverSwooshSmall} />
+      <View style={styles.coverDiagStripe} />
       <View style={styles.coverInner}>
         <View style={styles.coverTopRow}>
-          <View style={[styles.coverLogoMark, { backgroundColor: ACCENT }]} />
+          <View style={[styles.coverLogoMark, { backgroundColor: ACCENT }]}>
+            <Text style={styles.coverLogoMarkText}>C</Text>
+          </View>
           <Text style={styles.coverWordmark}>Clickbaixo</Text>
+          <View style={styles.coverEditionPill}>
+            <Text style={styles.coverEditionPillText}>
+              {new Date()
+                .toLocaleDateString("pt-BR", { month: "long", year: "numeric" })
+                .toUpperCase()}
+            </Text>
+          </View>
         </View>
         <View style={styles.coverMiddle}>
-          <Text style={styles.coverTagline}>Catálogo de Ofertas</Text>
+          <Text style={styles.coverKicker}>AS MELHORES OFERTAS DA INTERNET</Text>
+          <Text style={styles.coverTagline}>
+            Catálogo de{"\n"}
+            <Text style={styles.coverTaglineAccent}>Ofertas</Text>
+          </Text>
           <Text style={styles.coverSubtitle}>
             TVs, celulares, eletrodomésticos, pet shop e muito mais — os
-            melhores preços da Amazon, Mercado Livre, AliExpress, Magalu e
-            Shopee, reunidos num só lugar.
+            melhores preços reunidos num só lugar, com desconto já aplicado.
           </Text>
+          <View style={styles.partnerStrip}>
+            {partners.map((p) => (
+              <View key={p} style={styles.partnerPill}>
+                <Text style={styles.partnerPillText}>{p}</Text>
+              </View>
+            ))}
+          </View>
         </View>
         <View style={styles.coverBottomRow}>
           <Text style={styles.coverEdition}>{editionLabel}</Text>
@@ -392,7 +584,7 @@ function CoverPage({ editionLabel, homeQr }: { editionLabel: string; homeQr: str
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
             <Image src={homeQr} style={styles.coverQrImg} />
             <Text style={styles.coverQrCaption}>
-              Aponte a câmera e veja tudo
+              Aponte a câmera{"\n"}e veja tudo
             </Text>
           </View>
         </View>
@@ -436,23 +628,22 @@ export async function buildCatalogPdf(
     year: "numeric",
   })} — preços sujeitos a alteração pelo parceiro a qualquer momento`;
 
-  // Monta as páginas manualmente (grupos de 6, sem misturar categoria).
-  type PageGroup = { category: CategoryKey; items: PreparedOffer[] };
-  const pageGroups: PageGroup[] = [];
+  // Uma seção (uma <Page> em JSX) por categoria, com TODOS os produtos
+  // dela — o react-pdf é quem decide em quantas páginas físicas isso vira,
+  // preenchendo cada uma por completo antes de passar pra próxima.
+  const sections: { category: CategoryKey; items: PreparedOffer[] }[] = [];
   for (const cat of CATEGORY_ORDER) {
     const list = byCategory.get(cat) ?? [];
     if (list.length === 0) continue;
-    for (let i = 0; i < list.length; i += 6) {
-      const chunk = list.slice(i, i + 6).map((offer) => ({
+    sections.push({
+      category: cat,
+      items: list.map((offer) => ({
         offer,
         imageDataUri: imagesMap.get(offer.imageUrl) ?? null,
         qrDataUri: qrMap.get(offer.id) as string,
-      }));
-      pageGroups.push({ category: cat, items: chunk });
-    }
+      })),
+    });
   }
-
-  const totalPages = pageGroups.length + 1; // +1 da capa
 
   const doc = (
     <Document
@@ -461,13 +652,8 @@ export async function buildCatalogPdf(
       subject="Catálogo de ofertas"
     >
       <CoverPage editionLabel={editionLabel} homeQr={homeQr} />
-      {pageGroups.map((group, idx) => (
-        <CategoryPage
-          key={`${group.category}-${idx}`}
-          category={group.category}
-          items={group.items}
-          pageLabel={`Página ${idx + 2} de ${totalPages}`}
-        />
+      {sections.map((section) => (
+        <CategoryPage key={section.category} category={section.category} items={section.items} />
       ))}
     </Document>
   );

@@ -17,7 +17,11 @@ import { buildCatalogPdf } from "@/lib/catalog-pdf";
 export const maxDuration = 60;
 
 const CACHE_TTL_SECONDS = 20 * 60; // 20 minutos
-const REDIS_KEY = "catalogo:pdf-base64";
+// O "v2" no nome da chave é de propósito: toda vez que o layout do PDF
+// mudar de um jeito visual (não só preço/produto), bump nesse sufixo —
+// assim ninguém baixa, por até 20 minutos, um catálogo com o layout
+// antigo que ficou cacheado de antes do ajuste.
+const REDIS_KEY = "catalogo:pdf-base64:v2";
 const REDIS_META_KEY = "catalogo:pdf-gerado-em";
 
 function getClient(): Redis | null {
