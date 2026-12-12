@@ -917,22 +917,30 @@ export default function AdminPage() {
   // está no ar agora, então vem sempre com preço/produto atualizado; o
   // servidor guarda o resultado por um tempo (ver src/app/api/admin/
   // catalogo/route.ts) pra não precisar remontar tudo a cada clique.
-  async function handleDownloadCatalog() {
+  async function handleDownloadCatalog(comFotos: boolean) {
     setDownloadingCatalog(true);
-    setCatalogMsg("Montando o catálogo (pode levar um minuto na primeira vez)...");
+    setCatalogMsg(
+      comFotos
+        ? "Montando o catálogo com fotos (pode levar um pouco, baixando a imagem de cada produto)..."
+        : "Montando o catálogo sem fotos (bem mais rápido)..."
+    );
     try {
-      const res = await fetch("/api/admin/catalogo", {
+      const res = await fetch(`/api/admin/catalogo${comFotos ? "" : "?fotos=0"}`, {
         headers: { "x-admin-password": adminPassword },
       });
       if (!res.ok) {
-        setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");
+        setCatalogMsg(
+          comFotos
+            ? "Não consegui gerar o catálogo com fotos agora (pode ser muita coisa pro servidor montar de uma vez). Tenta a versão sem fotos, ou de novo em alguns minutos."
+            : "Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos."
+        );
         return;
       }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `clickbaixo-catalogo-${new Date().toISOString().slice(0, 10)}.pdf`;
+      a.download = `clickbaixo-catalogo-${new Date().toISOString().slice(0, 10)}${comFotos ? "" : "-sem-fotos"}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
       setCatalogMsg("Catálogo baixado — já pode imprimir.");
@@ -2134,17 +2142,28 @@ export default function AdminPage() {
             <strong>Catálogo físico (PDF):</strong> capa + todos os produtos
             ativos, organizados por categoria, com QR code em cada um levando
             direto pra página da oferta — pra imprimir e entregar pra quem
-            prefere ver em papel. Vem sempre com os preços de agora; a
-            primeira geração depois de um tempo parado pode levar um pouco
-            mais pra montar.
+            prefere ver em papel. Vem sempre com os preços de agora. Com
+            muitos produtos, baixar a foto de cada um pode demorar ou até
+            falhar no servidor — se acontecer, usa a versão &quot;sem
+            fotos&quot; (bem mais rápida e confiável; os QR codes e preços
+            continuam todos lá).
           </p>
-          <button
-            onClick={handleDownloadCatalog}
-            disabled={downloadingCatalog}
-            className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60 self-start"
-          >
-            {downloadingCatalog ? "Gerando catálogo..." : "Baixar catálogo (PDF)"}
-          </button>
+          <div className="flex gap-2 flex-wrap">
+            <button
+              onClick={() => handleDownloadCatalog(true)}
+              disabled={downloadingCatalog}
+              className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60"
+            >
+              {downloadingCatalog ? "Gerando..." : "Baixar catálogo com fotos (PDF)"}
+            </button>
+            <button
+              onClick={() => handleDownloadCatalog(false)}
+              disabled={downloadingCatalog}
+              className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60"
+            >
+              {downloadingCatalog ? "Gerando..." : "Baixar sem fotos (mais rápido)"}
+            </button>
+          </div>
           {catalogMsg && (
             <p className="text-sm text-[#16181b]/92">{catalogMsg}</p>
           )}

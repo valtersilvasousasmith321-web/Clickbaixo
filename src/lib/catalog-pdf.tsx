@@ -57,7 +57,7 @@ function formatBRL(value: number): string {
 // deixar uma imagem ruim derrubar o catálogo inteiro. ----
 async function fetchImageDataUri(
   url: string,
-  timeoutMs = 3500
+  timeoutMs = 2200
 ): Promise<string | null> {
   try {
     const controller = new AbortController();
@@ -71,22 +71,32 @@ async function fetchImageDataUri(
     const contentType = res.headers.get("content-type") ?? "image/jpeg";
     if (!contentType.startsWith("image/")) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length === 0 || buf.length > 6_000_000) return null;
+    // Capado baixo de propósito: catálogo com +400 produtos não pode virar
+    // um PDF de dezenas de MB (trava geração e estoura limite de tamanho
+    // do cache no Redis) — uma foto de produto de e-commerce quase sempre
+    // já é pequena; se vier grande, melhor usar o quadro "foto
+    // indisponível" do que deixar o arquivo gigante.
+    if (buf.length === 0 || buf.length > 350_000) return null;
     return `data:${contentType};base64,${buf.toString("base64")}`;
   } catch {
     return null;
   }
 }
 
-// Baixa várias imagens em paralelo, mas em lotes (pra não abrir 400
-// conexões de uma vez) — cada item recebe sua dataUri ou null.
+// Baixa várias imagens em paralelo, em lotes (pra não abrir centenas de
+// conexões de uma vez), respeitando um orçamento de tempo total — passado
+// esse prazo, para de tentar baixar mais fotos e usa o quadro "foto
+// indisponível" nas que faltarem, pra nunca deixar o catálogo inteiro
+// travado esperando a rede de algum parceiro que está lenta.
 async function fetchImagesInBatches(
   urls: string[],
-  batchSize = 24
+  { batchSize = 40, budgetMs = 25_000 }: { batchSize?: number; budgetMs?: number } = {}
 ): Promise<Map<string, string | null>> {
   const result = new Map<string, string | null>();
   const unique = Array.from(new Set(urls));
+  const deadline = Date.now() + budgetMs;
   for (let i = 0; i < unique.length; i += batchSize) {
+    if (Date.now() >= deadline) break;
     const batch = unique.slice(i, i + batchSize);
     const settled = await Promise.all(
       batch.map((u) => fetchImageDataUri(u).then((d) => [u, d] as const))
@@ -391,7 +401,10 @@ function CoverPage({ editionLabel, homeQr }: { editionLabel: string; homeQr: str
   );
 }
 
-export async function buildCatalogPdf(offers: Offer[]): Promise<Buffer> {
+export async function buildCatalogPdf(
+  offers: Offer[],
+  { includeImages = true }: { includeImages?: boolean } = {}
+): Promise<Buffer> {
   // Agrupa por categoria, só categorias com pelo menos 1 oferta, na ordem
   // definida em CATEGORY_ORDER (mesma ordem usada no menu do site).
   const byCategory = new Map<CategoryKey, Offer[]>();
@@ -401,8 +414,15 @@ export async function buildCatalogPdf(offers: Offer[]): Promise<Buffer> {
     if (list) list.push(offer);
   }
 
+  // Baixar a foto de cada produto é a parte mais lenta (e mais arriscada)
+  // de montar o catálogo com centenas de produtos — includeImages:false
+  // pula isso inteiro (vira "foto indisponível" em todo card), pra ter uma
+  // versão rápida e praticamente sempre bem-sucedida como alternativa se o
+  // catálogo completo com fotos estourar o tempo limite do servidor.
   const allImageUrls = offers.map((o) => o.imageUrl).filter(Boolean);
-  const imagesMap = await fetchImagesInBatches(allImageUrls);
+  const imagesMap = includeImages
+    ? await fetchImagesInBatches(allImageUrls)
+    : new Map<string, string | null>();
 
   // QR codes são geração local (sem rede), então fazemos todos de uma vez.
   const qrEntries = await Promise.all(

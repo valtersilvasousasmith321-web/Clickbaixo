@@ -27,33 +27,65 @@ function getClient(): Redis | null {
   return new Redis({ url, token });
 }
 
+// Tamanho máximo de PDF que tentamos guardar no Redis — o plano gratuito
+// da Upstash recusa valores grandes demais. Acima disso, simplesmente não
+// cacheia (cada download gera de novo) em vez de deixar o kv.set() falhar
+// e derrubar a resposta mesmo com o PDF já pronto na mão.
+const MAX_CACHEABLE_BYTES = 4_000_000;
+
 export async function GET(req: NextRequest) {
   if (!(await isAdminAuthorized(req))) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
   const forcar = req.nextUrl.searchParams.get("forcar") === "1";
+  const semFotos = req.nextUrl.searchParams.get("fotos") === "0";
   const kv = getClient();
+  // A versão sem fotos nunca usa nem grava no cache de catálogo completo —
+  // senão um pedido rápido "sem fotos" poderia sobrescrever o cache da
+  // versão com fotos (ou vice-versa) pro próximo download.
+  const cacheKey = semFotos ? `${REDIS_KEY}:sem-fotos` : REDIS_KEY;
 
   if (!forcar && kv) {
-    const cached = await kv.get<string>(REDIS_KEY);
-    if (cached) {
-      const buffer = Buffer.from(cached, "base64");
-      return new NextResponse(buffer, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="clickbaixo-catalogo.pdf"`,
-        },
-      });
+    try {
+      const cached = await kv.get<string>(cacheKey);
+      if (cached) {
+        const buffer = Buffer.from(cached, "base64");
+        return new NextResponse(buffer, {
+          headers: {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": `attachment; filename="clickbaixo-catalogo.pdf"`,
+          },
+        });
+      }
+    } catch (err) {
+      // Falha ao ler o cache não pode impedir de gerar o catálogo na hora —
+      // só segue como se não tivesse cache.
+      console.error("[catalogo] falha ao ler cache do Redis:", err);
     }
   }
 
-  const offers = await getActiveOffers();
-  const pdfBuffer = await buildCatalogPdf(offers);
+  let pdfBuffer: Buffer;
+  try {
+    const offers = await getActiveOffers();
+    pdfBuffer = await buildCatalogPdf(offers, { includeImages: !semFotos });
+  } catch (err) {
+    console.error("[catalogo] falha ao montar o PDF:", err);
+    return NextResponse.json(
+      { error: "Não consegui montar o catálogo agora." },
+      { status: 500 }
+    );
+  }
 
-  if (kv) {
-    await kv.set(REDIS_KEY, pdfBuffer.toString("base64"), { ex: CACHE_TTL_SECONDS });
-    await kv.set(REDIS_META_KEY, new Date().toISOString(), { ex: CACHE_TTL_SECONDS });
+  if (kv && pdfBuffer.length <= MAX_CACHEABLE_BYTES) {
+    try {
+      await kv.set(cacheKey, pdfBuffer.toString("base64"), { ex: CACHE_TTL_SECONDS });
+      await kv.set(REDIS_META_KEY, new Date().toISOString(), { ex: CACHE_TTL_SECONDS });
+    } catch (err) {
+      // O PDF já está pronto — uma falha ao salvar no cache não pode
+      // impedir de entregar o arquivo que já foi gerado com sucesso.
+      console.error("[catalogo] falha ao salvar cache no Redis:", err);
+    }
   }
 
   return new NextResponse(new Uint8Array(pdfBuffer), {
