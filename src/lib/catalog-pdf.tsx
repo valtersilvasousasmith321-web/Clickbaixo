@@ -120,7 +120,11 @@ async function fetchImageDataUri(
 // travado esperando a rede de algum parceiro que está lenta.
 async function fetchImagesInBatches(
   urls: string[],
-  { batchSize = 60, budgetMs = 45_000 }: { batchSize?: number; budgetMs?: number } = {}
+  {
+    batchSize = 60,
+    budgetMs = 45_000,
+    retries = 0,
+  }: { batchSize?: number; budgetMs?: number; retries?: number } = {}
 ): Promise<Map<string, string | null>> {
   const result = new Map<string, string | null>();
   const unique = Array.from(new Set(urls));
@@ -129,7 +133,17 @@ async function fetchImagesInBatches(
     if (Date.now() >= deadline) break;
     const batch = unique.slice(i, i + batchSize);
     const settled = await Promise.all(
-      batch.map((u) => fetchImageDataUri(u).then((d) => [u, d] as const))
+      batch.map(async (u) => {
+        let data = await fetchImageDataUri(u);
+        // O livreto tem bem menos produtos que o catálogo completo (só os
+        // com desconto), então dá pra bancar tentar de novo uma vez numa
+        // foto que falhou — o orçamento de tempo total continua valendo,
+        // então isso nunca vira um laço sem fim.
+        for (let tentativa = 0; data === null && tentativa < retries && Date.now() < deadline; tentativa++) {
+          data = await fetchImageDataUri(u);
+        }
+        return [u, data] as const;
+      })
     );
     for (const [u, d] of settled) result.set(u, d);
   }
@@ -974,6 +988,306 @@ function CoverPage({
   );
 }
 
+// ============================================================
+// LIVRETO: imposição de livreto (saddle-stitch) pronta pra imprimir.
+// ------------------------------------------------------------
+// Pedido do usuário em 2026-12-12: nada de abrir o Adobe Reader e achar o
+// recurso "Imprimir Livreto" — ele quer abrir o PDF e já poder imprimir e
+// grampear. Então, em vez de gerar páginas A5 em ordem normal (1,2,3...) e
+// depender do leitor/impressora pra reorganizar, aqui já fazemos essa
+// reorganização ("imposição") nós mesmos: cada página física do PDF é uma
+// folha A4 DEITADA com duas páginas A5 lado a lado, já na ordem certa de
+// miolo de revista (a famosa conta de "página 8 do lado da página 1").
+//
+// Matemática padrão de livreto com grampo central (N = total de páginas
+// lógicas, sempre múltiplo de 4 — completamos com páginas em branco se
+// faltar): pra cada folha i (1 a N/4):
+//   frente: página (N - 2i + 2) à esquerda, página (2i - 1) à direita
+//   verso:  página (2i)         à esquerda, página (N - 2i + 1) à direita
+// Empilhando as folhas nessa ordem, imprimindo frente-e-verso e dobrando
+// no meio, as páginas saem na ordem de leitura certa (1, 2, 3, 4...).
+const SHEET_SIZE: [number, number] = [841.89, 595.28]; // A4 deitado, em pontos
+const HALF_WIDTH = SHEET_SIZE[0] / 2;
+const HALF_HEIGHT = SHEET_SIZE[1];
+
+type LogicalPage =
+  | { kind: "cover"; editionLabel: string; homeQr: string }
+  | {
+      kind: "category";
+      category: CategoryKey;
+      items: PreparedOffer[];
+      totalInCategory: number;
+      label: string;
+    }
+  | { kind: "blank" };
+
+function CoverContent({ editionLabel, homeQr }: { editionLabel: string; homeQr: string }) {
+  const styles = bookletStyles;
+  const partners = ["Amazon", "Mercado Livre", "AliExpress", "Magalu", "Shopee"];
+  return (
+    <View
+      style={[
+        styles.page,
+        styles.coverPage,
+        { width: HALF_WIDTH, height: HALF_HEIGHT, position: "relative" },
+      ]}
+    >
+      <View style={styles.coverSwooshBig} />
+      <View style={styles.coverSwooshSmall} />
+      <View style={styles.coverDiagStripe} />
+      <View style={styles.coverInner}>
+        <View style={styles.coverTopRow}>
+          <View style={[styles.coverLogoMark, { backgroundColor: ACCENT }]}>
+            <Text style={styles.coverLogoMarkText}>C</Text>
+          </View>
+          <Text style={styles.coverWordmark}>Clickbaixo</Text>
+          <View style={styles.coverEditionPill}>
+            <Text style={styles.coverEditionPillText}>
+              {new Date()
+                .toLocaleDateString("pt-BR", { month: "long", year: "numeric" })
+                .toUpperCase()}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.coverMiddle}>
+          <Text style={styles.coverKicker}>AS MELHORES OFERTAS DA INTERNET</Text>
+          <Text style={styles.coverTagline}>
+            Catálogo de{"\n"}
+            <Text style={styles.coverTaglineAccent}>Ofertas</Text>
+          </Text>
+          <Text style={styles.coverSubtitle}>
+            Só o que tem desconto de verdade — TVs, celulares,
+            eletrodomésticos, pet shop e muito mais, com preço já baixo.
+          </Text>
+          <View style={styles.partnerStrip}>
+            {partners.map((p) => (
+              <View key={p} style={styles.partnerPill}>
+                <Text style={styles.partnerPillText}>{p}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+        <View style={styles.coverBottomRow}>
+          <Text style={styles.coverEdition}>{editionLabel}</Text>
+          <View style={styles.coverQrBox}>
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
+            <Image src={homeQr} style={styles.coverQrImg} />
+            <Text style={styles.coverQrCaption}>Aponte a câmera{"\n"}e veja tudo</Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function CategoryContent({
+  category,
+  items,
+  totalInCategory,
+  label,
+}: {
+  category: CategoryKey;
+  items: PreparedOffer[];
+  totalInCategory: number;
+  label: string;
+}) {
+  const styles = bookletStyles;
+  const color = CATEGORY_COLORS[category];
+  return (
+    <View style={[styles.page, { width: HALF_WIDTH, height: HALF_HEIGHT, position: "relative" }]}>
+      <View style={[styles.categoryBand, { backgroundColor: color }]}>
+        <View style={styles.categoryBandLeft}>
+          <Text style={styles.categoryBandTitle}>{CATEGORY_LABELS[category]}</Text>
+          <Text style={styles.categoryBandBrand}>clickbaixo.com.br</Text>
+        </View>
+        <View style={styles.categoryBandCountPill}>
+          <Text style={styles.categoryBandCountText}>
+            {totalInCategory} {totalInCategory === 1 ? "oferta" : "ofertas"}
+          </Text>
+        </View>
+      </View>
+      <View style={styles.grid}>
+        {items.map((item) => (
+          <ProductCard key={item.offer.id} item={item} color={color} format="livreto" />
+        ))}
+      </View>
+      <View style={styles.footer}>
+        <Text style={styles.footerBrand}>Clickbaixo — catálogo de ofertas</Text>
+        <Text>{label}</Text>
+      </View>
+    </View>
+  );
+}
+
+function BlankContent() {
+  return (
+    <View
+      style={[bookletStyles.page, { width: HALF_WIDTH, height: HALF_HEIGHT, position: "relative" }]}
+    />
+  );
+}
+
+function LogicalPageView({ page }: { page: LogicalPage }) {
+  if (page.kind === "cover") {
+    return <CoverContent editionLabel={page.editionLabel} homeQr={page.homeQr} />;
+  }
+  if (page.kind === "category") {
+    return (
+      <CategoryContent
+        category={page.category}
+        items={page.items}
+        totalInCategory={page.totalInCategory}
+        label={page.label}
+      />
+    );
+  }
+  return <BlankContent />;
+}
+
+// Monta a folha física i (1-indexado) a partir da lista de páginas lógicas
+// (já na ordem de leitura 1..N, 0-indexada no array). sheetIndex começa
+// em 1. side é "frente" ou "verso".
+function sheetPages(
+  logicalPages: LogicalPage[],
+  sheetIndex: number,
+  side: "frente" | "verso"
+): [LogicalPage, LogicalPage] {
+  const N = logicalPages.length;
+  const i = sheetIndex;
+  const [leftNum, rightNum] =
+    side === "frente" ? [N - 2 * i + 2, 2 * i - 1] : [2 * i, N - 2 * i + 1];
+  return [logicalPages[leftNum - 1], logicalPages[rightNum - 1]];
+}
+
+function PhysicalSheet({ left, right }: { left: LogicalPage; right: LogicalPage }) {
+  return (
+    <Page size={SHEET_SIZE} style={{ flexDirection: "row" }}>
+      <LogicalPageView page={left} />
+      <View
+        style={{
+          position: "absolute",
+          left: HALF_WIDTH - 0.5,
+          top: 0,
+          width: 0,
+          height: HALF_HEIGHT,
+          borderLeftWidth: 0.75,
+          borderLeftColor: "#c7cad3",
+          borderStyle: "dashed",
+        }}
+        fixed
+      />
+      <LogicalPageView page={right} />
+    </Page>
+  );
+}
+
+async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImages: boolean }) {
+  // Só entra na revista impressa quem tem desconto de verdade (pedido do
+  // usuário em 2026-12-12) — reduz bastante a quantidade de produtos (e,
+  // de quebra, de fotos pra buscar), deixando o livreto mais enxuto e com
+  // mais chance de toda foto vir certa.
+  const offersComDesconto = offers.filter(
+    (o) => typeof o.priceOld === "number" && o.priceOld > o.priceNew
+  );
+
+  const byCategory = new Map<CategoryKey, Offer[]>();
+  for (const cat of CATEGORY_ORDER) byCategory.set(cat, []);
+  for (const offer of offersComDesconto) {
+    const list = byCategory.get(offer.category);
+    if (list) list.push(offer);
+  }
+
+  const allImageUrls = offersComDesconto.map((o) => o.imageUrl).filter(Boolean);
+  const imagesMap = includeImages
+    ? await fetchImagesInBatches(allImageUrls, { retries: 1 })
+    : new Map<string, string | null>();
+
+  const qrEntries = await Promise.all(
+    offersComDesconto.map(
+      async (o) => [o.id, await makeQrDataUri(`${SITE_URL}/oferta/${o.id}`)] as const
+    )
+  );
+  const qrMap = new Map(qrEntries);
+  const homeQr = await makeQrDataUri(SITE_URL);
+
+  const editionLabel = `Edição de ${new Date().toLocaleDateString("pt-BR", {
+    month: "long",
+    year: "numeric",
+  })} — só ofertas com desconto, preços sujeitos a alteração pelo parceiro`;
+
+  // Grade de 6 por página (2x3) validada visualmente pro tamanho A5 — ao
+  // contrário do formato "normal", aqui dividimos na mão de propósito: a
+  // imposição de livreto PRECISA saber de antemão quantas páginas lógicas
+  // existem (pra fazer a conta de qual página fica do lado de qual).
+  const logicalPages: LogicalPage[] = [
+    { kind: "cover", editionLabel, homeQr },
+  ];
+  for (const cat of CATEGORY_ORDER) {
+    const list = byCategory.get(cat) ?? [];
+    if (list.length === 0) continue;
+    for (let i = 0; i < list.length; i += 6) {
+      const chunk = list.slice(i, i + 6).map((offer) => ({
+        offer,
+        imageDataUri: imagesMap.get(offer.imageUrl) ?? null,
+        qrDataUri: qrMap.get(offer.id) as string,
+      }));
+      logicalPages.push({
+        kind: "category",
+        category: cat,
+        items: chunk,
+        totalInCategory: list.length,
+        label: "", // preenchido abaixo, depois de sabermos o total
+      });
+    }
+  }
+
+  // Completa com páginas em branco até ser múltiplo de 4 — exigência da
+  // imposição de livreto (cada folha física carrega exatamente 4 páginas
+  // lógicas, 2 de cada lado).
+  while (logicalPages.length % 4 !== 0) {
+    logicalPages.push({ kind: "blank" });
+  }
+
+  const N = logicalPages.length;
+  // Numeração "Página X de Y" só conta as páginas com conteúdo de verdade
+  // (sem contar as em branco do final), pra não confundir quem está
+  // folheando.
+  const totalComConteudo = logicalPages.filter((p) => p.kind !== "blank").length;
+  let contador = 0;
+  for (const p of logicalPages) {
+    if (p.kind === "category") {
+      contador += 1;
+      p.label = `Página ${contador} de ${totalComConteudo}`;
+    }
+  }
+
+  const sheetCount = N / 4;
+  const sheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] = [];
+  for (let i = 1; i <= sheetCount; i++) {
+    sheets.push({
+      front: sheetPages(logicalPages, i, "frente"),
+      back: sheetPages(logicalPages, i, "verso"),
+    });
+  }
+
+  const doc = (
+    <Document
+      title="Catálogo Clickbaixo — Livreto"
+      author="Clickbaixo"
+      subject="Catálogo de ofertas (livreto pra imprimir)"
+    >
+      {sheets.map((sheet, idx) => (
+        <React.Fragment key={idx}>
+          <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
+          <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
+        </React.Fragment>
+      ))}
+    </Document>
+  );
+
+  return renderToBuffer(doc);
+}
+
 export async function buildCatalogPdf(
   offers: Offer[],
   {
@@ -981,6 +1295,9 @@ export async function buildCatalogPdf(
     format = "normal",
   }: { includeImages?: boolean; format?: CatalogFormat } = {}
 ): Promise<Buffer> {
+  if (format === "livreto") {
+    return buildBookletPdf(offers, { includeImages });
+  }
   // Agrupa por categoria, só categorias com pelo menos 1 oferta, na ordem
   // definida em CATEGORY_ORDER (mesma ordem usada no menu do site).
   const byCategory = new Map<CategoryKey, Offer[]>();
