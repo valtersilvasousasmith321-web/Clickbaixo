@@ -216,6 +216,8 @@ export default function AdminPage() {
   const [purgingDiagnostics, setPurgingDiagnostics] = useState(false);
   const [syncingCategories, setSyncingCategories] = useState(false);
   const [syncCategoriesMsg, setSyncCategoriesMsg] = useState<string | null>(null);
+  const [downloadingCatalog, setDownloadingCatalog] = useState(false);
+  const [catalogMsg, setCatalogMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
@@ -905,6 +907,39 @@ export default function AdminPage() {
       }
     } finally {
       setSyncingCategories(false);
+    }
+  }
+
+  // Baixa o catálogo físico em PDF (capa + todos os produtos ativos,
+  // agrupados por categoria, com QR code em cada um levando direto pra
+  // página da oferta — pra imprimir e dar pra quem prefere ver em papel em
+  // vez de abrir o site no celular). Gerado no servidor a partir do que
+  // está no ar agora, então vem sempre com preço/produto atualizado; o
+  // servidor guarda o resultado por um tempo (ver src/app/api/admin/
+  // catalogo/route.ts) pra não precisar remontar tudo a cada clique.
+  async function handleDownloadCatalog() {
+    setDownloadingCatalog(true);
+    setCatalogMsg("Montando o catálogo (pode levar um minuto na primeira vez)...");
+    try {
+      const res = await fetch("/api/admin/catalogo", {
+        headers: { "x-admin-password": adminPassword },
+      });
+      if (!res.ok) {
+        setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `clickbaixo-catalogo-${new Date().toISOString().slice(0, 10)}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setCatalogMsg("Catálogo baixado — já pode imprimir.");
+    } catch {
+      setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");
+    } finally {
+      setDownloadingCatalog(false);
     }
   }
 
@@ -2092,6 +2127,26 @@ export default function AdminPage() {
           </button>
           {syncCategoriesMsg && (
             <p className="text-sm text-[#16181b]/92">{syncCategoriesMsg}</p>
+          )}
+        </div>
+        <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
+          <p className="text-sm text-[#16181b]/92">
+            <strong>Catálogo físico (PDF):</strong> capa + todos os produtos
+            ativos, organizados por categoria, com QR code em cada um levando
+            direto pra página da oferta — pra imprimir e entregar pra quem
+            prefere ver em papel. Vem sempre com os preços de agora; a
+            primeira geração depois de um tempo parado pode levar um pouco
+            mais pra montar.
+          </p>
+          <button
+            onClick={handleDownloadCatalog}
+            disabled={downloadingCatalog}
+            className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60 self-start"
+          >
+            {downloadingCatalog ? "Gerando catálogo..." : "Baixar catálogo (PDF)"}
+          </button>
+          {catalogMsg && (
+            <p className="text-sm text-[#16181b]/92">{catalogMsg}</p>
           )}
         </div>
         {diagnosticsMsg && (

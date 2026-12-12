@@ -52,6 +52,31 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   outro: "cat-outro",
 };
 
+// Mesmas cores de src/app/globals.css (.cat-*) — duplicadas aqui porque o
+// catálogo em PDF (src/lib/catalog-pdf.tsx) é montado com @react-pdf/renderer,
+// que não lê CSS/variáveis do navegador, só valores de estilo em JS.
+export const CATEGORY_COLORS: Record<CategoryKey, string> = {
+  tv: "#1c6ef5",
+  "monitor-projetor": "#06b6d4",
+  celular: "#9f43f6",
+  "celular-usado": "#0d9488",
+  notebook: "#048096",
+  "acessorios-pc": "#64748b",
+  eletrodomestico: "#c35305",
+  beleza: "#c026d3",
+  "ferramentas-utilidades": "#4d7c0f",
+  smartwatch: "#4338ca",
+  "bolsas-mochilas": "#92400e",
+  "bijuterias-acessorios": "#ca8a04",
+  calcados: "#065f46",
+  roupas: "#be123c",
+  casa: "#e1177b",
+  livros: "#78350f",
+  suplementos: "#15803d",
+  pet: "#b45309",
+  outro: "#0e8377",
+};
+
 // Regras de corte entre categorias parecidas (guia interno de cadastro —
 // não aparece pro cliente). Produto que se encaixaria em mais de uma
 // categoria aqui embaixo segue a regra mais específica:
