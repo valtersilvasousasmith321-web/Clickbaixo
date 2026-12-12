@@ -1,10 +1,22 @@
-// Catálogo físico em PDF — a pedido do usuário (2026-12-11): uma peça
+// Catálogo físico em PDF — a pedido do usuário (2026-12-11/12): uma peça
 // "bem pensada, bem bonita, que nem revista" (tipo catálogo Natura/Avon),
 // com capa, seções por categoria e um QR code em cada produto que leva
 // direto pra página da oferta no site (mesma ideia do link que ele manda
 // no WhatsApp, só que em papel). Baixado pelo painel /admin — toda vez que
 // baixa, puxa os preços/produtos atuais do Redis, então "sempre atualizado"
 // sem precisar gerar/subir nada manualmente.
+//
+// DOIS FORMATOS (pedido do usuário em 2026-12-11, à noite):
+// - "normal" (A4): pra mandar no WhatsApp/digital, como já estava.
+// - "livreto" (A5, mais denso — 6 produtos por página): pensado pra
+//   IMPRIMIR — A5 é exatamente metade de uma folha A4. Imprimindo em modo
+//   "Livreto/Folheto" (recurso nativo do Adobe Reader e da maioria das
+//   impressoras) ele automaticamente reordena as páginas, põe 2 por folha
+//   A4 e já deixa certinho pra dobrar no meio e grampear — vira uma
+//   revista de verdade. Por isso as páginas aqui já nascem no tamanho
+//   final (A5) e em ordem normal 1,2,3... — não precisamos (e não
+//   devemos) reordenar nada na mão, quem faz a imposição é o próprio
+//   leitor de PDF/impressora.
 //
 // Decisões de implementação, pra quem for mexer aqui depois:
 // - @react-pdf/renderer não lê CSS nem fontes do navegador — por isso as
@@ -13,14 +25,17 @@
 //   sem registrar fonte externa (evita depender de buscar um arquivo de
 //   fonte na hora de gerar o PDF).
 // - As fotos dos produtos são de hosts externos (Amazon, Mercado Livre,
-//   AliExpress, Magalu, Shopee) — baixamos cada uma com timeout curto e
-//   concorrência limitada; qualquer imagem que falhar ou demorar vira um
-//   quadro cinza com o nome da categoria, pra uma foto lenta/quebrada
-//   nunca travar o catálogo inteiro.
-// - Os produtos são agrupados por categoria e divididos em páginas de 6
-//   (grade 2x3) SEMPRE dentro da mesma categoria — ou seja, montamos as
-//   páginas manualmente em vez de deixar o react-pdf quebrar página
-//   sozinho, assim uma página nunca mistura duas categorias.
+//   AliExpress, Magalu, Shopee) — baixamos cada uma com timeout e
+//   concorrência limitada, com um User-Agent de navegador de verdade
+//   (alguns CDNs com proteção anti-hotlink recusavam um UA de "bot"); se
+//   não tivermos tempo/sucesso é usado um quadro "foto indisponível", pra
+//   uma foto lenta/quebrada nunca travar o catálogo inteiro.
+// - Cada categoria vira uma única seção (<Page> em JSX) com TODOS os
+//   produtos dela — o react-pdf é quem decide sozinho em quantas páginas
+//   físicas isso vira, preenchendo cada uma por completo antes de passar
+//   pra próxima (versão antiga dividia manualmente "de 6 em 6", mas 6
+//   cards reais não cabiam na altura real da folha, deixando página pela
+//   metade — bug corrigido em 2026-12-11).
 import React from "react";
 import {
   Document,
@@ -41,10 +56,14 @@ import {
 } from "@/lib/categories";
 import { getPartnerName } from "@/lib/partner-name";
 
+export type CatalogFormat = "normal" | "livreto";
+
 const SITE_URL = "https://clickbaixo.com.br";
 const INK = "#14161a";
 const ACCENT = "#c2750a";
 const MUTED = "#6b7280";
+const PAPER = "#f3f4f8";
+const SAVINGS_RED = "#dc2626";
 
 function formatBRL(value: number): string {
   return value.toLocaleString("pt-BR", {
@@ -53,30 +72,41 @@ function formatBRL(value: number): string {
   });
 }
 
-// ---- Imagens: baixa e converte pra data URI, com timeout curto e sem
-// deixar uma imagem ruim derrubar o catálogo inteiro. ----
+// User-Agent de navegador de verdade — um nome de "bot" fazia alguns CDNs
+// de parceiro (proteção anti-hotlink) recusarem o pedido ou devolver uma
+// página de erro em vez da foto, o que contava como "imagem indisponível"
+// mesmo a foto existindo normalmente.
+const IMAGE_FETCH_HEADERS = {
+  "User-Agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+  Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+};
+
+// ---- Imagens: baixa e converte pra data URI, com timeout e sem deixar
+// uma imagem ruim derrubar o catálogo inteiro. ----
 async function fetchImageDataUri(
   url: string,
-  timeoutMs = 2200
+  timeoutMs = 3500
 ): Promise<string | null> {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; ClickbaixoCatalogBot/1.0)" },
+      headers: IMAGE_FETCH_HEADERS,
     });
     clearTimeout(timer);
     if (!res.ok) return null;
     const contentType = res.headers.get("content-type") ?? "image/jpeg";
     if (!contentType.startsWith("image/")) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    // Capado baixo de propósito: catálogo com +400 produtos não pode virar
-    // um PDF de dezenas de MB (trava geração e estoura limite de tamanho
-    // do cache no Redis) — uma foto de produto de e-commerce quase sempre
-    // já é pequena; se vier grande, melhor usar o quadro "foto
-    // indisponível" do que deixar o arquivo gigante.
-    if (buf.length === 0 || buf.length > 350_000) return null;
+    // Uma foto de produto de e-commerce quase sempre é pequena (dezenas a
+    // poucas centenas de KB) — o limite aqui é só pra pegar o caso raro de
+    // uma foto gigante e virar "foto indisponível" em vez de deixar o PDF
+    // enorme; não cacheamos no Redis acima de um certo tamanho total
+    // (MAX_CACHEABLE_BYTES em route.ts), mas isso não impede o PDF de ser
+    // gerado e entregue normalmente.
+    if (buf.length === 0 || buf.length > 1_200_000) return null;
     return `data:${contentType};base64,${buf.toString("base64")}`;
   } catch {
     return null;
@@ -90,7 +120,7 @@ async function fetchImageDataUri(
 // travado esperando a rede de algum parceiro que está lenta.
 async function fetchImagesInBatches(
   urls: string[],
-  { batchSize = 40, budgetMs = 25_000 }: { batchSize?: number; budgetMs?: number } = {}
+  { batchSize = 60, budgetMs = 45_000 }: { batchSize?: number; budgetMs?: number } = {}
 ): Promise<Map<string, string | null>> {
   const result = new Map<string, string | null>();
   const unique = Array.from(new Set(urls));
@@ -114,10 +144,8 @@ async function makeQrDataUri(text: string): Promise<string> {
   });
 }
 
-const PAPER = "#f3f4f8";
-const SAVINGS_RED = "#dc2626";
-
-const styles = StyleSheet.create({
+// ---- Formato "normal" (A4) — catálogo digital, pra WhatsApp etc. ----
+const normalStyles = StyleSheet.create({
   page: {
     paddingTop: 26,
     paddingBottom: 40,
@@ -439,6 +467,345 @@ const styles = StyleSheet.create({
   },
 });
 
+// ---- Formato "livreto" (A5) — pra IMPRIMIR em modo folheto/livreto e
+// grampear no meio. Mesma estrutura de chaves que normalStyles, só que
+// tudo recalculado pra caber 6 produtos por página (grade 2x3) numa
+// folha A5 (420x595pt — metade de um A4), testado e ajustado visualmente
+// (ver nota de 2026-12-11/12 no commit). ----
+const bookletStyles = StyleSheet.create({
+  page: {
+    paddingTop: 16,
+    paddingBottom: 24,
+    paddingHorizontal: 16,
+    fontFamily: "Helvetica",
+    backgroundColor: PAPER,
+  },
+  coverPage: {
+    backgroundColor: INK,
+    padding: 0,
+  },
+  coverSwooshBig: {
+    position: "absolute",
+    top: -150,
+    right: -110,
+    width: 380,
+    height: 380,
+    borderRadius: 190,
+    backgroundColor: ACCENT,
+    opacity: 0.16,
+  },
+  coverSwooshSmall: {
+    position: "absolute",
+    bottom: -100,
+    left: -90,
+    width: 250,
+    height: 250,
+    borderRadius: 125,
+    backgroundColor: "#2a6df0",
+    opacity: 0.14,
+  },
+  coverDiagStripe: {
+    position: "absolute",
+    top: 148,
+    left: -60,
+    width: 540,
+    height: 56,
+    backgroundColor: ACCENT,
+    opacity: 0.9,
+    transform: "rotate(-7deg)",
+  },
+  coverInner: {
+    flex: 1,
+    justifyContent: "space-between",
+    padding: 24,
+  },
+  coverTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  coverLogoMark: {
+    width: 30,
+    height: 30,
+    borderRadius: 7,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  coverLogoMarkText: {
+    color: "#ffffff",
+    fontSize: 14,
+    fontFamily: "Helvetica-Bold",
+  },
+  coverWordmark: {
+    color: "#ffffff",
+    fontSize: 22,
+    fontFamily: "Helvetica-Bold",
+    marginLeft: 9,
+  },
+  coverEditionPill: {
+    marginLeft: "auto",
+    backgroundColor: "rgba(255,255,255,0.14)",
+    borderRadius: 999,
+    paddingVertical: 4,
+    paddingHorizontal: 7,
+  },
+  coverEditionPillText: {
+    color: "#ffffff",
+    fontSize: 6,
+    fontFamily: "Helvetica-Bold",
+  },
+  coverMiddle: {
+    alignItems: "center",
+  },
+  coverKicker: {
+    color: "#ffffff",
+    fontSize: 7.5,
+    fontFamily: "Helvetica-Bold",
+    letterSpacing: 1.3,
+    marginBottom: 6,
+    textAlign: "center",
+  },
+  coverTagline: {
+    color: "#ffffff",
+    fontSize: 26,
+    fontFamily: "Helvetica-Bold",
+    marginBottom: 9,
+    textAlign: "center",
+  },
+  coverTaglineAccent: {
+    color: ACCENT,
+  },
+  coverSubtitle: {
+    color: "#d7dae1",
+    fontSize: 8.5,
+    textAlign: "center",
+    maxWidth: 270,
+    lineHeight: 1.5,
+    marginBottom: 13,
+  },
+  partnerStrip: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: 5,
+  },
+  partnerPill: {
+    backgroundColor: "rgba(255,255,255,0.12)",
+    borderRadius: 999,
+    paddingVertical: 3.5,
+    paddingHorizontal: 8,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.25)",
+  },
+  partnerPillText: {
+    color: "#ffffff",
+    fontSize: 6,
+    fontFamily: "Helvetica-Bold",
+  },
+  coverBottomRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+  },
+  coverEdition: {
+    color: "#9aa0ab",
+    fontSize: 6,
+    maxWidth: 180,
+    lineHeight: 1.4,
+  },
+  coverQrBox: {
+    backgroundColor: "#ffffff",
+    borderRadius: 9,
+    padding: 7,
+    alignItems: "center",
+    borderWidth: 2.5,
+    borderColor: ACCENT,
+  },
+  coverQrImg: {
+    width: 56,
+    height: 56,
+  },
+  coverQrCaption: {
+    fontSize: 6,
+    color: INK,
+    fontFamily: "Helvetica-Bold",
+    marginTop: 4,
+    textAlign: "center",
+    maxWidth: 70,
+  },
+  categoryBand: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    borderRadius: 7,
+    marginBottom: 8,
+  },
+  categoryBandLeft: {
+    flexDirection: "column",
+  },
+  categoryBandTitle: {
+    color: "#ffffff",
+    fontSize: 12.5,
+    fontFamily: "Helvetica-Bold",
+  },
+  categoryBandBrand: {
+    color: "#ffffff",
+    fontSize: 6,
+    opacity: 0.85,
+    marginTop: 1,
+  },
+  categoryBandCountPill: {
+    backgroundColor: "rgba(255,255,255,0.22)",
+    borderRadius: 999,
+    paddingVertical: 3.5,
+    paddingHorizontal: 7,
+  },
+  categoryBandCountText: {
+    color: "#ffffff",
+    fontSize: 6,
+    fontFamily: "Helvetica-Bold",
+  },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 7,
+  },
+  card: {
+    width: "48.5%",
+    backgroundColor: "#ffffff",
+    borderWidth: 1,
+    borderColor: "#e8e9ee",
+    borderRadius: 7,
+    padding: 6,
+    marginBottom: 7,
+  },
+  cardTopBar: {
+    height: 2.5,
+    borderRadius: 1.5,
+    marginBottom: 4,
+    marginHorizontal: -1,
+  },
+  cardImageBox: {
+    width: "100%",
+    height: 58,
+    backgroundColor: "#f4f6fb",
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 4,
+    position: "relative",
+  },
+  cardImage: {
+    width: "100%",
+    height: 58,
+    objectFit: "contain",
+    borderRadius: 5,
+  },
+  cardImagePlaceholder: {
+    fontSize: 5.5,
+    color: MUTED,
+    textAlign: "center",
+  },
+  discountBadge: {
+    position: "absolute",
+    top: 3,
+    right: 3,
+    backgroundColor: SAVINGS_RED,
+    borderRadius: 3,
+    paddingVertical: 1.5,
+    paddingHorizontal: 3.5,
+  },
+  discountBadgeText: {
+    color: "#ffffff",
+    fontSize: 6,
+    fontFamily: "Helvetica-Bold",
+  },
+  cardTitle: {
+    fontSize: 7,
+    fontFamily: "Helvetica-Bold",
+    color: INK,
+    marginBottom: 3,
+    lineHeight: 1.2,
+  },
+  cardBottomRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+  },
+  priceBlock: { flexGrow: 1 },
+  priceOld: {
+    fontSize: 5.5,
+    color: MUTED,
+    textDecoration: "line-through",
+  },
+  priceNew: {
+    fontSize: 9.5,
+    fontFamily: "Helvetica-Bold",
+    color: "#15803d",
+    marginTop: 0.5,
+  },
+  partnerLabel: {
+    fontSize: 5,
+    color: "#ffffff",
+    backgroundColor: "#475569",
+    borderRadius: 3,
+    paddingVertical: 1,
+    paddingHorizontal: 3,
+    marginTop: 2,
+    alignSelf: "flex-start",
+  },
+  qrBlock: {
+    alignItems: "center",
+    backgroundColor: "#f4f6fb",
+    borderRadius: 5,
+    padding: 2.5,
+  },
+  qrMini: {
+    width: 32,
+    height: 32,
+  },
+  qrMiniCaption: {
+    fontSize: 4.3,
+    color: INK,
+    fontFamily: "Helvetica-Bold",
+    textAlign: "center",
+    width: 36,
+    marginTop: 2,
+    lineHeight: 1.1,
+  },
+  footer: {
+    position: "absolute",
+    bottom: 9,
+    left: 16,
+    right: 16,
+    borderTopWidth: 1,
+    borderTopColor: "#d8dae3",
+    paddingTop: 4,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    fontSize: 5.5,
+    color: MUTED,
+  },
+  footerBrand: {
+    fontFamily: "Helvetica-Bold",
+    color: INK,
+  },
+});
+
+function stylesFor(format: CatalogFormat) {
+  return format === "livreto" ? bookletStyles : normalStyles;
+}
+function pageSizeFor(format: CatalogFormat): "A4" | "A5" {
+  return format === "livreto" ? "A5" : "A4";
+}
+// No livreto o título fica bem menor (1 linha), então truncamos mais
+// curto do que no normal (2 linhas de sobra).
+function titleMaxLenFor(format: CatalogFormat): number {
+  return format === "livreto" ? 44 : 76;
+}
+
 interface PreparedOffer {
   offer: Offer;
   imageDataUri: string | null;
@@ -448,10 +815,14 @@ interface PreparedOffer {
 function ProductCard({
   item,
   color,
+  format,
 }: {
   item: PreparedOffer;
   color: string;
+  format: CatalogFormat;
 }) {
+  const styles = stylesFor(format);
+  const maxLen = titleMaxLenFor(format);
   const { offer, imageDataUri, qrDataUri } = item;
   const discountPct =
     offer.priceOld && offer.priceOld > offer.priceNew
@@ -474,7 +845,7 @@ function ProductCard({
         ) : null}
       </View>
       <Text style={styles.cardTitle}>
-        {offer.title.length > 76 ? `${offer.title.slice(0, 74)}…` : offer.title}
+        {offer.title.length > maxLen ? `${offer.title.slice(0, maxLen - 2)}…` : offer.title}
       </Text>
       <View style={styles.cardBottomRow}>
         <View style={styles.priceBlock}>
@@ -496,23 +867,24 @@ function ProductCard({
 
 // Uma única <Page> por categoria — mesmo que tenha 40 produtos. O
 // react-pdf quebra sozinho em quantas páginas físicas forem precisas,
-// preenchendo cada uma até onde os cards cabem de verdade (em vez da
-// divisão manual "de 6 em 6" que deixava folha pela metade quando o
-// card real era mais alto do que a conta). A faixa colorida e o rodapé
-// são `fixed`, então repetem em toda página física que essa categoria
-// ocupar; cada card tem `wrap={false}` pra nunca ser cortado ao meio
-// entre duas páginas.
+// preenchendo cada uma até onde os cards cabem de verdade. A faixa
+// colorida e o rodapé são `fixed`, então repetem em toda página física
+// que essa categoria ocupar; cada card tem `wrap={false}` pra nunca ser
+// cortado ao meio entre duas páginas.
 function CategoryPage({
   category,
   items,
+  format,
 }: {
   category: CategoryKey;
   items: PreparedOffer[];
+  format: CatalogFormat;
 }) {
+  const styles = stylesFor(format);
   const color = CATEGORY_COLORS[category];
   const total = items.length;
   return (
-    <Page size="A4" style={styles.page}>
+    <Page size={pageSizeFor(format)} style={styles.page}>
       <View style={[styles.categoryBand, { backgroundColor: color }]} fixed>
         <View style={styles.categoryBandLeft}>
           <Text style={styles.categoryBandTitle}>{CATEGORY_LABELS[category]}</Text>
@@ -526,7 +898,7 @@ function CategoryPage({
       </View>
       <View style={styles.grid}>
         {items.map((item) => (
-          <ProductCard key={item.offer.id} item={item} color={color} />
+          <ProductCard key={item.offer.id} item={item} color={color} format={format} />
         ))}
       </View>
       <View style={styles.footer} fixed>
@@ -539,10 +911,19 @@ function CategoryPage({
   );
 }
 
-function CoverPage({ editionLabel, homeQr }: { editionLabel: string; homeQr: string }) {
+function CoverPage({
+  editionLabel,
+  homeQr,
+  format,
+}: {
+  editionLabel: string;
+  homeQr: string;
+  format: CatalogFormat;
+}) {
+  const styles = stylesFor(format);
   const partners = ["Amazon", "Mercado Livre", "AliExpress", "Magalu", "Shopee"];
   return (
-    <Page size="A4" style={[styles.page, styles.coverPage]}>
+    <Page size={pageSizeFor(format)} style={[styles.page, styles.coverPage]}>
       <View style={styles.coverSwooshBig} />
       <View style={styles.coverSwooshSmall} />
       <View style={styles.coverDiagStripe} />
@@ -595,7 +976,10 @@ function CoverPage({ editionLabel, homeQr }: { editionLabel: string; homeQr: str
 
 export async function buildCatalogPdf(
   offers: Offer[],
-  { includeImages = true }: { includeImages?: boolean } = {}
+  {
+    includeImages = true,
+    format = "normal",
+  }: { includeImages?: boolean; format?: CatalogFormat } = {}
 ): Promise<Buffer> {
   // Agrupa por categoria, só categorias com pelo menos 1 oferta, na ordem
   // definida em CATEGORY_ORDER (mesma ordem usada no menu do site).
@@ -651,9 +1035,14 @@ export async function buildCatalogPdf(
       author="Clickbaixo"
       subject="Catálogo de ofertas"
     >
-      <CoverPage editionLabel={editionLabel} homeQr={homeQr} />
+      <CoverPage editionLabel={editionLabel} homeQr={homeQr} format={format} />
       {sections.map((section) => (
-        <CategoryPage key={section.category} category={section.category} items={section.items} />
+        <CategoryPage
+          key={section.category}
+          category={section.category}
+          items={section.items}
+          format={format}
+        />
       ))}
     </Document>
   );

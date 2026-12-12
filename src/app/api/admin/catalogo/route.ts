@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 import { isAdminAuthorized } from "@/lib/admin-auth";
 import { getActiveOffers } from "@/lib/offers";
-import { buildCatalogPdf } from "@/lib/catalog-pdf";
+import { buildCatalogPdf, type CatalogFormat } from "@/lib/catalog-pdf";
 
 // GET: gera (ou reaproveita, se gerado há pouco tempo) o catálogo em PDF
 // com todas as ofertas ativas do site, pra baixar pelo painel /admin.
@@ -14,14 +14,18 @@ import { buildCatalogPdf } from "@/lib/catalog-pdf";
 // (ou se alguém mandar ?forcar=1) gera de novo já com preços/produtos
 // atualizados — não precisa decidir "quando atualizar o catálogo", ele se
 // atualiza sozinho na próxima vez que alguém baixar depois do prazo.
-export const maxDuration = 60;
+// 120s pra dar folga: o orçamento de busca de fotos (ver catalog-pdf.tsx)
+// sozinho já pode chegar perto de 45s com +400 produtos, sobrando tempo
+// pra montar o PDF. Só tem efeito se o plano do Vercel permitir — no
+// plano Hobby o limite real é 10s fixo, sem jeito de aumentar por código.
+export const maxDuration = 120;
 
 const CACHE_TTL_SECONDS = 20 * 60; // 20 minutos
-// O "v2" no nome da chave é de propósito: toda vez que o layout do PDF
+// O "v3" no nome da chave é de propósito: toda vez que o layout do PDF
 // mudar de um jeito visual (não só preço/produto), bump nesse sufixo —
 // assim ninguém baixa, por até 20 minutos, um catálogo com o layout
 // antigo que ficou cacheado de antes do ajuste.
-const REDIS_KEY = "catalogo:pdf-base64:v2";
+const REDIS_KEY = "catalogo:pdf-base64:v3";
 const REDIS_META_KEY = "catalogo:pdf-gerado-em";
 
 function getClient(): Redis | null {
@@ -44,21 +48,28 @@ export async function GET(req: NextRequest) {
 
   const forcar = req.nextUrl.searchParams.get("forcar") === "1";
   const semFotos = req.nextUrl.searchParams.get("fotos") === "0";
+  // "livreto" = formato A5 pra imprimir e grampear no meio (pedido do
+  // usuário em 2026-12-11); qualquer outro valor (ou ausência) = "normal"
+  // (A4, pra WhatsApp/digital).
+  const format: CatalogFormat =
+    req.nextUrl.searchParams.get("formato") === "livreto" ? "livreto" : "normal";
   const kv = getClient();
-  // A versão sem fotos nunca usa nem grava no cache de catálogo completo —
-  // senão um pedido rápido "sem fotos" poderia sobrescrever o cache da
-  // versão com fotos (ou vice-versa) pro próximo download.
-  const cacheKey = semFotos ? `${REDIS_KEY}:sem-fotos` : REDIS_KEY;
+  // Cada combinação formato × com/sem-fotos tem sua própria chave de
+  // cache, senão um pedido de um tipo sobrescreveria o cache de outro
+  // pro próximo download.
+  const cacheKey = `${REDIS_KEY}:${format}${semFotos ? ":sem-fotos" : ""}`;
 
   if (!forcar && kv) {
     try {
       const cached = await kv.get<string>(cacheKey);
       if (cached) {
         const buffer = Buffer.from(cached, "base64");
+        const filename =
+          format === "livreto" ? "clickbaixo-catalogo-livreto.pdf" : "clickbaixo-catalogo.pdf";
         return new NextResponse(buffer, {
           headers: {
             "Content-Type": "application/pdf",
-            "Content-Disposition": `attachment; filename="clickbaixo-catalogo.pdf"`,
+            "Content-Disposition": `attachment; filename="${filename}"`,
           },
         });
       }
@@ -72,7 +83,7 @@ export async function GET(req: NextRequest) {
   let pdfBuffer: Buffer;
   try {
     const offers = await getActiveOffers();
-    pdfBuffer = await buildCatalogPdf(offers, { includeImages: !semFotos });
+    pdfBuffer = await buildCatalogPdf(offers, { includeImages: !semFotos, format });
   } catch (err) {
     console.error("[catalogo] falha ao montar o PDF:", err);
     return NextResponse.json(
@@ -92,10 +103,12 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  const filename =
+    format === "livreto" ? "clickbaixo-catalogo-livreto.pdf" : "clickbaixo-catalogo.pdf";
   return new NextResponse(new Uint8Array(pdfBuffer), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="clickbaixo-catalogo.pdf"`,
+      "Content-Disposition": `attachment; filename="${filename}"`,
     },
   });
 }

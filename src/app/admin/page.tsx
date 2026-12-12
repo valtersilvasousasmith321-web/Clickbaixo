@@ -917,22 +917,33 @@ export default function AdminPage() {
   // está no ar agora, então vem sempre com preço/produto atualizado; o
   // servidor guarda o resultado por um tempo (ver src/app/api/admin/
   // catalogo/route.ts) pra não precisar remontar tudo a cada clique.
-  async function handleDownloadCatalog(comFotos: boolean) {
+  async function handleDownloadCatalog(
+    comFotos: boolean,
+    formato: "normal" | "livreto" = "normal"
+  ) {
     setDownloadingCatalog(true);
     setCatalogMsg(
-      comFotos
-        ? "Montando o catálogo com fotos (pode levar um pouco, baixando a imagem de cada produto)..."
-        : "Montando o catálogo sem fotos (bem mais rápido)..."
+      formato === "livreto"
+        ? "Montando o livreto pra imprimir (pode levar um pouco, baixando a foto de cada produto)..."
+        : comFotos
+          ? "Montando o catálogo com fotos (pode levar um pouco, baixando a imagem de cada produto)..."
+          : "Montando o catálogo sem fotos (bem mais rápido)..."
     );
     try {
-      const res = await fetch(`/api/admin/catalogo${comFotos ? "" : "?fotos=0"}`, {
+      const params = new URLSearchParams();
+      if (!comFotos) params.set("fotos", "0");
+      if (formato === "livreto") params.set("formato", "livreto");
+      const qs = params.toString();
+      const res = await fetch(`/api/admin/catalogo${qs ? `?${qs}` : ""}`, {
         headers: { "x-admin-password": adminPassword },
       });
       if (!res.ok) {
         setCatalogMsg(
-          comFotos
-            ? "Não consegui gerar o catálogo com fotos agora (pode ser muita coisa pro servidor montar de uma vez). Tenta a versão sem fotos, ou de novo em alguns minutos."
-            : "Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos."
+          formato === "livreto"
+            ? "Não consegui gerar o livreto agora (pode ser muita coisa pro servidor montar de uma vez). Tenta de novo em alguns minutos."
+            : comFotos
+              ? "Não consegui gerar o catálogo com fotos agora (pode ser muita coisa pro servidor montar de uma vez). Tenta a versão sem fotos, ou de novo em alguns minutos."
+              : "Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos."
         );
         return;
       }
@@ -940,10 +951,15 @@ export default function AdminPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `clickbaixo-catalogo-${new Date().toISOString().slice(0, 10)}${comFotos ? "" : "-sem-fotos"}.pdf`;
+      const sufixo = formato === "livreto" ? "-livreto" : comFotos ? "" : "-sem-fotos";
+      a.download = `clickbaixo-catalogo-${new Date().toISOString().slice(0, 10)}${sufixo}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
-      setCatalogMsg("Catálogo baixado — já pode imprimir.");
+      setCatalogMsg(
+        formato === "livreto"
+          ? "Livreto baixado — imprima em A4, use a opção \"Livreto/Folheto\" da sua impressora ou do Adobe Reader, dobre no meio e grampeie."
+          : "Catálogo baixado — já pode imprimir."
+      );
     } catch {
       setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");
     } finally {
@@ -2146,7 +2162,10 @@ export default function AdminPage() {
             muitos produtos, baixar a foto de cada um pode demorar ou até
             falhar no servidor — se acontecer, usa a versão &quot;sem
             fotos&quot; (bem mais rápida e confiável; os QR codes e preços
-            continuam todos lá).
+            continuam todos lá). Tem também o &quot;livreto&quot;: formato
+            A5 (metade da folha), pensado pra imprimir em A4 usando a opção
+            &quot;Livreto/Folheto&quot; da impressora ou do Adobe Reader,
+            dobrar no meio e grampear — vira revista de verdade.
           </p>
           <div className="flex gap-2 flex-wrap">
             <button
@@ -2162,6 +2181,13 @@ export default function AdminPage() {
               className="rounded-lg px-4 py-2 font-medium border border-[#16181b]/15 text-[#16181b] hover:bg-[#16181b]/5 disabled:opacity-60"
             >
               {downloadingCatalog ? "Gerando..." : "Baixar sem fotos (mais rápido)"}
+            </button>
+            <button
+              onClick={() => handleDownloadCatalog(true, "livreto")}
+              disabled={downloadingCatalog}
+              className="rounded-lg px-4 py-2 font-medium border border-[#c2750a]/40 bg-[#c2750a]/10 text-[#16181b] hover:bg-[#c2750a]/15 disabled:opacity-60"
+            >
+              {downloadingCatalog ? "Gerando..." : "Baixar livreto pra imprimir (A5)"}
             </button>
           </div>
           {catalogMsg && (
