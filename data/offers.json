@@ -5271,11 +5271,21 @@
   {
     "id": "offer-638",
     "title": "Smartphone Samsung Galaxy A15 5G 128GB - Azul Escuro (Recondicionado)",
-    "category": "celulares",
+    "category": "celular-usado",
     "priceOld": null,
     "priceNew": 699.00,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61gClKr-PwL._AC_SL1080_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Smartphone-Samsung-Galaxy-128GB-Recondicionado/dp/B0FTMV9QJ6?tag=valterviagens-20",
     "createdAt": "2026-12-14T23:38:00.000000Z"
+  },
+  {
+    "id": "offer-639",
+    "title": "Samsung Galaxy A13 128GB - Preto (Seminovo - Excelente)",
+    "category": "celular-usado",
+    "priceOld": null,
+    "priceNew": 759.05,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61EKlbHIOWL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/SAMSUNG-Smartphone-Galaxy-128GB-Recondicionado/dp/B0G6G1N9TZ?tag=valterviagens-20",
+    "createdAt": "2026-12-14T23:39:00.000000Z"
   }
 ]
