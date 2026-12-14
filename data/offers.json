@@ -4867,5 +4867,55 @@
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_799548-MLA112999856771_062026-F.webp",
     "affiliateUrl": "https://meli.la/2aLUrbj",
     "createdAt": "2026-12-14T02:49:25.680333Z"
+  },
+  {
+    "id": "offer-598",
+    "title": "Disco De Corte Extra Fino Starrett 4.1/2 X 1mm Dac115-14",
+    "category": "ferramentas-utilidades",
+    "priceOld": null,
+    "priceNew": 19.0,
+    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_910832-MLA93351242100_092025-F.webp",
+    "affiliateUrl": "https://meli.la/2AmauFL",
+    "createdAt": "2026-12-14T02:52:53.807120Z"
+  },
+  {
+    "id": "offer-599",
+    "title": "Sabonete Em Barra Natura Kaiak Aventura",
+    "category": "beleza",
+    "priceOld": null,
+    "priceNew": 19.0,
+    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_612937-MLA83146607976_032025-F.webp",
+    "affiliateUrl": "https://meli.la/2ays1UG",
+    "createdAt": "2026-12-14T02:53:03.768844Z"
+  },
+  {
+    "id": "offer-600",
+    "title": "Controle Remoto Universal Para TV Samsung Smart + Pilhas Compatível Com Todos Os Modelos",
+    "category": "tv",
+    "priceOld": 29.9,
+    "priceNew": 19.14,
+    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_839330-MLA120038247081_102026-F.webp",
+    "affiliateUrl": "https://meli.la/23qkhmn",
+    "createdAt": "2026-12-14T02:53:03.768844Z"
+  },
+  {
+    "id": "offer-601",
+    "title": "Caneta Energel Makkuro 0.5mm Azul Céu - Pentel",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 19.0,
+    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_960854-MLA96432269612_102025-F.webp",
+    "affiliateUrl": "https://meli.la/2jYXzpa",
+    "createdAt": "2026-12-14T02:53:03.768844Z"
+  },
+  {
+    "id": "offer-602",
+    "title": "Caneta Pentel Energel X Retrátil 0.5mm Vermelho",
+    "category": "outro",
+    "priceOld": null,
+    "priceNew": 19.0,
+    "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_877540-MLA93802614165_092025-F.webp",
+    "affiliateUrl": "https://meli.la/222Fr9V",
+    "createdAt": "2026-12-14T02:53:07.699883Z"
   }
 ]
