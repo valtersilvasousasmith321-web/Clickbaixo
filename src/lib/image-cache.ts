@@ -16,7 +16,12 @@ import crypto from "crypto";
 // aqui. Dali em diante, montar o catálogo não depende mais de buscar nada na
 // rede do parceiro — só lê o que já está pronto no Redis, na hora, sem
 // risco de timeout ou bloqueio.
-const CACHE_VERSION = "v1";
+// v2: toda foto guardada antes de 2026-12-14 pode ter ficado em WEBP (o
+// react-pdf não desenha isso — ver fetchImageDataUri em catalog-pdf.tsx),
+// então o bump aqui garante que nada dessa leva problemática seja
+// reaproveitado; a partir de agora, só entra no cache o que já foi
+// convertido pra JPEG de verdade.
+const CACHE_VERSION = "v2";
 const TTL_SECONDS = 60 * 24 * 60 * 60; // 60 dias — tempo de sobra pra reaproveitar,
 // mas sem acumular pra sempre foto de produto que já saiu do catálogo.
 

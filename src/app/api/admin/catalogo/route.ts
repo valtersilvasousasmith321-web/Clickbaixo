@@ -25,7 +25,11 @@ const CACHE_TTL_SECONDS = 20 * 60; // 20 minutos
 // mudar de um jeito visual (não só preço/produto), bump nesse sufixo —
 // assim ninguém baixa, por até 20 minutos, um catálogo com o layout
 // antigo que ficou cacheado de antes do ajuste.
-const REDIS_KEY = "catalogo:pdf-base64:v6";
+// v7: corrigido o motivo real das fotos sumirem (conversão pra JPEG — ver
+// catalog-pdf.tsx) e um vazamento visual na capa do livreto; bump pra
+// garantir que ninguém baixe, pelos próximos 20 minutos, um PDF cacheado de
+// antes dessas duas correções.
+const REDIS_KEY = "catalogo:pdf-base64:v7";
 const REDIS_META_KEY = "catalogo:pdf-gerado-em";
 
 function getClient(): Redis | null {

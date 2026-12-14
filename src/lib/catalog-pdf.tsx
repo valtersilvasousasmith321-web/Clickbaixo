@@ -47,6 +47,7 @@ import {
   renderToBuffer,
 } from "@react-pdf/renderer";
 import QRCode from "qrcode";
+import sharp from "sharp";
 import type { Offer } from "@/lib/offers";
 import { getCachedImages, setCachedImage } from "@/lib/image-cache";
 import {
@@ -188,7 +189,24 @@ export async function fetchImageDataUri(
         lastReason = `imagem grande demais (${buf.length} bytes)`;
         continue;
       }
-      const dataUri = `data:${contentType};base64,${buf.toString("base64")}`;
+      // Descoberto em 2026-12-14 (fotos continuavam sumindo mesmo depois do
+      // download dar certo, mesmo já guardadas no cache): a biblioteca que
+      // monta o PDF (@react-pdf/renderer) só sabe desenhar JPG e PNG — ela
+      // rejeita (e simplesmente não desenha, ficando a foto em branco) uma
+      // imagem em WEBP, e a maioria dos parceiros (Mercado Livre à frente)
+      // serve as fotos de produto nesse formato. Então, não importa o
+      // content-type que veio: converte SEMPRE pra JPEG de verdade aqui,
+      // antes de guardar ou usar — isso garante que todo PDF consegue
+      // desenhar a imagem, em vez de confiar que o formato de origem já
+      // era compatível.
+      let jpegBuf: Buffer;
+      try {
+        jpegBuf = await sharp(buf).rotate().jpeg({ quality: 82 }).toBuffer();
+      } catch (err) {
+        lastReason = `falha ao converter imagem pra jpeg: ${err instanceof Error ? err.message : String(err)}`;
+        continue;
+      }
+      const dataUri = `data:image/jpeg;base64,${jpegBuf.toString("base64")}`;
       // Escreve no cache persistente em paralelo (não espera, não trava o
       // retorno) — a próxima vez que QUALQUER catálogo precisar dessa
       // mesma foto, vem do Redis, nunca mais da rede do parceiro.
@@ -634,6 +652,14 @@ const bookletStyles = StyleSheet.create({
   coverPage: {
     backgroundColor: INK,
     padding: 0,
+    // As formas decorativas abaixo (bolhas e a faixa diagonal) são de
+    // propósito maiores que a largura real da meia-folha, pra sempre cobrir
+    // o canto mesmo depois de girar. Sem "overflow: hidden" aqui, o pedaço
+    // que sobra da forma não é cortado — ele continua sendo desenhado por
+    // cima da página vizinha na mesma folha física (capa "vazando" pro lado
+    // de outra categoria, reportado pelo usuário). Isso prende o desenho
+    // dentro do retângulo da própria meia-folha.
+    overflow: "hidden",
   },
   coverSwooshBig: {
     position: "absolute",
