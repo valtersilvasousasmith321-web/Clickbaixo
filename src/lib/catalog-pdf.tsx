@@ -58,6 +58,13 @@ import {
 } from "@/lib/categories";
 import { getPartnerName } from "@/lib/partner-name";
 
+// Mesmo link do grupo de WhatsApp usado em src/components/AdGridSquares.tsx
+// — duplicado aqui (em vez de importar aquele arquivo) de propósito: esse
+// componente carrega outras coisas de cliente (anúncio, ícone) que não tem
+// por que entrar na geração do PDF, que roda só no servidor. Se o link do
+// grupo mudar, atualiza nos dois lugares.
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/LgshlBUCCtNDKCiPMKPVrc?s=cl&p=a&iam=2";
+
 export type CatalogFormat = "normal" | "livreto";
 
 const SITE_URL = "https://clickbaixo.com.br";
@@ -1040,6 +1047,46 @@ interface PreparedOffer {
   qrDataUri: string;
 }
 
+// Conteúdo de um "card" que não é produto — usado pra preencher os
+// espaços vazios quando uma categoria termina sem completar a grade de 6
+// (pedido do usuário em 2026-12-14: "não deixa em branco, bota alguma
+// informação ou publicidade"). Alterna entre convidar pro grupo de
+// WhatsApp, lembrar do site e uma dica rápida — nunca o mesmo QR duas
+// vezes seguidas na mesma página.
+interface FillerContent {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  qrDataUri: string;
+  qrCaption: string;
+}
+
+function buildFillerPool(homeQr: string, whatsappQr: string): FillerContent[] {
+  return [
+    {
+      kicker: "GRUPO VIP",
+      title: "Ofertas antes de todo mundo",
+      subtitle: "Entra no grupo do WhatsApp e recebe os descontos na hora, direto no celular.",
+      qrDataUri: whatsappQr,
+      qrCaption: "Escaneie e\nentre no grupo",
+    },
+    {
+      kicker: "CATÁLOGO COMPLETO",
+      title: "Tem muito mais no site",
+      subtitle: "Esse livreto é só uma parte — no site tem todas as categorias, sempre atualizadas.",
+      qrDataUri: homeQr,
+      qrCaption: "Escaneie e\nveja tudo",
+    },
+    {
+      kicker: "DICA RÁPIDA",
+      title: "Preço muda toda hora",
+      subtitle: "O preço da oferta pode mudar depois da impressão — confira sempre no site antes de comprar.",
+      qrDataUri: homeQr,
+      qrCaption: "Escaneie e\nconfira o preço",
+    },
+  ];
+}
+
 function ProductCard({
   item,
   color,
@@ -1091,24 +1138,72 @@ function ProductCard({
   );
 }
 
+// Preenche o espaço que sobraria em branco quando uma categoria termina
+// sem completar a grade de 6 (pedido do usuário em 2026-12-14). Usa a
+// mesma "moldura" do ProductCard (mesmo tamanho, mesma borda) pra encaixar
+// certinho no grid, mas com um visual claramente diferente (fundo da cor
+// da categoria, não branco) — pra não parecer produto sem foto.
+function FillerCard({
+  content,
+  color,
+  format,
+}: {
+  content: FillerContent;
+  color: string;
+  format: CatalogFormat;
+}) {
+  const styles = stylesFor(format);
+  return (
+    <View style={[styles.card, { backgroundColor: color, justifyContent: "space-between" }]} wrap={false}>
+      <View>
+        <Text style={[styles.cardImagePlaceholder, { color: "#ffffff", opacity: 0.75, textAlign: "left", fontFamily: "Helvetica-Bold", letterSpacing: 0.5 }]}>
+          {content.kicker}
+        </Text>
+        <Text style={[styles.cardTitle, { color: "#ffffff", marginTop: 3 }]}>{content.title}</Text>
+        <Text style={[styles.priceOld, { color: "#ffffff", opacity: 0.85, textDecoration: "none" }]}>
+          {content.subtitle}
+        </Text>
+      </View>
+      <View style={styles.cardBottomRow}>
+        <View style={{ flexGrow: 1 }} />
+        <View style={[styles.qrBlock, { backgroundColor: "#ffffff", borderRadius: 4, padding: 2 }]}>
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
+          <Image src={content.qrDataUri} style={styles.qrMini} />
+          <Text style={[styles.qrMiniCaption, { color: INK }]}>{content.qrCaption}</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
 // Uma única <Page> por categoria — mesmo que tenha 40 produtos. O
 // react-pdf quebra sozinho em quantas páginas físicas forem precisas,
 // preenchendo cada uma até onde os cards cabem de verdade. A faixa
 // colorida e o rodapé são `fixed`, então repetem em toda página física
 // que essa categoria ocupar; cada card tem `wrap={false}` pra nunca ser
 // cortado ao meio entre duas páginas.
+// Quantos cards cabem numa página A4 do catálogo normal, 2 por linha —
+// validado com um teste de render local em 2026-12-14 (16 produtos viraram
+// exatamente 4 páginas de 4, sem sobrar nem faltar linha). Antes disso o
+// react-pdf auto-quebrava a página sozinho sem a gente saber quantos cards
+// cada uma tinha, então não dava pra saber se sobrava espaço pra preencher.
+const NORMAL_GRID_CAPACITY = 4;
+
 function CategoryPage({
   category,
   items,
+  fillers,
+  totalInCategory,
   format,
 }: {
   category: CategoryKey;
   items: PreparedOffer[];
+  fillers: FillerContent[];
+  totalInCategory: number;
   format: CatalogFormat;
 }) {
   const styles = stylesFor(format);
   const color = CATEGORY_COLORS[category];
-  const total = items.length;
   return (
     <Page size={pageSizeFor(format)} style={styles.page}>
       <View style={[styles.categoryBand, { backgroundColor: color }]} fixed>
@@ -1118,13 +1213,16 @@ function CategoryPage({
         </View>
         <View style={styles.categoryBandCountPill}>
           <Text style={styles.categoryBandCountText}>
-            {total} {total === 1 ? "oferta" : "ofertas"}
+            {totalInCategory} {totalInCategory === 1 ? "oferta" : "ofertas"}
           </Text>
         </View>
       </View>
       <View style={styles.grid}>
         {items.map((item) => (
           <ProductCard key={item.offer.id} item={item} color={color} format={format} />
+        ))}
+        {fillers.map((filler, idx) => (
+          <FillerCard key={`filler-${idx}`} content={filler} color={color} format={format} />
         ))}
       </View>
       <View style={styles.footer} fixed>
@@ -1228,6 +1326,10 @@ type LogicalPage =
       kind: "category";
       category: CategoryKey;
       items: PreparedOffer[];
+      // Cards de preenchimento (ver FillerContent acima), só quando a
+      // categoria termina sem completar a grade de 6 nessa página — em
+      // geral vazio.
+      fillers: FillerContent[];
       totalInCategory: number;
       label: string;
     }
@@ -1296,11 +1398,13 @@ function CoverContent({ editionLabel, homeQr }: { editionLabel: string; homeQr: 
 function CategoryContent({
   category,
   items,
+  fillers,
   totalInCategory,
   label,
 }: {
   category: CategoryKey;
   items: PreparedOffer[];
+  fillers: FillerContent[];
   totalInCategory: number;
   label: string;
 }) {
@@ -1322,6 +1426,9 @@ function CategoryContent({
       <View style={styles.grid}>
         {items.map((item) => (
           <ProductCard key={item.offer.id} item={item} color={color} format="livreto" />
+        ))}
+        {fillers.map((filler, idx) => (
+          <FillerCard key={`filler-${idx}`} content={filler} color={color} format="livreto" />
         ))}
       </View>
       <View style={styles.footer}>
@@ -1349,6 +1456,7 @@ function LogicalPageView({ page }: { page: LogicalPage }) {
       <CategoryContent
         category={page.category}
         items={page.items}
+        fillers={page.fillers}
         totalInCategory={page.totalInCategory}
         label={page.label}
       />
@@ -1485,6 +1593,14 @@ async function buildBookletPdf(
   );
   const qrMap = new Map(qrEntries);
   const homeQr = await makeQrDataUri(SITE_URL);
+  // QR do grupo de WhatsApp — só precisa gerar uma vez, reaproveitado em
+  // todo card de preenchimento que convida pro grupo (ver buildFillerPool).
+  const whatsappQr = await makeQrDataUri(WHATSAPP_GROUP_URL);
+  const fillerPool = buildFillerPool(homeQr, whatsappQr);
+  // Contador global (não reinicia por categoria) só pra alternar qual
+  // card de preenchimento aparece — assim duas categorias seguidas com
+  // espaço sobrando não repetem sempre o mesmo anúncio.
+  let fillerCursor = 0;
 
   const editionLabel = `Edição de ${new Date().toLocaleDateString("pt-BR", {
     month: "long",
@@ -1505,10 +1621,21 @@ async function buildBookletPdf(
         imageDataUri: imagesMap.get(offer.imageUrl) ?? null,
         qrDataUri: qrMap.get(offer.id) as string,
       }));
+      // Quando a categoria termina sem completar os 6 espaços da grade
+      // (pedido do usuário em 2026-12-14: "não deixa em branco"), preenche
+      // o resto da página com cards de informação/publicidade em vez de
+      // deixar vazio.
+      const vagas = 6 - chunk.length;
+      const fillers: FillerContent[] = [];
+      for (let v = 0; v < vagas; v++) {
+        fillers.push(fillerPool[fillerCursor % fillerPool.length]);
+        fillerCursor++;
+      }
       logicalPages.push({
         kind: "category",
         category: cat,
         items: chunk,
+        fillers,
         totalInCategory: list.length,
         label: "", // preenchido abaixo, depois do padding
       });
@@ -1641,27 +1768,48 @@ export async function buildCatalogPdf(
   );
   const qrMap = new Map(qrEntries);
   const homeQr = await makeQrDataUri(SITE_URL);
+  // QR do grupo de WhatsApp — reaproveitado nos cards de preenchimento
+  // (ver buildFillerPool) junto com o homeQr acima.
+  const whatsappQr = await makeQrDataUri(WHATSAPP_GROUP_URL);
+  const fillerPool = buildFillerPool(homeQr, whatsappQr);
+  // Não reinicia por categoria, só pra não repetir sempre o mesmo anúncio
+  // quando duas categorias seguidas sobram espaço.
+  let fillerCursor = 0;
 
   const editionLabel = `Edição de ${new Date().toLocaleDateString("pt-BR", {
     month: "long",
     year: "numeric",
   })} — preços sujeitos a alteração pelo parceiro a qualquer momento`;
 
-  // Uma seção (uma <Page> em JSX) por categoria, com TODOS os produtos
-  // dela — o react-pdf é quem decide em quantas páginas físicas isso vira,
-  // preenchendo cada uma por completo antes de passar pra próxima.
-  const sections: { category: CategoryKey; items: PreparedOffer[] }[] = [];
+  // Cada categoria vira uma ou mais páginas de até NORMAL_GRID_CAPACITY
+  // produtos (chunk fixo, igual ao livreto) — antes disso era uma única
+  // <Page> com TODOS os produtos da categoria, deixando o react-pdf
+  // decidir sozinho quantas páginas físicas isso virava, e por isso não
+  // dava pra saber quantas vagas sobravam na última pra preencher (pedido
+  // do usuário em 2026-12-14: "não deixa esse espaço em branco").
+  const sections: {
+    category: CategoryKey;
+    items: PreparedOffer[];
+    fillers: FillerContent[];
+    totalInCategory: number;
+  }[] = [];
   for (const cat of CATEGORY_ORDER) {
     const list = byCategory.get(cat) ?? [];
     if (list.length === 0) continue;
-    sections.push({
-      category: cat,
-      items: list.map((offer) => ({
+    for (let i = 0; i < list.length; i += NORMAL_GRID_CAPACITY) {
+      const chunk = list.slice(i, i + NORMAL_GRID_CAPACITY).map((offer) => ({
         offer,
         imageDataUri: imagesMap.get(offer.imageUrl) ?? null,
         qrDataUri: qrMap.get(offer.id) as string,
-      })),
-    });
+      }));
+      const vagas = NORMAL_GRID_CAPACITY - chunk.length;
+      const fillers: FillerContent[] = [];
+      for (let v = 0; v < vagas; v++) {
+        fillers.push(fillerPool[fillerCursor % fillerPool.length]);
+        fillerCursor++;
+      }
+      sections.push({ category: cat, items: chunk, fillers, totalInCategory: list.length });
+    }
   }
 
   const doc = (
@@ -1671,11 +1819,13 @@ export async function buildCatalogPdf(
       subject="Catálogo de ofertas"
     >
       <CoverPage editionLabel={editionLabel} homeQr={homeQr} format={format} />
-      {sections.map((section) => (
+      {sections.map((section, idx) => (
         <CategoryPage
-          key={section.category}
+          key={`${section.category}-${idx}`}
           category={section.category}
           items={section.items}
+          fillers={section.fillers}
+          totalInCategory={section.totalInCategory}
           format={format}
         />
       ))}
