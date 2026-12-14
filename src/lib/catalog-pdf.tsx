@@ -923,10 +923,40 @@ function stylesFor(format: CatalogFormat) {
 function pageSizeFor(format: CatalogFormat): "A4" | "A5" {
   return format === "livreto" ? "A5" : "A4";
 }
-// No livreto o título fica bem menor (1 linha), então truncamos mais
-// curto do que no normal (2 linhas de sobra).
+// No livreto o cartão é bem menor, então o nome cabe mais curto do que
+// no normal.
 function titleMaxLenFor(format: CatalogFormat): number {
-  return format === "livreto" ? 44 : 76;
+  return format === "livreto" ? 58 : 90;
+}
+
+// Pedido do usuário em 2026-12-14: nada de cortar o nome do produto no
+// meio de uma palavra com "..." — fica parecendo frase quebrada. Os
+// títulos que a gente recebe (raspados de Mercado Livre/Amazon/etc) são
+// o nome real do produto seguido de uma lista de palavra-chave de SEO
+// ("Nome do Produto, Compatível com X, Y, Z, Cor Tal, ..."). Catálogo de
+// venda de verdade — tipo Avon, Natura, ou as revistas de "revendedora"
+// que vendem de tudo (brinquedo, bijuteria, roupa) — mostra só o nome
+// curto e limpo do produto; o resto (compatibilidade, variações) fica
+// pra conferir no site, por isso tem o QR code em cada card. Então, em
+// vez de truncar numa contagem fixa de caracteres, tenta cortar num
+// ponto natural da frase (vírgula, travessão, parênteses) — fica lendo
+// como um nome de produto normal, nunca como uma frase cortada ao meio.
+function shortTitle(title: string, maxLen: number): string {
+  if (title.length <= maxLen) return title;
+  const cutMarks = [" - ", " – ", ", ", " (", " | "];
+  for (const mark of cutMarks) {
+    const idx = title.indexOf(mark);
+    // só aceita esse corte se sobrar um nome de tamanho razoável (nem
+    // curto demais tipo "Kit", nem passando do limite do cartão)
+    if (idx >= 12 && idx <= maxLen) {
+      return title.slice(0, idx).trim();
+    }
+  }
+  // Sem pontuação natural dentro do limite: corta na última palavra
+  // inteira antes do limite (nunca no meio dela), sem reticências.
+  const slice = title.slice(0, maxLen);
+  const lastSpace = slice.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.5 ? slice.slice(0, lastSpace) : slice).trim();
 }
 
 interface PreparedOffer {
@@ -967,9 +997,7 @@ function ProductCard({
           </View>
         ) : null}
       </View>
-      <Text style={styles.cardTitle}>
-        {offer.title.length > maxLen ? `${offer.title.slice(0, maxLen - 2)}…` : offer.title}
-      </Text>
+      <Text style={styles.cardTitle}>{shortTitle(offer.title, maxLen)}</Text>
       <View style={styles.cardBottomRow}>
         <View style={styles.priceBlock}>
           {offer.priceOld && discountPct ? (
