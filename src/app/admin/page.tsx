@@ -927,20 +927,26 @@ export default function AdminPage() {
   // catalogo/route.ts) pra não precisar remontar tudo a cada clique.
   async function handleDownloadCatalog(
     comFotos: boolean,
-    formato: "normal" | "livreto" = "normal"
+    formato: "normal" | "livreto" = "normal",
+    lado: "ambos" | "frente" | "verso" = "ambos"
   ) {
     setDownloadingCatalog(true);
     setCatalogMsg(
-      formato === "livreto"
-        ? "Montando o livreto pra imprimir (pode levar um pouco, baixando a foto de cada produto)..."
-        : comFotos
-          ? "Montando o catálogo com fotos (pode levar um pouco, baixando a imagem de cada produto)..."
-          : "Montando o catálogo sem fotos (bem mais rápido)..."
+      lado === "frente"
+        ? "Montando o PASSO 1 (só as frentes)..."
+        : lado === "verso"
+          ? "Montando o PASSO 2 (só os versos)..."
+          : formato === "livreto"
+            ? "Montando o livreto pra imprimir (pode levar um pouco, baixando a foto de cada produto)..."
+            : comFotos
+              ? "Montando o catálogo com fotos (pode levar um pouco, baixando a imagem de cada produto)..."
+              : "Montando o catálogo sem fotos (bem mais rápido)..."
     );
     try {
       const params = new URLSearchParams();
       if (!comFotos) params.set("fotos", "0");
       if (formato === "livreto") params.set("formato", "livreto");
+      if (lado !== "ambos") params.set("lado", lado);
       const qs = params.toString();
       const res = await fetch(`/api/admin/catalogo${qs ? `?${qs}` : ""}`, {
         headers: { "x-admin-password": adminPassword },
@@ -975,14 +981,27 @@ export default function AdminPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      const sufixo = formato === "livreto" ? "-livreto" : comFotos ? "" : "-sem-fotos";
+      const sufixo =
+        lado === "frente"
+          ? "-livreto-PASSO-1-frentes"
+          : lado === "verso"
+            ? "-livreto-PASSO-2-versos"
+            : formato === "livreto"
+              ? "-livreto"
+              : comFotos
+                ? ""
+                : "-sem-fotos";
       a.download = `clickbaixo-catalogo-${new Date().toISOString().slice(0, 10)}${sufixo}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
       setCatalogMsg(
-        (formato === "livreto"
-          ? "Livreto baixado — imprima frente e verso, na ordem normal (sem opção especial de impressora), dobre tudo ao meio e grampeie na dobra."
-          : "Catálogo baixado — já pode imprimir.") + fotosAviso
+        (lado === "frente"
+          ? "PASSO 1 baixado — imprima TODAS as folhas desse arquivo, uma atrás da outra, sem mexer na ordem que sair da impressora. Depois pega a pilha inteira (sem embaralhar) e baixa o PASSO 2."
+          : lado === "verso"
+            ? "PASSO 2 baixado — pega a pilha de folhas do PASSO 1 exatamente como saiu da impressora, vira a pilha inteira de uma vez só (sem separar as folhas) e coloca de volta na bandeja. Imprima esse arquivo por cima — faz o teste com só a 1ª folha antes de mandar tudo, pra conferir se o verso saiu certinho."
+            : formato === "livreto"
+              ? "Livreto baixado — imprima frente e verso, na ordem normal (sem opção especial de impressora), dobre tudo ao meio e grampeie na dobra."
+              : "Catálogo baixado — já pode imprimir.") + fotosAviso
       );
     } catch {
       setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");
@@ -2358,8 +2377,40 @@ export default function AdminPage() {
               {downloadingCatalog ? "Gerando..." : "Baixar livreto pra imprimir (A5)"}
             </button>
           </div>
+          <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
+            <p className="text-sm text-[#16181b]/92">
+              <strong>Prefere imprimir em 2 etapas bem separadas</strong> (em
+              vez de confiar que a impressora alterna frente/verso
+              sozinha)? Baixa o PASSO 1, imprime TODAS as folhas dele de
+              uma vez. Depois pega a pilha inteira do jeito que saiu da
+              impressora (sem embaralhar as folhas), vira ela toda de uma
+              vez só e coloca de volta na bandeja. Baixa o PASSO 2 e
+              imprime por cima dessa mesma pilha.{" "}
+              <strong>
+                Cada impressora vira a folha de um jeito — antes de
+                imprimir tudo, testa só com 1 ou 2 folhas pra conferir se o
+                verso sai do lado certo e não de cabeça pra baixo.
+              </strong>
+            </p>
+            <div className="flex gap-2 flex-wrap">
+              <button
+                onClick={() => handleDownloadCatalog(true, "livreto", "frente")}
+                disabled={downloadingCatalog}
+                className="rounded-lg px-4 py-2 font-medium border border-[#2a6df0]/40 bg-[#2a6df0]/10 text-[#16181b] hover:bg-[#2a6df0]/15 disabled:opacity-60"
+              >
+                {downloadingCatalog ? "Gerando..." : "PASSO 1: baixar frentes"}
+              </button>
+              <button
+                onClick={() => handleDownloadCatalog(true, "livreto", "verso")}
+                disabled={downloadingCatalog}
+                className="rounded-lg px-4 py-2 font-medium border border-[#2a6df0]/40 bg-[#2a6df0]/10 text-[#16181b] hover:bg-[#2a6df0]/15 disabled:opacity-60"
+              >
+                {downloadingCatalog ? "Gerando..." : "PASSO 2: baixar versos"}
+              </button>
+            </div>
+          </div>
           {catalogMsg && (
-            <p className="text-sm text-[#16181b]/92">{catalogMsg}</p>
+            <p className="text-sm text-[#16181b]/92 whitespace-pre-line">{catalogMsg}</p>
           )}
         </div>
         {diagnosticsMsg && (

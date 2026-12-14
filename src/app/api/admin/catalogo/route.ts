@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 import { isAdminAuthorized } from "@/lib/admin-auth";
 import { getActiveOffers } from "@/lib/offers";
-import { buildCatalogPdf, type CatalogFormat } from "@/lib/catalog-pdf";
+import { buildCatalogPdf, type CatalogFormat, type BookletSide } from "@/lib/catalog-pdf";
 
 // GET: gera (ou reaproveita, se gerado há pouco tempo) o catálogo em PDF
 // com todas as ofertas ativas do site, pra baixar pelo painel /admin.
@@ -35,6 +35,13 @@ const CACHE_TTL_SECONDS = 20 * 60; // 20 minutos
 const REDIS_KEY = "catalogo:pdf-base64:v8";
 const REDIS_META_KEY = "catalogo:pdf-gerado-em";
 
+function nomeArquivo(format: CatalogFormat, bookletSide: BookletSide): string {
+  if (format !== "livreto") return "clickbaixo-catalogo.pdf";
+  if (bookletSide === "frente") return "clickbaixo-livreto-PASSO-1-frentes.pdf";
+  if (bookletSide === "verso") return "clickbaixo-livreto-PASSO-2-versos.pdf";
+  return "clickbaixo-catalogo-livreto.pdf";
+}
+
 function getClient(): Redis | null {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -60,19 +67,28 @@ export async function GET(req: NextRequest) {
   // (A4, pra WhatsApp/digital).
   const format: CatalogFormat =
     req.nextUrl.searchParams.get("formato") === "livreto" ? "livreto" : "normal";
+  // Pedido do usuário em 2026-12-14: poder baixar o livreto em 2 etapas
+  // separadas — todas as frentes primeiro (imprime tudo, uma pilha só),
+  // depois vira a pilha inteira e imprime todos os versos — em vez de
+  // confiar que a impressora alterna frente/verso sozinha. "ambos" (padrão)
+  // é o PDF único alternado de sempre, pra quem usa duplex automático.
+  const ladoParam = req.nextUrl.searchParams.get("lado");
+  const bookletSide: BookletSide =
+    ladoParam === "frente" ? "frente" : ladoParam === "verso" ? "verso" : "ambos";
   const kv = getClient();
-  // Cada combinação formato × com/sem-fotos tem sua própria chave de
+  // Cada combinação formato × com/sem-fotos × lado tem sua própria chave de
   // cache, senão um pedido de um tipo sobrescreveria o cache de outro
   // pro próximo download.
-  const cacheKey = `${REDIS_KEY}:${format}${semFotos ? ":sem-fotos" : ""}`;
+  const cacheKey = `${REDIS_KEY}:${format}${semFotos ? ":sem-fotos" : ""}${
+    bookletSide !== "ambos" ? `:${bookletSide}` : ""
+  }`;
 
   if (!forcar && kv) {
     try {
       const cached = await kv.get<string>(cacheKey);
       if (cached) {
         const buffer = Buffer.from(cached, "base64");
-        const filename =
-          format === "livreto" ? "clickbaixo-catalogo-livreto.pdf" : "clickbaixo-catalogo.pdf";
+        const filename = nomeArquivo(format, bookletSide);
         return new NextResponse(buffer, {
           headers: {
             "Content-Type": "application/pdf",
@@ -91,7 +107,11 @@ export async function GET(req: NextRequest) {
   let imageStatsHeader: string | null = null;
   try {
     const offers = await getActiveOffers();
-    const result = await buildCatalogPdf(offers, { includeImages: !semFotos, format });
+    const result = await buildCatalogPdf(offers, {
+      includeImages: !semFotos,
+      format,
+      bookletSide,
+    });
     pdfBuffer = result.buffer;
     if (result.imageStats) {
       imageStatsHeader = `${result.imageStats.ok}/${result.imageStats.total}`;
@@ -115,8 +135,7 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  const filename =
-    format === "livreto" ? "clickbaixo-catalogo-livreto.pdf" : "clickbaixo-catalogo.pdf";
+  const filename = nomeArquivo(format, bookletSide);
   return new NextResponse(new Uint8Array(pdfBuffer), {
     headers: {
       "Content-Type": "application/pdf",

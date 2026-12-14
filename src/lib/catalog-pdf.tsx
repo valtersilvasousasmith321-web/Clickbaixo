@@ -1448,9 +1448,11 @@ function BackCoverContent({ homeQr }: { homeQr: string }) {
   );
 }
 
+export type BookletSide = "ambos" | "frente" | "verso";
+
 async function buildBookletPdf(
   offers: Offer[],
-  { includeImages }: { includeImages: boolean }
+  { includeImages, side = "ambos" }: { includeImages: boolean; side?: BookletSide }
 ): Promise<{ buffer: Buffer; imageStats: ImageFetchStats | null }> {
   // Só entra na revista impressa quem tem desconto de verdade (pedido do
   // usuário em 2026-12-12) — reduz bastante a quantidade de produtos (e,
@@ -1543,18 +1545,41 @@ async function buildBookletPdf(
     });
   }
 
+  // Pedido do usuário em 2026-12-14: separar a impressão em 2 etapas bem
+  // definidas (imprimir TODAS as frentes primeiro, numa pilha só, virar a
+  // pilha inteira e imprimir TODOS os versos depois), em vez de confiar
+  // que a impressora dele alterna frente/verso sozinha folha por folha —
+  // mais fácil de não se perder. "ambos" mantém o PDF único alternado
+  // (frente, verso, frente, verso...), do jeito que já era, pra quem tem
+  // impressora com duplex automático de verdade.
+  const titulo =
+    side === "frente"
+      ? "Catálogo Clickbaixo — Livreto (PASSO 1: frentes)"
+      : side === "verso"
+        ? "Catálogo Clickbaixo — Livreto (PASSO 2: versos)"
+        : "Catálogo Clickbaixo — Livreto";
+
   const doc = (
     <Document
-      title="Catálogo Clickbaixo — Livreto"
+      title={titulo}
       author="Clickbaixo"
       subject="Catálogo de ofertas (livreto pra imprimir, dobrar e grampear)"
     >
-      {sheets.map((sheet, idx) => (
-        <React.Fragment key={idx}>
-          <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
-          <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
-        </React.Fragment>
-      ))}
+      {side === "frente" &&
+        sheets.map((sheet, idx) => (
+          <PhysicalSheet key={idx} left={sheet.front[0]} right={sheet.front[1]} />
+        ))}
+      {side === "verso" &&
+        sheets.map((sheet, idx) => (
+          <PhysicalSheet key={idx} left={sheet.back[0]} right={sheet.back[1]} />
+        ))}
+      {side === "ambos" &&
+        sheets.map((sheet, idx) => (
+          <React.Fragment key={idx}>
+            <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
+            <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
+          </React.Fragment>
+        ))}
     </Document>
   );
 
@@ -1572,7 +1597,8 @@ export async function buildCatalogPdf(
   {
     includeImages = true,
     format = "normal",
-  }: { includeImages?: boolean; format?: CatalogFormat } = {}
+    bookletSide = "ambos",
+  }: { includeImages?: boolean; format?: CatalogFormat; bookletSide?: BookletSide } = {}
 ): Promise<BuildCatalogPdfResult> {
   // Pedido do usuário em 2026-12-14: tirar o Magalu só do catálogo em PDF
   // (o site continua normal) enquanto a foto desses produtos não vier —
@@ -1584,7 +1610,7 @@ export async function buildCatalogPdf(
   offers = offers.filter((o) => getPartnerName(o.affiliateUrl) !== "Magalu");
 
   if (format === "livreto") {
-    return buildBookletPdf(offers, { includeImages });
+    return buildBookletPdf(offers, { includeImages, side: bookletSide });
   }
   // Agrupa por categoria, só categorias com pelo menos 1 oferta, na ordem
   // definida em CATEGORY_ORDER (mesma ordem usada no menu do site).
