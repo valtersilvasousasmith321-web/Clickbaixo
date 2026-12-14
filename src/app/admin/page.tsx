@@ -947,6 +947,22 @@ export default function AdminPage() {
         );
         return;
       }
+      // Quantas fotos vieram de verdade — só existe quando o PDF foi gerado
+      // na hora (não veio do cache). Avisa o usuário quando muita coisa
+      // falhou, em vez de deixar ele descobrir sozinho olhando o PDF.
+      const fotosHeader = res.headers.get("x-catalogo-fotos");
+      let fotosAviso = "";
+      if (comFotos && fotosHeader) {
+        const [okStr, totalStr] = fotosHeader.split("/");
+        const ok = Number(okStr);
+        const total = Number(totalStr);
+        if (Number.isFinite(ok) && Number.isFinite(total) && total > 0) {
+          fotosAviso =
+            ok === total
+              ? ` (${ok} de ${total} fotos carregaram.)`
+              : ` (Só ${ok} de ${total} fotos carregaram — os parceiros às vezes bloqueiam o download automático; os produtos sem foto ficam com um quadro "foto indisponível" no PDF.)`;
+        }
+      }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -956,9 +972,9 @@ export default function AdminPage() {
       a.click();
       URL.revokeObjectURL(url);
       setCatalogMsg(
-        formato === "livreto"
+        (formato === "livreto"
           ? "Livreto baixado — imprima frente e verso, na ordem normal (sem opção especial de impressora), dobre tudo ao meio e grampeie na dobra."
-          : "Catálogo baixado — já pode imprimir."
+          : "Catálogo baixado — já pode imprimir.") + fotosAviso
       );
     } catch {
       setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");

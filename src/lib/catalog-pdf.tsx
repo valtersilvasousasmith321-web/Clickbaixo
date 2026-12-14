@@ -110,25 +110,52 @@ function refererFor(url: string): string | undefined {
 }
 
 // ---- Imagens: baixa e converte pra data URI, com timeout e sem deixar
-// uma imagem ruim derrubar o catálogo inteiro. Tenta 2 variantes de
-// cabeçalho: com Referer do site da loja (resolve a maioria dos bloqueios
-// de hotlink) e, se ainda falhar, sem Referer nenhum (alguns CDNs fazem o
-// contrário e recusam um Referer "estranho"). ----
+// uma imagem ruim derrubar o catálogo inteiro. ----
+//
+// Descoberto em 2026-12-14 (Valter reportou "a maioria das fotos não
+// aparece mesmo com o jeito 'com fotos'"): o problema não é só o header
+// Referer — os servidores do Vercel rodam em faixas de IP de datacenter
+// (AWS), e CDNs grandes (Mercado Livre, Amazon) têm proteção anti-bot que
+// bloqueia esse tipo de IP direto, não importa o header que a gente
+// manda. Headers de navegador sozinhos não resolvem isso.
+//
+// Por isso, além das 2 variantes diretas (com/sem Referer), tentamos uma
+// 3ª via um proxy de imagem público (wsrv.nl, usado por muitos sites pra
+// redimensionar/otimizar imagem de terceiros) — o pedido sai do IP do
+// wsrv.nl, não do Vercel, então não cai no mesmo bloqueio.
+const IMAGE_PROXY_BASE = "https://wsrv.nl/";
+function proxyUrlFor(url: string): string {
+  // output=jpg garante um content-type previsível mesmo pra fonte em
+  // webp/avif; w=900 é mais que suficiente pro tamanho usado no PDF e
+  // mantém o arquivo baixado pequeno.
+  return `${IMAGE_PROXY_BASE}?url=${encodeURIComponent(url)}&output=jpg&w=900&q=82`;
+}
+
 async function fetchImageDataUri(
   url: string,
-  timeoutMs = 4500
+  timeoutMs = 5000
 ): Promise<{ dataUri: string | null; reason?: string }> {
   const referer = refererFor(url);
-  const variants: Array<Record<string, string>> = [
-    { "User-Agent": BROWSER_UA, Accept: IMAGE_ACCEPT, ...(referer ? { Referer: referer } : {}) },
-    { "User-Agent": BROWSER_UA, Accept: IMAGE_ACCEPT },
+  const directHeaders: Record<string, string> = {
+    "User-Agent": BROWSER_UA,
+    Accept: IMAGE_ACCEPT,
+    "Sec-Fetch-Dest": "image",
+    "Sec-Fetch-Mode": "no-cors",
+    "Sec-Fetch-Site": "cross-site",
+  };
+  const attempts: Array<{ fetchUrl: string; headers: Record<string, string> }> = [
+    { fetchUrl: url, headers: { ...directHeaders, ...(referer ? { Referer: referer } : {}) } },
+    { fetchUrl: url, headers: directHeaders },
+    // Último recurso: via proxy de imagem público, que não bate no bloqueio
+    // de IP de datacenter que os dois tentativas diretas acima podem sofrer.
+    { fetchUrl: proxyUrlFor(url), headers: { "User-Agent": BROWSER_UA, Accept: IMAGE_ACCEPT } },
   ];
   let lastReason = "erro desconhecido";
-  for (const headers of variants) {
+  for (const { fetchUrl, headers } of attempts) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
-      const res = await fetch(url, { signal: controller.signal, headers });
+      const res = await fetch(fetchUrl, { signal: controller.signal, headers });
       clearTimeout(timer);
       if (!res.ok) {
         lastReason = `status ${res.status}`;
@@ -167,6 +194,11 @@ async function fetchImageDataUri(
 // esse prazo, para de tentar baixar mais fotos e usa o quadro "foto
 // indisponível" nas que faltarem, pra nunca deixar o catálogo inteiro
 // travado esperando a rede de algum parceiro que está lenta.
+export interface ImageFetchStats {
+  ok: number;
+  total: number;
+}
+
 async function fetchImagesInBatches(
   urls: string[],
   {
@@ -174,7 +206,7 @@ async function fetchImagesInBatches(
     budgetMs = 45_000,
     retries = 0,
   }: { batchSize?: number; budgetMs?: number; retries?: number } = {}
-): Promise<Map<string, string | null>> {
+): Promise<{ map: Map<string, string | null>; stats: ImageFetchStats }> {
   const result = new Map<string, string | null>();
   const unique = Array.from(new Set(urls));
   const deadline = Date.now() + budgetMs;
@@ -224,7 +256,7 @@ async function fetchImagesInBatches(
           [...failReasons.entries()].map(([k, v]) => `${k} (${v}x)`).join(" | ")
         : "")
   );
-  return result;
+  return { map: result, stats: { ok: okCount, total: unique.length } };
 }
 
 async function makeQrDataUri(text: string): Promise<string> {
@@ -1313,7 +1345,10 @@ function BackCoverContent({ homeQr }: { homeQr: string }) {
   );
 }
 
-async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImages: boolean }) {
+async function buildBookletPdf(
+  offers: Offer[],
+  { includeImages }: { includeImages: boolean }
+): Promise<{ buffer: Buffer; imageStats: ImageFetchStats | null }> {
   // Só entra na revista impressa quem tem desconto de verdade (pedido do
   // usuário em 2026-12-12) — reduz bastante a quantidade de produtos (e,
   // de quebra, de fotos pra buscar), deixando o livreto mais enxuto e com
@@ -1330,9 +1365,13 @@ async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImag
   }
 
   const allImageUrls = offersComDesconto.map((o) => o.imageUrl).filter(Boolean);
-  const imagesMap = includeImages
-    ? await fetchImagesInBatches(allImageUrls, { retries: 1 })
-    : new Map<string, string | null>();
+  let imagesMap = new Map<string, string | null>();
+  let imageStats: ImageFetchStats | null = null;
+  if (includeImages) {
+    const result = await fetchImagesInBatches(allImageUrls, { retries: 1 });
+    imagesMap = result.map;
+    imageStats = result.stats;
+  }
 
   const qrEntries = await Promise.all(
     offersComDesconto.map(
@@ -1416,7 +1455,13 @@ async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImag
     </Document>
   );
 
-  return renderToBuffer(doc);
+  const buffer = await renderToBuffer(doc);
+  return { buffer, imageStats };
+}
+
+export interface BuildCatalogPdfResult {
+  buffer: Buffer;
+  imageStats: ImageFetchStats | null;
 }
 
 export async function buildCatalogPdf(
@@ -1425,7 +1470,7 @@ export async function buildCatalogPdf(
     includeImages = true,
     format = "normal",
   }: { includeImages?: boolean; format?: CatalogFormat } = {}
-): Promise<Buffer> {
+): Promise<BuildCatalogPdfResult> {
   if (format === "livreto") {
     return buildBookletPdf(offers, { includeImages });
   }
@@ -1444,9 +1489,13 @@ export async function buildCatalogPdf(
   // versão rápida e praticamente sempre bem-sucedida como alternativa se o
   // catálogo completo com fotos estourar o tempo limite do servidor.
   const allImageUrls = offers.map((o) => o.imageUrl).filter(Boolean);
-  const imagesMap = includeImages
-    ? await fetchImagesInBatches(allImageUrls)
-    : new Map<string, string | null>();
+  let imagesMap = new Map<string, string | null>();
+  let imageStats: ImageFetchStats | null = null;
+  if (includeImages) {
+    const result = await fetchImagesInBatches(allImageUrls);
+    imagesMap = result.map;
+    imageStats = result.stats;
+  }
 
   // QR codes são geração local (sem rede), então fazemos todos de uma vez.
   const qrEntries = await Promise.all(
@@ -1495,5 +1544,6 @@ export async function buildCatalogPdf(
     </Document>
   );
 
-  return renderToBuffer(doc);
+  const buffer = await renderToBuffer(doc);
+  return { buffer, imageStats };
 }

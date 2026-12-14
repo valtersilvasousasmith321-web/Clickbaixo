@@ -81,9 +81,14 @@ export async function GET(req: NextRequest) {
   }
 
   let pdfBuffer: Buffer;
+  let imageStatsHeader: string | null = null;
   try {
     const offers = await getActiveOffers();
-    pdfBuffer = await buildCatalogPdf(offers, { includeImages: !semFotos, format });
+    const result = await buildCatalogPdf(offers, { includeImages: !semFotos, format });
+    pdfBuffer = result.buffer;
+    if (result.imageStats) {
+      imageStatsHeader = `${result.imageStats.ok}/${result.imageStats.total}`;
+    }
   } catch (err) {
     console.error("[catalogo] falha ao montar o PDF:", err);
     return NextResponse.json(
@@ -109,6 +114,11 @@ export async function GET(req: NextRequest) {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,
+      // Quantas fotos vieram de verdade (ok/total) — só existe quando o PDF
+      // foi gerado agora (não veio do cache); o painel /admin usa isso pra
+      // avisar o usuário quando muitas fotos falharam, em vez de deixar
+      // ele descobrir isso sozinho olhando o PDF.
+      ...(imageStatsHeader ? { "X-Catalogo-Fotos": imageStatsHeader } : {}),
     },
   });
 }
