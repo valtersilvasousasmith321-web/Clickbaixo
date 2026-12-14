@@ -957,7 +957,7 @@ export default function AdminPage() {
       URL.revokeObjectURL(url);
       setCatalogMsg(
         formato === "livreto"
-          ? "Livreto baixado — imprima frente e verso, na ordem normal (sem opção especial de impressora). Se vier em mais de uma parte, separe a pilha impressa em cada página \"CORTE AQUI\", e dobre e grampeie cada parte por conta própria."
+          ? "Livreto baixado — imprima frente e verso, na ordem normal (sem opção especial de impressora), dobre tudo ao meio e grampeie na dobra."
           : "Catálogo baixado — já pode imprimir."
       );
     } catch {
@@ -2165,13 +2165,14 @@ export default function AdminPage() {
             continuam todos lá). Tem também o &quot;livreto&quot;: só os
             produtos com desconto de verdade, já vem pronto no formato final
             de impressão — sem precisar achar nenhuma opção especial de
-            impressora ou do Adobe, é só imprimir frente e verso na ordem
-            normal. Pra não ficar um livreto gigante e difícil de grampear
-            (fica &quot;bicudo&quot; na borda com muita folha junta), ele sai
-            dividido em partes menores, uma atrás da outra no mesmo PDF, com
-            uma página bem destacada escrito &quot;CORTE AQUI&quot; separando
-            uma parte da outra — é só separar a pilha impressa nesse ponto,
-            dobrar e grampear cada parte por conta própria.
+            impressora ou do Adobe. É só imprimir frente e verso na ordem
+            normal, dobrar tudo ao meio e grampear na dobra — vira uma
+            revista só, de uma vez. Com muita folha junta a borda aberta
+            (lado oposto à dobra) pode sair um pouco em degrau — é o papel
+            de fora precisando &quot;abraçar&quot; o miolo, normal em
+            qualquer revista com grampo; se incomodar, dá pra acertar com
+            régua e estilete depois de grampeado, sem precisar de
+            guilhotina.
           </p>
           <div className="flex gap-2 flex-wrap">
             <button

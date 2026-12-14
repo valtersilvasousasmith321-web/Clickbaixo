@@ -1089,7 +1089,6 @@ const HALF_HEIGHT = SHEET_SIZE[1];
 
 type LogicalPage =
   | { kind: "cover"; editionLabel: string; homeQr: string }
-  | { kind: "continuation-cover"; volumeLabel: string; categoryNames: string[] }
   | {
       kind: "category";
       category: CategoryKey;
@@ -1210,11 +1209,6 @@ function LogicalPageView({ page }: { page: LogicalPage }) {
   if (page.kind === "cover") {
     return <CoverContent editionLabel={page.editionLabel} homeQr={page.homeQr} />;
   }
-  if (page.kind === "continuation-cover") {
-    return (
-      <ContinuationCoverContent volumeLabel={page.volumeLabel} categoryNames={page.categoryNames} />
-    );
-  }
   if (page.kind === "category") {
     return (
       <CategoryContent
@@ -1269,64 +1263,18 @@ function PhysicalSheet({ left, right }: { left: LogicalPage; right: LogicalPage 
 }
 
 // ------------------------------------------------------------
-// VOLUMES: um livreto de 60-70 páginas empilhado e grampeado de uma vez só
-// sofre bastante de "creep" (a folha de fora precisa "abraçar" todas as de
-// dentro, então depois de dobrado e grampeado a borda solta fica em
-// degrau/"bicuda" em vez de reta — defeito físico de papel, não é bug de
-// layout) — e sem uma guilhotina pra aparar a borda depois de grampear,
-// isso fica feio com muita folha junta (pesquisei: é o problema clássico
-// de encadernação em lombada canoa / saddle-stitch, chamado "creep" ou
-// "shingling" — fontes de gráfica confirmam que esse efeito é pouco
-// perceptível com poucas folhas e cresce bastante com muitas).
-//
-// Solução sem precisar de equipamento nenhum (pedido do usuário em
-// 2026-12-13): dividir o livreto em VOLUMES pequenos (até 6 folhas/24
-// páginas cada — do tamanho de uma revista fina, onde o efeito já não
-// incomoda) ao invés de um livreto gigante só. Cada volume é montado e
-// grampeado por conta própria (como os "cadernos"/signatures que uma
-// revista grossa de verdade tem por dentro, cada um com poucas folhas).
-// Pra não precisar gerar e procurar vários arquivos separados, tudo sai
-// num PDF só, com uma folha "✂ CORTE AQUI" bem chamativa entre um volume
-// e outro avisando onde separar a pilha impressa antes de dobrar.
-const MAX_LOGICAL_PAGES_PER_VOLUME = 24; // 6 folhas por volume
-
-function ContinuationCoverContent({
-  volumeLabel,
-  categoryNames,
-}: {
-  volumeLabel: string;
-  categoryNames: string[];
-}) {
-  const styles = bookletStyles;
-  return (
-    <View
-      style={[
-        styles.page,
-        styles.coverPage,
-        { width: HALF_WIDTH, height: HALF_HEIGHT, position: "relative" },
-      ]}
-    >
-      <View style={styles.coverSwooshBig} />
-      <View style={styles.coverSwooshSmall} />
-      <View style={[styles.coverInner, { justifyContent: "center" }]}>
-        <View style={styles.coverTopRow}>
-          <View style={[styles.coverLogoMark, { backgroundColor: ACCENT }]}>
-            <Text style={styles.coverLogoMarkText}>C</Text>
-          </View>
-          <Text style={styles.coverWordmark}>Clickbaixo</Text>
-        </View>
-        <View style={{ marginTop: 18 }}>
-          <Text style={styles.coverKicker}>{volumeLabel.toUpperCase()}</Text>
-          <Text style={[styles.coverTagline, { fontSize: 20, marginBottom: 10 }]}>
-            Continua{"\n"}aqui
-          </Text>
-          <Text style={styles.coverSubtitle}>Nesta parte: {categoryNames.join(", ")}.</Text>
-        </View>
-      </View>
-    </View>
-  );
-}
-
+// Pedido do usuário em 2026-12-14: nada de "partes"/volumes com folha de
+// corte no meio — isso confundiu mais do que ajudou ("não entendi nada").
+// Ele quer o jeito simples de antes: um livreto só, imprime frente e
+// verso, dobra no meio e grampeia — pronto, igual revista de verdade.
+// A borda de fora (lado aberto, oposto à dobra) pode sair em leve degrau
+// com muita folha junta ("creep"/"shingling" — defeito físico de papel em
+// qualquer encadernação de lombada canoa sem aparar) — o usuário confirmou
+// que tudo bem aparar essa borda à mão com régua e estilete depois de
+// grampeado, se quiser um acabamento mais reto (não precisa de guilhotina
+// de gráfica pra isso). Por isso aqui não dividimos mais em volumes; só
+// uma contracapa de verdade (em vez de página em branco) quando sobra
+// espaço no fim.
 function BackCoverContent({ homeQr }: { homeQr: string }) {
   const styles = bookletStyles;
   return (
@@ -1365,102 +1313,6 @@ function BackCoverContent({ homeQr }: { homeQr: string }) {
   );
 }
 
-// Folha inteira (não dividida em metades) avisando onde cortar a pilha
-// impressa entre um volume e o outro.
-function ScissorDividerPage({
-  side,
-  volumeAtual,
-  totalVolumes,
-}: {
-  side: "frente" | "verso";
-  volumeAtual: number;
-  totalVolumes: number;
-}) {
-  return (
-    <Page size={SHEET_SIZE} style={{ backgroundColor: INK, padding: 0 }}>
-      <View
-        style={{
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          padding: 40,
-        }}
-      >
-        {side === "frente" ? (
-          <>
-            <Text style={{ color: ACCENT, fontSize: 30, fontFamily: "Helvetica-Bold", marginBottom: 10 }}>
-              ✂ CORTE AQUI
-            </Text>
-            <Text
-              style={{
-                color: "#ffffff",
-                fontSize: 13,
-                textAlign: "center",
-                maxWidth: 420,
-                lineHeight: 1.5,
-              }}
-            >
-              Separe as folhas impressas até esta página — isso é a Parte{" "}
-              {volumeAtual} completa. Dobre no meio e grampeie só essas
-              folhas separadas (não junte com o resto).
-            </Text>
-          </>
-        ) : (
-          <>
-            <Text style={{ color: "#ffffff", fontSize: 18, fontFamily: "Helvetica-Bold", marginBottom: 10 }}>
-              Parte {volumeAtual + 1} de {totalVolumes} começa na próxima folha
-            </Text>
-            <Text style={{ color: "#c7cad3", fontSize: 11, textAlign: "center", maxWidth: 380 }}>
-              Continue imprimindo normalmente — é outro livreto separado, com
-              sua própria capa.
-            </Text>
-          </>
-        )}
-      </View>
-    </Page>
-  );
-}
-
-// Monta as páginas lógicas de UM volume (cover do volume + categorias +
-// padding até múltiplo de 4) e já devolve as folhas (frente/verso)
-// prontas desse volume, com numeração própria.
-function buildVolumeSheets(
-  coverPage: LogicalPage,
-  categoryPages: LogicalPage[],
-  homeQr: string
-): { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] {
-  const logicalPages: LogicalPage[] = [coverPage, ...categoryPages];
-
-  // Primeiro espaço de sobra vira contracapa de verdade (QR + marca) em vez
-  // de folha em branco; qualquer sobra além dessa (raro) fica em branco mesmo.
-  const remainder = (4 - (logicalPages.length % 4)) % 4;
-  if (remainder > 0) {
-    logicalPages.push({ kind: "backcover", homeQr });
-    for (let i = 1; i < remainder; i++) logicalPages.push({ kind: "blank" });
-  }
-
-  const totalComConteudo = logicalPages.filter(
-    (p) => p.kind === "category" || p.kind === "cover"
-  ).length;
-  let contador = 0;
-  for (const p of logicalPages) {
-    if (p.kind === "category") {
-      contador += 1;
-      p.label = `Página ${contador + 1} de ${totalComConteudo}`;
-    }
-  }
-
-  const N = logicalPages.length;
-  const sheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] = [];
-  for (let i = 1; i <= N / 4; i++) {
-    sheets.push({
-      front: sheetPages(logicalPages, i, "frente"),
-      back: sheetPages(logicalPages, i, "verso"),
-    });
-  }
-  return sheets;
-}
-
 async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImages: boolean }) {
   // Só entra na revista impressa quem tem desconto de verdade (pedido do
   // usuário em 2026-12-12) — reduz bastante a quantidade de produtos (e,
@@ -1496,86 +1348,69 @@ async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImag
   })} — só ofertas com desconto, preços sujeitos a alteração pelo parceiro`;
 
   // Grade de 6 por página (2x3) validada visualmente pro tamanho A5. Cada
-  // categoria vira uma lista de "páginas de categoria" (chunks de 6), com
-  // o nome de exibição da categoria guardado junto (pra legenda da capa de
-  // continuação dos próximos volumes).
-  const categoryChunks: { category: CategoryKey; pages: LogicalPage[] }[] = [];
+  // categoria vira uma ou mais "páginas de categoria" (chunks de 6),
+  // todas emendadas numa lista só — um livreto único, sem divisão em
+  // partes (pedido do usuário em 2026-12-14).
+  const logicalPages: LogicalPage[] = [{ kind: "cover", editionLabel, homeQr }];
   for (const cat of CATEGORY_ORDER) {
     const list = byCategory.get(cat) ?? [];
     if (list.length === 0) continue;
-    const pages: LogicalPage[] = [];
     for (let i = 0; i < list.length; i += 6) {
       const chunk = list.slice(i, i + 6).map((offer) => ({
         offer,
         imageDataUri: imagesMap.get(offer.imageUrl) ?? null,
         qrDataUri: qrMap.get(offer.id) as string,
       }));
-      pages.push({
+      logicalPages.push({
         kind: "category",
         category: cat,
         items: chunk,
         totalInCategory: list.length,
-        label: "", // preenchido por buildVolumeSheets, dentro de cada volume
+        label: "", // preenchido abaixo, depois do padding
       });
     }
-    categoryChunks.push({ category: cat, pages });
   }
 
-  // Agrupa os "chunks" de categoria em VOLUMES pequenos (no máximo ~6
-  // folhas/24 páginas de conteúdo cada) — cada volume vira um livreto
-  // independente, grampeado por conta própria, pra evitar o problema de
-  // "creep"/borda em degrau que aparece quando se grampeia muita folha
-  // junta de uma vez (ver comentário grande acima de MAX_LOGICAL_PAGES_PER_VOLUME).
-  const volumes: { category: CategoryKey; pages: LogicalPage[] }[][] = [];
-  let current: { category: CategoryKey; pages: LogicalPage[] }[] = [];
-  let currentCount = 0;
-  for (const chunk of categoryChunks) {
-    if (currentCount > 0 && currentCount + chunk.pages.length > MAX_LOGICAL_PAGES_PER_VOLUME) {
-      volumes.push(current);
-      current = [];
-      currentCount = 0;
+  // Completa até múltiplo de 4 (todo livreto saddle-stitch precisa disso).
+  // O primeiro espaço de sobra vira uma contracapa de verdade (QR + marca)
+  // em vez de página em branco; qualquer sobra além dessa (raro) fica em
+  // branco mesmo.
+  const remainder = (4 - (logicalPages.length % 4)) % 4;
+  if (remainder > 0) {
+    logicalPages.push({ kind: "backcover", homeQr });
+    for (let i = 1; i < remainder; i++) logicalPages.push({ kind: "blank" });
+  }
+
+  const totalComConteudo = logicalPages.filter(
+    (p) => p.kind === "category" || p.kind === "cover"
+  ).length;
+  let contador = 0;
+  for (const p of logicalPages) {
+    if (p.kind === "category") {
+      contador += 1;
+      p.label = `Página ${contador + 1} de ${totalComConteudo}`;
     }
-    current.push(chunk);
-    currentCount += chunk.pages.length;
   }
-  if (current.length > 0) volumes.push(current);
 
-  const totalVolumes = volumes.length;
-  const allSheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[][] = [];
-  volumes.forEach((vol, idx) => {
-    const categoryNames = vol.map((c) => CATEGORY_LABELS[c.category] ?? c.category);
-    const coverPage: LogicalPage =
-      idx === 0
-        ? { kind: "cover", editionLabel, homeQr }
-        : {
-            kind: "continuation-cover",
-            volumeLabel: `Parte ${idx + 1} de ${totalVolumes}`,
-            categoryNames,
-          };
-    const pages = vol.flatMap((c) => c.pages);
-    allSheets.push(buildVolumeSheets(coverPage, pages, homeQr));
-  });
+  const N = logicalPages.length;
+  const sheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] = [];
+  for (let i = 1; i <= N / 4; i++) {
+    sheets.push({
+      front: sheetPages(logicalPages, i, "frente"),
+      back: sheetPages(logicalPages, i, "verso"),
+    });
+  }
 
   const doc = (
     <Document
       title="Catálogo Clickbaixo — Livreto"
       author="Clickbaixo"
-      subject="Catálogo de ofertas (livreto pra imprimir, em partes)"
+      subject="Catálogo de ofertas (livreto pra imprimir, dobrar e grampear)"
     >
-      {allSheets.map((sheets, volIdx) => (
-        <React.Fragment key={volIdx}>
-          {sheets.map((sheet, idx) => (
-            <React.Fragment key={idx}>
-              <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
-              <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
-            </React.Fragment>
-          ))}
-          {volIdx < totalVolumes - 1 && (
-            <React.Fragment>
-              <ScissorDividerPage side="frente" volumeAtual={volIdx + 1} totalVolumes={totalVolumes} />
-              <ScissorDividerPage side="verso" volumeAtual={volIdx + 1} totalVolumes={totalVolumes} />
-            </React.Fragment>
-          )}
+      {sheets.map((sheet, idx) => (
+        <React.Fragment key={idx}>
+          <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
+          <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
         </React.Fragment>
       ))}
     </Document>
