@@ -1574,6 +1574,15 @@ export async function buildCatalogPdf(
     format = "normal",
   }: { includeImages?: boolean; format?: CatalogFormat } = {}
 ): Promise<BuildCatalogPdfResult> {
+  // Pedido do usuário em 2026-12-14: tirar o Magalu só do catálogo em PDF
+  // (o site continua normal) enquanto a foto desses produtos não vier —
+  // o servidor do Magalu bloqueia o pedido de imagem vindo do nosso lado
+  // mesmo depois de tentar vários jeitos de Referer, e a maioria é
+  // exatamente esses produtos (ver fetchImageDataUri acima). Quando as
+  // fotos que faltam forem enviadas na mão (/api/admin/cache-imagem-manual)
+  // dá pra tirar esse filtro.
+  offers = offers.filter((o) => getPartnerName(o.affiliateUrl) !== "Magalu");
+
   if (format === "livreto") {
     return buildBookletPdf(offers, { includeImages });
   }

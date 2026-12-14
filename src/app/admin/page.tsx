@@ -220,6 +220,12 @@ export default function AdminPage() {
   const [catalogMsg, setCatalogMsg] = useState<string | null>(null);
   const [cachingImages, setCachingImages] = useState(false);
   const [cacheImagensMsg, setCacheImagensMsg] = useState<string | null>(null);
+  const [imageFailures, setImageFailures] = useState<
+    { title: string; reason: string; imageUrl: string }[]
+  >([]);
+  const [manualUploadStatus, setManualUploadStatus] = useState<
+    Record<string, "enviando" | "ok" | "erro">
+  >({});
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
@@ -993,7 +999,7 @@ export default function AdminPage() {
       let total = 0;
       let okTotal = 0;
       let processedTotal = 0;
-      const allFailures: { title: string; reason: string }[] = [];
+      const allFailures: { title: string; reason: string; imageUrl: string }[] = [];
       for (;;) {
         const res = await fetch(`/api/admin/cache-imagens?cursor=${cursor}`, {
           headers: { "x-admin-password": adminPassword },
@@ -1010,7 +1016,7 @@ export default function AdminPage() {
           ok: number;
           nextCursor: number;
           done: boolean;
-          failures?: { title: string; reason: string }[];
+          failures?: { title: string; reason: string; imageUrl: string }[];
         } = await res.json();
         total = data.total;
         okTotal += data.ok;
@@ -1020,25 +1026,40 @@ export default function AdminPage() {
         setCacheImagensMsg(`Guardando fotos: ${Math.min(processedTotal, total)} de ${total}...`);
         if (data.done) break;
       }
-      // Mostra o motivo real de cada foto que não veio — não um "falhou"
-      // genérico — pra dar pra ver se é a mesma loja toda vez, se é "imagem
-      // grande demais", "timeout" etc., em vez de só adivinhar.
-      const motivos =
-        allFailures.length > 0
-          ? "\n\nFotos que não vieram:\n" +
-            allFailures.map((f) => `• ${f.title} — ${f.reason}`).join("\n")
-          : "";
+      setImageFailures(allFailures);
       setCacheImagensMsg(
         total === 0
           ? "Não tem produto com foto pra guardar."
           : okTotal === total
             ? `Pronto — as ${total} fotos estão guardadas. Agora é só baixar o catálogo ou o livreto.`
-            : `Pronto — ${okTotal} de ${total} fotos guardadas.${motivos}`
+            : `Pronto — ${okTotal} de ${total} fotos guardadas. As ${allFailures.length} que faltaram estão listadas abaixo — pode mandar a foto de cada uma na mão.`
       );
     } catch {
       setCacheImagensMsg("Não consegui guardar as fotos agora. Tenta de novo em alguns minutos.");
     } finally {
       setCachingImages(false);
+    }
+  }
+
+  async function handleManualImageUpload(imageUrl: string, file: File) {
+    setManualUploadStatus((prev) => ({ ...prev, [imageUrl]: "enviando" }));
+    try {
+      const form = new FormData();
+      form.set("imageUrl", imageUrl);
+      form.set("file", file);
+      const res = await fetch("/api/admin/cache-imagem-manual", {
+        method: "POST",
+        headers: { "x-admin-password": adminPassword },
+        body: form,
+      });
+      if (!res.ok) {
+        setManualUploadStatus((prev) => ({ ...prev, [imageUrl]: "erro" }));
+        return;
+      }
+      setManualUploadStatus((prev) => ({ ...prev, [imageUrl]: "ok" }));
+      setImageFailures((prev) => prev.filter((f) => f.imageUrl !== imageUrl));
+    } catch {
+      setManualUploadStatus((prev) => ({ ...prev, [imageUrl]: "erro" }));
     }
   }
 
@@ -2248,6 +2269,44 @@ export default function AdminPage() {
           {cacheImagensMsg && (
             <p className="text-sm text-[#16181b]/92 whitespace-pre-line">{cacheImagensMsg}</p>
           )}
+          {imageFailures.length > 0 && (
+            <div className="flex flex-col gap-2 border border-[#16181b]/10 rounded-lg p-3">
+              <p className="text-sm text-[#16181b]/92">
+                Essas fotos o servidor não conseguiu baixar sozinho. Se a foto
+                aparece normal pra você no site do parceiro, salva ela
+                (clique com o botão direito → salvar imagem) e manda aqui —
+                guardamos exatamente o que você mandar.
+              </p>
+              <div className="flex flex-col gap-2">
+                {imageFailures.map((f) => (
+                  <div
+                    key={f.imageUrl}
+                    className="flex flex-col sm:flex-row sm:items-center gap-2 text-sm border-t border-[#16181b]/10 pt-2"
+                  >
+                    <span className="flex-1 text-[#16181b]/85">
+                      {f.title} <span className="text-[#16181b]/50">— {f.reason}</span>
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={manualUploadStatus[f.imageUrl] === "enviando"}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) handleManualImageUpload(f.imageUrl, file);
+                      }}
+                      className="text-xs"
+                    />
+                    {manualUploadStatus[f.imageUrl] === "enviando" && (
+                      <span className="text-xs text-[#16181b]/60">Enviando...</span>
+                    )}
+                    {manualUploadStatus[f.imageUrl] === "erro" && (
+                      <span className="text-xs text-red-600">Não consegui guardar, tenta de novo.</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
           <p className="text-sm text-[#16181b]/92">
@@ -2268,7 +2327,13 @@ export default function AdminPage() {
             de fora precisando &quot;abraçar&quot; o miolo, normal em
             qualquer revista com grampo; se incomodar, dá pra acertar com
             régua e estilete depois de grampeado, sem precisar de
-            guilhotina.
+            guilhotina.{" "}
+            <strong>
+              Por enquanto os produtos do Magalu não entram no catálogo
+              (continuam no site normal) — a foto deles trava no servidor; só
+              volta a aparecer aqui depois que essas fotos forem guardadas na
+              mão, ali em cima.
+            </strong>
           </p>
           <div className="flex gap-2 flex-wrap">
             <button

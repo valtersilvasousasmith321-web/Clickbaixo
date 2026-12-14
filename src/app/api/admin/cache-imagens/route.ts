@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
   // fetchImageDataUri) — devolvido pro painel pra dar pra ver DE VERDADE por
   // que uma foto não veio (status HTTP, tamanho, timeout etc.), em vez de só
   // "falhou" sem explicação.
-  const failures: { title: string; reason: string }[] = [];
+  const failures: { title: string; reason: string; imageUrl: string }[] = [];
 
   if (toFetch.length > 0) {
     const settled = await Promise.all(
@@ -84,7 +84,11 @@ export async function GET(req: NextRequest) {
       if (r.dataUri) {
         okCount += 1;
       } else {
-        failures.push({ title: titleByUrl.get(u) ?? u, reason: r.reason ?? "motivo desconhecido" });
+        failures.push({
+          title: titleByUrl.get(u) ?? u,
+          reason: r.reason ?? "motivo desconhecido",
+          imageUrl: u,
+        });
       }
     }
   }
