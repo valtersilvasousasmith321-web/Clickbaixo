@@ -957,7 +957,7 @@ export default function AdminPage() {
       URL.revokeObjectURL(url);
       setCatalogMsg(
         formato === "livreto"
-          ? "Livreto baixado — imprima em A4, use a opção \"Livreto/Folheto\" da sua impressora ou do Adobe Reader, dobre no meio e grampeie."
+          ? "Livreto baixado — imprima frente e verso, na ordem normal (sem opção especial de impressora). Se vier em mais de uma parte, separe a pilha impressa em cada página \"CORTE AQUI\", e dobre e grampeie cada parte por conta própria."
           : "Catálogo baixado — já pode imprimir."
       );
     } catch {
@@ -2162,10 +2162,16 @@ export default function AdminPage() {
             muitos produtos, baixar a foto de cada um pode demorar ou até
             falhar no servidor — se acontecer, usa a versão &quot;sem
             fotos&quot; (bem mais rápida e confiável; os QR codes e preços
-            continuam todos lá). Tem também o &quot;livreto&quot;: formato
-            A5 (metade da folha), pensado pra imprimir em A4 usando a opção
-            &quot;Livreto/Folheto&quot; da impressora ou do Adobe Reader,
-            dobrar no meio e grampear — vira revista de verdade.
+            continuam todos lá). Tem também o &quot;livreto&quot;: só os
+            produtos com desconto de verdade, já vem pronto no formato final
+            de impressão — sem precisar achar nenhuma opção especial de
+            impressora ou do Adobe, é só imprimir frente e verso na ordem
+            normal. Pra não ficar um livreto gigante e difícil de grampear
+            (fica &quot;bicudo&quot; na borda com muita folha junta), ele sai
+            dividido em partes menores, uma atrás da outra no mesmo PDF, com
+            uma página bem destacada escrito &quot;CORTE AQUI&quot; separando
+            uma parte da outra — é só separar a pilha impressa nesse ponto,
+            dobrar e grampear cada parte por conta própria.
           </p>
           <div className="flex gap-2 flex-wrap">
             <button

@@ -76,41 +76,90 @@ function formatBRL(value: number): string {
 // de parceiro (proteção anti-hotlink) recusarem o pedido ou devolver uma
 // página de erro em vez da foto, o que contava como "imagem indisponível"
 // mesmo a foto existindo normalmente.
-const IMAGE_FETCH_HEADERS = {
-  "User-Agent":
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-  Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+const BROWSER_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
+const IMAGE_ACCEPT = "image/avif,image/webp,image/apng,image/*,*/*;q=0.8";
+
+// A causa mais provável de "algumas fotos aparecem, outras não" em
+// produção: proteção de hotlink do CDN de cada parceiro, que recusa (ou
+// devolve uma imagem de erro) um pedido sem o Referer do próprio site da
+// loja — pedido vindo de um servidor (Vercel), sem o Referer certo, pode
+// bater exatamente nesse bloqueio mesmo com um User-Agent de navegador.
+// Mapeado a partir dos hosts de imagem realmente usados em data/offers.json.
+const IMAGE_REFERER_BY_HOST: Record<string, string> = {
+  "m.media-amazon.com": "https://www.amazon.com.br/",
+  "http2.mlstatic.com": "https://www.mercadolivre.com.br/",
+  "a-static.mlcdn.com.br": "https://www.magazineluiza.com.br/",
+  "ae-pic-a1.aliexpress-media.com": "https://www.aliexpress.com/",
+  "down-br.img.susercontent.com": "https://shopee.com.br/",
+  "down-bs-br.img.susercontent.com": "https://shopee.com.br/",
+  "down-tx-br.img.susercontent.com": "https://shopee.com.br/",
+  "down-zl-br.img.susercontent.com": "https://shopee.com.br/",
 };
 
+function refererFor(url: string): string | undefined {
+  try {
+    const host = new URL(url).hostname;
+    if (IMAGE_REFERER_BY_HOST[host]) return IMAGE_REFERER_BY_HOST[host];
+    // Para um host que a gente não conhece de antemão, tenta um Referer
+    // genérico do próprio host — melhor que nenhum, na maioria dos CDNs.
+    return `https://${host}/`;
+  } catch {
+    return undefined;
+  }
+}
+
 // ---- Imagens: baixa e converte pra data URI, com timeout e sem deixar
-// uma imagem ruim derrubar o catálogo inteiro. ----
+// uma imagem ruim derrubar o catálogo inteiro. Tenta 2 variantes de
+// cabeçalho: com Referer do site da loja (resolve a maioria dos bloqueios
+// de hotlink) e, se ainda falhar, sem Referer nenhum (alguns CDNs fazem o
+// contrário e recusam um Referer "estranho"). ----
 async function fetchImageDataUri(
   url: string,
-  timeoutMs = 3500
-): Promise<string | null> {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: IMAGE_FETCH_HEADERS,
-    });
-    clearTimeout(timer);
-    if (!res.ok) return null;
-    const contentType = res.headers.get("content-type") ?? "image/jpeg";
-    if (!contentType.startsWith("image/")) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    // Uma foto de produto de e-commerce quase sempre é pequena (dezenas a
-    // poucas centenas de KB) — o limite aqui é só pra pegar o caso raro de
-    // uma foto gigante e virar "foto indisponível" em vez de deixar o PDF
-    // enorme; não cacheamos no Redis acima de um certo tamanho total
-    // (MAX_CACHEABLE_BYTES em route.ts), mas isso não impede o PDF de ser
-    // gerado e entregue normalmente.
-    if (buf.length === 0 || buf.length > 1_200_000) return null;
-    return `data:${contentType};base64,${buf.toString("base64")}`;
-  } catch {
-    return null;
+  timeoutMs = 4500
+): Promise<{ dataUri: string | null; reason?: string }> {
+  const referer = refererFor(url);
+  const variants: Array<Record<string, string>> = [
+    { "User-Agent": BROWSER_UA, Accept: IMAGE_ACCEPT, ...(referer ? { Referer: referer } : {}) },
+    { "User-Agent": BROWSER_UA, Accept: IMAGE_ACCEPT },
+  ];
+  let lastReason = "erro desconhecido";
+  for (const headers of variants) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const res = await fetch(url, { signal: controller.signal, headers });
+      clearTimeout(timer);
+      if (!res.ok) {
+        lastReason = `status ${res.status}`;
+        continue;
+      }
+      const contentType = res.headers.get("content-type") ?? "image/jpeg";
+      if (!contentType.startsWith("image/")) {
+        lastReason = `content-type ${contentType}`;
+        continue;
+      }
+      const buf = Buffer.from(await res.arrayBuffer());
+      // Uma foto de produto de e-commerce quase sempre é pequena (dezenas a
+      // poucas centenas de KB) — o limite aqui é só pra pegar o caso raro de
+      // uma foto gigante e virar "foto indisponível" em vez de deixar o PDF
+      // enorme; não cacheamos no Redis acima de um certo tamanho total
+      // (MAX_CACHEABLE_BYTES em route.ts), mas isso não impede o PDF de ser
+      // gerado e entregue normalmente.
+      if (buf.length === 0) {
+        lastReason = "resposta vazia";
+        continue;
+      }
+      if (buf.length > 1_200_000) {
+        lastReason = `imagem grande demais (${buf.length} bytes)`;
+        continue;
+      }
+      return { dataUri: `data:${contentType};base64,${buf.toString("base64")}` };
+    } catch (err) {
+      lastReason = err instanceof Error && err.name === "AbortError" ? "timeout" : String(err);
+    }
   }
+  return { dataUri: null, reason: lastReason };
 }
 
 // Baixa várias imagens em paralelo, em lotes (pra não abrir centenas de
@@ -129,6 +178,7 @@ async function fetchImagesInBatches(
   const result = new Map<string, string | null>();
   const unique = Array.from(new Set(urls));
   const deadline = Date.now() + budgetMs;
+  const failReasons = new Map<string, number>(); // host -> contagem, só pra log
   for (let i = 0; i < unique.length; i += batchSize) {
     if (Date.now() >= deadline) break;
     const batch = unique.slice(i, i + batchSize);
@@ -139,14 +189,41 @@ async function fetchImagesInBatches(
         // com desconto), então dá pra bancar tentar de novo uma vez numa
         // foto que falhou — o orçamento de tempo total continua valendo,
         // então isso nunca vira um laço sem fim.
-        for (let tentativa = 0; data === null && tentativa < retries && Date.now() < deadline; tentativa++) {
+        for (
+          let tentativa = 0;
+          data.dataUri === null && tentativa < retries && Date.now() < deadline;
+          tentativa++
+        ) {
           data = await fetchImageDataUri(u);
         }
         return [u, data] as const;
       })
     );
-    for (const [u, d] of settled) result.set(u, d);
+    for (const [u, d] of settled) {
+      result.set(u, d.dataUri);
+      if (d.dataUri === null) {
+        let host = "desconhecido";
+        try {
+          host = new URL(u).hostname;
+        } catch {
+          // mantém "desconhecido"
+        }
+        const key = `${host} — ${d.reason ?? "sem motivo"}`;
+        failReasons.set(key, (failReasons.get(key) ?? 0) + 1);
+      }
+    }
   }
+  // Log pra dar pra ver no painel do Vercel (Functions → Logs) o motivo
+  // real de uma foto não vir, caso ainda falhe muita coisa em produção —
+  // sem isso, ficamos só adivinhando de longe por que uma foto não veio.
+  const okCount = [...result.values()].filter((v) => v !== null).length;
+  console.log(
+    `[catalogo] fotos: ${okCount}/${result.size} tentadas (${unique.length} únicas no total) ok` +
+      (failReasons.size
+        ? "; falhas: " +
+          [...failReasons.entries()].map(([k, v]) => `${k} (${v}x)`).join(" | ")
+        : "")
+  );
   return result;
 }
 
@@ -1012,6 +1089,7 @@ const HALF_HEIGHT = SHEET_SIZE[1];
 
 type LogicalPage =
   | { kind: "cover"; editionLabel: string; homeQr: string }
+  | { kind: "continuation-cover"; volumeLabel: string; categoryNames: string[] }
   | {
       kind: "category";
       category: CategoryKey;
@@ -1019,6 +1097,7 @@ type LogicalPage =
       totalInCategory: number;
       label: string;
     }
+  | { kind: "backcover"; homeQr: string }
   | { kind: "blank" };
 
 function CoverContent({ editionLabel, homeQr }: { editionLabel: string; homeQr: string }) {
@@ -1131,6 +1210,11 @@ function LogicalPageView({ page }: { page: LogicalPage }) {
   if (page.kind === "cover") {
     return <CoverContent editionLabel={page.editionLabel} homeQr={page.homeQr} />;
   }
+  if (page.kind === "continuation-cover") {
+    return (
+      <ContinuationCoverContent volumeLabel={page.volumeLabel} categoryNames={page.categoryNames} />
+    );
+  }
   if (page.kind === "category") {
     return (
       <CategoryContent
@@ -1140,6 +1224,9 @@ function LogicalPageView({ page }: { page: LogicalPage }) {
         label={page.label}
       />
     );
+  }
+  if (page.kind === "backcover") {
+    return <BackCoverContent homeQr={page.homeQr} />;
   }
   return <BlankContent />;
 }
@@ -1181,6 +1268,199 @@ function PhysicalSheet({ left, right }: { left: LogicalPage; right: LogicalPage 
   );
 }
 
+// ------------------------------------------------------------
+// VOLUMES: um livreto de 60-70 páginas empilhado e grampeado de uma vez só
+// sofre bastante de "creep" (a folha de fora precisa "abraçar" todas as de
+// dentro, então depois de dobrado e grampeado a borda solta fica em
+// degrau/"bicuda" em vez de reta — defeito físico de papel, não é bug de
+// layout) — e sem uma guilhotina pra aparar a borda depois de grampear,
+// isso fica feio com muita folha junta (pesquisei: é o problema clássico
+// de encadernação em lombada canoa / saddle-stitch, chamado "creep" ou
+// "shingling" — fontes de gráfica confirmam que esse efeito é pouco
+// perceptível com poucas folhas e cresce bastante com muitas).
+//
+// Solução sem precisar de equipamento nenhum (pedido do usuário em
+// 2026-12-13): dividir o livreto em VOLUMES pequenos (até 6 folhas/24
+// páginas cada — do tamanho de uma revista fina, onde o efeito já não
+// incomoda) ao invés de um livreto gigante só. Cada volume é montado e
+// grampeado por conta própria (como os "cadernos"/signatures que uma
+// revista grossa de verdade tem por dentro, cada um com poucas folhas).
+// Pra não precisar gerar e procurar vários arquivos separados, tudo sai
+// num PDF só, com uma folha "✂ CORTE AQUI" bem chamativa entre um volume
+// e outro avisando onde separar a pilha impressa antes de dobrar.
+const MAX_LOGICAL_PAGES_PER_VOLUME = 24; // 6 folhas por volume
+
+function ContinuationCoverContent({
+  volumeLabel,
+  categoryNames,
+}: {
+  volumeLabel: string;
+  categoryNames: string[];
+}) {
+  const styles = bookletStyles;
+  return (
+    <View
+      style={[
+        styles.page,
+        styles.coverPage,
+        { width: HALF_WIDTH, height: HALF_HEIGHT, position: "relative" },
+      ]}
+    >
+      <View style={styles.coverSwooshBig} />
+      <View style={styles.coverSwooshSmall} />
+      <View style={[styles.coverInner, { justifyContent: "center" }]}>
+        <View style={styles.coverTopRow}>
+          <View style={[styles.coverLogoMark, { backgroundColor: ACCENT }]}>
+            <Text style={styles.coverLogoMarkText}>C</Text>
+          </View>
+          <Text style={styles.coverWordmark}>Clickbaixo</Text>
+        </View>
+        <View style={{ marginTop: 18 }}>
+          <Text style={styles.coverKicker}>{volumeLabel.toUpperCase()}</Text>
+          <Text style={[styles.coverTagline, { fontSize: 20, marginBottom: 10 }]}>
+            Continua{"\n"}aqui
+          </Text>
+          <Text style={styles.coverSubtitle}>Nesta parte: {categoryNames.join(", ")}.</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function BackCoverContent({ homeQr }: { homeQr: string }) {
+  const styles = bookletStyles;
+  return (
+    <View
+      style={[
+        styles.page,
+        styles.coverPage,
+        {
+          width: HALF_WIDTH,
+          height: HALF_HEIGHT,
+          position: "relative",
+          alignItems: "center",
+          justifyContent: "center",
+        },
+      ]}
+    >
+      <View style={styles.coverSwooshBig} />
+      <View style={[styles.coverLogoMark, { backgroundColor: ACCENT, marginBottom: 10 }]}>
+        <Text style={styles.coverLogoMarkText}>C</Text>
+      </View>
+      <Text style={[styles.coverWordmark, { fontSize: 18, marginLeft: 0 }]}>Clickbaixo</Text>
+      <Text
+        style={[
+          styles.coverSubtitle,
+          { marginTop: 10, marginBottom: 14, maxWidth: 220 },
+        ]}
+      >
+        Toda semana tem oferta nova. Aponte a câmera e confira tudo.
+      </Text>
+      <View style={styles.coverQrBox}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <Image src={homeQr} style={styles.coverQrImg} />
+        <Text style={styles.coverQrCaption}>clickbaixo{"\n"}.com.br</Text>
+      </View>
+    </View>
+  );
+}
+
+// Folha inteira (não dividida em metades) avisando onde cortar a pilha
+// impressa entre um volume e o outro.
+function ScissorDividerPage({
+  side,
+  volumeAtual,
+  totalVolumes,
+}: {
+  side: "frente" | "verso";
+  volumeAtual: number;
+  totalVolumes: number;
+}) {
+  return (
+    <Page size={SHEET_SIZE} style={{ backgroundColor: INK, padding: 0 }}>
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 40,
+        }}
+      >
+        {side === "frente" ? (
+          <>
+            <Text style={{ color: ACCENT, fontSize: 30, fontFamily: "Helvetica-Bold", marginBottom: 10 }}>
+              ✂ CORTE AQUI
+            </Text>
+            <Text
+              style={{
+                color: "#ffffff",
+                fontSize: 13,
+                textAlign: "center",
+                maxWidth: 420,
+                lineHeight: 1.5,
+              }}
+            >
+              Separe as folhas impressas até esta página — isso é a Parte{" "}
+              {volumeAtual} completa. Dobre no meio e grampeie só essas
+              folhas separadas (não junte com o resto).
+            </Text>
+          </>
+        ) : (
+          <>
+            <Text style={{ color: "#ffffff", fontSize: 18, fontFamily: "Helvetica-Bold", marginBottom: 10 }}>
+              Parte {volumeAtual + 1} de {totalVolumes} começa na próxima folha
+            </Text>
+            <Text style={{ color: "#c7cad3", fontSize: 11, textAlign: "center", maxWidth: 380 }}>
+              Continue imprimindo normalmente — é outro livreto separado, com
+              sua própria capa.
+            </Text>
+          </>
+        )}
+      </View>
+    </Page>
+  );
+}
+
+// Monta as páginas lógicas de UM volume (cover do volume + categorias +
+// padding até múltiplo de 4) e já devolve as folhas (frente/verso)
+// prontas desse volume, com numeração própria.
+function buildVolumeSheets(
+  coverPage: LogicalPage,
+  categoryPages: LogicalPage[],
+  homeQr: string
+): { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] {
+  const logicalPages: LogicalPage[] = [coverPage, ...categoryPages];
+
+  // Primeiro espaço de sobra vira contracapa de verdade (QR + marca) em vez
+  // de folha em branco; qualquer sobra além dessa (raro) fica em branco mesmo.
+  const remainder = (4 - (logicalPages.length % 4)) % 4;
+  if (remainder > 0) {
+    logicalPages.push({ kind: "backcover", homeQr });
+    for (let i = 1; i < remainder; i++) logicalPages.push({ kind: "blank" });
+  }
+
+  const totalComConteudo = logicalPages.filter(
+    (p) => p.kind === "category" || p.kind === "cover"
+  ).length;
+  let contador = 0;
+  for (const p of logicalPages) {
+    if (p.kind === "category") {
+      contador += 1;
+      p.label = `Página ${contador + 1} de ${totalComConteudo}`;
+    }
+  }
+
+  const N = logicalPages.length;
+  const sheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] = [];
+  for (let i = 1; i <= N / 4; i++) {
+    sheets.push({
+      front: sheetPages(logicalPages, i, "frente"),
+      back: sheetPages(logicalPages, i, "verso"),
+    });
+  }
+  return sheets;
+}
+
 async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImages: boolean }) {
   // Só entra na revista impressa quem tem desconto de verdade (pedido do
   // usuário em 2026-12-12) — reduz bastante a quantidade de produtos (e,
@@ -1215,71 +1495,87 @@ async function buildBookletPdf(offers: Offer[], { includeImages }: { includeImag
     year: "numeric",
   })} — só ofertas com desconto, preços sujeitos a alteração pelo parceiro`;
 
-  // Grade de 6 por página (2x3) validada visualmente pro tamanho A5 — ao
-  // contrário do formato "normal", aqui dividimos na mão de propósito: a
-  // imposição de livreto PRECISA saber de antemão quantas páginas lógicas
-  // existem (pra fazer a conta de qual página fica do lado de qual).
-  const logicalPages: LogicalPage[] = [
-    { kind: "cover", editionLabel, homeQr },
-  ];
+  // Grade de 6 por página (2x3) validada visualmente pro tamanho A5. Cada
+  // categoria vira uma lista de "páginas de categoria" (chunks de 6), com
+  // o nome de exibição da categoria guardado junto (pra legenda da capa de
+  // continuação dos próximos volumes).
+  const categoryChunks: { category: CategoryKey; pages: LogicalPage[] }[] = [];
   for (const cat of CATEGORY_ORDER) {
     const list = byCategory.get(cat) ?? [];
     if (list.length === 0) continue;
+    const pages: LogicalPage[] = [];
     for (let i = 0; i < list.length; i += 6) {
       const chunk = list.slice(i, i + 6).map((offer) => ({
         offer,
         imageDataUri: imagesMap.get(offer.imageUrl) ?? null,
         qrDataUri: qrMap.get(offer.id) as string,
       }));
-      logicalPages.push({
+      pages.push({
         kind: "category",
         category: cat,
         items: chunk,
         totalInCategory: list.length,
-        label: "", // preenchido abaixo, depois de sabermos o total
+        label: "", // preenchido por buildVolumeSheets, dentro de cada volume
       });
     }
+    categoryChunks.push({ category: cat, pages });
   }
 
-  // Completa com páginas em branco até ser múltiplo de 4 — exigência da
-  // imposição de livreto (cada folha física carrega exatamente 4 páginas
-  // lógicas, 2 de cada lado).
-  while (logicalPages.length % 4 !== 0) {
-    logicalPages.push({ kind: "blank" });
-  }
-
-  const N = logicalPages.length;
-  // Numeração "Página X de Y" só conta as páginas com conteúdo de verdade
-  // (sem contar as em branco do final), pra não confundir quem está
-  // folheando.
-  const totalComConteudo = logicalPages.filter((p) => p.kind !== "blank").length;
-  let contador = 0;
-  for (const p of logicalPages) {
-    if (p.kind === "category") {
-      contador += 1;
-      p.label = `Página ${contador} de ${totalComConteudo}`;
+  // Agrupa os "chunks" de categoria em VOLUMES pequenos (no máximo ~6
+  // folhas/24 páginas de conteúdo cada) — cada volume vira um livreto
+  // independente, grampeado por conta própria, pra evitar o problema de
+  // "creep"/borda em degrau que aparece quando se grampeia muita folha
+  // junta de uma vez (ver comentário grande acima de MAX_LOGICAL_PAGES_PER_VOLUME).
+  const volumes: { category: CategoryKey; pages: LogicalPage[] }[][] = [];
+  let current: { category: CategoryKey; pages: LogicalPage[] }[] = [];
+  let currentCount = 0;
+  for (const chunk of categoryChunks) {
+    if (currentCount > 0 && currentCount + chunk.pages.length > MAX_LOGICAL_PAGES_PER_VOLUME) {
+      volumes.push(current);
+      current = [];
+      currentCount = 0;
     }
+    current.push(chunk);
+    currentCount += chunk.pages.length;
   }
+  if (current.length > 0) volumes.push(current);
 
-  const sheetCount = N / 4;
-  const sheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[] = [];
-  for (let i = 1; i <= sheetCount; i++) {
-    sheets.push({
-      front: sheetPages(logicalPages, i, "frente"),
-      back: sheetPages(logicalPages, i, "verso"),
-    });
-  }
+  const totalVolumes = volumes.length;
+  const allSheets: { front: [LogicalPage, LogicalPage]; back: [LogicalPage, LogicalPage] }[][] = [];
+  volumes.forEach((vol, idx) => {
+    const categoryNames = vol.map((c) => CATEGORY_LABELS[c.category] ?? c.category);
+    const coverPage: LogicalPage =
+      idx === 0
+        ? { kind: "cover", editionLabel, homeQr }
+        : {
+            kind: "continuation-cover",
+            volumeLabel: `Parte ${idx + 1} de ${totalVolumes}`,
+            categoryNames,
+          };
+    const pages = vol.flatMap((c) => c.pages);
+    allSheets.push(buildVolumeSheets(coverPage, pages, homeQr));
+  });
 
   const doc = (
     <Document
       title="Catálogo Clickbaixo — Livreto"
       author="Clickbaixo"
-      subject="Catálogo de ofertas (livreto pra imprimir)"
+      subject="Catálogo de ofertas (livreto pra imprimir, em partes)"
     >
-      {sheets.map((sheet, idx) => (
-        <React.Fragment key={idx}>
-          <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
-          <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
+      {allSheets.map((sheets, volIdx) => (
+        <React.Fragment key={volIdx}>
+          {sheets.map((sheet, idx) => (
+            <React.Fragment key={idx}>
+              <PhysicalSheet left={sheet.front[0]} right={sheet.front[1]} />
+              <PhysicalSheet left={sheet.back[0]} right={sheet.back[1]} />
+            </React.Fragment>
+          ))}
+          {volIdx < totalVolumes - 1 && (
+            <React.Fragment>
+              <ScissorDividerPage side="frente" volumeAtual={volIdx + 1} totalVolumes={totalVolumes} />
+              <ScissorDividerPage side="verso" volumeAtual={volIdx + 1} totalVolumes={totalVolumes} />
+            </React.Fragment>
+          )}
         </React.Fragment>
       ))}
     </Document>
