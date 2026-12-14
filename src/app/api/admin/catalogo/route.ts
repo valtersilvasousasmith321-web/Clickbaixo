@@ -29,7 +29,10 @@ const CACHE_TTL_SECONDS = 20 * 60; // 20 minutos
 // catalog-pdf.tsx) e um vazamento visual na capa do livreto; bump pra
 // garantir que ninguém baixe, pelos próximos 20 minutos, um PDF cacheado de
 // antes dessas duas correções.
-const REDIS_KEY = "catalogo:pdf-base64:v7";
+// v8: catálogo/livreto não leva mais produto do Magalu (ver catalog-pdf.tsx)
+// — bump pra ninguém baixar, pelos próximos 20 minutos, uma versão
+// cacheada de antes dessa mudança.
+const REDIS_KEY = "catalogo:pdf-base64:v8";
 const REDIS_META_KEY = "catalogo:pdf-gerado-em";
 
 function getClient(): Redis | null {
