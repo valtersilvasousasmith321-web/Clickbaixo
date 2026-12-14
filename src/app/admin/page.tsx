@@ -218,6 +218,8 @@ export default function AdminPage() {
   const [syncCategoriesMsg, setSyncCategoriesMsg] = useState<string | null>(null);
   const [downloadingCatalog, setDownloadingCatalog] = useState(false);
   const [catalogMsg, setCatalogMsg] = useState<string | null>(null);
+  const [cachingImages, setCachingImages] = useState(false);
+  const [cacheImagensMsg, setCacheImagensMsg] = useState<string | null>(null);
   const [stats, setStats] = useState<StatsSummary | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
@@ -980,6 +982,47 @@ export default function AdminPage() {
       setCatalogMsg("Não consegui gerar o catálogo agora. Tenta de novo em alguns minutos.");
     } finally {
       setDownloadingCatalog(false);
+    }
+  }
+
+  async function handleCacheImagens() {
+    setCachingImages(true);
+    setCacheImagensMsg("Guardando as fotos dos produtos, aguenta aí...");
+    try {
+      let cursor = 0;
+      let total = 0;
+      let okTotal = 0;
+      let processedTotal = 0;
+      for (;;) {
+        const res = await fetch(`/api/admin/cache-imagens?cursor=${cursor}`, {
+          headers: { "x-admin-password": adminPassword },
+        });
+        if (!res.ok) {
+          setCacheImagensMsg(
+            "Não consegui guardar as fotos agora. Tenta de novo em alguns minutos."
+          );
+          return;
+        }
+        const data: { total: number; processed: number; ok: number; nextCursor: number; done: boolean } =
+          await res.json();
+        total = data.total;
+        okTotal += data.ok;
+        processedTotal += data.processed;
+        cursor = data.nextCursor;
+        setCacheImagensMsg(`Guardando fotos: ${Math.min(processedTotal, total)} de ${total}...`);
+        if (data.done) break;
+      }
+      setCacheImagensMsg(
+        total === 0
+          ? "Não tem produto com foto pra guardar."
+          : okTotal === total
+            ? `Pronto — as ${total} fotos estão guardadas. Agora é só baixar o catálogo ou o livreto.`
+            : `Pronto — ${okTotal} de ${total} fotos guardadas. As que faltaram, os parceiros bloquearam mesmo com várias tentativas; nessas vai aparecer "foto indisponível" no PDF.`
+      );
+    } catch {
+      setCacheImagensMsg("Não consegui guardar as fotos agora. Tenta de novo em alguns minutos.");
+    } finally {
+      setCachingImages(false);
     }
   }
 
@@ -2167,6 +2210,27 @@ export default function AdminPage() {
           </button>
           {syncCategoriesMsg && (
             <p className="text-sm text-[#16181b]/92">{syncCategoriesMsg}</p>
+          )}
+        </div>
+        <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
+          <p className="text-sm text-[#16181b]/92">
+            <strong>Guardar fotos dos produtos:</strong> baixa a foto de cada
+            produto uma vez só e guarda pronta pro catálogo nunca mais
+            depender de buscar na hora na rede do parceiro (é aí que a maioria
+            falhava). Roda em pedacinhos, sem risco de travar — clica e espera
+            terminar (mostra o progresso). Precisa rodar de novo só quando
+            tiver produto novo; produto já guardado não é buscado de novo.
+            <strong> Faz isso antes de baixar o catálogo ou o livreto.</strong>
+          </p>
+          <button
+            onClick={handleCacheImagens}
+            disabled={cachingImages}
+            className="rounded-lg px-4 py-2 font-medium border border-[#0a7d3f]/40 bg-[#0a7d3f]/10 text-[#16181b] hover:bg-[#0a7d3f]/15 disabled:opacity-60 self-start"
+          >
+            {cachingImages ? "Guardando..." : "Guardar fotos dos produtos"}
+          </button>
+          {cacheImagensMsg && (
+            <p className="text-sm text-[#16181b]/92">{cacheImagensMsg}</p>
           )}
         </div>
         <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">

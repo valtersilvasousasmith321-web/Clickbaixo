@@ -48,6 +48,7 @@ import {
 } from "@react-pdf/renderer";
 import QRCode from "qrcode";
 import type { Offer } from "@/lib/offers";
+import { getCachedImages, setCachedImage } from "@/lib/image-cache";
 import {
   CATEGORY_LABELS,
   CATEGORY_COLORS,
@@ -131,7 +132,13 @@ function proxyUrlFor(url: string): string {
   return `${IMAGE_PROXY_BASE}?url=${encodeURIComponent(url)}&output=jpg&w=900&q=82`;
 }
 
-async function fetchImageDataUri(
+// Baixa 1 foto ao vivo (tentativas direta/direta-sem-referer/proxy, como
+// antes) e, se der certo, guarda no cache persistente (image-cache.ts) pra
+// nunca mais precisar buscar essa mesma URL na rede do parceiro de novo.
+// Exportada porque /api/admin/cache-imagens (pré-carregamento em lotes
+// pequenos, sem risco de estourar o tempo da função serverless) chama isso
+// direto, uma foto de cada vez, fora do fluxo de montar o PDF.
+export async function fetchImageDataUri(
   url: string,
   timeoutMs = 5000
 ): Promise<{ dataUri: string | null; reason?: string }> {
@@ -181,7 +188,12 @@ async function fetchImageDataUri(
         lastReason = `imagem grande demais (${buf.length} bytes)`;
         continue;
       }
-      return { dataUri: `data:${contentType};base64,${buf.toString("base64")}` };
+      const dataUri = `data:${contentType};base64,${buf.toString("base64")}`;
+      // Escreve no cache persistente em paralelo (não espera, não trava o
+      // retorno) — a próxima vez que QUALQUER catálogo precisar dessa
+      // mesma foto, vem do Redis, nunca mais da rede do parceiro.
+      void setCachedImage(url, dataUri);
+      return { dataUri };
     } catch (err) {
       lastReason = err instanceof Error && err.name === "AbortError" ? "timeout" : String(err);
     }
@@ -211,9 +223,25 @@ async function fetchImagesInBatches(
   const unique = Array.from(new Set(urls));
   const deadline = Date.now() + budgetMs;
   const failReasons = new Map<string, number>(); // host -> contagem, só pra log
-  for (let i = 0; i < unique.length; i += batchSize) {
+
+  // Antes de buscar qualquer coisa na rede, confere o cache persistente
+  // (Redis) numa tacada só — qualquer foto que o botão "Guardar fotos dos
+  // produtos" (ou uma montagem anterior do catálogo) já tenha baixado com
+  // sucesso vem daqui, instantânea, sem depender da rede do parceiro.
+  const cached = await getCachedImages(unique);
+  const pending: string[] = [];
+  for (const u of unique) {
+    const hit = cached.get(u);
+    if (hit) {
+      result.set(u, hit);
+    } else {
+      pending.push(u);
+    }
+  }
+
+  for (let i = 0; i < pending.length; i += batchSize) {
     if (Date.now() >= deadline) break;
-    const batch = unique.slice(i, i + batchSize);
+    const batch = pending.slice(i, i + batchSize);
     const settled = await Promise.all(
       batch.map(async (u) => {
         let data = await fetchImageDataUri(u);
