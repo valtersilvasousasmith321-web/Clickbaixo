@@ -59,12 +59,33 @@ export async function GET(req: NextRequest) {
   const toFetch = slice.filter((u) => !already.get(u));
   let okCount = slice.length - toFetch.length;
 
+  // Pra saber qual produto é cada URL que falhar (não só a URL crua) — o
+  // mesmo imageUrl pode se repetir em mais de uma oferta, então pega só o
+  // primeiro título pra identificar, é o suficiente pra diagnosticar.
+  const titleByUrl = new Map<string, string>();
+  for (const o of offers) {
+    if (!titleByUrl.has(o.imageUrl)) titleByUrl.set(o.imageUrl, o.title);
+  }
+
+  // Motivo de cada falha que sobrar (depois das 3 tentativas dentro de
+  // fetchImageDataUri) — devolvido pro painel pra dar pra ver DE VERDADE por
+  // que uma foto não veio (status HTTP, tamanho, timeout etc.), em vez de só
+  // "falhou" sem explicação.
+  const failures: { title: string; reason: string }[] = [];
+
   if (toFetch.length > 0) {
     const settled = await Promise.all(
-      toFetch.map((u) => fetchImageDataUri(u, PER_ATTEMPT_TIMEOUT_MS))
+      toFetch.map(async (u) => {
+        const r = await fetchImageDataUri(u, PER_ATTEMPT_TIMEOUT_MS);
+        return [u, r] as const;
+      })
     );
-    for (const r of settled) {
-      if (r.dataUri) okCount += 1;
+    for (const [u, r] of settled) {
+      if (r.dataUri) {
+        okCount += 1;
+      } else {
+        failures.push({ title: titleByUrl.get(u) ?? u, reason: r.reason ?? "motivo desconhecido" });
+      }
     }
   }
 
@@ -75,5 +96,6 @@ export async function GET(req: NextRequest) {
     ok: okCount,
     nextCursor,
     done: nextCursor >= total,
+    failures,
   });
 }

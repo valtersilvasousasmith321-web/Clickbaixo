@@ -993,6 +993,7 @@ export default function AdminPage() {
       let total = 0;
       let okTotal = 0;
       let processedTotal = 0;
+      const allFailures: { title: string; reason: string }[] = [];
       for (;;) {
         const res = await fetch(`/api/admin/cache-imagens?cursor=${cursor}`, {
           headers: { "x-admin-password": adminPassword },
@@ -1003,21 +1004,36 @@ export default function AdminPage() {
           );
           return;
         }
-        const data: { total: number; processed: number; ok: number; nextCursor: number; done: boolean } =
-          await res.json();
+        const data: {
+          total: number;
+          processed: number;
+          ok: number;
+          nextCursor: number;
+          done: boolean;
+          failures?: { title: string; reason: string }[];
+        } = await res.json();
         total = data.total;
         okTotal += data.ok;
         processedTotal += data.processed;
         cursor = data.nextCursor;
+        if (data.failures) allFailures.push(...data.failures);
         setCacheImagensMsg(`Guardando fotos: ${Math.min(processedTotal, total)} de ${total}...`);
         if (data.done) break;
       }
+      // Mostra o motivo real de cada foto que não veio — não um "falhou"
+      // genérico — pra dar pra ver se é a mesma loja toda vez, se é "imagem
+      // grande demais", "timeout" etc., em vez de só adivinhar.
+      const motivos =
+        allFailures.length > 0
+          ? "\n\nFotos que não vieram:\n" +
+            allFailures.map((f) => `• ${f.title} — ${f.reason}`).join("\n")
+          : "";
       setCacheImagensMsg(
         total === 0
           ? "Não tem produto com foto pra guardar."
           : okTotal === total
             ? `Pronto — as ${total} fotos estão guardadas. Agora é só baixar o catálogo ou o livreto.`
-            : `Pronto — ${okTotal} de ${total} fotos guardadas. As que faltaram, os parceiros bloquearam mesmo com várias tentativas; nessas vai aparecer "foto indisponível" no PDF.`
+            : `Pronto — ${okTotal} de ${total} fotos guardadas.${motivos}`
       );
     } catch {
       setCacheImagensMsg("Não consegui guardar as fotos agora. Tenta de novo em alguns minutos.");
@@ -2230,7 +2246,7 @@ export default function AdminPage() {
             {cachingImages ? "Guardando..." : "Guardar fotos dos produtos"}
           </button>
           {cacheImagensMsg && (
-            <p className="text-sm text-[#16181b]/92">{cacheImagensMsg}</p>
+            <p className="text-sm text-[#16181b]/92 whitespace-pre-line">{cacheImagensMsg}</p>
           )}
         </div>
         <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
