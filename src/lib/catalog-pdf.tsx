@@ -111,6 +111,23 @@ function refererFor(url: string): string | undefined {
   }
 }
 
+// Segundo Referer pra tentar nos hosts onde o primeiro não resolveu (ex.:
+// 2026-12-14, as fotos do Magalu/a-static.mlcdn.com.br vinham 100% em
+// "status 404" mesmo com o Referer de magazineluiza.com.br — testa o
+// domínio do link de afiliado usado de verdade (magazinevoce.com.br) antes
+// de desistir e cair pro proxy.
+const EXTRA_REFERER_BY_HOST: Record<string, string> = {
+  "a-static.mlcdn.com.br": "https://www.magazinevoce.com.br/",
+};
+
+function extraRefererFor(url: string): string | undefined {
+  try {
+    return EXTRA_REFERER_BY_HOST[new URL(url).hostname];
+  } catch {
+    return undefined;
+  }
+}
+
 // ---- Imagens: baixa e converte pra data URI, com timeout e sem deixar
 // uma imagem ruim derrubar o catálogo inteiro. ----
 //
@@ -144,6 +161,7 @@ export async function fetchImageDataUri(
   timeoutMs = 5000
 ): Promise<{ dataUri: string | null; reason?: string }> {
   const referer = refererFor(url);
+  const extraReferer = extraRefererFor(url);
   const directHeaders: Record<string, string> = {
     "User-Agent": BROWSER_UA,
     Accept: IMAGE_ACCEPT,
@@ -153,6 +171,9 @@ export async function fetchImageDataUri(
   };
   const attempts: Array<{ fetchUrl: string; headers: Record<string, string> }> = [
     { fetchUrl: url, headers: { ...directHeaders, ...(referer ? { Referer: referer } : {}) } },
+    ...(extraReferer
+      ? [{ fetchUrl: url, headers: { ...directHeaders, Referer: extraReferer } }]
+      : []),
     { fetchUrl: url, headers: directHeaders },
     // Último recurso: via proxy de imagem público, que não bate no bloqueio
     // de IP de datacenter que os dois tentativas diretas acima podem sofrer.
