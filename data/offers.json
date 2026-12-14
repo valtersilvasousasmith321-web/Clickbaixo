@@ -5287,5 +5287,45 @@
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61EKlbHIOWL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/SAMSUNG-Smartphone-Galaxy-128GB-Recondicionado/dp/B0G6G1N9TZ?tag=valterviagens-20",
     "createdAt": "2026-12-14T23:39:00.000000Z"
+  },
+  {
+    "id": "offer-640",
+    "title": "Samsung Galaxy S20 FE 5G 128GB (Seminovo - Bom)",
+    "category": "celular-usado",
+    "priceOld": null,
+    "priceNew": 892.05,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61WeLSi+UiL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/Samsung-Galaxy-S20-desbloqueado-Recondicionado/dp/B08Y7ZQQ81?tag=valterviagens-20",
+    "createdAt": "2026-12-14T23:42:00.000000Z"
+  },
+  {
+    "id": "offer-641",
+    "title": "Celular Samsung Galaxy A08 128GB 4GB RAM 6.000mAh - Azul Escuro",
+    "category": "celular",
+    "priceOld": 1049.00,
+    "priceNew": 907.15,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/514hBOUc6-L._AC_SL1080_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/Celular-Samsung-Galaxy-128GB-6-000mAh/dp/B0HJRYWSG6?tag=valterviagens-20",
+    "createdAt": "2026-12-14T23:43:00.000000Z"
+  },
+  {
+    "id": "offer-642",
+    "title": "Smartphone Samsung Galaxy A32 128GB (Recondicionado) - Violeta",
+    "category": "celular-usado",
+    "priceOld": null,
+    "priceNew": 920.55,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51KALqVkvuL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/Smartphone-Samsung-Galaxy-C%C3%A2mera-Qu%C3%A1drupla/dp/B09JL1JSZR?tag=valterviagens-20",
+    "createdAt": "2026-12-14T23:44:00.000000Z"
+  },
+  {
+    "id": "offer-643",
+    "title": "Samsung Galaxy A15 5G 128GB Tela Infinita 6.5\" - Azul Claro (Recondicionado)",
+    "category": "celular-usado",
+    "priceOld": null,
+    "priceNew": 978.49,
+    "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51pnhIFpYVL._AC_SL1000_.jpg",
+    "affiliateUrl": "https://www.amazon.com.br/Celular-Samsung-Galaxy-Infinita-Recondicionado/dp/B0FTMXD592?tag=valterviagens-20",
+    "createdAt": "2026-12-14T23:45:00.000000Z"
   }
 ]
