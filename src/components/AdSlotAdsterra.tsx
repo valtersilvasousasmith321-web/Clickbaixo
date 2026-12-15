@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface AdSlotAdsterraProps {
   /** Largura do banner em px (ex: 728) */
@@ -36,10 +36,40 @@ export default function AdSlotAdsterra({
   className,
 }: AdSlotAdsterraProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // Só monta o iframe do anúncio quando o slot está perto de entrar na
+  // tela. Antes, toda instância desse componente criava seu iframe e
+  // carregava o script externo da Adsterra assim que a página montava —
+  // com ~12-15 slots numa página só (topo, meio do feed a cada 3
+  // categorias, rodapé, vitrine de 4 quadrados), isso significava mais de
+  // uma dezena de iframes e scripts de terceiros disputando a thread
+  // principal logo no carregamento, a maioria deles muito abaixo da
+  // dobra — é o que deixava a rolagem pesada/travando, principalmente no
+  // celular. Com o IntersectionObserver, cada anúncio só entra em cena
+  // (e só então baixa o script) quando o usuário está perto de rolar até
+  // ele, então o trabalho fica espalhado ao longo da rolagem em vez de
+  // tudo de uma vez no início.
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || shouldLoad) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !shouldLoad) return;
     el.innerHTML = "";
 
     // Isola em um iframe próprio: evita que o atOptions de um slot
@@ -76,7 +106,7 @@ export default function AdSlotAdsterra({
     return () => {
       el.innerHTML = "";
     };
-  }, [width, height, adKey, scriptSrc]);
+  }, [width, height, adKey, scriptSrc, shouldLoad]);
 
   return (
     <div className={`ad-slot ${className ?? ""}`} style={{ minHeight: height }}>
