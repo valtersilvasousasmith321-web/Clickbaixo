@@ -93,7 +93,17 @@ function buildOwnProductWhatsAppLink(title: string, priceNew: number): string {
 // `group` separa a lista em seções no painel (Grupo do WhatsApp / Mercado
 // Pago / Amazon), em vez de uma lista única misturando tudo — a pedido do
 // usuário, que achou confuso ter tudo junto.
-type ShareItem = { key: string; title: string; url: string; message: string; group: string };
+type ShareItem = {
+  key: string;
+  title: string;
+  url: string;
+  message: string;
+  // Mesma mensagem, mas pro Facebook (post na página/grupo): sem o
+  // *asterisco* de negrito do WhatsApp, que lá não vira negrito nenhum —
+  // só aparece o asterisco mesmo, literal, no meio do texto.
+  messageFacebook: string;
+  group: string;
+};
 
 const SHARE_GROUP_WHATSAPP = "Grupo do WhatsApp";
 const SHARE_GROUP_MERCADO_PAGO = "Mercado Pago";
@@ -105,6 +115,7 @@ const SHARE_ITEMS: ShareItem[] = [
     title: "Grupo do WhatsApp — Clickbaixo",
     url: WHATSAPP_GROUP_URL,
     message: `📲 *Entra no grupo de ofertas do Clickbaixo!*\nPromoções relâmpago e cupons exclusivos direto no seu WhatsApp, 100% grátis.\n\n👉 ${WHATSAPP_GROUP_URL}`,
+    messageFacebook: `📲 Entra no grupo de ofertas do Clickbaixo!\nPromoções relâmpago e cupons exclusivos direto no seu WhatsApp, 100% grátis.\n\n👉 ${WHATSAPP_GROUP_URL}`,
     group: SHARE_GROUP_WHATSAPP,
   },
   ...MERCADO_PAGO_CARDS.filter((c) => c.url).map((c) => ({
@@ -112,6 +123,7 @@ const SHARE_ITEMS: ShareItem[] = [
     title: c.title,
     url: c.url as string,
     message: `💳 *${c.title}* (${c.discount})\n${c.description}\n\n👉 ${c.url}`,
+    messageFacebook: `💳 ${c.title} (${c.discount})\n${c.description}\n\n👉 ${c.url}`,
     group: SHARE_GROUP_MERCADO_PAGO,
   })),
   ...AMAZON_PROGRAMS.map((p) => ({
@@ -119,6 +131,7 @@ const SHARE_ITEMS: ShareItem[] = [
     title: p.title,
     url: amazonAffiliateUrl(p.url),
     message: `🛒 *${p.title}*\n${p.description}\n\n👉 ${amazonAffiliateUrl(p.url)}`,
+    messageFacebook: `🛒 ${p.title}\n${p.description}\n\n👉 ${amazonAffiliateUrl(p.url)}`,
     group: SHARE_GROUP_AMAZON,
   })),
   ...PRIME_VIDEO_CHANNELS.map((ch) => ({
@@ -126,6 +139,7 @@ const SHARE_ITEMS: ShareItem[] = [
     title: `Prime Video Channels: ${ch.name}`,
     url: amazonAffiliateUrl(ch.url),
     message: `📺 *${ch.name} no Prime Video Channels*\nTeste grátis pra quem já é Prime.\n\n👉 ${amazonAffiliateUrl(ch.url)}`,
+    messageFacebook: `📺 ${ch.name} no Prime Video Channels\nTeste grátis pra quem já é Prime.\n\n👉 ${amazonAffiliateUrl(ch.url)}`,
     group: SHARE_GROUP_AMAZON,
   })),
 ];
@@ -1301,8 +1315,10 @@ export default function AdminPage() {
         <p className="text-[#16181b]/92 text-xs leading-relaxed">
           Mensagem já pronta com o link de cada promoção (Mercado Pago, programas da
           Amazon) pra você colar direto numa conversa do WhatsApp, num story ou num
-          post. Clique em &quot;Copiar mensagem&quot; e cole onde quiser — só aparece
-          aqui no painel, ninguém mais vê essa lista.
+          post. Tem duas versões: &quot;Copiar (WhatsApp)&quot; já vem com negrito
+          (os *asteriscos*) pra conversa e grupo do zap, e &quot;Copiar (Facebook)&quot;
+          vem sem asterisco, pronta pra colar direto numa publicação da página ou
+          grupo do Facebook. Só aparece aqui no painel, ninguém mais vê essa lista.
         </p>
         <div className="flex flex-col gap-5">
           {shareGroups.map((group) => {
@@ -1331,12 +1347,18 @@ export default function AdminPage() {
                         <p className="text-[#16181b] text-sm font-semibold truncate">{item.title}</p>
                         <p className="text-[#16181b]/92 text-xs truncate">{item.url}</p>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <button
                           onClick={() => copyWithFeedback(`share-${item.key}`, item.message)}
                           className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
                         >
-                          {copiedKey === `share-${item.key}` ? "Copiado ✓" : "Copiar mensagem"}
+                          {copiedKey === `share-${item.key}` ? "Copiado ✓" : "Copiar (WhatsApp)"}
+                        </button>
+                        <button
+                          onClick={() => copyWithFeedback(`share-fb-${item.key}`, item.messageFacebook)}
+                          className="text-xs font-semibold text-white bg-[#1877F2] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
+                        >
+                          {copiedKey === `share-fb-${item.key}` ? "Copiado ✓" : "Copiar (Facebook)"}
                         </button>
                         <a
                           href={`https://wa.me/?text=${encodeURIComponent(item.message)}`}
