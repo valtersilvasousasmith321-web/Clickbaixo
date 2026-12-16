@@ -1227,6 +1227,34 @@ export default function AdminPage() {
         </button>
       </div>
 
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-2">
+        <h2 className="text-[#16181b] font-semibold">👀 Visitar o site sem contar na métrica</h2>
+        <p className="text-[#16181b]/92 text-xs leading-relaxed">
+          Pra você (ou qualquer outra pessoa do time) entrar no site pra conferir,
+          corrigir ou testar alguma coisa sem essa visita e esses cliques contarem
+          nas estatísticas abaixo: abra o site por esse link uma vez, nesse
+          navegador. Depois disso, enquanto não apagar os cookies desse navegador,
+          pode navegar o site inteiro à vontade — nada do que você fizer entra na
+          métrica.
+        </p>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={() => copyWithFeedback("staff-mode-link", "https://clickbaixo.com.br/?equipe=1")}
+            className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
+          >
+            {copiedKey === "staff-mode-link" ? "Copiado ✓" : "Copiar link"}
+          </button>
+          <a
+            href="https://clickbaixo.com.br/?equipe=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-[#16181b] bg-[#16181b]/10 hover:bg-[#16181b]/15 rounded-lg px-3 py-1.5 whitespace-nowrap"
+          >
+            Abrir agora
+          </a>
+        </div>
+      </div>
+
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-[#16181b] font-semibold">Estatísticas do site</h2>

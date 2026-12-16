@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CloseIcon, SmartphoneIcon } from "@/components/icons";
+import { isStaffMode } from "@/lib/staff-mode";
 
 // Banner que convida o visitante a instalar o PWA do site (não o do /admin,
 // que tem seu próprio jeito de instalar — ver src/app/admin). Mostra pra
@@ -69,6 +70,7 @@ export default function InstallPromptBanner() {
     }
     function onAppInstalled() {
       setDeferredPrompt(null);
+      if (isStaffMode()) return; // modo equipe — ver src/lib/staff-mode.ts
       fetch("/api/track/install", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

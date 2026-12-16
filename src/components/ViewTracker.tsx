@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { activateStaffModeFromUrl, isStaffMode } from "@/lib/staff-mode";
 
 /**
  * Dispara uma contagem de visita (pro painel /admin) assim que a página
@@ -8,6 +9,13 @@ import { useEffect } from "react";
  */
 export default function ViewTracker() {
   useEffect(() => {
+    // Liga o "modo equipe" se a URL trouxer "?equipe=1" (link gerado no
+    // painel /admin) — a partir daqui esse navegador para de contar visita
+    // e clique, pra não inflar a métrica com o próprio time conferindo o
+    // site. Ver src/lib/staff-mode.ts.
+    activateStaffModeFromUrl();
+    if (isStaffMode()) return;
+
     // "origem" é o parâmetro que a gente mesmo cola nos links de
     // compartilhamento (ex.: botão de compartilhar do card de oferta manda
     // pro WhatsApp com ?origem=whatsapp) — não dá pra confiar só no

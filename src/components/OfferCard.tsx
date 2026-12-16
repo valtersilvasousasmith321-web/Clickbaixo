@@ -9,6 +9,7 @@ import { relativeTimeFromNow } from "@/lib/relative-time";
 import { isFavorite, toggleFavorite } from "@/lib/favorites";
 import { getDeviceId } from "@/lib/device-id";
 import { getPartnerName, getPartnerNameWithPreposition } from "@/lib/partner-name";
+import { isStaffMode } from "@/lib/staff-mode";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -52,6 +53,10 @@ export default function OfferCard({
   }
 
   function handleClick() {
+    // Em "modo equipe" (ver src/lib/staff-mode.ts) esse clique é alguém do
+    // próprio time testando/conferindo o site, não visitante real — não
+    // conta no painel.
+    if (isStaffMode()) return;
     // Conta o clique no painel /admin — não bloqueia o link, roda em paralelo.
     try {
       const data = JSON.stringify({
