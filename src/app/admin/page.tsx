@@ -244,6 +244,12 @@ export default function AdminPage() {
   const [report, setReport] = useState<PeriodReport | null>(null);
   const [reportDays, setReportDays] = useState<15 | 30>(15);
   const [reportLoading, setReportLoading] = useState(false);
+  // Abas do painel — antes era tudo numa rolagem só, muito comprida. Cada
+  // aba guarda as seções que já existiam, só reorganizadas; nenhuma delas
+  // mudou por dentro.
+  const [activeTab, setActiveTab] = useState<
+    "ofertas" | "estatisticas" | "divulgacao" | "vip" | "parceiros" | "marketplace"
+  >("ofertas");
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
   // por vez, e dentro dele só uma oferta com a prévia expandida por vez —
@@ -1200,6 +1206,23 @@ export default function AdminPage() {
     );
   }
 
+  // Ofertas com prazo (expiresAt) já vencido ou perto de vencer (próximas
+  // 48h) — card "Ofertas expirando" no topo da aba Ofertas, pra revisar
+  // rápido sem precisar vasculhar a lista grande procurando o selo
+  // "Expirada" item por item. A maioria das ofertas não tem prazo (campo
+  // opcional, só usado em promoção relâmpago) — nesse caso essas listas
+  // ficam vazias, o que é o normal, não um bug.
+  const EXPIRING_SOON_WINDOW_MS = 48 * 60 * 60 * 1000;
+  const offersWithExpiry = offers
+    .filter((o) => Boolean(o.expiresAt))
+    .sort((a, b) => new Date(a.expiresAt!).getTime() - new Date(b.expiresAt!).getTime());
+  const expiredOffers = offersWithExpiry.filter((o) => isOfferExpired(o));
+  const expiringSoonOffers = offersWithExpiry.filter(
+    (o) =>
+      !isOfferExpired(o) &&
+      new Date(o.expiresAt!).getTime() - Date.now() <= EXPIRING_SOON_WINDOW_MS
+  );
+
   // Agrupa a lista de ofertas por parceiro (Amazon, Mercado Livre, Magalu,
   // AliExpress, Shopee, produto próprio e "Outros" pra link não reconhecido),
   // cada um com seu bloco e contagem, em vez de uma lista única gigante.
@@ -1227,6 +1250,32 @@ export default function AdminPage() {
         </button>
       </div>
 
+      <div className="flex gap-2 overflow-x-auto pb-1 -mb-2">
+        {(
+          [
+            { key: "ofertas", label: "Ofertas" },
+            { key: "estatisticas", label: "Estatísticas" },
+            { key: "divulgacao", label: "Divulgação" },
+            { key: "vip", label: "VIP" },
+            { key: "parceiros", label: "Parceiros" },
+            { key: "marketplace", label: "Marketplace" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key)}
+            className={`shrink-0 text-sm font-semibold rounded-lg px-4 py-2 whitespace-nowrap ${
+              activeTab === tab.key
+                ? "bg-[var(--theme-primary)] text-white"
+                : "bg-white/10 text-white/80 hover:bg-white/15"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className={activeTab === "estatisticas" ? "flex flex-col gap-8" : "hidden"}>
       <div className="offer-card rounded-xl p-5 flex flex-col gap-2">
         <h2 className="text-[#16181b] font-semibold">👀 Visitar o site sem contar na métrica</h2>
         <p className="text-[#16181b]/92 text-xs leading-relaxed">
@@ -1489,7 +1538,9 @@ export default function AdminPage() {
           </>
         )}
       </div>
+      </div>
 
+      <div className={activeTab === "divulgacao" ? "flex flex-col gap-8" : "hidden"}>
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">📣 Compartilhar promoções</h2>
         <p className="text-[#16181b]/92 text-xs leading-relaxed">
@@ -1664,7 +1715,9 @@ export default function AdminPage() {
           {pushResult && <span className="text-xs text-[#16181b]/92">{pushResult}</span>}
         </div>
       </div>
+      </div>
 
+      <div className={activeTab === "vip" ? "flex flex-col gap-8" : "hidden"}>
       <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
         <h2 className="text-[#16181b] font-semibold">Clickbaixo VIP</h2>
 
@@ -1791,7 +1844,9 @@ export default function AdminPage() {
           )}
         </div>
       </div>
+      </div>
 
+      <div className={activeTab === "parceiros" ? "flex flex-col gap-8" : "hidden"}>
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-[#16181b] font-semibold">Parceiros (indicadores externos)</h2>
@@ -1988,7 +2043,9 @@ export default function AdminPage() {
           </ul>
         )}
       </div>
+      </div>
 
+      <div className={activeTab === "marketplace" ? "flex flex-col gap-8" : "hidden"}>
       <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-[#16181b] font-semibold">Marketplace (vendedores terceiros)</h2>
@@ -2222,7 +2279,72 @@ export default function AdminPage() {
           </ul>
         )}
       </div>
+      </div>
 
+      <div className={activeTab === "ofertas" ? "flex flex-col gap-8" : "hidden"}>
+      {(expiredOffers.length > 0 || expiringSoonOffers.length > 0) && (
+        <div className="offer-card rounded-xl p-5 flex flex-col gap-3 border-2 border-orange-400/60">
+          <h2 className="text-[#16181b] font-semibold">⏰ Ofertas expirando</h2>
+          <p className="text-[#16181b]/92 text-xs leading-relaxed">
+            Só ofertas com prazo marcado (promoção relâmpago) aparecem aqui — a
+            maioria não tem prazo e nunca entra nessa lista.
+          </p>
+          {expiredOffers.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <h3 className="text-[#16181b]/92 text-xs font-semibold uppercase tracking-wide">
+                Já expiradas ({expiredOffers.length})
+              </h3>
+              <ul className="flex flex-col gap-1">
+                {expiredOffers.map((o) => (
+                  <li
+                    key={o.id}
+                    className="flex items-center justify-between gap-3 text-sm bg-red-500/10 rounded-lg px-3 py-1.5"
+                  >
+                    <span className="truncate text-[#16181b]/92">{o.title}</span>
+                    <button
+                      onClick={() => handleEdit(o)}
+                      className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-2.5 py-1 shrink-0"
+                    >
+                      Editar
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {expiringSoonOffers.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <h3 className="text-[#16181b]/92 text-xs font-semibold uppercase tracking-wide">
+                Vencendo nas próximas 48h ({expiringSoonOffers.length})
+              </h3>
+              <ul className="flex flex-col gap-1">
+                {expiringSoonOffers.map((o) => (
+                  <li
+                    key={o.id}
+                    className="flex items-center justify-between gap-3 text-sm bg-orange-500/10 rounded-lg px-3 py-1.5"
+                  >
+                    <span className="truncate text-[#16181b]/92">{o.title}</span>
+                    <span className="text-[#16181b]/60 text-xs shrink-0">
+                      até {new Date(o.expiresAt!).toLocaleString("pt-BR", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
+                    <button
+                      onClick={() => handleEdit(o)}
+                      className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-2.5 py-1 shrink-0"
+                    >
+                      Editar
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
       {prefilled && (
         <p className="text-sm text-accent -mt-4">
           Dados preenchidos automaticamente pelo atalho — confira antes de salvar.
@@ -2845,6 +2967,7 @@ export default function AdminPage() {
         {offers.length === 0 && (
           <p className="text-[#16181b]/92 text-sm">Nenhuma oferta cadastrada ainda.</p>
         )}
+      </div>
       </div>
       </div>
     </div>
