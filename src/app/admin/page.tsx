@@ -8,6 +8,7 @@ import type { Subscriber } from "@/lib/subscribers";
 import type { VipAdCheck, VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
 import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketplace";
+import type { AffiliateLink, AffiliateAuditEntry } from "@/lib/affiliate-links";
 import { SITE_INFO } from "@/lib/site-info";
 import { getPartnerName } from "@/lib/partner-name";
 import { CARDS as MERCADO_PAGO_CARDS } from "@/components/MercadoPagoBanners";
@@ -250,6 +251,21 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<
     "ofertas" | "estatisticas" | "divulgacao" | "vip" | "parceiros" | "marketplace"
   >("ofertas");
+  // Auditoria de parceiros: links salvos pros painéis de afiliado/anúncio
+  // (Amazon, Mercado Livre, AliExpress, Adsterra...) e o histórico do que
+  // o Valter anota depois de conferir cada um. Ver src/lib/affiliate-links.ts.
+  const [affiliateLinks, setAffiliateLinks] = useState<AffiliateLink[]>([]);
+  const [auditEntries, setAuditEntries] = useState<AffiliateAuditEntry[]>([]);
+  const [newLinkStore, setNewLinkStore] = useState("");
+  const [newLinkUrl, setNewLinkUrl] = useState("");
+  const [auditForm, setAuditForm] = useState({
+    store: "",
+    date: new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }),
+    clicks: "",
+    orders: "",
+    earnings: "",
+    notes: "",
+  });
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
   // por vez, e dentro dele só uma oferta com a prévia expandida por vez —
@@ -378,6 +394,57 @@ export default function AdminPage() {
     } finally {
       setReportLoading(false);
     }
+  }
+
+  async function loadAffiliateLinks() {
+    const res = await fetch("/api/admin/affiliate-links", {
+      headers: { "x-admin-password": adminPassword },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    setAffiliateLinks(data.links ?? []);
+    setAuditEntries(data.audit ?? []);
+  }
+
+  async function handleAddAffiliateLink() {
+    if (!newLinkStore.trim() || !newLinkUrl.trim()) return;
+    await fetch("/api/admin/affiliate-links", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "add-link", store: newLinkStore.trim(), url: newLinkUrl.trim() }),
+    });
+    setNewLinkStore("");
+    setNewLinkUrl("");
+    await loadAffiliateLinks();
+  }
+
+  async function handleDeleteAffiliateLink(id: string) {
+    await fetch("/api/admin/affiliate-links", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ linkId: id }),
+    });
+    await loadAffiliateLinks();
+  }
+
+  async function handleAddAuditEntry() {
+    if (!auditForm.store.trim() || !auditForm.date) return;
+    await fetch("/api/admin/affiliate-links", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "add-audit", ...auditForm, store: auditForm.store.trim() }),
+    });
+    setAuditForm((f) => ({ ...f, clicks: "", orders: "", earnings: "", notes: "" }));
+    await loadAffiliateLinks();
+  }
+
+  async function handleDeleteAuditEntry(id: string) {
+    await fetch("/api/admin/affiliate-links", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ auditId: id }),
+    });
+    await loadAffiliateLinks();
   }
 
   async function loadSubscribers() {
@@ -656,6 +723,7 @@ export default function AdminPage() {
       loadOffers();
       loadStats();
       loadReport(15);
+      loadAffiliateLinks();
       loadSubscribers();
       loadVip();
       loadPartners();
@@ -1536,6 +1604,155 @@ export default function AdminPage() {
               </div>
             )}
           </>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-4">
+        <h2 className="text-[#16181b] font-semibold">🔗 Auditoria de parceiros</h2>
+        <p className="text-[#16181b]/92 text-xs leading-relaxed">
+          Link salvo de cada painel de afiliado/anúncio — clica e abre direto, sem
+          precisar procurar a URL. Depois de conferir lá, anota aqui embaixo os
+          números que você viu (cliques, pedidos, ganho), pra ir formando um
+          histórico nosso mesmo desses dados que só existem nos painéis de fora.
+        </p>
+
+        <ul className="flex flex-col gap-1.5">
+          {affiliateLinks.map((link) => (
+            <li
+              key={link.id}
+              className="flex items-center justify-between gap-2 bg-[#16181b]/5 rounded-lg px-3 py-2"
+            >
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-[var(--theme-primary)] hover:underline truncate"
+              >
+                {link.store} ↗
+              </a>
+              <button
+                onClick={() => handleDeleteAffiliateLink(link.id)}
+                className="text-xs text-[#16181b]/60 hover:text-red-600 shrink-0"
+              >
+                Remover
+              </button>
+            </li>
+          ))}
+          {affiliateLinks.length === 0 && (
+            <p className="text-[#16181b]/92 text-sm">Nenhum link salvo ainda.</p>
+          )}
+        </ul>
+
+        <div className="flex flex-wrap gap-2 items-center border-t border-[#16181b]/10 pt-3">
+          <input
+            placeholder="Nome (ex.: Magalu)"
+            value={newLinkStore}
+            onChange={(e) => setNewLinkStore(e.target.value)}
+            className="rounded-lg border border-[#16181b]/15 px-2.5 py-1.5 text-sm w-40"
+          />
+          <input
+            placeholder="https://..."
+            value={newLinkUrl}
+            onChange={(e) => setNewLinkUrl(e.target.value)}
+            className="rounded-lg border border-[#16181b]/15 px-2.5 py-1.5 text-sm flex-1 min-w-[180px]"
+          />
+          <button
+            onClick={handleAddAffiliateLink}
+            className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
+          >
+            Salvar link
+          </button>
+        </div>
+
+        <div className="border-t border-[#16181b]/10 pt-3 flex flex-col gap-2">
+          <h3 className="text-[#16181b]/92 text-sm font-semibold">Anotar o que você viu</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
+            <select
+              value={auditForm.store}
+              onChange={(e) => setAuditForm((f) => ({ ...f, store: e.target.value }))}
+              className="rounded-lg border border-[#16181b]/15 px-2 py-1.5 text-sm col-span-2 sm:col-span-2"
+            >
+              <option value="">Loja...</option>
+              {affiliateLinks.map((l) => (
+                <option key={l.id} value={l.store}>
+                  {l.store}
+                </option>
+              ))}
+            </select>
+            <input
+              type="date"
+              value={auditForm.date}
+              onChange={(e) => setAuditForm((f) => ({ ...f, date: e.target.value }))}
+              className="rounded-lg border border-[#16181b]/15 px-2 py-1.5 text-sm"
+            />
+            <input
+              type="number"
+              placeholder="Cliques"
+              value={auditForm.clicks}
+              onChange={(e) => setAuditForm((f) => ({ ...f, clicks: e.target.value }))}
+              className="rounded-lg border border-[#16181b]/15 px-2 py-1.5 text-sm"
+            />
+            <input
+              type="number"
+              placeholder="Pedidos"
+              value={auditForm.orders}
+              onChange={(e) => setAuditForm((f) => ({ ...f, orders: e.target.value }))}
+              className="rounded-lg border border-[#16181b]/15 px-2 py-1.5 text-sm"
+            />
+            <input
+              type="number"
+              placeholder="Ganho R$"
+              value={auditForm.earnings}
+              onChange={(e) => setAuditForm((f) => ({ ...f, earnings: e.target.value }))}
+              className="rounded-lg border border-[#16181b]/15 px-2 py-1.5 text-sm"
+            />
+          </div>
+          <div className="flex gap-2">
+            <input
+              placeholder="Observação (opcional)"
+              value={auditForm.notes}
+              onChange={(e) => setAuditForm((f) => ({ ...f, notes: e.target.value }))}
+              className="rounded-lg border border-[#16181b]/15 px-2.5 py-1.5 text-sm flex-1"
+            />
+            <button
+              onClick={handleAddAuditEntry}
+              className="text-xs font-semibold text-white bg-[var(--theme-primary)] hover:brightness-110 rounded-lg px-3 py-1.5 whitespace-nowrap"
+            >
+              Salvar anotação
+            </button>
+          </div>
+        </div>
+
+        {auditEntries.length > 0 && (
+          <div className="border-t border-[#16181b]/10 pt-3">
+            <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">Histórico</h3>
+            <ul className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+              {auditEntries.map((entry) => (
+                <li
+                  key={entry.id}
+                  className="flex items-center justify-between gap-2 text-xs text-[#16181b]/92 border-b border-[#16181b]/5 py-1.5 last:border-0"
+                >
+                  <span className="shrink-0 text-[#16181b]/60">
+                    {new Date(entry.date + "T00:00:00").toLocaleDateString("pt-BR")}
+                  </span>
+                  <span className="font-semibold shrink-0">{entry.store}</span>
+                  <span className="flex-1 truncate">
+                    {entry.clicks != null && `${entry.clicks} cliques`}
+                    {entry.orders != null && ` · ${entry.orders} pedidos`}
+                    {entry.earnings != null &&
+                      ` · ${entry.earnings.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`}
+                    {entry.notes && ` · ${entry.notes}`}
+                  </span>
+                  <button
+                    onClick={() => handleDeleteAuditEntry(entry.id)}
+                    className="text-[#16181b]/60 hover:text-red-600 shrink-0"
+                  >
+                    Remover
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
       </div>
