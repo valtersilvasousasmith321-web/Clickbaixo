@@ -135,10 +135,25 @@ export default async function Home() {
   // grade de 3 (8 não é múltiplo de 3) — exatamente o "espaço sobrando" no
   // computador. 12 é múltiplo de 2, 3 e 4 ao mesmo tempo, então a última
   // linha sempre fica completa nos três tamanhos de tela.
-  const destaques = [...offers]
-    .filter((o) => discountPercent(o) > 0)
+  //
+  // Antes era só pelo % de desconto (ranking fixo), e o Valter reparou que
+  // ficava sempre a mesma coisa — oferta nova com desconto "só" de 30-50%
+  // nunca furava a fila de coisa com 60-80% de desconto. Agora são 8 vagas
+  // pro maior desconto (o "imperdível" de verdade) + 4 vagas reservadas
+  // pras ofertas mais recentes que tenham algum desconto, mesmo que não
+  // sejam as maiores — assim o que acabou de entrar aparece.
+  const comDesconto = [...offers].filter((o) => discountPercent(o) > 0);
+  const TOP_DESCONTO_SLOTS = 8;
+  const NOVIDADE_SLOTS = 4;
+  const topDesconto = [...comDesconto]
     .sort((a, b) => discountPercent(b) - discountPercent(a))
-    .slice(0, 12);
+    .slice(0, TOP_DESCONTO_SLOTS);
+  const topDescontoIds = new Set(topDesconto.map((o) => o.id));
+  const novidades = comDesconto
+    .filter((o) => !topDescontoIds.has(o.id))
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, NOVIDADE_SLOTS);
+  const destaques = [...topDesconto, ...novidades];
 
   // Quem já apareceu em "Promoções Imperdíveis" não repete logo abaixo na
   // sua própria categoria — senão o mesmo produto (ex.: uma TV com desconto
