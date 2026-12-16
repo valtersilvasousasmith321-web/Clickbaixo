@@ -247,3 +247,192 @@ export async function getStatsSummary(): Promise<StatsSummary> {
     topOffers,
   };
 }
+
+// ---- Relatório de período (painel /admin, aba "Relatório") ----
+//
+// Pega os contadores DIÁRIOS que já gravamos (stats:views:day:AAAA-MM-DD e
+// stats:clicks:day:AAAA-MM-DD) pros últimos N dias, soma, calcula a taxa de
+// clique (CTR) do período inteiro, e compara a primeira metade do período
+// com a segunda pra enxergar tendência (visita crescendo ou não, CTR
+// melhorando ou não) — e a partir dessas DUAS tendências, dá um diagnóstico
+// em texto simples de qual é o gargalo agora (tráfego ou conversão/oferta),
+// do jeito que o Valter pediu: "faz o cálculo e diz: precisa de mais
+// divulgação, ou precisa de preço mais baixo".
+//
+// É um diagnóstico simples e honesto, não mágica: com poucos dias de
+// histórico ou números pequenos, qualquer variação pode ser ruído — por
+// isso o texto avisa quando a base de comparação ainda é pequena demais
+// pra confiar na tendência.
+
+function dateKeysBack(days: number): string[] {
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" });
+  const now = Date.now();
+  const keys: string[] = [];
+  for (let i = days - 1; i >= 0; i--) {
+    keys.push(fmt.format(new Date(now - i * 86_400_000)));
+  }
+  return keys;
+}
+
+function ctr(views: number, clicks: number): number {
+  return views > 0 ? (clicks / views) * 100 : 0;
+}
+
+export interface PeriodReport {
+  configured: boolean;
+  days: number;
+  dateFrom: string;
+  dateTo: string;
+  totalViews: number;
+  totalClicks: number;
+  ctr: number;
+  daily: { date: string; views: number; clicks: number }[];
+  firstHalf: { views: number; clicks: number; ctr: number };
+  secondHalf: { views: number; clicks: number; ctr: number };
+  viewsGrowthPct: number | null;
+  ctrChangePts: number | null;
+  clicksByStore: { store: string; count: number }[];
+  diagnosis: string[];
+}
+
+export async function getPeriodReport(days: number): Promise<PeriodReport> {
+  const kv = getClient();
+  const dates = dateKeysBack(days);
+  const dateFrom = dates[0];
+  const dateTo = dates[dates.length - 1];
+
+  if (!kv) {
+    return {
+      configured: false,
+      days,
+      dateFrom,
+      dateTo,
+      totalViews: 0,
+      totalClicks: 0,
+      ctr: 0,
+      daily: [],
+      firstHalf: { views: 0, clicks: 0, ctr: 0 },
+      secondHalf: { views: 0, clicks: 0, ctr: 0 },
+      viewsGrowthPct: null,
+      ctrChangePts: null,
+      clicksByStore: [],
+      diagnosis: [],
+    };
+  }
+
+  const [viewsRaw, clicksRaw, clicksByStoreRaw] = await Promise.all([
+    kv.mget<(number | null)[]>(dates.map((d) => `stats:views:day:${d}`)),
+    kv.mget<(number | null)[]>(dates.map((d) => `stats:clicks:day:${d}`)),
+    kv.hgetall<Record<string, number>>("stats:clicks:by-store"),
+  ]);
+
+  const daily = dates.map((date, i) => ({
+    date,
+    views: Number(viewsRaw?.[i] ?? 0),
+    clicks: Number(clicksRaw?.[i] ?? 0),
+  }));
+
+  const totalViews = daily.reduce((sum, d) => sum + d.views, 0);
+  const totalClicks = daily.reduce((sum, d) => sum + d.clicks, 0);
+
+  const mid = Math.floor(daily.length / 2);
+  const firstDays = daily.slice(0, mid);
+  const secondDays = daily.slice(mid);
+  const sum = (arr: typeof daily, key: "views" | "clicks") =>
+    arr.reduce((s, d) => s + d[key], 0);
+
+  const firstHalf = {
+    views: sum(firstDays, "views"),
+    clicks: sum(firstDays, "clicks"),
+    ctr: ctr(sum(firstDays, "views"), sum(firstDays, "clicks")),
+  };
+  const secondHalf = {
+    views: sum(secondDays, "views"),
+    clicks: sum(secondDays, "clicks"),
+    ctr: ctr(sum(secondDays, "views"), sum(secondDays, "clicks")),
+  };
+
+  const viewsGrowthPct =
+    firstHalf.views > 0
+      ? ((secondHalf.views - firstHalf.views) / firstHalf.views) * 100
+      : null;
+  const ctrChangePts =
+    firstHalf.views > 0 && secondHalf.views > 0
+      ? secondHalf.ctr - firstHalf.ctr
+      : null;
+
+  const clicksByStore = Object.entries(clicksByStoreRaw ?? {})
+    .map(([store, count]) => ({ store, count: Number(count) }))
+    .sort((a, b) => b.count - a.count);
+
+  // Linha de corte pra considerar a tendência confiável: menos que isso de
+  // visita no período inteiro é pouca base pra tirar conclusão — o texto
+  // avisa em vez de fingir certeza.
+  const LOW_SAMPLE = 200;
+  const diagnosis: string[] = [];
+
+  if (totalViews < LOW_SAMPLE) {
+    diagnosis.push(
+      `Ainda é pouco tráfego nesse período (${totalViews} visitas) pra tirar conclusão confiável — ` +
+        `dá pra acompanhar a tendência, mas é cedo pra agir só com base nisso.`
+    );
+  }
+
+  if (viewsGrowthPct !== null) {
+    if (viewsGrowthPct >= 10) {
+      diagnosis.push(
+        `Visita crescendo (${viewsGrowthPct >= 0 ? "+" : ""}${viewsGrowthPct.toFixed(0)}% da ` +
+          `primeira pra segunda metade do período) — a divulgação tá funcionando, continue nela.`
+      );
+    } else if (viewsGrowthPct <= -10) {
+      diagnosis.push(
+        `Visita caiu (${viewsGrowthPct.toFixed(0)}% da primeira pra segunda metade do período) — ` +
+          `o principal a fazer agora é divulgação: mais ofertas no grupo do WhatsApp, Facebook, etc.`
+      );
+    } else {
+      diagnosis.push(
+        `Visita ficou estável (variação de ${viewsGrowthPct.toFixed(0)}%) — pra crescer, precisa de mais divulgação ativa, não só esperar.`
+      );
+    }
+  }
+
+  if (ctrChangePts !== null) {
+    if (ctrChangePts >= 0.5) {
+      diagnosis.push(
+        `Taxa de clique melhorou (+${ctrChangePts.toFixed(1)} pontos) — as ofertas recentes estão convencendo mais.`
+      );
+    } else if (ctrChangePts <= -0.5) {
+      diagnosis.push(
+        `Taxa de clique caiu (${ctrChangePts.toFixed(1)} pontos) — sinal de que as ofertas atuais estão atraindo menos clique; ` +
+          `vale revisar preço/desconto e trocar as que menos clicam.`
+      );
+    }
+  }
+
+  if (viewsGrowthPct !== null && viewsGrowthPct <= -10 && ctrChangePts !== null && ctrChangePts <= -0.5) {
+    diagnosis.push(
+      `Os dois caíram juntos (visita e taxa de clique) — vale atacar nos dois lados ao mesmo tempo: divulgar mais E revisar as ofertas em destaque.`
+    );
+  }
+
+  if (diagnosis.length === 0 && totalViews >= LOW_SAMPLE) {
+    diagnosis.push("Sem variação forte o suficiente nesse período pra apontar uma direção clara ainda.");
+  }
+
+  return {
+    configured: true,
+    days,
+    dateFrom,
+    dateTo,
+    totalViews,
+    totalClicks,
+    ctr: ctr(totalViews, totalClicks),
+    daily,
+    firstHalf,
+    secondHalf,
+    viewsGrowthPct,
+    ctrChangePts,
+    clicksByStore,
+    diagnosis,
+  };
+}

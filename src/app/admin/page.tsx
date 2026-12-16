@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Offer, OfferDiagnostic } from "@/lib/offers";
 import { isOfferExpired } from "@/lib/offer-expiry";
-import type { StatsSummary } from "@/lib/stats";
+import type { StatsSummary, PeriodReport } from "@/lib/stats";
 import type { Subscriber } from "@/lib/subscribers";
 import type { VipAdCheck, VipReferralReward, VipSearchRequest, VipStatus } from "@/lib/vip";
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
@@ -241,6 +241,9 @@ export default function AdminPage() {
     Record<string, "enviando" | "ok" | "erro">
   >({});
   const [stats, setStats] = useState<StatsSummary | null>(null);
+  const [report, setReport] = useState<PeriodReport | null>(null);
+  const [reportDays, setReportDays] = useState<15 | 30>(15);
+  const [reportLoading, setReportLoading] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
   // por vez, e dentro dele só uma oferta com a prévia expandida por vez —
@@ -354,6 +357,21 @@ export default function AdminPage() {
     if (!res.ok) return;
     const data = await res.json();
     setStats(data);
+  }
+
+  async function loadReport(days: 15 | 30) {
+    setReportDays(days);
+    setReportLoading(true);
+    try {
+      const res = await fetch(`/api/stats/report?days=${days}`, {
+        headers: { "x-admin-password": adminPassword },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setReport(data);
+    } finally {
+      setReportLoading(false);
+    }
   }
 
   async function loadSubscribers() {
@@ -631,6 +649,7 @@ export default function AdminPage() {
     if (unlocked) {
       loadOffers();
       loadStats();
+      loadReport(15);
       loadSubscribers();
       loadVip();
       loadPartners();
@@ -1338,6 +1357,107 @@ export default function AdminPage() {
                 </ul>
               </div>
             </div>
+          </>
+        )}
+      </div>
+
+      <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <h2 className="text-[#16181b] font-semibold">📊 Relatório de período</h2>
+          <div className="flex gap-2">
+            <button
+              onClick={() => loadReport(15)}
+              className={`text-xs font-semibold rounded-lg px-3 py-1.5 ${
+                reportDays === 15
+                  ? "bg-[var(--theme-primary)] text-white"
+                  : "bg-[#16181b]/10 text-[#16181b]"
+              }`}
+            >
+              15 dias
+            </button>
+            <button
+              onClick={() => loadReport(30)}
+              className={`text-xs font-semibold rounded-lg px-3 py-1.5 ${
+                reportDays === 30
+                  ? "bg-[var(--theme-primary)] text-white"
+                  : "bg-[#16181b]/10 text-[#16181b]"
+              }`}
+            >
+              30 dias
+            </button>
+          </div>
+        </div>
+
+        {reportLoading && <p className="text-[#16181b]/92 text-sm">Calculando...</p>}
+
+        {!reportLoading && report && !report.configured && (
+          <p className="text-[#16181b]/92 text-sm">
+            Banco de estatísticas não conectado — sem histórico diário pra gerar relatório.
+          </p>
+        )}
+
+        {!reportLoading && report && report.configured && (
+          <>
+            <p className="text-[#16181b]/60 text-xs">
+              Período: {report.dateFrom} até {report.dateTo}
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/92 text-xs">Visitas no período</p>
+                <p className="text-[#16181b] text-xl font-bold">{report.totalViews}</p>
+              </div>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/92 text-xs">Cliques no período</p>
+                <p className="text-[#16181b] text-xl font-bold">{report.totalClicks}</p>
+              </div>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/92 text-xs">Taxa de clique (CTR)</p>
+                <p className="text-[#16181b] text-xl font-bold">{report.ctr.toFixed(1)}%</p>
+              </div>
+              <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-3">
+                <p className="text-[#16181b]/92 text-xs">Visita: 1ª vs 2ª metade</p>
+                <p className="text-[#16181b] text-xl font-bold">
+                  {report.firstHalf.views} → {report.secondHalf.views}
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-lg bg-[#16181b]/5 border border-[#16181b]/10 p-4">
+              <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">
+                O que esses números dizem
+              </h3>
+              {report.diagnosis.length === 0 ? (
+                <p className="text-[#16181b]/92 text-sm">Sem dado suficiente ainda pra diagnóstico.</p>
+              ) : (
+                <ul className="flex flex-col gap-2">
+                  {report.diagnosis.map((line, i) => (
+                    <li key={i} className="text-[#16181b]/92 text-sm leading-relaxed">
+                      • {line}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {report.clicksByStore.length > 0 && (
+              <div>
+                <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">
+                  Cliques por loja (acumulado desde que começamos a medir)
+                </h3>
+                <ul className="flex flex-col gap-1">
+                  {report.clicksByStore.map((s) => (
+                    <li
+                      key={s.store}
+                      className="flex items-center justify-between text-sm text-[#16181b]/92"
+                    >
+                      <span>{s.store}</span>
+                      <span className="text-[#16181b]/92">{s.count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </>
         )}
       </div>
