@@ -352,11 +352,13 @@ export default async function Home() {
                     </Link>
                   </div>
                 )}
-                {/* Um anúncio a cada 3 categorias (não em todas, pra não
+                {/* Um anúncio a cada 2 categorias (não em todas, pra não
                     virar parede de anúncio entre cada seção) — index é
-                    0-based, então isso cai depois da 3ª, 6ª, 9ª categoria
-                    etc. */}
-                {!isVip && index % 3 === 2 && (
+                    0-based, então isso cai depois da 2ª, 4ª, 6ª categoria
+                    etc. Era a cada 3, mas com a página tendo crescido pra
+                    19 categorias isso deixava os anúncios espalhados
+                    demais; aumentamos a frequência. */}
+                {!isVip && index % 2 === 1 && (
                   <AdSlotAdsterra
                     width={ADSTERRA.midFeed.width}
                     height={ADSTERRA.midFeed.height}
