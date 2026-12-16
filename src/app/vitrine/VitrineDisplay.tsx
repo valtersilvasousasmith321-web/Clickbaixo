@@ -4,10 +4,36 @@ import { useEffect, useState } from "react";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
-// Mesmo bloco "quadrado" (300x250) já usado no meio do feed da home —
-// não temos como criar um formato novo sem acesso ao painel da Adsterra,
-// então reaproveitamos o que já existe e funciona.
-const ADSTERRA_SQUARE = { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250 };
+// Mesmos blocos já usados no site (quadrado do meio do feed + faixa do
+// topo/rodapé) — a Adsterra só nos deu esses tamanhos de anúncio; não dá
+// pra criar um formato maior sem acesso ao painel da conta. Pra não ficar
+// pequeno numa TV, a gente aumenta visualmente os dois com CSS (escala) e
+// mostra os dois juntos, o que também é mais espaço de anúncio de verdade
+// (dois blocos, não só um).
+const ADSTERRA_SQUARE = { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250, scale: 2 };
+const ADSTERRA_LEADERBOARD = { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90, scale: 1.6 };
+
+function ScaledAd({ ad }: { ad: { key: string; width: number; height: number; scale: number } }) {
+  return (
+    <div style={{ width: ad.width * ad.scale, height: ad.height * ad.scale, overflow: "hidden" }}>
+      <div
+        style={{
+          width: ad.width,
+          height: ad.height,
+          transform: `scale(${ad.scale})`,
+          transformOrigin: "top left",
+        }}
+      >
+        <AdSlotAdsterra
+          width={ad.width}
+          height={ad.height}
+          adKey={ad.key}
+          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ad.key}`}
+        />
+      </div>
+    </div>
+  );
+}
 
 const TROCA_MS = 20_000; // a cada 20s muda de publicidade
 const RECARREGA_MS = 30 * 60 * 1000; // recarrega a página a cada 30min pra pegar banners novos/removidos
@@ -134,12 +160,8 @@ export default function VitrineDisplay() {
                   boxShadow: "0 24px 80px rgba(0,0,0,0.45)",
                 }}
               >
-                <AdSlotAdsterra
-                  width={ADSTERRA_SQUARE.width}
-                  height={ADSTERRA_SQUARE.height}
-                  adKey={ADSTERRA_SQUARE.key}
-                  scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA_SQUARE.key}`}
-                />
+                <ScaledAd ad={ADSTERRA_SQUARE} />
+                <ScaledAd ad={ADSTERRA_LEADERBOARD} />
               </div>
             )}
           </div>
