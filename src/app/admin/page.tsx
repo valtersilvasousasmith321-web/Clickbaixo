@@ -9,6 +9,7 @@ import type { VipAdCheck, VipReferralReward, VipSearchRequest, VipStatus } from 
 import type { Partner, PartnerClickBreakdown, PartnerSale } from "@/lib/partners";
 import type { MarketplaceOrder, MarketplaceProduct, Seller } from "@/lib/marketplace";
 import type { AffiliateLink, AffiliateAuditEntry } from "@/lib/affiliate-links";
+import type { VitrineBanner } from "@/lib/vitrine";
 import { SITE_INFO } from "@/lib/site-info";
 import { getPartnerName } from "@/lib/partner-name";
 import { CARDS as MERCADO_PAGO_CARDS } from "@/components/MercadoPagoBanners";
@@ -249,7 +250,7 @@ export default function AdminPage() {
   // aba guarda as seções que já existiam, só reorganizadas; nenhuma delas
   // mudou por dentro.
   const [activeTab, setActiveTab] = useState<
-    "ofertas" | "estatisticas" | "divulgacao" | "vip" | "parceiros" | "marketplace"
+    "ofertas" | "estatisticas" | "divulgacao" | "vip" | "parceiros" | "marketplace" | "vitrine"
   >("ofertas");
   // Auditoria de parceiros: links salvos pros painéis de afiliado/anúncio
   // (Amazon, Mercado Livre, AliExpress, Adsterra...) e o histórico do que
@@ -266,6 +267,13 @@ export default function AdminPage() {
     earnings: "",
     notes: "",
   });
+  // Vitrine digital: banners pra rodar em tela cheia numa Smart TV/monitor
+  // em pontos físicos (loja, parceiros), intercalados com anúncio da
+  // Adsterra. Ver src/lib/vitrine.ts e src/app/vitrine/VitrineDisplay.tsx.
+  const [vitrineBanners, setVitrineBanners] = useState<VitrineBanner[]>([]);
+  const [newBannerTitle, setNewBannerTitle] = useState("");
+  const [newBannerImageUrl, setNewBannerImageUrl] = useState("");
+  const [newBannerLinkUrl, setNewBannerLinkUrl] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   // Acordeão da lista de ofertas lá embaixo: só um setor (parceiro) aberto
   // por vez, e dentro dele só uma oferta com a prévia expandida por vez —
@@ -445,6 +453,60 @@ export default function AdminPage() {
       body: JSON.stringify({ auditId: id }),
     });
     await loadAffiliateLinks();
+  }
+
+  async function loadVitrineBanners() {
+    const res = await fetch("/api/admin/vitrine", {
+      headers: { "x-admin-password": adminPassword },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    setVitrineBanners(data.banners ?? []);
+  }
+
+  async function handleAddVitrineBanner() {
+    if (!newBannerTitle.trim() || !newBannerImageUrl.trim()) return;
+    await fetch("/api/admin/vitrine", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({
+        action: "add",
+        title: newBannerTitle.trim(),
+        imageUrl: newBannerImageUrl.trim(),
+        linkUrl: newBannerLinkUrl.trim(),
+      }),
+    });
+    setNewBannerTitle("");
+    setNewBannerImageUrl("");
+    setNewBannerLinkUrl("");
+    await loadVitrineBanners();
+  }
+
+  async function handleToggleVitrineBanner(id: string, enabled: boolean) {
+    await fetch("/api/admin/vitrine", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "toggle", id, enabled }),
+    });
+    await loadVitrineBanners();
+  }
+
+  async function handleReorderVitrineBanner(id: string, direction: "up" | "down") {
+    await fetch("/api/admin/vitrine", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ action: "reorder", id, direction }),
+    });
+    await loadVitrineBanners();
+  }
+
+  async function handleDeleteVitrineBanner(id: string) {
+    await fetch("/api/admin/vitrine", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
+      body: JSON.stringify({ id }),
+    });
+    await loadVitrineBanners();
   }
 
   async function loadSubscribers() {
@@ -724,6 +786,7 @@ export default function AdminPage() {
       loadStats();
       loadReport(15);
       loadAffiliateLinks();
+      loadVitrineBanners();
       loadSubscribers();
       loadVip();
       loadPartners();
@@ -1327,6 +1390,7 @@ export default function AdminPage() {
             { key: "vip", label: "VIP" },
             { key: "parceiros", label: "Parceiros" },
             { key: "marketplace", label: "Marketplace" },
+            { key: "vitrine", label: "Vitrine" },
           ] as const
         ).map((tab) => (
           <button
@@ -2496,6 +2560,115 @@ export default function AdminPage() {
           </ul>
         )}
       </div>
+      </div>
+
+      <div className={activeTab === "vitrine" ? "flex flex-col gap-8" : "hidden"}>
+        <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+          <h2 className="text-[#16181b] font-semibold">📺 Vitrine digital</h2>
+          <p className="text-[#16181b]/92 text-xs leading-relaxed">
+            Uma tela separada, feita pra abrir numa Smart TV ou monitor nos pontos físicos (loja, parceiros) e
+            ficar rodando sozinha, em tela cheia, trocando de publicidade a cada 20 segundos — misturando os
+            banners daqui com o anúncio da Adsterra.
+          </p>
+          <div className="flex gap-2 flex-wrap">
+            <a
+              href="/vitrine"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary rounded-lg px-3 py-1.5 text-xs font-bold self-start"
+            >
+              Abrir a vitrine (pra deixar na TV)
+            </a>
+            <button
+              onClick={() => copyWithFeedback("vitrine-link", "https://clickbaixo.com.br/vitrine")}
+              className="rounded-lg px-3 py-1.5 text-xs font-bold self-start border border-[#16181b]/20 text-[#16181b]"
+            >
+              {copiedKey === "vitrine-link" ? "Copiado!" : "Copiar link da vitrine"}
+            </button>
+          </div>
+        </div>
+
+        <div className="offer-card rounded-xl p-5 flex flex-col gap-3">
+          <h2 className="text-[#16181b] font-semibold">Banners da vitrine</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input
+              value={newBannerTitle}
+              onChange={(e) => setNewBannerTitle(e.target.value)}
+              placeholder="Título (ex: Promoção Ozonteck)"
+              className="rounded-lg border border-[#16181b]/20 px-3 py-2 text-sm"
+            />
+            <input
+              value={newBannerImageUrl}
+              onChange={(e) => setNewBannerImageUrl(e.target.value)}
+              placeholder="URL da imagem"
+              className="rounded-lg border border-[#16181b]/20 px-3 py-2 text-sm"
+            />
+            <input
+              value={newBannerLinkUrl}
+              onChange={(e) => setNewBannerLinkUrl(e.target.value)}
+              placeholder="Link ao clicar (opcional)"
+              className="rounded-lg border border-[#16181b]/20 px-3 py-2 text-sm"
+            />
+          </div>
+          <button
+            onClick={handleAddVitrineBanner}
+            disabled={!newBannerTitle.trim() || !newBannerImageUrl.trim()}
+            className="btn-primary rounded-lg px-3 py-1.5 text-xs font-bold self-start disabled:opacity-60"
+          >
+            Adicionar banner
+          </button>
+
+          {vitrineBanners.length === 0 ? (
+            <p className="text-[#16181b]/70 text-xs">
+              Nenhum banner cadastrado ainda — a vitrine vai mostrar só o anúncio da Adsterra até você
+              adicionar algum aqui.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-2 mt-2">
+              {vitrineBanners.map((b, i) => (
+                <li
+                  key={b.id}
+                  className="flex items-center gap-3 rounded-lg border border-[#16181b]/10 p-2"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.imageUrl} alt={b.title} className="w-16 h-12 object-cover rounded-md bg-black/5" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[#16181b] text-sm font-semibold truncate">{b.title}</p>
+                    {b.linkUrl && <p className="text-[#16181b]/60 text-xs truncate">{b.linkUrl}</p>}
+                  </div>
+                  <button
+                    onClick={() => handleReorderVitrineBanner(b.id, "up")}
+                    disabled={i === 0}
+                    className="rounded-md px-2 py-1 text-xs border border-[#16181b]/20 text-[#16181b] disabled:opacity-30"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    onClick={() => handleReorderVitrineBanner(b.id, "down")}
+                    disabled={i === vitrineBanners.length - 1}
+                    className="rounded-md px-2 py-1 text-xs border border-[#16181b]/20 text-[#16181b] disabled:opacity-30"
+                  >
+                    ↓
+                  </button>
+                  <button
+                    onClick={() => handleToggleVitrineBanner(b.id, !b.enabled)}
+                    className={`rounded-md px-2 py-1 text-xs font-bold ${
+                      b.enabled ? "bg-green-100 text-green-800" : "bg-[#16181b]/10 text-[#16181b]/60"
+                    }`}
+                  >
+                    {b.enabled ? "Ativo" : "Pausado"}
+                  </button>
+                  <button
+                    onClick={() => handleDeleteVitrineBanner(b.id)}
+                    className="rounded-md px-2 py-1 text-xs font-bold bg-red-100 text-red-700"
+                  >
+                    Remover
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
       <div className={activeTab === "ofertas" ? "flex flex-col gap-8" : "hidden"}>
