@@ -67,7 +67,13 @@ export function labelReferrer(
   }
 }
 
-const today = () => new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+// Data de "hoje" no horário do Brasil (America/Sao_Paulo), não em UTC.
+// Em UTC o dia vira à meia-noite de Greenwich, que no Brasil já é
+// madrugada/início de noite do dia anterior (3h ou 4h adiantado) — o
+// painel ficaria marcando "hoje" cedo demais e "perdendo" visitas do
+// fim do dia real do visitante.
+const today = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }); // YYYY-MM-DD
 
 export async function trackView(referrerLabel: string): Promise<void> {
   const kv = getClient();
