@@ -343,6 +343,30 @@ export default async function Home() {
               prioritizeFirst
               clickCounts={clickCounts}
             />
+            {/* Faixa da Adsterra entre "Promoções Imperdíveis" e "Recomendado
+                para você" — o Valter pediu pra preencher esse espaço entre
+                as duas vitrines em vez de deixar passar direto de uma pra
+                outra sem anúncio nenhum. */}
+            {!isVip && (
+              <>
+                <div className="hidden sm:block mb-10">
+                  <AdSlotAdsterra
+                    width={ADSTERRA.topDesktop.width}
+                    height={ADSTERRA.topDesktop.height}
+                    adKey={ADSTERRA.topDesktop.key}
+                    scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
+                  />
+                </div>
+                <div className="sm:hidden mb-10">
+                  <AdSlotAdsterra
+                    width={ADSTERRA.topMobile.width}
+                    height={ADSTERRA.topMobile.height}
+                    adKey={ADSTERRA.topMobile.key}
+                    scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
+                  />
+                </div>
+              </>
+            )}
             <RecommendedSection clickCounts={clickCounts} />
             <PrimeBanner />
             {byCategory.map((group, index) => (
