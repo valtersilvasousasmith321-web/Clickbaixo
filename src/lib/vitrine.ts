@@ -27,11 +27,34 @@ export interface VitrineBanner {
 
 const BANNERS_KEY = "vitrine:banners"; // hash: id -> VitrineBanner (JSON)
 
+// Pré-cadastrado assim que a vitrine existir, do mesmo jeito que os links
+// de afiliado em affiliate-links.ts — o Valter pediu pra já vir um banner
+// do MetaDocExpress (produto da própria empresa), e o painel admin exige
+// senha que não temos aqui; depois de criado, dá pra editar/pausar/apagar
+// normalmente pelo painel, igual qualquer outro banner.
+const DEFAULT_BANNERS: VitrineBanner[] = [
+  {
+    id: "default-metadocexpress",
+    title: "MetaDocExpress",
+    imageUrl: "/banners/metadoc-express.png",
+    linkUrl: "https://metadocexpress.com.br",
+    enabled: true,
+    order: 0,
+    createdAt: new Date(0).toISOString(),
+  },
+];
+
 export async function getAllVitrineBanners(): Promise<VitrineBanner[]> {
   const kv = getClient();
-  if (!kv) return [];
+  if (!kv) return DEFAULT_BANNERS;
   const raw = await kv.hgetall<Record<string, VitrineBanner>>(BANNERS_KEY);
-  if (!raw) return [];
+  if (!raw || Object.keys(raw).length === 0) {
+    await kv.hset(
+      BANNERS_KEY,
+      Object.fromEntries(DEFAULT_BANNERS.map((b) => [b.id, b]))
+    );
+    return DEFAULT_BANNERS;
+  }
   return Object.values(raw).sort((a, b) => a.order - b.order);
 }
 
