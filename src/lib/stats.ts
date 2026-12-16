@@ -1,4 +1,6 @@
 import { Redis } from "@upstash/redis";
+import { getPartnerName } from "@/lib/partner-name";
+import type { Offer } from "@/lib/offers";
 
 // Estatísticas de visitas e cliques (pro painel /admin).
 //
@@ -103,7 +105,27 @@ export async function trackInstall(platform: string): Promise<void> {
   ]);
 }
 
-export async function trackClick(offerId: string, offerTitle: string): Promise<void> {
+/**
+ * Nome da loja/parceiro pra quem o clique foi, pro painel mostrar "quantos
+ * cliques foram pra Amazon, quantos pro Mercado Livre" etc. Reaproveita o
+ * mesmo detector de domínio que já usamos pra rotular o botão "Ver oferta
+ * na Amazon/no Mercado Livre/..." (src/lib/partner-name.ts), só com os
+ * casos de produto próprio e marketplace tratados à parte — esses não têm
+ * link de afiliado de loja nenhuma.
+ */
+export function labelStore(
+  offer: Pick<Offer, "affiliateUrl" | "isOwnProduct" | "marketplaceProductId">
+): string {
+  if (offer.marketplaceProductId) return "Marketplace Clickbaixo";
+  if (offer.isOwnProduct) return "Produto próprio (WhatsApp)";
+  return getPartnerName(offer.affiliateUrl);
+}
+
+export async function trackClick(
+  offerId: string,
+  offerTitle: string,
+  store?: string
+): Promise<void> {
   const kv = getClient();
   if (!kv) return;
   await Promise.all([
@@ -112,6 +134,7 @@ export async function trackClick(offerId: string, offerTitle: string): Promise<v
     kv.hincrby("stats:clicks:by-offer", offerId, 1),
     // guarda o título mais recente pra exibir no painel sem precisar cruzar com offers.json
     kv.hset("stats:offer-titles", { [offerId]: offerTitle }),
+    ...(store ? [kv.hincrby("stats:clicks:by-store", store, 1)] : []),
   ]);
 }
 
@@ -141,6 +164,7 @@ export interface StatsSummary {
   installsByPlatform: { platform: string; count: number }[];
   topReferrers: { label: string; count: number }[];
   topOffers: { id: string; title: string; count: number }[];
+  clicksByStore: { store: string; count: number }[];
 }
 
 export async function getStatsSummary(): Promise<StatsSummary> {
@@ -157,6 +181,7 @@ export async function getStatsSummary(): Promise<StatsSummary> {
       installsByPlatform: [],
       topReferrers: [],
       topOffers: [],
+      clicksByStore: [],
     };
   }
 
@@ -171,6 +196,7 @@ export async function getStatsSummary(): Promise<StatsSummary> {
     referrers,
     clicksByOffer,
     offerTitles,
+    clicksByStoreRaw,
   ] = await Promise.all([
     kv.get<number>("stats:views:total"),
     kv.get<number>("stats:clicks:total"),
@@ -182,6 +208,7 @@ export async function getStatsSummary(): Promise<StatsSummary> {
     kv.hgetall<Record<string, number>>("stats:views:referrers"),
     kv.hgetall<Record<string, number>>("stats:clicks:by-offer"),
     kv.hgetall<Record<string, string>>("stats:offer-titles"),
+    kv.hgetall<Record<string, number>>("stats:clicks:by-store"),
   ]);
 
   const installsByPlatform = Object.entries(installsByPlatformRaw ?? {})
@@ -202,6 +229,10 @@ export async function getStatsSummary(): Promise<StatsSummary> {
     .sort((a, b) => b.count - a.count)
     .slice(0, 10);
 
+  const clicksByStore = Object.entries(clicksByStoreRaw ?? {})
+    .map(([store, count]) => ({ store, count: Number(count) }))
+    .sort((a, b) => b.count - a.count);
+
   return {
     configured: true,
     totalViews: totalViews ?? 0,
@@ -212,6 +243,7 @@ export async function getStatsSummary(): Promise<StatsSummary> {
     installsToday: installsToday ?? 0,
     installsByPlatform,
     topReferrers,
+    clicksByStore,
     topOffers,
   };
 }

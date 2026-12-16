@@ -1265,7 +1265,7 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">
                   De onde vieram os visitantes
@@ -1284,6 +1284,38 @@ export default function AdminPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              <div>
+                <h3 className="text-[#16181b]/92 text-sm font-semibold mb-2">
+                  Cliques por loja
+                </h3>
+                {stats.clicksByStore.length === 0 && (
+                  <p className="text-[#16181b]/92 text-sm">Sem dados ainda.</p>
+                )}
+                <ul className="flex flex-col gap-1">
+                  {stats.clicksByStore.map((s) => {
+                    const pct =
+                      stats.totalClicks > 0
+                        ? Math.round((s.count / stats.totalClicks) * 100)
+                        : 0;
+                    return (
+                      <li
+                        key={s.store}
+                        className="flex items-center justify-between gap-3 text-sm text-[#16181b]/92"
+                      >
+                        <span className="truncate">{s.store}</span>
+                        <span className="text-[#16181b]/92 shrink-0">
+                          {s.count} · {pct}%
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="text-[#16181b]/60 text-[11px] mt-2 leading-relaxed">
+                  Clique de antes dessa atualização não tem loja identificada e
+                  não entra nessa lista (mas continua contando no total).
+                </p>
               </div>
 
               <div>
