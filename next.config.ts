@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Desliga os arquivos "AGENTS.md" que o próprio `next dev` gera/recria
+  // automaticamente com instruções voltadas pra IAs (regras do framework,
+  // lembretes de upgrade, pedido de feedback). O Valter não quer nenhum
+  // arquivo nesse estilo sendo criado/reescrito sozinho no projeto — com
+  // isso desligado, o `next dev` não cria nem recria o AGENTS.md, e se ele
+  // já existir localmente é removido automaticamente na próxima vez que
+  // rodar `next dev`. Isso só afeta o ambiente de desenvolvimento local
+  // (`next dev`); não roda em build/produção na Vercel.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+    agentFeedback: false,
+  },
   images: {
     // Desligado temporariamente (09/12/2026): o otimizador de imagens da
     // Vercel (/_next/image) começou a dar erro em QUALQUER imagem externa,

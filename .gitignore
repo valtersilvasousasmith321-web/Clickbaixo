@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Gerado automaticamente pelo next dev (recursos agentRules/agentUpgrade/agentFeedback,
+# que já desligamos no next.config.ts) — não versionar.
+AGENTS.md
