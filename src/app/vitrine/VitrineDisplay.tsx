@@ -4,14 +4,13 @@ import { useEffect, useState } from "react";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
-// Mesmos blocos já usados no site (quadrado do meio do feed + faixa do
-// topo/rodapé) — a Adsterra só nos deu esses tamanhos de anúncio; não dá
-// pra criar um formato maior sem acesso ao painel da conta. Pra não ficar
-// pequeno numa TV, a gente aumenta visualmente os dois com CSS (escala) e
-// mostra os dois juntos, o que também é mais espaço de anúncio de verdade
-// (dois blocos, não só um).
-const ADSTERRA_SQUARE = { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250, scale: 2 };
-const ADSTERRA_LEADERBOARD = { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90, scale: 1.6 };
+// Mesmo bloco "quadrado" já usado no meio do feed da home — a Adsterra só
+// nos deu esse tamanho de anúncio pra essa conta; não dá pra criar um
+// formato maior sem acesso ao painel. A gente tinha testado mostrar
+// também a faixa (728x90) junto, mas o Valter achou melhor deixar só o
+// quadrado — mais limpo, sem ficar repetindo anúncio parecido duas vezes
+// na mesma tela. Fica ampliado com CSS pra não parecer pequeno na TV.
+const ADSTERRA_SQUARE = { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250, scale: 2.3 };
 
 function ScaledAd({ ad }: { ad: { key: string; width: number; height: number; scale: number } }) {
   return (
@@ -161,7 +160,6 @@ export default function VitrineDisplay() {
                 }}
               >
                 <ScaledAd ad={ADSTERRA_SQUARE} />
-                <ScaledAd ad={ADSTERRA_LEADERBOARD} />
               </div>
             )}
           </div>
