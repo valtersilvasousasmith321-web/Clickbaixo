@@ -90,6 +90,17 @@ function pick<T>(rand: () => number, pool: readonly T[]): T {
   return pool[Math.floor(rand() * pool.length)];
 }
 
+// Pega 2 itens DIFERENTES do mesmo "pool" e junta num parágrafo de duas
+// frases — mesmo texto-base de antes, só que em dose dupla, pra dar mais
+// corpo de leitura em cada seção sem precisar escrever o dobro de frases
+// à mão.
+function pickTwo<T extends string>(rand: () => number, pool: readonly T[]): string {
+  const i = Math.floor(rand() * pool.length);
+  let j = Math.floor(rand() * pool.length);
+  if (j === i) j = (j + 1) % pool.length;
+  return `${pool[i]} ${pool[j]}`;
+}
+
 const FRASES_GERAL = [
   "O dia pede mais calma do que pressa: uma decisão importante fica melhor se esperar algumas horas antes de ser fechada.",
   "Uma conversa parada pode render um bom avanço hoje, principalmente se você for quem dá o primeiro passo.",
@@ -160,6 +171,49 @@ const FRASES_SAUDE_HUMOR = [
   "Vale ouvir o corpo antes que ele precise gritar mais alto — um descanso simples resolve agora.",
 ];
 
+const CONSELHOS_DIA = [
+  "Faça menos coisas hoje, mas termine o que começar — isso vale mais que começar tudo e não fechar nada.",
+  "Antes de responder no impulso, conte até três — o resultado costuma ser bem melhor.",
+  "Peça ajuda se precisar: fazer tudo sozinho hoje só vai cansar mais do que resolver.",
+  "Guarde energia pra quem realmente importa — nem toda discussão de hoje merece sua atenção inteira.",
+  "Comece pelo que é mais chato da lista — o resto do dia fica mais leve depois disso.",
+  "Confie no que já funcionou antes em vez de testar algo totalmente novo hoje.",
+  "Diga 'não' pro que não é prioridade — abrir espaço é tão produtivo quanto aceitar mais uma tarefa.",
+  "Escute mais do que fala nas próximas horas — vai aparecer informação importante nas entrelinhas.",
+  "Revise antes de enviar: uma segunda olhada evita um retrabalho chato mais tarde.",
+  "Permita-se uma pausa de verdade no meio do dia — ela rende mais do que forçar o dia inteiro sem parar.",
+  "Seja gentil com quem errou perto de você hoje — amanhã pode ser você do outro lado.",
+  "Anote a ideia que vier à cabeça, mesmo que pareça boba agora — ela pode fazer sentido depois.",
+];
+
+const EVITAR_HOJE = [
+  "Evite prometer prazo apertado demais só pra agradar alguém no calor da hora.",
+  "Não leve pro pessoal um comentário que provavelmente nem era sobre você.",
+  "Cuidado pra não gastar energia discutindo algo que, no fundo, nem te importa tanto assim.",
+  "Evite decisão grande tomada cansado ou com fome — o julgamento fica mais curto nessas horas.",
+  "Não deixe de checar a letra miúda antes de assinar ou confirmar algo hoje.",
+  "Evite comparar sua semana com a de outra pessoa — cada um tem o próprio ritmo.",
+  "Cuidado com fofoca ou informação de segunda mão — confirme antes de repassar.",
+  "Não force uma conversa difícil se o outro lado claramente não está pronto pra ter ela agora.",
+  "Evite deixar pra última hora algo que já podia ter sido resolvido hoje de manhã.",
+  "Cuidado pra não prometer o que não vai conseguir cumprir só pra evitar um 'não' agora.",
+  "Evite responder mensagem importante com pressa — um erro de leitura pode custar caro.",
+  "Não ignore um sinal de cansaço do corpo só porque a agenda está cheia hoje.",
+];
+
+const COMPATIBILIDADE_FRASES = [
+  "a conversa flui fácil e sem muito esforço — um puxa assunto que o outro não esperava.",
+  "existe uma troca de energia que ajuda os dois a enxergar o dia com outros olhos.",
+  "a combinação funciona bem pra resolver um problema prático que estava emperrado.",
+  "um ajuda o outro a sair da própria cabeça e enxergar o dia de um jeito mais leve.",
+  "rola uma sintonia boa pra planejar algo juntos, mesmo que pequeno.",
+  "a parceria rende risada fácil, o que já ajuda bastante num dia mais pesado.",
+  "um equilibra o que o outro exagera, formando uma dupla mais estável hoje.",
+  "há espaço pra um conselho sincero cair bem entre os dois, sem climão.",
+  "juntos, resolvem mais rápido algo que sozinhos renderia o dia inteiro.",
+  "a confiança entre os dois tende a crescer um pouco mais hoje, mesmo sem grandes gestos.",
+];
+
 const CORES_SORTE = [
   "Azul", "Verde", "Vermelho", "Amarelo", "Roxo", "Branco", "Dourado", "Prateado",
   "Laranja", "Rosa", "Turquesa", "Vinho", "Bege", "Preto",
@@ -185,6 +239,9 @@ export interface DailyHoroscope {
   amor: string;
   dinheiroTrabalho: string;
   saudeHumor: string;
+  conselhoDia: string;
+  evitarHoje: string;
+  compatibilidade: { sign: ZodiacSign; texto: string };
   numeroSorte: number;
   corSorte: string;
   energiaPercent: number;
@@ -202,13 +259,20 @@ export function getDailyHoroscope(slug: string, date: Date = new Date()): DailyH
   const energiaLabel =
     energiaPercent >= 85 ? "Alta" : energiaPercent >= 65 ? "Boa" : energiaPercent >= 50 ? "Moderada" : "Instável";
 
+  // Signo mais combinando do dia — qualquer um menos ele mesmo.
+  const candidatos = ZODIAC_SIGNS.filter((s) => s.slug !== sign.slug);
+  const matchSign = pick(rand, candidatos);
+
   return {
     sign,
     dateLabel: formatDateLabelPtBr(date),
-    geral: pick(rand, FRASES_GERAL),
-    amor: pick(rand, FRASES_AMOR),
-    dinheiroTrabalho: pick(rand, FRASES_DINHEIRO_TRABALHO),
-    saudeHumor: pick(rand, FRASES_SAUDE_HUMOR),
+    geral: pickTwo(rand, FRASES_GERAL),
+    amor: pickTwo(rand, FRASES_AMOR),
+    dinheiroTrabalho: pickTwo(rand, FRASES_DINHEIRO_TRABALHO),
+    saudeHumor: pickTwo(rand, FRASES_SAUDE_HUMOR),
+    conselhoDia: pick(rand, CONSELHOS_DIA),
+    evitarHoje: pick(rand, EVITAR_HOJE),
+    compatibilidade: { sign: matchSign, texto: pick(rand, COMPATIBILIDADE_FRASES) },
     numeroSorte: 1 + Math.floor(rand() * 99),
     corSorte: pick(rand, CORES_SORTE),
     energiaPercent,
