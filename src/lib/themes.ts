@@ -23,7 +23,9 @@ export type ThemeId =
   | "dia-dos-pais"
   | "semana-do-brasil"
   | "dia-das-criancas"
-  | "black-friday";
+  | "black-friday"
+  | "11-11"
+  | "12-12";
 
 export interface ThemeWindow {
   // mês 1-12, dia 1-31. Se startMonth > endMonth, a janela cruza o fim do ano.
@@ -92,6 +94,27 @@ function windowAroundEaster(year: number, startOffsetDays: number, endOffsetDays
 }
 
 export const THEMES: SeasonalTheme[] = [
+  {
+    // Fica ANTES do Natal na lista de propósito: a janela dele (5 a 12/dez)
+    // cai dentro da janela do Natal (1 a 26/dez), e o primeiro tema que bate
+    // na data vence (ver getActiveTheme). Assim o 12.12 "ganha" só nesses
+    // dias e depois o Natal volta a valer normalmente até o dia 26.
+    id: "12-12",
+    label: "Megaoferta 12.12",
+    window: { startMonth: 12, startDay: 5, endMonth: 12, endDay: 12 },
+    colors: {
+      bgGradientFrom: "#ffffff",
+      bgGradientTo: "#f5f0fc",
+      primary: "#7b2ff7",
+      primaryHover: "#631fd1",
+      accent: "#c2447a",
+      cardBg: "#ffffff",
+      cardBorder: "#ece0fa",
+      textOnPrimary: "#ffffff",
+    },
+    effect: "confetti",
+    banner: "Megaoferta 12.12 — só até acabar o dia!",
+  },
   {
     id: "natal",
     label: "Natal",
@@ -293,6 +316,23 @@ export const THEMES: SeasonalTheme[] = [
     },
     effect: "confetti",
     banner: "Ofertas do Dia das Crianças",
+  },
+  {
+    id: "11-11",
+    label: "Dia do Solteiro 11.11",
+    window: { startMonth: 11, startDay: 5, endMonth: 11, endDay: 11 },
+    colors: {
+      bgGradientFrom: "#ffffff",
+      bgGradientTo: "#fdf0f6",
+      primary: "#c91e6b",
+      primaryHover: "#a01857",
+      accent: "#7c3aed",
+      cardBg: "#ffffff",
+      cardBorder: "#f7dced",
+      textOnPrimary: "#ffffff",
+    },
+    effect: "sparks",
+    banner: "Dia do Solteiro 11.11 — ofertas exclusivas",
   },
   {
     id: "black-friday",
