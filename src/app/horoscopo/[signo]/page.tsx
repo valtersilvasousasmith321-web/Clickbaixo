@@ -147,12 +147,12 @@ export default async function HoroscopoSignoPage({
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#16181b] tracking-tight">
                 {sign.name}
               </h1>
-              <p className="text-[#16181b]/50 text-xs sm:text-sm">
+              <p className="text-[#16181b]/65 text-xs sm:text-sm">
                 {sign.dateRangeLabel} · Elemento {sign.element}
               </p>
             </div>
           </div>
-          <p className="text-[#16181b]/60 text-sm mb-7">Horóscopo de hoje, {horoscopo.dateLabel}</p>
+          <p className="text-[#16181b]/70 text-sm mb-7">Horóscopo de hoje, {horoscopo.dateLabel}</p>
 
           <div className="rounded-2xl p-5 sm:p-6 mb-5 bg-[var(--theme-primary)]/5 border border-[var(--theme-primary)]/15">
             <p className="text-[#16181b] text-sm sm:text-base leading-relaxed font-medium">
@@ -162,27 +162,27 @@ export default async function HoroscopoSignoPage({
 
           <div className="grid sm:grid-cols-3 gap-3 mb-7">
             <div className="rounded-xl p-4 bg-[#16181b]/[0.03] border border-[#16181b]/10 text-center">
-              <p className="text-[#16181b]/50 text-xs font-semibold uppercase tracking-wide mb-1">Energia</p>
+              <p className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-1">Energia</p>
               <p className="text-[var(--theme-primary)] font-extrabold text-lg">{horoscopo.energiaLabel}</p>
             </div>
             <div className="rounded-xl p-4 bg-[#16181b]/[0.03] border border-[#16181b]/10 text-center">
-              <p className="text-[#16181b]/50 text-xs font-semibold uppercase tracking-wide mb-1">Número da sorte</p>
+              <p className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-1">Número da sorte</p>
               <p className="text-[var(--theme-primary)] font-extrabold text-lg">{horoscopo.numeroSorte}</p>
             </div>
             <div className="rounded-xl p-4 bg-[#16181b]/[0.03] border border-[#16181b]/10 text-center">
-              <p className="text-[#16181b]/50 text-xs font-semibold uppercase tracking-wide mb-1">Cor da sorte</p>
+              <p className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-1">Cor da sorte</p>
               <p className="text-[var(--theme-primary)] font-extrabold text-lg">{horoscopo.corSorte}</p>
             </div>
           </div>
 
           <div className="flex flex-col gap-5 mb-3">
             <div>
-              <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-1.5">💛 Amor</h2>
-              <p className="text-[#16181b]/75 text-sm leading-relaxed">{horoscopo.amor}</p>
+              <h2 className="section-label mb-1.5">Amor</h2>
+              <p className="text-[#16181b]/85 text-sm leading-relaxed">{horoscopo.amor}</p>
             </div>
             <div>
-              <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-1.5">💼 Dinheiro e Trabalho</h2>
-              <p className="text-[#16181b]/75 text-sm leading-relaxed">{horoscopo.dinheiroTrabalho}</p>
+              <h2 className="section-label mb-1.5">Dinheiro e Trabalho</h2>
+              <p className="text-[#16181b]/85 text-sm leading-relaxed">{horoscopo.dinheiroTrabalho}</p>
             </div>
           </div>
 
@@ -190,32 +190,34 @@ export default async function HoroscopoSignoPage({
 
           <div className="flex flex-col gap-5 mb-3">
             <div>
-              <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-1.5">🌿 Saúde e Humor</h2>
-              <p className="text-[#16181b]/75 text-sm leading-relaxed">{horoscopo.saudeHumor}</p>
+              <h2 className="section-label mb-1.5">Saúde e Humor</h2>
+              <p className="text-[#16181b]/85 text-sm leading-relaxed">{horoscopo.saudeHumor}</p>
             </div>
             <div>
-              <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-1.5">✨ Conselho do Dia</h2>
-              <p className="text-[#16181b]/75 text-sm leading-relaxed">{horoscopo.conselhoDia}</p>
+              <h2 className="section-label mb-1.5">Conselho do Dia</h2>
+              <p className="text-[#16181b]/85 text-sm leading-relaxed">{horoscopo.conselhoDia}</p>
             </div>
             <div>
-              <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-1.5">⚠️ Evite Hoje</h2>
-              <p className="text-[#16181b]/75 text-sm leading-relaxed">{horoscopo.evitarHoje}</p>
+              <h2 className="section-label mb-1.5">Evite Hoje</h2>
+              <p className="text-[#16181b]/85 text-sm leading-relaxed">{horoscopo.evitarHoje}</p>
             </div>
           </div>
 
           <div className="rounded-2xl p-5 mb-8 bg-[#16181b]/[0.03] border border-[#16181b]/10">
-            <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-1.5 flex items-center gap-2">
-              <span className="text-xl leading-none">{horoscopo.compatibilidade.sign.symbol}</span>
+            <h2 className="section-label mb-2">
               Combina mais hoje com {horoscopo.compatibilidade.sign.name}
+              <span className="text-base leading-none font-normal normal-case tracking-normal text-[#16181b]/55">
+                {horoscopo.compatibilidade.sign.symbol}
+              </span>
             </h2>
-            <p className="text-[#16181b]/75 text-sm leading-relaxed">
+            <p className="text-[#16181b]/85 text-sm leading-relaxed">
               Entre {sign.name} e {horoscopo.compatibilidade.sign.name}, {horoscopo.compatibilidade.texto}
             </p>
           </div>
 
           <InContentAd />
 
-          <h2 className="font-bold text-[#16181b] text-sm sm:text-base mb-3">Outros signos</h2>
+          <h2 className="section-label mb-3">Outros signos</h2>
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-8">
             {otherSigns.map((s) => (
               <Link

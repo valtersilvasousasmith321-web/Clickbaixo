@@ -1294,3 +1294,26 @@ body {
   transform: translateY(-1px);
   box-shadow: 0 14px 28px -6px rgba(255, 176, 3, 0.65);
 }
+
+/* Rótulo de seção sóbrio (horóscopo e páginas editoriais parecidas) — barra
+   de destaque colorida no lugar de emoji, texto em caixa alta com bom
+   contraste, pra manter visual profissional e legível em fundo branco. */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #16181b;
+}
+
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.85rem;
+  border-radius: 2px;
+  background: var(--theme-primary);
+}

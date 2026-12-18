@@ -72,11 +72,11 @@ export default function HoroscopoIndexPage() {
             Horóscopo de Hoje
           </h1>
         </div>
-        <p className="text-[#16181b]/70 text-sm sm:text-base leading-relaxed max-w-2xl mb-1">
+        <p className="text-[#16181b]/85 text-sm sm:text-base leading-relaxed max-w-2xl mb-1">
           Amor, trabalho, dinheiro e saúde — atualizado todo dia pros 12 signos. Hoje é dia{" "}
           {hoje}.
         </p>
-        <p className="text-[#16181b]/50 text-xs sm:text-sm mb-8">
+        <p className="text-[#16181b]/70 text-xs sm:text-sm mb-8">
           Escolha o seu signo abaixo pra ver a previsão completa de hoje, com conselho do dia,
           o que evitar e quem combina mais com você hoje.
         </p>
@@ -90,7 +90,7 @@ export default function HoroscopoIndexPage() {
             >
               <span className="text-3xl leading-none">{sign.symbol}</span>
               <span className="font-bold text-[#16181b] text-sm sm:text-base">{sign.name}</span>
-              <span className="text-[#16181b]/50 text-xs">{sign.dateRangeLabel}</span>
+              <span className="text-[#16181b]/65 text-xs">{sign.dateRangeLabel}</span>
             </Link>
           ))}
         </div>
@@ -108,13 +108,13 @@ export default function HoroscopoIndexPage() {
           <h2 className="font-bold text-[#16181b] text-base sm:text-lg mb-2">
             Como funciona o horóscopo do dia
           </h2>
-          <p className="text-[#16181b]/70 text-sm leading-relaxed mb-3">
+          <p className="text-[#16181b]/85 text-sm leading-relaxed mb-3">
             Cada signo tem uma previsão própria pra hoje, dividida em amor, dinheiro e trabalho,
             saúde e humor, além de um conselho do dia, o que vale evitar e com qual outro signo a
             combinação tende a funcionar melhor hoje. Tudo isso atualiza sozinho todo dia, sem
             precisar de ninguém mexendo em nada — então vale a pena voltar amanhã e ver o que muda.
           </p>
-          <p className="text-[#16181b]/70 text-sm leading-relaxed">
+          <p className="text-[#16181b]/85 text-sm leading-relaxed">
             Não sabe o seu signo de cabeça? Olha a data de nascimento ao lado do nome de cada um
             na lista acima — ela mostra exatamente o período de cada signo, do primeiro ao
             último dia.
