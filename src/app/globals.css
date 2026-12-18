@@ -4,8 +4,12 @@
   /* Avisa o navegador que esse site é só modo claro — sem isso, o modo
      escuro automático de celular (Android, Samsung Internet, MIUI) pode
      tentar "adivinhar" as cores do site e acabar zerando o fundo e as
-     cores da marca em vez de mostrar o visual de verdade. */
-  color-scheme: light;
+     cores da marca em vez de mostrar o visual de verdade. "light only" é
+     mais forte que "light" sozinho: alguns motores (ex. Auto Dark Theme
+     do Chromium/WebView usado por navegadores OEM como o da Samsung)
+     tratam "light" como "eu também aceito escuro se me obrigarem" e
+     "light only" como "nunca me converta, nem que o navegador insista". */
+  color-scheme: light only;
 
   --background: #ffffff;
   --foreground: #16181b;

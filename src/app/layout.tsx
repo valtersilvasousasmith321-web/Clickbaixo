@@ -71,6 +71,10 @@ export const metadata: Metadata = {
     // Verificação de propriedade do site pra rede de anúncios Monetag
     // (cadastro feito em 2026-12-09).
     monetag: "8aedcae7bed786f8b9987c47d7ba1dae",
+    // Pede pra extensão de navegador "Dark Reader" (comum em PC) não
+    // escurecer o site automaticamente — ela respeita essa tag por
+    // convenção e pula a página quando a encontra.
+    "darkreader-lock": "",
   },
 };
 
