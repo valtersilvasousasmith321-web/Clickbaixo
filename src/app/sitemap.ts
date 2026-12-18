@@ -3,6 +3,7 @@ import { getActiveOffers } from "@/lib/offers";
 import { CATEGORY_ORDER } from "@/lib/categories";
 import { COLLECTIONS } from "@/lib/collections";
 import { GUIDES, getGuideOffers } from "@/lib/guides";
+import { ZODIAC_SIGNS } from "@/lib/horoscope";
 
 const SITE_URL = "https://clickbaixo.com.br";
 
@@ -53,12 +54,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // Horóscopo: conteúdo sempre presente (não depende de ter oferta
+  // nenhuma), então entra direto no sitemap — a página muda de conteúdo
+  // todo dia, daí changeFrequency "daily".
+  const horoscopoUrls = ZODIAC_SIGNS.map((s) => ({
+    url: `${SITE_URL}/horoscopo/${s.slug}`,
+    lastModified: now,
+    changeFrequency: "daily" as const,
+    priority: 0.6,
+  }));
+
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/guia`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/horoscopo`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     ...categoryUrls,
     ...collectionUrls,
     ...guideUrls,
+    ...horoscopoUrls,
     ...offerUrls,
     {
       url: `${SITE_URL}/politica-de-privacidade`,
