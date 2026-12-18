@@ -172,7 +172,7 @@
   {
     "id": "offer-19",
     "title": "Café Orfeu Orgânico Drip Coffee, Contém 10 saches",
-    "category": "outro",
+    "category": "alimentos-bebidas",
     "priceOld": 55,
     "priceNew": 41.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51XuoC7JP2L._AC_SL1000_.jpg",
@@ -302,7 +302,7 @@
   {
     "id": "offer-32",
     "title": "PlayStation 5 Slim Digital 825GB – Pacote ASTRO BOT e Gran Turismo 7",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 4364.02,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WCygaQDAL._AC_SL1500_.jpg",
@@ -312,7 +312,7 @@
   {
     "id": "offer-33",
     "title": "Grand Theft Auto VI - PlayStation 5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 417.57,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nbhH6vrOL._AC_SL1500_.jpg",
@@ -342,7 +342,7 @@
   {
     "id": "offer-36",
     "title": "Red Dead Redemption - PlayStation 5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 198.6,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-lT5Jq0FL._AC_SL1020_.jpg",
@@ -532,7 +532,7 @@
   {
     "id": "offer-56",
     "title": "God of War Ragnarök - PlayStation 5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 272.22,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/8136lnf0n2L._AC_SL1500_.jpg",
@@ -1022,7 +1022,7 @@
   {
     "id": "offer-106",
     "title": "Jogo Caiu Perdeu Pais & Filhos, 54 Peças, a partir de 6 anos",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 26.58,
     "priceNew": 20.89,
     "imageUrl": "https://m.media-amazon.com/images/I/81QAJDzi7DL._AC_SL1500_.jpg",
@@ -1032,7 +1032,7 @@
   {
     "id": "offer-107",
     "title": "Jogo Tapa Certo Estrela, Jogo em Família, a partir de 5 anos",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 39.99,
     "priceNew": 26.62,
     "imageUrl": "https://m.media-amazon.com/images/I/619Vr4UzwqL._AC_SL1200_.jpg",
@@ -1042,7 +1042,7 @@
   {
     "id": "offer-108",
     "title": "Kit 2 Raquetes de Velcro + Bola Que Gruda - Bateu Colou, Brinquedo Esportivo - TYDA",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 39.9,
     "imageUrl": "https://m.media-amazon.com/images/I/51zTTVUp8mL._AC_SL1200_.jpg",
@@ -1052,7 +1052,7 @@
   {
     "id": "offer-109",
     "title": "Hoverboard Adulto e Infantil 350W com Bluetooth e Luzes LED, Todo Terreno, Rodas 6.5\" - VIGOMOT",
-    "category": "outro",
+    "category": "bike-mobilidade",
     "priceOld": 619.99,
     "priceNew": 588.99,
     "imageUrl": "https://m.media-amazon.com/images/I/71YTTmRWwnL._AC_SL1500_.jpg",
@@ -1062,7 +1062,7 @@
   {
     "id": "offer-110",
     "title": "Jogo Pula Pirata Barril com Adagas, Brinquedo Interativo Infantil de Estratégia",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 23.74,
     "priceNew": 22.55,
     "imageUrl": "https://m.media-amazon.com/images/I/71CSyC6bsUL._AC_SL1254_.jpg",
@@ -1072,7 +1072,7 @@
   {
     "id": "offer-111",
     "title": "Lanterna Projetora Infantil com 3 Discos e 24 Imagens Sortidas - TYDA (Azul)",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 29.47,
     "imageUrl": "https://m.media-amazon.com/images/I/41uNa0MLEWL._AC_SL1200_.jpg",
@@ -1082,7 +1082,7 @@
   {
     "id": "offer-112",
     "title": "Escavadeira de Controle Remoto 2.4GHz Brinquedo Infantil Recarregável",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": 179,
     "priceNew": 165.8,
     "imageUrl": "https://m.media-amazon.com/images/I/71mlXDopZqL._AC_SL1200_.jpg",
@@ -1092,7 +1092,7 @@
   {
     "id": "offer-113",
     "title": "Candide Carrinho de Controle Remoto com Três Funções, Homem-Aranha Smart Driver",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": 69.99,
     "priceNew": 59.9,
     "imageUrl": "https://m.media-amazon.com/images/I/61QL8Vr5+AL._AC_SL1000_.jpg",
@@ -1102,7 +1102,7 @@
   {
     "id": "offer-114",
     "title": "Penteadeira Brinquedo Princesa Maquiagem Espelho Menina Acessórios Faz de Conta (Rosa)",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": 159.9,
     "priceNew": 69.9,
     "imageUrl": "https://m.media-amazon.com/images/I/71KO-874CFL._AC_SL1500_.jpg",
@@ -1112,7 +1112,7 @@
   {
     "id": "offer-115",
     "title": "Pista Dinossauro Carrinhos com Looping Radical Túnel Brinquedo Luz e Som 92 Peças",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": 89.99,
     "priceNew": 67.9,
     "imageUrl": "https://m.media-amazon.com/images/I/7116skwLHqL._AC_SL1500_.jpg",
@@ -1122,7 +1122,7 @@
   {
     "id": "offer-116",
     "title": "Carrinho de Controle Remoto 7 Funções Sem Fio, Carro Esportivo Super Premium, Brinquedo Interativo Radical (Vermelho)",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 75.69,
     "imageUrl": "https://m.media-amazon.com/images/I/61hmn1EFWpL._AC_SL1000_.jpg",
@@ -1343,7 +1343,7 @@
   {
     "id": "offer-199",
     "title": "Bicicleta Aro 29 GT Sprint MX7 24V, Freio a Disco, Alumínio, Suspensão Aero MTB",
-    "category": "outro",
+    "category": "bike-mobilidade",
     "priceOld": 739,
     "priceNew": 670.68,
     "imageUrl": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-me910y70d7nmf6.webp",
@@ -1513,7 +1513,7 @@
   {
     "id": "offer-218",
     "title": "Bicicleta Elétrica S9 750W Freio NFC 45km 2026 Lançamento",
-    "category": "outro",
+    "category": "bike-mobilidade",
     "priceOld": 6500,
     "priceNew": 4550,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_606234-MLB119488175186_112026-F-bicicleta-eletrica-s9-750w-freio--nfc-45km-2026-lancamento.webp",
@@ -2621,7 +2621,7 @@
   {
     "id": "offer-376",
     "title": "Cama Elástica Infantil Pula Pula 1,8m Trampolim com Zíper e Rede de Proteção",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": 799,
     "priceNew": 549.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_699174-MLA109470402079_032026-F.webp",
@@ -2681,7 +2681,7 @@
   {
     "id": "offer-382",
     "title": "Patinete Infantil Dobrável Atentu, Menina/Menino/Adulto/Adolescente, Branco",
-    "category": "outro",
+    "category": "bike-mobilidade",
     "priceOld": 245.9,
     "priceNew": 173.04,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_632785-MLA99522482768_122025-F.webp",
@@ -3258,7 +3258,7 @@
   {
     "id": "offer-437",
     "title": "Red Bull Energético Energy Drink 250ml, Pacote com 4 Latas",
-    "category": "outro",
+    "category": "alimentos-bebidas",
     "priceOld": 41.96,
     "priceNew": 31.16,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ILkKMv8tL._AC_SL1500_.jpg",
@@ -3761,7 +3761,7 @@
   {
     "id": "offer-487",
     "title": "Whisky Old Parr 12 anos 750ml",
-    "category": "outro",
+    "category": "alimentos-bebidas",
     "priceOld": 126.9,
     "priceNew": 89.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51IQlv4pAdL._AC_SL1000_.jpg",
@@ -3771,7 +3771,7 @@
   {
     "id": "offer-488",
     "title": "Pacote 5 Carros Sortidos, Hot Wheels, Mattel, Multicor",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": 84.99,
     "priceNew": 54.99,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81GMRnT1SsL._AC_SL1500_.jpg",
@@ -4051,7 +4051,7 @@
   {
     "id": "offer-516",
     "title": "Jogo de Tabuleiro Banco Imobiliário Estrela, Realidade Aumentada",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 149.99,
     "priceNew": 95.99,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61JQwRtCK3L._AC_SL1000_.jpg",
@@ -4161,7 +4161,7 @@
   {
     "id": "offer-527",
     "title": "PlayStation 5 Slim Disk - Pacote ASTRO BOT e Gran Turismo 7",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 4844.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IkUBtdDGL._AC_SL1500_.jpg",
@@ -4171,7 +4171,7 @@
   {
     "id": "offer-528",
     "title": "Stellar Blade PS5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 399.9,
     "priceNew": 169.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81760qbYPxL._AC_SL1500_.jpg",
@@ -4181,7 +4181,7 @@
   {
     "id": "offer-529",
     "title": "EA Sports FC 27 - PlayStation 5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 379.9,
     "priceNew": 274.56,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/716TAfDJvhL._AC_SL1000_.jpg",
@@ -4191,7 +4191,7 @@
   {
     "id": "offer-530",
     "title": "Marvel's Spider-Man 2 PS5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 399.9,
     "priceNew": 133.5,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81RfcW3Ml-L._AC_SL1500_.jpg",
@@ -4211,7 +4211,7 @@
   {
     "id": "offer-532",
     "title": "PlayStation®5 Pro",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 7999,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51dfg52K-cL._AC_SL1500_.jpg",
@@ -4221,7 +4221,7 @@
   {
     "id": "offer-533",
     "title": "Marvel's Wolverine - PlayStation 5",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": 399.9,
     "priceNew": 267.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81HieNgPHTL._AC_SL1500_.jpg",
@@ -4621,7 +4621,7 @@
   {
     "id": "offer-573",
     "title": "Caneta Esferográfica Cristal Ultra Fine Preto Bic",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": 9.71,
     "priceNew": 9.22,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_789131-MLA99523342102_122025-F.webp",
@@ -4651,7 +4651,7 @@
   {
     "id": "offer-576",
     "title": "Caneta Stabilo Point 88 0.4mm Ocre Claro Microfibra Fina",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 12.5,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_771327-MLA100110548853_122025-F.webp",
@@ -4661,7 +4661,7 @@
   {
     "id": "offer-577",
     "title": "Caneta Esferográfica Gel 0.7mm Cis Spiro Tinta Laranja Ponta Fina",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 12.44,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_907301-MLA99475149404_112025-F.webp",
@@ -4701,7 +4701,7 @@
   {
     "id": "offer-581",
     "title": "Kit de Marcadores True Touch Ponta Dupla com 36 Cores para Desenho e Mangá",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 18.49,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_780534-MLA99509470992_112025-F.webp",
@@ -4731,7 +4731,7 @@
   {
     "id": "offer-584",
     "title": "Baralho de Cartas Plástico Jrico com 110 Cartas, 2 Maços Resistentes e Impermeáveis",
-    "category": "outro",
+    "category": "jogos-games",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_632080-MLA107750786556_032026-F.webp",
@@ -4821,7 +4821,7 @@
   {
     "id": "offer-593",
     "title": "Caneta Marcador Permanente Retroprojetor CD/DVD Ponta 2mm Vermelho",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_890952-MLA100109284869_122025-F.webp",
@@ -4831,7 +4831,7 @@
   {
     "id": "offer-594",
     "title": "Caneta Stabilo Point 88 Microfibra 0.4mm Laranja 88/54",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_710929-MLA100104386639_122025-F.webp",
@@ -4851,7 +4851,7 @@
   {
     "id": "offer-596",
     "title": "Caneta Super Grip Retrátil 1.6mm Vermelha Pilot",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_664138-MLA99358856980_112025-F.webp",
@@ -4901,7 +4901,7 @@
   {
     "id": "offer-601",
     "title": "Caneta Energel Makkuro 0.5mm Azul Céu - Pentel",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_960854-MLA96432269612_102025-F.webp",
@@ -4911,7 +4911,7 @@
   {
     "id": "offer-602",
     "title": "Caneta Pentel Energel X Retrátil 0.5mm Vermelho",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_877540-MLA93802614165_092025-F.webp",
@@ -4951,7 +4951,7 @@
   {
     "id": "offer-606",
     "title": "Caneta Esferográfica 4 Cores Retrátil 1,0 Izee Pentel",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_838076-MLA99630211092_122025-F.webp",
@@ -4991,7 +4991,7 @@
   {
     "id": "offer-610",
     "title": "Kit 3 Canetas Três Cores Escolar Ponta Fina Spiro Preto/Azul/Vermelho",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_724822-MLA96087818061_102025-F.webp",
@@ -5001,7 +5001,7 @@
   {
     "id": "offer-611",
     "title": "Lápis Preto HB Sextavado Leo & Leo 12 Unidades",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_722264-MLA99626749022_122025-F.webp",
@@ -5031,7 +5031,7 @@
   {
     "id": "offer-614",
     "title": "Kit 3 Lápis 2B Faber-Castell Grafite Escolar Grip",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
     "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_762338-MLA99599659562_122025-F.webp",
@@ -5041,9 +5041,9 @@
   {
     "id": "offer-615",
     "title": "Kit Material Escolar Completo Menina Menino Volta Aulas Top",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
-    "priceNew": 78.90,
+    "priceNew": 78.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_616210-MLB121430361032_122026-F-kit-material-escolar-completo-menina-menino-volta-aulas-top.webp",
     "affiliateUrl": "https://meli.la/1RSryjF",
     "createdAt": "2026-12-14T21:35:00.000000Z"
@@ -5052,7 +5052,7 @@
     "id": "offer-616",
     "title": "Mochila Feminina Viagem Porta Notebook Grande Reforçada Impermeável - Preta",
     "category": "bolsas-mochilas",
-    "priceOld": 74.90,
+    "priceOld": 74.9,
     "priceNew": 63.95,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_698620-MLA118843468856_102026-F.webp",
     "affiliateUrl": "https://meli.la/1zJt3Sv",
@@ -5061,7 +5061,7 @@
   {
     "id": "offer-617",
     "title": "Estojo Escolar Box Grande com Divisórias Organizador 72 Elásticos - Preto",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": 44.99,
     "priceNew": 33.99,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_665309-MLA120514667974_112026-F.webp",
@@ -5071,8 +5071,8 @@
   {
     "id": "offer-618",
     "title": "Estojo Organizador Escolar Box Triplo Bolsinha de Lápis - Azul-escuro",
-    "category": "outro",
-    "priceOld": 49.90,
+    "category": "papelaria-arte",
+    "priceOld": 49.9,
     "priceNew": 26.89,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_690446-MLA113253529587_062026-F.webp",
     "affiliateUrl": "https://meli.la/22izX5W",
@@ -5081,9 +5081,9 @@
   {
     "id": "offer-619",
     "title": "Caneta Marca Texto Grifpen Tons Pastel 6 Cores Faber-Castell",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": 36.72,
-    "priceNew": 32.00,
+    "priceNew": 32.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_710124-MLA106829497296_022026-F.webp",
     "affiliateUrl": "https://meli.la/1ZqoV6N",
     "createdAt": "2026-12-14T21:40:00.000000Z"
@@ -5113,7 +5113,7 @@
     "title": "Mochila Infantil Escolar com Rodinhas 18L - Azul",
     "category": "bolsas-mochilas",
     "priceOld": null,
-    "priceNew": 120.00,
+    "priceNew": 120.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_904021-MLA99590049674_122025-F.webp",
     "affiliateUrl": "https://meli.la/2K1PVYf",
     "createdAt": "2026-12-14T21:43:00.000000Z"
@@ -5121,9 +5121,9 @@
   {
     "id": "offer-623",
     "title": "Estojo Box Rosa Holográfico Rebecca Bonbon Capacidade 36 Lápis",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
-    "priceNew": 70.00,
+    "priceNew": 70.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_960542-MLA100005064139_122025-F.webp",
     "affiliateUrl": "https://meli.la/1MPR9Kb",
     "createdAt": "2026-12-14T21:44:00.000000Z"
@@ -5131,8 +5131,8 @@
   {
     "id": "offer-624",
     "title": "Estojo Escolar Rebecca Bonbon Box Juvenil 36 Pens - Turquesa",
-    "category": "outro",
-    "priceOld": 89.90,
+    "category": "papelaria-arte",
+    "priceOld": 89.9,
     "priceNew": 63.91,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_977984-MLA113972775885_062026-F.webp",
     "affiliateUrl": "https://meli.la/2Y49mfx",
@@ -5143,7 +5143,7 @@
     "title": "Kit Mochila + Lancheira Térmica + Estojo - Azul-marinho",
     "category": "bolsas-mochilas",
     "priceOld": null,
-    "priceNew": 523.90,
+    "priceNew": 523.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_740901-MLA112819260193_062026-F.webp",
     "affiliateUrl": "https://meli.la/1oce6n3",
     "createdAt": "2026-12-14T21:46:00.000000Z"
@@ -5151,9 +5151,9 @@
   {
     "id": "offer-626",
     "title": "Estojo Escolar Juvenil 100 Lápis Rebecca Bonbon - Roxo",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
-    "priceNew": 78.90,
+    "priceNew": 78.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_762039-MLA101190938176_122025-F.webp",
     "affiliateUrl": "https://meli.la/1qGEHpW",
     "createdAt": "2026-12-14T21:47:00.000000Z"
@@ -5162,7 +5162,7 @@
     "id": "offer-627",
     "title": "Mochila Hang Loose Sagar Masculina Reforçada Térmica - Azul-escuro",
     "category": "bolsas-mochilas",
-    "priceOld": 279.90,
+    "priceOld": 279.9,
     "priceNew": 167.94,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_885863-MLA99962579861_112025-F.webp",
     "affiliateUrl": "https://meli.la/1Z2g3fc",
@@ -5181,9 +5181,9 @@
   {
     "id": "offer-629",
     "title": "Estojo Escolar Duplo Infantil Luxcel - Vermelho",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
-    "priceNew": 34.90,
+    "priceNew": 34.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_879295-MLA99962064591_112025-F.webp",
     "affiliateUrl": "https://meli.la/2BGCN2X",
     "createdAt": "2026-12-14T21:50:00.000000Z"
@@ -5192,8 +5192,8 @@
     "id": "offer-630",
     "title": "Mochila Hang Loose Resistente Escolar Casual - Azul c/ Rosa",
     "category": "bolsas-mochilas",
-    "priceOld": 129.90,
-    "priceNew": 59.90,
+    "priceOld": 129.9,
+    "priceNew": 59.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_953926-MLA93603630276_102025-F.webp",
     "affiliateUrl": "https://meli.la/1gEidsF",
     "createdAt": "2026-12-14T21:51:00.000000Z"
@@ -5203,7 +5203,7 @@
     "title": "Kit 4 Calças Masculinas Jeans Elastano Lycra Trabalho - Azul",
     "category": "roupas",
     "priceOld": 385.58,
-    "priceNew": 159.90,
+    "priceNew": 159.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_960041-MLB120008859937_102026-F-kit-4-calcas-masculinas-azul-elastano-lycra-jeans-trabalho.webp",
     "affiliateUrl": "https://meli.la/2F9Bb5g",
     "createdAt": "2026-12-14T21:52:00.000000Z"
@@ -5211,9 +5211,9 @@
   {
     "id": "offer-632",
     "title": "Giz de Cera Color Gel 12 Cores Aquarelável Leo e Leo",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
-    "priceNew": 26.90,
+    "priceNew": 26.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_762372-MLA99608942250_122025-F.webp",
     "affiliateUrl": "https://meli.la/1TpVZSV",
     "createdAt": "2026-12-14T21:53:00.000000Z"
@@ -5221,8 +5221,8 @@
   {
     "id": "offer-633",
     "title": "Kit 20 Tintas PVA Fosca 37ml Gliart para Artesanato MDF Pintura",
-    "category": "outro",
-    "priceOld": 119.90,
+    "category": "papelaria-arte",
+    "priceOld": 119.9,
     "priceNew": 104.31,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_833672-MLA108361340169_032026-F.webp",
     "affiliateUrl": "https://meli.la/1oa23vM",
@@ -5231,7 +5231,7 @@
   {
     "id": "offer-634",
     "title": "Lápis de Cor 36 Cores Sextavado Leonora Leo e Leo",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": 31.66,
     "priceNew": 20.53,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_842066-MLA99613457784_122025-F.webp",
@@ -5241,7 +5241,7 @@
   {
     "id": "offer-635",
     "title": "Estojo Box Escolar 100 Lápis - Rosa",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": 119.09,
     "priceNew": 77.67,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_987520-MLA102233522948_122025-F.webp",
@@ -5262,8 +5262,8 @@
     "id": "offer-637",
     "title": "Mochila Carrinho Infantil com Rodinhas Escolar - Rosa",
     "category": "bolsas-mochilas",
-    "priceOld": 190.00,
-    "priceNew": 161.50,
+    "priceOld": 190.0,
+    "priceNew": 161.5,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_988956-MLA98068405108_112025-F.webp",
     "affiliateUrl": "https://meli.la/16QgGa7",
     "createdAt": "2026-12-14T21:58:00.000000Z"
@@ -5273,7 +5273,7 @@
     "title": "Smartphone Samsung Galaxy A15 5G 128GB - Azul Escuro (Recondicionado)",
     "category": "celular-usado",
     "priceOld": null,
-    "priceNew": 699.00,
+    "priceNew": 699.0,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61gClKr-PwL._AC_SL1080_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Smartphone-Samsung-Galaxy-128GB-Recondicionado/dp/B0FTMV9QJ6?tag=valterviagens-20",
     "createdAt": "2026-12-14T23:38:00.000000Z"
@@ -5302,7 +5302,7 @@
     "id": "offer-641",
     "title": "Celular Samsung Galaxy A08 128GB 4GB RAM 6.000mAh - Azul Escuro",
     "category": "celular",
-    "priceOld": 1049.00,
+    "priceOld": 1049.0,
     "priceNew": 907.15,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/514hBOUc6-L._AC_SL1080_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Celular-Samsung-Galaxy-128GB-6-000mAh/dp/B0HJRYWSG6?tag=valterviagens-20",
@@ -5352,7 +5352,7 @@
     "id": "offer-646",
     "title": "Celular Samsung Galaxy A17 128GB 50MP Tela 6.7\" IP54 - Azul",
     "category": "celular",
-    "priceOld": 1599.00,
+    "priceOld": 1599.0,
     "priceNew": 1139.05,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ZSc3b4s6L._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Celular-Samsung-Galaxy-128GB-50MP/dp/B0FPYZD4Y5?tag=valterviagens-20",
@@ -5371,7 +5371,7 @@
   {
     "id": "offer-648",
     "title": "Celular Infantil Musical Bichinhos 7 Músicas - Rosa",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 52.15,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-7IyrzgYL._AC_SL1254_.jpg",
@@ -5381,7 +5381,7 @@
   {
     "id": "offer-649",
     "title": "Celular Infantil Musical Bichinhos 7 Músicas - Azul",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 52.15,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ydreVYrJL._AC_SL1254_.jpg",
@@ -5391,9 +5391,9 @@
   {
     "id": "offer-650",
     "title": "Celular Infantil de Brinquedo Touch com Jogos, Câmera e Desenho - Rosa",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
-    "priceNew": 237.40,
+    "priceNew": 237.4,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71E-r7jhz+L._AC_SL1254_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Celular-Infantil-Brinquedo-C%C3%A2mera-Desenho/dp/B0HBZ4XNCS?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:02:00.000000Z"
@@ -5401,7 +5401,7 @@
   {
     "id": "offer-651",
     "title": "Celular Infantil Dinossauro Brinquedo Interativo com Câmera, Música e Jogos",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 160.55,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Up6iKFRHL._AC_SL1500_.jpg",
@@ -5411,8 +5411,8 @@
   {
     "id": "offer-652",
     "title": "Buba Baby Phone - Telefone de Brinquedo Rosa",
-    "category": "outro",
-    "priceOld": 59.90,
+    "category": "brinquedos",
+    "priceOld": 59.9,
     "priceNew": 56.19,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51JWvIUIicL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Buba-Baby-Phone-Rosa/dp/B07DYCHF8S?tag=valterviagens-20",
@@ -5421,7 +5421,7 @@
   {
     "id": "offer-653",
     "title": "Celular Musical Infantil Happy Boy com Óculos - Azul",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 24.77,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71+cDBBB2vL._AC_SL1254_.jpg",
@@ -5431,7 +5431,7 @@
   {
     "id": "offer-654",
     "title": "Câmera Digital Infantil Portátil Recarregável com Tela LCD e Jogos - Azul",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
     "priceNew": 52.15,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61+EtwBreWL._AC_SL1000_.jpg",
@@ -5441,8 +5441,8 @@
   {
     "id": "offer-655",
     "title": "Tablet Infantil Musical Bichinhos 7 Músicas Educativo Bebê 18 Meses - Azul",
-    "category": "outro",
-    "priceOld": 69.90,
+    "category": "brinquedos",
+    "priceOld": 69.9,
     "priceNew": 58.04,
     "imageUrl": "https://m.media-amazon.com/images/I/71U2ZTBtC8L._AC_SL1254_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Bichinhos-Educativo-ajust%C3%A1vel-bichinhos-populares/dp/B0H5YHWRS5?tag=valterviagens-20",
@@ -5462,7 +5462,7 @@
     "id": "offer-657",
     "title": "Ração GranPlus Affinity Choice Cães Adultos Frango e Carne - 15kg",
     "category": "pet",
-    "priceOld": 157.90,
+    "priceOld": 157.9,
     "priceNew": 129.01,
     "imageUrl": "https://m.media-amazon.com/images/I/61NFbP2R3kL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Ra%C3%A7%C3%A3o-GranPlus-Choice-Adultos-Frango/dp/B07SHQHPTY?tag=valterviagens-20",
@@ -5482,7 +5482,7 @@
     "id": "offer-659",
     "title": "Ração Pedigree Carne e Vegetais Cães Adultos Raças Pequenas e Minis - 15kg",
     "category": "pet",
-    "priceOld": 199.90,
+    "priceOld": 199.9,
     "priceNew": 116.19,
     "imageUrl": "https://m.media-amazon.com/images/I/61gyEz4AspL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Ra%C3%A7%C3%A3o-Pedigree-Adultos-Partir-Pequenas/dp/B07XL5BPXD?tag=valterviagens-20",
@@ -5513,7 +5513,7 @@
     "title": "Ração Tim Tim Dog para Cães Adultos Todas as Raças Sabor Carne - 15kg",
     "category": "pet",
     "priceOld": null,
-    "priceNew": 68.90,
+    "priceNew": 68.9,
     "imageUrl": "https://m.media-amazon.com/images/I/61oZYFZKbcL._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Ra%C3%A7%C3%A3o-Adultos-Todas-Ra%C3%A7as-Sabor/dp/B0HDXV4HTV?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:36:00.000000Z"
@@ -5532,7 +5532,7 @@
     "id": "offer-664",
     "title": "Ração Champ Carne e Cereal Para Cães Adultos - 15kg",
     "category": "pet",
-    "priceOld": 142.90,
+    "priceOld": 142.9,
     "priceNew": 97.23,
     "imageUrl": "https://m.media-amazon.com/images/I/71w03BtHMnL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Ra%C3%A7%C3%A3o-Champ-Adultos-Sabor-Cereal/dp/B07Y8HH54G?tag=valterviagens-20",
@@ -5543,7 +5543,7 @@
     "title": "Ração Uau Dog para Cães Adultos Todas as Raças Sabor Carne - 15kg Sem Corantes",
     "category": "pet",
     "priceOld": null,
-    "priceNew": 69.90,
+    "priceNew": 69.9,
     "imageUrl": "https://m.media-amazon.com/images/I/61hxgHjnM8L._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Adultos-Alimento-Completo-Corantes-Aromatizantes/dp/B0HFKR1D9F?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:39:00.000000Z"
@@ -5553,7 +5553,7 @@
     "title": "Ração Seca IronDog Start para Cães Adultos Sabor Carne - 15kg Todas as Raças",
     "category": "pet",
     "priceOld": null,
-    "priceNew": 78.90,
+    "priceNew": 78.9,
     "imageUrl": "https://m.media-amazon.com/images/I/61qPTIJP71L._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Adultos-Corantes-Artificiais-Vitaminas-Minerais/dp/B0HGHR53QM?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:40:00.000000Z"
@@ -5563,7 +5563,7 @@
     "title": "Ligeiro Ração Seca para Cães Adultos Todas as Raças Sabor Carne - 15kg",
     "category": "pet",
     "priceOld": null,
-    "priceNew": 84.90,
+    "priceNew": 84.9,
     "imageUrl": "https://m.media-amazon.com/images/I/516RLMSCoJL._AC_SL1170_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Ligeiro-Ra%C3%A7%C3%A3o-Adulto-Todas-Ra%C3%A7as/dp/B0GT79FT4W?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:41:00.000000Z"
@@ -5571,9 +5571,9 @@
   {
     "id": "offer-668",
     "title": "Maleta de Pintura Infantil Completa para Desenho - 150 Peças, Multicolorido",
-    "category": "outro",
+    "category": "papelaria-arte",
     "priceOld": null,
-    "priceNew": 56.40,
+    "priceNew": 56.4,
     "imageUrl": "https://m.media-amazon.com/images/I/71SnuUNhRZL._AC_SL1024_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Pintura-Infantil-Completo-Multicolorido-Crian%C3%A7as/dp/B0HGC36JVZ?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:48:00.000000Z"
@@ -5581,9 +5581,9 @@
   {
     "id": "offer-669",
     "title": "Barraca Infantil Castelo Azul com Estrelas e Janelas - Tenda para Crianças",
-    "category": "outro",
+    "category": "brinquedos",
     "priceOld": null,
-    "priceNew": 70.20,
+    "priceNew": 70.2,
     "imageUrl": "https://m.media-amazon.com/images/I/71fGXqVTzKL._AC_SL1254_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Infantil-Estrelas-Crian%C3%A7as-Brinquedoteca-Brincadeiras/dp/B0HNXXFKLD?tag=valterviagens-20",
     "createdAt": "2026-12-15T00:49:00.000000Z"
@@ -5593,7 +5593,7 @@
     "title": "Motocultivador FAK700MC a Gasolina 7HP 212cc - CARBON FAK",
     "category": "ferramentas-utilidades",
     "priceOld": null,
-    "priceNew": 2773.90,
+    "priceNew": 2773.9,
     "imageUrl": "https://m.media-amazon.com/images/I/71XctkOLICL._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/Motocultivador-FAK700MC-CARBON-FAK-profundidade/dp/B0HS7Z4MH7?tag=valterviagens-20",
     "createdAt": "2026-12-15T01:20:00.000000Z"
@@ -5602,7 +5602,7 @@
     "id": "offer-671",
     "title": "Lixeira Automática Inteligente 16L Sensor Touch Cozinha",
     "category": "casa",
-    "priceOld": 149.90,
+    "priceOld": 149.9,
     "priceNew": 63.57,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_908183-MLB120218078741_102026-F-lixeira-automatica-inteligente-16l-sensor-touch-cozinha.webp",
     "affiliateUrl": "https://meli.la/1mogWPL",
@@ -5621,9 +5621,9 @@
   {
     "id": "offer-673",
     "title": "Kit Caneta Fine Line Ponta Fina 0.4mm 24 Cores Corpo Colorido",
-    "category": "outro",
-    "priceOld": 36.00,
-    "priceNew": 19.00,
+    "category": "papelaria-arte",
+    "priceOld": 36.0,
+    "priceNew": 19.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_749956-MLA99597814330_122025-F.webp",
     "affiliateUrl": "https://meli.la/2kMfGTm",
     "createdAt": "2026-12-15T23:59:00.000000Z"
@@ -5632,8 +5632,8 @@
     "id": "offer-674",
     "title": "Kit 2 Regata Top/Cropped Feminina Canelada Forrada Basic Mod",
     "category": "roupas",
-    "priceOld": 50.00,
-    "priceNew": 32.00,
+    "priceOld": 50.0,
+    "priceNew": 32.0,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820lh-mttu0btd7t36ec.webp",
     "affiliateUrl": "https://s.shopee.com.br/6VQFyk540V",
     "createdAt": "2026-12-16T13:08:00.000000Z"
@@ -5642,8 +5642,8 @@
     "id": "offer-675",
     "title": "Conjunto Feminino Cropped + Short Saia Cintura Alta Texturizado com Fivela Dourada",
     "category": "roupas",
-    "priceOld": 65.00,
-    "priceNew": 55.00,
+    "priceOld": 65.0,
+    "priceNew": 55.0,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mmhi7z0vj2tj02.webp",
     "affiliateUrl": "https://s.shopee.com.br/LpcdWpd6D",
     "createdAt": "2026-12-16T13:10:00.000000Z"
@@ -5672,8 +5672,8 @@
     "id": "offer-678",
     "title": "Vestido Longo Moda Cristã Feminino em Viscose/Viscolinho Casual de Alça",
     "category": "roupas",
-    "priceOld": 59.00,
-    "priceNew": 49.00,
+    "priceOld": 59.0,
+    "priceNew": 49.0,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820lc-mvdvukge4ide5f.webp",
     "affiliateUrl": "https://s.shopee.com.br/AUwOkPUYeP",
     "createdAt": "2026-12-16T13:13:00.000000Z"
@@ -5682,8 +5682,8 @@
     "id": "offer-679",
     "title": "Vestido Longo Feminino Tomara Que Caia Floral Acinturado Estampa Tropical",
     "category": "roupas",
-    "priceOld": 46.00,
-    "priceNew": 36.00,
+    "priceOld": 46.0,
+    "priceNew": 36.0,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820lr-mrlqq6esoo3r70.webp",
     "affiliateUrl": "https://s.shopee.com.br/6L6pmpD7Ya",
     "createdAt": "2026-12-16T13:14:00.000000Z"
@@ -5702,8 +5702,8 @@
     "id": "offer-681",
     "title": "Kit Jogo de Ferramentas Completo com Soquetes, Chaves e Maleta Organizadora",
     "category": "ferramentas-utilidades",
-    "priceOld": 49.90,
-    "priceNew": 32.90,
+    "priceOld": 49.9,
+    "priceNew": 32.9,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820lk-mvghpi7124g30b.webp",
     "affiliateUrl": "https://s.shopee.com.br/2gDXQZNlH5",
     "createdAt": "2026-12-16T13:21:00.000000Z"
@@ -5722,8 +5722,8 @@
     "id": "offer-683",
     "title": "Caixinha de Som Bluetooth Potente com Pendrive, FM, SD, Portátil IPX6",
     "category": "acessorios-pc",
-    "priceOld": 62.90,
-    "priceNew": 52.90,
+    "priceOld": 62.9,
+    "priceNew": 52.9,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mm9qmldg3y80b7@resize_w900_nl.webp",
     "affiliateUrl": "https://s.shopee.com.br/80F3mURVdw",
     "createdAt": "2026-12-16T13:23:00.000000Z"
@@ -5733,7 +5733,7 @@
     "title": "Shorts Esportivos Femininos de Yoga e Academia",
     "category": "roupas",
     "priceOld": null,
-    "priceNew": 35.00,
+    "priceNew": 35.0,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820l9-modbdsyf6qrn0d.webp",
     "affiliateUrl": "https://s.shopee.com.br/5qAZCcbC1k",
     "createdAt": "2026-12-16T13:24:00.000000Z"
@@ -5742,7 +5742,7 @@
     "id": "offer-685",
     "title": "Kit Relógio Masculino Aço Inox com Corrente Cruz e Pulseira, Resistente à Água",
     "category": "bijuterias-acessorios",
-    "priceOld": 32.70,
+    "priceOld": 32.7,
     "priceNew": 32.37,
     "imageUrl": "https://down-br.img.susercontent.com/file/sg-11134201-7ra2b-mbegpuu5n90j6a.webp",
     "affiliateUrl": "https://s.shopee.com.br/AUwOlIlrzZ",
@@ -5753,7 +5753,7 @@
     "title": "Short Fitness Feminino com Modelagem Anatômica que Valoriza o Corpo",
     "category": "roupas",
     "priceOld": null,
-    "priceNew": 37.00,
+    "priceNew": 37.0,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820mb-moj38e1m0xkzc1.webp",
     "affiliateUrl": "https://s.shopee.com.br/3qPUpA8LwC",
     "createdAt": "2026-12-16T13:27:00.000000Z"
@@ -5762,8 +5762,8 @@
     "id": "offer-687",
     "title": "Coqueteleira Fuse com Rede 700ml Preta - Dark Lab",
     "category": "suplementos",
-    "priceOld": 39.90,
-    "priceNew": 19.90,
+    "priceOld": 39.9,
+    "priceNew": 19.9,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mtgx7f7kk0le5a@resize_w900_nl.webp",
     "affiliateUrl": "https://s.shopee.com.br/8poAmOAAIK",
     "createdAt": "2026-12-16T13:28:00.000000Z"
@@ -5772,8 +5772,8 @@
     "id": "offer-688",
     "title": "Kit com 10 Cuecas Boxer Masculina Microfibra com Forro 100% Algodão",
     "category": "roupas",
-    "priceOld": 39.90,
-    "priceNew": 32.90,
+    "priceOld": 39.9,
+    "priceNew": 32.9,
     "imageUrl": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mfe5iowdvdol7b_tn",
     "affiliateUrl": "https://s.shopee.com.br/9pghyIMkm3",
     "createdAt": "2026-12-16T13:29:00.000000Z"
@@ -5812,7 +5812,7 @@
     "id": "offer-692",
     "title": "NEVERDIE Mini Lanterna Tática Militar LED com Zoom, Recarregável via USB",
     "category": "ferramentas-utilidades",
-    "priceOld": 44.00,
+    "priceOld": 44.0,
     "priceNew": 37.89,
     "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/A1499c049d4054ca1a8576da7879a8c13O.png_220x220.png_.avif",
     "affiliateUrl": "https://s.click.aliexpress.com/e/_c3dLRRcV",
@@ -5883,7 +5883,7 @@
     "title": "Conjunto de 2 Relógios Femininos com Mostrador Árabe e Pulseira de Silicone (Sem Caixa)",
     "category": "bijuterias-acessorios",
     "priceOld": 33.09,
-    "priceNew": 14.00,
+    "priceNew": 14.0,
     "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se521f9dacdd647618eb26b802a3670a3I.jpg",
     "affiliateUrl": "https://s.click.aliexpress.com/e/_c3ZDE7Et",
     "createdAt": "2026-12-16T22:42:00.000000Z"
@@ -5922,7 +5922,7 @@
     "id": "offer-703",
     "title": "Blush Líquido Natura Una Cushion 10ml",
     "category": "beleza",
-    "priceOld": 79.90,
+    "priceOld": 79.9,
     "priceNew": 39.95,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_860138-MLB116466012554_092026-F-blush-liquido-natura-una-cushion-10ml.webp",
     "affiliateUrl": "https://meli.la/32kQbCQ",
@@ -5952,7 +5952,7 @@
     "id": "offer-706",
     "title": "Natura Creme Hidratante Corporal Perfumado Luna Rosé 300ml",
     "category": "beleza",
-    "priceOld": 92.90,
+    "priceOld": 92.9,
     "priceNew": 62.24,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_786520-MLB116226903094_092026-F-creme-hidratante-corporal-perfumado-luna-rose-300-ml.webp",
     "affiliateUrl": "https://meli.la/1tGTTeh",
@@ -5963,7 +5963,7 @@
     "title": "Sabonete Natura Tododia Alecrim e Sálvia, Kit com 5 Unidades de 90g",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 30.80,
+    "priceNew": 30.8,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_834776-MLA122415717809_112026-F.webp",
     "affiliateUrl": "https://meli.la/1CiU6qo",
     "createdAt": "2026-12-17T16:20:00.000000Z"
@@ -5973,7 +5973,7 @@
     "title": "Kit Natura Noz, Pecã e Cacau: Hidratante 200ml + Caixa com 2 Sabonetes",
     "category": "beleza",
     "priceOld": 85.99,
-    "priceNew": 59.90,
+    "priceNew": 59.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_786442-MLB123335278991_122026-F-hidratante-200ml--1-caixa-sabonete-2un-noz-peca-e-cacau.webp",
     "affiliateUrl": "https://meli.la/1Vx5b4j",
     "createdAt": "2026-12-17T16:21:00.000000Z"
@@ -5982,7 +5982,7 @@
     "id": "offer-709",
     "title": "Refil Shampoo Nutritivo Tododia Pêssego e Amêndoa 300ml",
     "category": "beleza",
-    "priceOld": 27.90,
+    "priceOld": 27.9,
     "priceNew": 22.32,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_726229-MLB106840516918_022026-F-refil-shampoo-nutritivo-tododia-pessego-e-amendoa-300ml.webp",
     "affiliateUrl": "https://meli.la/2Wp9nCq",
@@ -5992,7 +5992,7 @@
     "id": "offer-710",
     "title": "Kaiak Sonar Deo Colônia Natura Feminino 100ml",
     "category": "beleza",
-    "priceOld": 189.90,
+    "priceOld": 189.9,
     "priceNew": 96.84,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_945038-MLA87441059249_072025-F.webp",
     "affiliateUrl": "https://meli.la/2HHboCf",
@@ -6023,7 +6023,7 @@
     "title": "Natura Una Artisan 75ml Feminino Eau de Parfum Spray",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 199.00,
+    "priceNew": 199.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_740006-MLA114488076521_072026-F.webp",
     "affiliateUrl": "https://meli.la/1mtFCEN",
     "createdAt": "2026-12-17T17:05:00.000000Z"
@@ -6043,7 +6043,7 @@
     "title": "Deo Parfum Ilía Feminino Natura 50ml Original",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 122.00,
+    "priceNew": 122.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_923759-MLU72756925186_112023-F.webp",
     "affiliateUrl": "https://meli.la/2H7bbcT",
     "createdAt": "2026-12-17T17:07:00.000000Z"
@@ -6053,7 +6053,7 @@
     "title": "Sabonete Natura Em Barra Tododia Maçã Caramelada e Baunilha, Kit com 5 Unidades de 90g",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 30.90,
+    "priceNew": 30.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_816702-MLA109213495714_042026-F.webp",
     "affiliateUrl": "https://meli.la/2s3hWyN",
     "createdAt": "2026-12-17T17:08:00.000000Z"
@@ -6062,8 +6062,8 @@
     "id": "offer-717",
     "title": "Eau de Parfum Natura Essencial Único para Homens 90ml",
     "category": "beleza",
-    "priceOld": 230.00,
-    "priceNew": 211.60,
+    "priceOld": 230.0,
+    "priceNew": 211.6,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_634947-MLA120674035657_112026-F.webp",
     "affiliateUrl": "https://meli.la/1rxx6qy",
     "createdAt": "2026-12-17T17:09:00.000000Z"
@@ -6082,7 +6082,7 @@
     "id": "offer-719",
     "title": "Natura Kaiak Tradicional Masculino Miniatura 25ml",
     "category": "beleza",
-    "priceOld": 69.90,
+    "priceOld": 69.9,
     "priceNew": 51.67,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_836774-MLA81127683269_122024-F.webp",
     "affiliateUrl": "https://meli.la/2aqEWqq",
@@ -6093,7 +6093,7 @@
     "title": "Presente Natura Tododia Sabonetes Feliz Dia, Kit com 5 Unidades de 90g",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 37.40,
+    "priceNew": 37.4,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_827872-MLB120351530898_112026-F-presente-natura-tododia-sabonetes-feliz-dia-5x90g.webp",
     "affiliateUrl": "https://meli.la/29z8e1j",
     "createdAt": "2026-12-17T17:12:00.000000Z"
@@ -6112,8 +6112,8 @@
     "id": "offer-722",
     "title": "Presente Kit Kaiak Clássico Natura Tradicional Feminino Original",
     "category": "beleza",
-    "priceOld": 282.80,
-    "priceNew": 149.90,
+    "priceOld": 282.8,
+    "priceNew": 149.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_692727-MLB119659542921_102026-F-presente-kit-kaiak-classico-natura-tradicional-feminino-original.webp",
     "affiliateUrl": "https://meli.la/1JM2ryF",
     "createdAt": "2026-12-17T17:14:00.000000Z"
@@ -6123,7 +6123,7 @@
     "title": "Kaiak Aventura Masculino Desodorante Corporal Spray 100ml",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 44.90,
+    "priceNew": 44.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_738093-MLA105401842412_012026-F.webp",
     "affiliateUrl": "https://meli.la/2cHgLbJ",
     "createdAt": "2026-12-17T18:55:00.000000Z"
@@ -6132,7 +6132,7 @@
     "id": "offer-724",
     "title": "Refil Desodorante Corporal Natura Luna Força 100ml",
     "category": "beleza",
-    "priceOld": 44.90,
+    "priceOld": 44.9,
     "priceNew": 26.94,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_990772-MLB103882972635_012026-F-refil-desodorante-corporal-natura-luna-forca-100ml.webp",
     "affiliateUrl": "https://meli.la/1PD4Gex",
@@ -6143,7 +6143,7 @@
     "title": "Kit Desodorante Corporal Natura Homem com Refil 100ml",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 55.00,
+    "priceNew": 55.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_959962-MLA87788394094_072025-F.webp",
     "affiliateUrl": "https://meli.la/1GBmKPR",
     "createdAt": "2026-12-17T18:57:00.000000Z"
@@ -6152,7 +6152,7 @@
     "id": "offer-726",
     "title": "Natura Essencial Oud Feminino Deo Perfume para Mulher 100ml",
     "category": "beleza",
-    "priceOld": 219.90,
+    "priceOld": 219.9,
     "priceNew": 193.51,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_604535-MLB92661186227_092025-F-natura-essencial-oud-feminino-deo-perfume-para-mulher-100-ml.webp",
     "affiliateUrl": "https://meli.la/2e32Y3w",
@@ -6162,7 +6162,7 @@
     "id": "offer-727",
     "title": "Natura Essencial Oud Perfume Masculino para Homem 100ml",
     "category": "beleza",
-    "priceOld": 219.90,
+    "priceOld": 219.9,
     "priceNew": 184.71,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_974880-MLB74131122104_012024-F-natura-essencial-oud-perfume-masculino-para-homem-100-ml.webp",
     "affiliateUrl": "https://meli.la/2jz54ax",
@@ -6173,7 +6173,7 @@
     "title": "Sacola de Presente Natura P, Ecológica com Alça",
     "category": "casa",
     "priceOld": null,
-    "priceNew": 6.90,
+    "priceNew": 6.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_928061-MLB109623247473_032026-F-sacola-de-presente-p.webp",
     "affiliateUrl": "https://meli.la/1c8amP9",
     "createdAt": "2026-12-17T19:01:00.000000Z"
@@ -6182,8 +6182,8 @@
     "id": "offer-729",
     "title": "Natura Homem Sagaz Deo Perfume Masculino 100ml",
     "category": "beleza",
-    "priceOld": 199.90,
-    "priceNew": 189.90,
+    "priceOld": 199.9,
+    "priceNew": 189.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_874706-MLB70417564384_072023-F-natura-homem-sagaz-deo-perfume-masculino-100-ml.webp",
     "affiliateUrl": "https://meli.la/1madUGm",
     "createdAt": "2026-12-17T19:02:00.000000Z"
@@ -6192,7 +6192,7 @@
     "id": "offer-730",
     "title": "Perfume Natura Homem Coragio 100ml Masculino",
     "category": "beleza",
-    "priceOld": 239.00,
+    "priceOld": 239.0,
     "priceNew": 227.05,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_723207-MLB92709581665_092025-F-perfume-natura-homem-coragio-100ml-masculino.webp",
     "affiliateUrl": "https://meli.la/1FrMbko",
@@ -6213,7 +6213,7 @@
     "title": "Desentupidor Manual de Alta Pressão para Pia, Vaso e Ralo",
     "category": "ferramentas-utilidades",
     "priceOld": null,
-    "priceNew": 39.90,
+    "priceNew": 39.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_746579-MLB97536341928_112025-F-desentupidor-manual-alta-pressao-de-copo-pia-ralo-esgoto.webp",
     "affiliateUrl": "https://meli.la/2WG6RGA",
     "createdAt": "2026-12-17T19:09:00.000000Z"
@@ -6222,7 +6222,7 @@
     "id": "offer-733",
     "title": "Depilador Elétrico Feminino 4 em 1, Máquina Aparador Íntimo",
     "category": "beleza",
-    "priceOld": 49.00,
+    "priceOld": 49.0,
     "priceNew": 39.99,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_819687-MLB118401495461_092026-F-depilador-eletrico-feminino-4-em-1-maquina-aparador-intimo.webp",
     "affiliateUrl": "https://meli.la/1tqgTWw",
@@ -6263,7 +6263,7 @@
     "title": "Gel De Limpeza Facial Principia Gl-02 Para Pele Sensível 200g",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 39.00,
+    "priceNew": 39.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_796534-MLB121604088690_122026-F.webp",
     "affiliateUrl": "https://meli.la/1q6gmef",
     "createdAt": "2026-12-17T19:14:00.000000Z"
@@ -6273,7 +6273,7 @@
     "title": "Principia Gel De Limpeza Gl-01 350g para Peles Oleosas",
     "category": "beleza",
     "priceOld": 63.82,
-    "priceNew": 49.00,
+    "priceNew": 49.0,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_684990-MLA114473424080_082026-F.webp",
     "affiliateUrl": "https://meli.la/1jkVzbV",
     "createdAt": "2026-12-17T19:15:00.000000Z"
@@ -6283,7 +6283,7 @@
     "title": "Guarda Roupa Dobrável Organizador Portátil Armário Grande Cor Preto",
     "category": "casa",
     "priceOld": 156.94,
-    "priceNew": 78.90,
+    "priceNew": 78.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_842524-MLA123887689831_122026-F.webp",
     "affiliateUrl": "https://meli.la/2PQTNUH",
     "createdAt": "2026-12-17T19:16:00.000000Z"
@@ -6292,7 +6292,7 @@
     "id": "offer-740",
     "title": "Bioré Óleo De Limpeza Desmaquillante Facial Original 230ml",
     "category": "beleza",
-    "priceOld": 69.90,
+    "priceOld": 69.9,
     "priceNew": 50.97,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_755988-MLA120725643229_112026-F.webp",
     "affiliateUrl": "https://meli.la/2oyFUrM",
@@ -6312,7 +6312,7 @@
     "id": "offer-742",
     "title": "Espremedor de Frutas Suco Elétrico Portátil Epsilon para Laranja e Limão 400ml Recarregável USB",
     "category": "eletrodomestico",
-    "priceOld": 69.90,
+    "priceOld": 69.9,
     "priceNew": 44.73,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_827186-MLA114667060618_082026-F.webp",
     "affiliateUrl": "https://meli.la/1n6QBaS",
@@ -6322,8 +6322,8 @@
     "id": "offer-743",
     "title": "Escorredor De Louça Inox Porta Pratos Talheres Copos Preto",
     "category": "casa",
-    "priceOld": 189.90,
-    "priceNew": 89.90,
+    "priceOld": 189.9,
+    "priceNew": 89.9,
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_813121-MLA113919100146_072026-F.webp",
     "affiliateUrl": "https://meli.la/2DyWuCz",
     "createdAt": "2026-12-17T19:22:00.000000Z"
@@ -6373,7 +6373,7 @@
     "title": "Natura Desodorante Corporal Masculino Conexão de Humor 100ml",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 32.90,
+    "priceNew": 32.9,
     "imageUrl": "https://m.media-amazon.com/images/I/3166E5te3UL._AC_AIweblab1392912,T4_FMavif_SF798.0,847.5_PQ65_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0HPMNFP8H?tag=valterviagens-20",
     "createdAt": "2026-12-17T19:33:00.000000Z"
@@ -6402,8 +6402,8 @@
     "id": "offer-751",
     "title": "Natura Kaiak Body Splash Desodorante Colônia 200ml",
     "category": "beleza",
-    "priceOld": 59.90,
-    "priceNew": 47.40,
+    "priceOld": 59.9,
+    "priceNew": 47.4,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51eXd465pML._AC_SL1500_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0FWYXLH57?tag=valterviagens-20",
     "createdAt": "2026-12-17T19:37:00.000000Z"
@@ -6413,7 +6413,7 @@
     "title": "Natura Deo Corporal Desodorante Homem Coragio Antitranspirante",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 35.90,
+    "priceNew": 35.9,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51NaUZLhQmL._AC_SL1200_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B08RMXG8ZJ?tag=valterviagens-20",
     "createdAt": "2026-12-17T19:38:00.000000Z"
@@ -6432,8 +6432,8 @@
     "id": "offer-754",
     "title": "Granado Colônia Terrapeutics Cardamomo e Gengibre 230ml",
     "category": "beleza",
-    "priceOld": 106.00,
-    "priceNew": 77.80,
+    "priceOld": 106.0,
+    "priceNew": 77.8,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51vDem8tXLL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B07SSMCZ7Z?tag=valterviagens-20",
     "createdAt": "2026-12-17T19:42:00.000000Z"
@@ -6443,7 +6443,7 @@
     "title": "Body Spray Desodorante Floratta Red 100ml - O Boticário",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 45.50,
+    "priceNew": 45.5,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41fqqyWvxPL._AC_SL1005_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B09HBHLS6G?tag=valterviagens-20",
     "createdAt": "2026-12-17T19:43:00.000000Z"
@@ -6452,8 +6452,8 @@
     "id": "offer-756",
     "title": "Liz Flora Desodorante Colônia 100ml - O Boticário",
     "category": "beleza",
-    "priceOld": 132.90,
-    "priceNew": 100.60,
+    "priceOld": 132.9,
+    "priceNew": 100.6,
     "imageUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/517yD+E3ObL._AC_SL1000_.jpg",
     "affiliateUrl": "https://www.amazon.com.br/dp/B0D1W3BWC5?tag=valterviagens-20",
     "createdAt": "2026-12-17T19:44:00.000000Z"
@@ -6473,7 +6473,7 @@
     "title": "Kit 2 Desodorantes Natura - Biografia Humor a Dois e Natura Homem 100ml cada",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 59.90,
+    "priceNew": 59.9,
     "imageUrl": "https://down-tx-br.img.susercontent.com/br-11134207-820l4-mszl9g94wzk79b.webp",
     "affiliateUrl": "https://s.shopee.com.br/9pgk8N3iBU",
     "createdAt": "2026-12-17T20:01:00.000000Z"
@@ -6483,7 +6483,7 @@
     "title": "LOV U a Touch Avon Feminino 75ml",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 84.90,
+    "priceNew": 84.9,
     "imageUrl": "https://down-tx-br.img.susercontent.com/br-11134207-81z1k-mid3dpxjtnnmbc.webp",
     "affiliateUrl": "https://s.shopee.com.br/40ixBoQHN1",
     "createdAt": "2026-12-17T20:03:00.000000Z"
@@ -6503,7 +6503,7 @@
     "title": "Avon Musk+ Mineralis Masculino Deo Colônia 75ml",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 54.90,
+    "priceNew": 54.9,
     "imageUrl": "https://down-tx-br.img.susercontent.com/br-11134207-820ln-mm92j3ylz8qv5d.webp",
     "affiliateUrl": "https://s.shopee.com.br/2LajD52YRG",
     "createdAt": "2026-12-17T20:08:00.000000Z"
@@ -6523,7 +6523,7 @@
     "title": "Body Splash Feminino Avon Aquavibe 150ml - Várias Fragrâncias",
     "category": "beleza",
     "priceOld": null,
-    "priceNew": 25.00,
+    "priceNew": 25.0,
     "imageUrl": "https://down-aka-br.img.susercontent.com/br-11134207-7r98o-m2zmw58ffob940.webp",
     "affiliateUrl": "https://s.shopee.com.br/8KrwMIWOhp",
     "createdAt": "2026-12-17T20:11:00.000000Z"

@@ -253,6 +253,46 @@ export function PawIcon({ className }: IconProps) {
   );
 }
 
+export function GamepadIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 8h10l2.4 8.2a2 2 0 0 1-3.6 1.7L14.3 16H9.7l-1.5 1.9a2 2 0 0 1-3.6-1.7L7 8Z" />
+      <path d="M8.5 11.5v3M7 13h3" />
+      <circle cx="16" cy="11.3" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="13.3" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function BikeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="5.5" cy="17.5" r="3.2" />
+      <circle cx="18.5" cy="17.5" r="3.2" />
+      <path d="M5.5 17.5 10 8h5l3 4M10 8l2.5 5h6M8 6h3" />
+    </svg>
+  );
+}
+
+export function PencilIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 20.5 5 16.3 15.6 5.7a1.8 1.8 0 0 1 2.5 0l0.2 0.2a1.8 1.8 0 0 1 0 2.5L8.7 19.5 4 20.5Z" />
+      <path d="M13.8 7.5l2.7 2.7" />
+    </svg>
+  );
+}
+
+export function CupIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 8h11v6a5.5 5.5 0 0 1-11 0V8Z" />
+      <path d="M16 9.5h1.5a2.3 2.3 0 0 1 0 4.6H16" />
+      <path d="M4 21h13" />
+    </svg>
+  );
+}
+
 export function CheckBadgeIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

@@ -8,10 +8,21 @@ import { NextResponse } from "next/server";
 // uma Route Handler explícita garante o content-type e a URL certos.
 //
 // Com start_url apontando direto pra /admin, ao usar "Adicionar à tela
-// inicial" / "Instalar app" no Chrome do celular a partir da página do
-// admin, o ícone instalado abre direto no painel — sem passar pela home do
-// site nem pelo navegador normal (abre em janela própria, sem barra de
-// endereço).
+// inicial" no Chrome do celular a partir da página do admin, o ícone
+// instalado abre direto no painel — sem passar pela home do site.
+//
+// "display": "browser" (de propósito, em vez de "standalone"): testamos com
+// "standalone" + um "id" próprio, mas na prática o Android ainda juntou os
+// dois atalhos num só (sumiu o app do site quando o do admin foi instalado)
+// — é uma limitação de verdade do jeito que o Android ainda trata apps
+// instalados do mesmo domínio, não um bug daqui. Com "browser", o Chrome
+// não tenta mais "instalar" o admin como um app de verdade (só cria um
+// atalho/favorito que abre no navegador, com a barra de endereço aparecendo)
+// — isso tira esse app da disputa de vez, então ele nunca mais entra em
+// conflito com o app do site público. Se um dia você quiser os dois 100%
+// "sem navegador aparecendo" ao mesmo tempo, o jeito garantido é o admin
+// morar num sub-endereço próprio (ex. admin.clickbaixo.com.br), que exige
+// mexer no DNS do domínio — isso aí eu não consigo fazer sozinho.
 export function GET() {
   return NextResponse.json(
     {

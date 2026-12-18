@@ -18,6 +18,11 @@ import {
   DumbbellIcon,
   BagIcon,
   PawIcon,
+  GamepadIcon,
+  GiftIcon,
+  BikeIcon,
+  PencilIcon,
+  CupIcon,
 } from "@/components/icons";
 import type { CategoryKey } from "@/lib/categories";
 
@@ -43,5 +48,10 @@ export const CATEGORY_ICONS: Record<CategoryKey, ComponentType<{ className?: str
   livros: BookIcon,
   suplementos: DumbbellIcon,
   pet: PawIcon,
+  "jogos-games": GamepadIcon,
+  brinquedos: GiftIcon,
+  "bike-mobilidade": BikeIcon,
+  "papelaria-arte": PencilIcon,
+  "alimentos-bebidas": CupIcon,
   outro: BagIcon,
 };

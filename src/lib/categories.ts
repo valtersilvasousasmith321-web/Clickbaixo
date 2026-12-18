@@ -27,6 +27,11 @@ export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   livros: "Livros",
   suplementos: "Suplementos e Fitness",
   pet: "Pet Shop",
+  "jogos-games": "Jogos e Games",
+  brinquedos: "Brinquedos",
+  "bike-mobilidade": "Bike e Mobilidade",
+  "papelaria-arte": "Papelaria e Arte",
+  "alimentos-bebidas": "Alimentos e Bebidas",
   outro: "Outros Achados",
 };
 
@@ -49,6 +54,11 @@ export const CATEGORY_CLASS: Record<CategoryKey, string> = {
   livros: "cat-livros",
   suplementos: "cat-suplementos",
   pet: "cat-pet",
+  "jogos-games": "cat-jogos-games",
+  brinquedos: "cat-brinquedos",
+  "bike-mobilidade": "cat-bike-mobilidade",
+  "papelaria-arte": "cat-papelaria-arte",
+  "alimentos-bebidas": "cat-alimentos-bebidas",
   outro: "cat-outro",
 };
 
@@ -74,6 +84,11 @@ export const CATEGORY_COLORS: Record<CategoryKey, string> = {
   livros: "#78350f",
   suplementos: "#15803d",
   pet: "#b45309",
+  "jogos-games": "#6d28d9",
+  brinquedos: "#eab308",
+  "bike-mobilidade": "#0ea5e9",
+  "papelaria-arte": "#0f766e",
+  "alimentos-bebidas": "#b91c1c",
   outro: "#0e8377",
 };
 
@@ -120,6 +135,11 @@ export const CATEGORY_DESCRIPTIONS: Record<CategoryKey, string> = {
   livros: "Livros com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee — romance, autoajuda, infantil e muito mais.",
   suplementos: "Suplementos, whey, creatina e itens de fitness com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee.",
   pet: "Produtos pet em oferta: ração, antipulgas e carrapatos, vermífugos e outros cuidados pra cães e gatos, com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee.",
+  "jogos-games": "Videogames, consoles e jogos de tabuleiro em oferta, com preço baixo na Amazon, no Mercado Livre, na AliExpress, no Magalu e na Shopee.",
+  brinquedos: "Brinquedos em oferta pra todas as idades — de carrinho de controle remoto a boneca e jogo de montar — com preço baixo.",
+  "bike-mobilidade": "Bicicletas, bikes elétricas, hoverboards e patinetes em oferta, com preço baixo.",
+  "papelaria-arte": "Material escolar, canetas, lápis, estojos e itens de papelaria e artesanato com preço baixo.",
+  "alimentos-bebidas": "Alimentos e bebidas em oferta — do café ao energético — com preço baixo.",
   outro: "Outros achados em oferta que valem a pena conferir: acessórios, eletrônicos e itens variados com bom desconto.",
 };
 
@@ -142,6 +162,11 @@ export const CATEGORY_ORDER: CategoryKey[] = [
   "livros",
   "suplementos",
   "pet",
+  "jogos-games",
+  "brinquedos",
+  "bike-mobilidade",
+  "papelaria-arte",
+  "alimentos-bebidas",
   "outro",
 ];
 

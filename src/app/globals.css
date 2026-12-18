@@ -360,6 +360,11 @@ body {
 .cat-livros { --cat-color: #78350f; }
 .cat-suplementos { --cat-color: #15803d; }
 .cat-pet { --cat-color: #b45309; }
+.cat-jogos-games { --cat-color: #6d28d9; }
+.cat-brinquedos { --cat-color: #eab308; }
+.cat-bike-mobilidade { --cat-color: #0ea5e9; }
+.cat-papelaria-arte { --cat-color: #0f766e; }
+.cat-alimentos-bebidas { --cat-color: #b91c1c; }
 .cat-outro { --cat-color: #0e8377; }
 
 .section-icon-colored {

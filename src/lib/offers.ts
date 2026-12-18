@@ -26,6 +26,11 @@ export interface Offer {
     | "livros"
     | "suplementos"
     | "pet"
+    | "jogos-games"
+    | "brinquedos"
+    | "bike-mobilidade"
+    | "papelaria-arte"
+    | "alimentos-bebidas"
     | "outro";
   priceOld: number | null;
   priceNew: number;
@@ -318,7 +323,8 @@ export interface OfferDiagnostic {
 const VALID_CATEGORIES = new Set<Offer["category"]>([
   "tv", "monitor-projetor", "celular", "celular-usado", "notebook", "acessorios-pc",
   "eletrodomestico", "beleza", "ferramentas-utilidades", "smartwatch", "bolsas-mochilas",
-  "bijuterias-acessorios", "calcados", "roupas", "casa", "livros", "suplementos", "pet", "outro",
+  "bijuterias-acessorios", "calcados", "roupas", "casa", "livros", "suplementos", "pet",
+  "jogos-games", "brinquedos", "bike-mobilidade", "papelaria-arte", "alimentos-bebidas", "outro",
 ]);
 
 // CDN de imagem esperado por parceiro — uma oferta com link de afiliado de
