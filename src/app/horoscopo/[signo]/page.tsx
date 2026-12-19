@@ -8,60 +8,13 @@ import {
 } from "@/lib/horoscope";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
-import AdSlotAdsterra from "@/components/AdSlotAdsterra";
-import { ArrowRightIcon, BrandMarkIcon, StarIcon } from "@/components/icons";
+import ShareWhatsApp from "@/components/ShareWhatsApp";
+import HoroscopoTabs from "@/components/HoroscopoTabs";
+import { TopBannerAd, BottomBannerAd, SidebarAd, InContentAd } from "@/components/HoroscopeAds";
+import { ArrowRightIcon, BrandMarkIcon } from "@/components/icons";
 import { SITE_URL, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-
-const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
-const ADSTERRA = {
-  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
-  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
-  square: { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250 },
-  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
-  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
-} as const;
-
-// Coluna de anúncio fixa do lado do texto, só em telas grandes (lg+) — é
-// espaço que, antes, ficava vazio (sobrando ao lado de um texto estreito)
-// e agora rende impressão de anúncio o tempo todo que a pessoa fica lendo,
-// sem brigar com o conteúdo.
-function SidebarAd() {
-  return (
-    <div className="hidden lg:flex flex-col gap-4 w-[300px] shrink-0">
-      <div className="sticky top-24 flex flex-col gap-4">
-        <AdSlotAdsterra
-          width={ADSTERRA.square.width}
-          height={ADSTERRA.square.height}
-          adKey={ADSTERRA.square.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.square.key}`}
-        />
-        <AdSlotAdsterra
-          width={ADSTERRA.square.width}
-          height={ADSTERRA.square.height}
-          adKey={ADSTERRA.square.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.square.key}`}
-        />
-      </div>
-    </div>
-  );
-}
-
-// Anúncio que entra NO MEIO do texto (visível em qualquer tamanho de
-// tela) — some no lg+ pra não duplicar com a coluna fixa do lado.
-function InContentAd() {
-  return (
-    <div className="my-7 flex justify-center lg:hidden">
-      <AdSlotAdsterra
-        width={ADSTERRA.square.width}
-        height={ADSTERRA.square.height}
-        adKey={ADSTERRA.square.key}
-        scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.square.key}`}
-      />
-    </div>
-  );
-}
 
 export function generateStaticParams() {
   return ZODIAC_SIGNS.map((s) => ({ signo: s.slug }));
@@ -177,22 +130,7 @@ export default async function HoroscopoSignoPage({
         </div>
       </nav>
 
-      <div className="hidden sm:flex justify-center pt-4">
-        <AdSlotAdsterra
-          width={ADSTERRA.topDesktop.width}
-          height={ADSTERRA.topDesktop.height}
-          adKey={ADSTERRA.topDesktop.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
-        />
-      </div>
-      <div className="sm:hidden flex justify-center pt-3">
-        <AdSlotAdsterra
-          width={ADSTERRA.topMobile.width}
-          height={ADSTERRA.topMobile.height}
-          adKey={ADSTERRA.topMobile.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
-        />
-      </div>
+      <TopBannerAd />
 
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full pt-8 flex gap-8">
         <div className="flex-1 min-w-0 max-w-3xl">
@@ -207,7 +145,9 @@ export default async function HoroscopoSignoPage({
               </p>
             </div>
           </div>
-          <p className="text-[#16181b]/70 text-sm mb-7">Horóscopo de hoje, {horoscopo.dateLabel}</p>
+          <p className="text-[#16181b]/70 text-sm mb-4">Horóscopo de hoje, {horoscopo.dateLabel}</p>
+
+          <HoroscopoTabs slug={signo} active="dia" />
 
           <div className="rounded-2xl p-5 sm:p-6 mb-5 bg-[var(--theme-primary)]/5 border border-[var(--theme-primary)]/15">
             <p className="text-[#16181b] text-sm sm:text-base leading-relaxed font-medium">
@@ -298,34 +238,24 @@ export default async function HoroscopoSignoPage({
             ))}
           </div>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--theme-primary)]"
-          >
-            Ver ofertas do dia no Clickbaixo
-            <ArrowRightIcon className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <ShareWhatsApp
+              text={`Horóscopo de ${sign.name} hoje, ${horoscopo.dateLabel}: ${horoscopo.geral}\n\nVeja o seu: ${SITE_URL}/horoscopo/${signo}`}
+            />
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--theme-primary)]"
+            >
+              Ver ofertas do dia no Clickbaixo
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         <SidebarAd />
       </main>
 
-      <div className="hidden sm:block">
-        <AdSlotAdsterra
-          width={ADSTERRA.bottomDesktop.width}
-          height={ADSTERRA.bottomDesktop.height}
-          adKey={ADSTERRA.bottomDesktop.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
-        />
-      </div>
-      <div className="sm:hidden">
-        <AdSlotAdsterra
-          width={ADSTERRA.bottomMobile.width}
-          height={ADSTERRA.bottomMobile.height}
-          adKey={ADSTERRA.bottomMobile.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
-        />
-      </div>
+      <BottomBannerAd />
 
       <SiteFooter />
     </div>

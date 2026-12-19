@@ -64,6 +64,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // Mesma lógica das páginas diárias, só que o conteúdo só muda por
+  // semana/mês — changeFrequency reflete isso.
+  const horoscopoSemanaUrls = ZODIAC_SIGNS.map((s) => ({
+    url: `${SITE_URL}/horoscopo/${s.slug}/semana`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.5,
+  }));
+
+  const horoscopoMesUrls = ZODIAC_SIGNS.map((s) => ({
+    url: `${SITE_URL}/horoscopo/${s.slug}/mes`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/guia`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
@@ -72,6 +88,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...collectionUrls,
     ...guideUrls,
     ...horoscopoUrls,
+    ...horoscopoSemanaUrls,
+    ...horoscopoMesUrls,
     ...offerUrls,
     {
       url: `${SITE_URL}/politica-de-privacidade`,

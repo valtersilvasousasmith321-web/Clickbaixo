@@ -248,6 +248,256 @@ export interface DailyHoroscope {
   energiaLabel: string;
 }
 
+// ---- Horóscopo da semana e do mês ----
+//
+// Mesma lógica do diário (semente determinística), só que a semente usa a
+// segunda-feira da semana (pro texto não mudar todo dia, só uma vez por
+// semana) ou o ano+mês (pro texto do mês ficar parado o mês inteiro). A URL
+// de cada signo continua sempre a mesma — só o conteúdo dentro atualiza
+// sozinho quando a semana ou o mês vira.
+
+const WEEKDAY_NAMES = [
+  "domingo", "segunda-feira", "terça-feira", "quarta-feira",
+  "quinta-feira", "sexta-feira", "sábado",
+];
+
+const SEMANAS_DO_MES = ["primeira semana", "segunda semana", "terceira semana", "última semana"];
+
+function capitalizeFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function getMondayOfWeek(date: Date): Date {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = d.getDay(); // 0 = domingo, 1 = segunda...
+  const diffParaSegunda = day === 0 ? -6 : 1 - day;
+  d.setDate(d.getDate() + diffParaSegunda);
+  return d;
+}
+
+export function formatWeekRangeLabel(monday: Date): string {
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  const startLabel = `${monday.getDate()} de ${MESES[monday.getMonth()]}`;
+  const endLabel =
+    monday.getFullYear() === sunday.getFullYear()
+      ? `${sunday.getDate()} de ${MESES[sunday.getMonth()]} de ${sunday.getFullYear()}`
+      : `${sunday.getDate()} de ${MESES[sunday.getMonth()]} de ${sunday.getFullYear()}`;
+  return `${startLabel} a ${endLabel}`;
+}
+
+export function formatMonthLabel(date: Date): string {
+  return capitalizeFirst(`${MESES[date.getMonth()]} de ${date.getFullYear()}`);
+}
+
+const FRASES_GERAL_SEMANA = [
+  "A semana começa mais devagar, mas ganha ritmo depois de terça — vale guardar energia pro meio de semana.",
+  "Uma decisão que estava em aberto há dias tende a se resolver antes do fim de semana chegar.",
+  "O clima geral é de reorganização: vale revisar a agenda da semana logo no começo, antes que ela te atropele.",
+  "Uma notícia inesperada pode chegar no meio da semana, mudando um plano que parecia certo.",
+  "Boa fase pra fechar pendências antigas — a semana favorece quem termina em vez de só começar coisas novas.",
+  "O ambiente ao redor pede mais paciência que o normal nos primeiros dias, mas melhora com o passar da semana.",
+  "A intuição ajuda bastante nas escolhas dessa semana — vale confiar no primeiro instinto mais do que de costume.",
+  "Uma oportunidade que parecia pequena no início da semana pode crescer mais do que você esperava até o fim dela.",
+];
+
+const FRASES_AMOR_SEMANA = [
+  "No campo afetivo, a semana favorece conversa sincera em vez de deixar o assunto se arrastar mais uns dias.",
+  "Quem está em um relacionamento pode sentir vontade de retomar algo que ficou pra trás nos últimos tempos.",
+  "Solteiros tendem a receber um sinal de interesse ao longo da semana, possivelmente vindo de onde menos esperavam.",
+  "A paciência com quem está do seu lado rende mais essa semana do que insistir em ter razão numa discussão.",
+  "Um reencontro ou uma lembrança do passado pode mexer com o coração no meio da semana.",
+  "Dia bom pra reforçar quem já está por perto, principalmente perto do fim de semana.",
+  "Ciúme ou insegurança podem aparecer sem motivo claro em algum momento da semana — vale respirar antes de reagir.",
+  "Um elogio sincero, vindo de onde menos se espera, pode abrir uma porta que parecia fechada.",
+];
+
+const FRASES_DINHEIRO_SEMANA = [
+  "No trabalho, a semana pede entregar menos coisas mas bem-feitas, em vez de tentar abraçar tudo de uma vez.",
+  "Um gasto que parecia pequeno no início da semana pode se somar e pesar até o fim dela — vale anotar.",
+  "Uma proposta profissional pode surgir ao longo da semana, mas sem pressa pra responder de primeira.",
+  "Bom momento pra organizar as contas ou revisar um planejamento financeiro que estava largado há tempo.",
+  "Reconhecimento no trabalho pode vir de forma discreta em algum dia dessa semana, sem anúncio grande.",
+  "Um projeto parado pode voltar a andar se você der o primeiro passo logo no começo da semana.",
+  "Boa fase pra negociar um preço ou prazo — a conversa tende a sair mais fácil do que parece essa semana.",
+  "Cuidado redobrado com decisão financeira por impulso ao longo da semana, principalmente em compra parcelada.",
+];
+
+const FRASES_SAUDE_SEMANA = [
+  "O corpo pede atenção a detalhes simples essa semana — água, sono e pausas de verdade fazem diferença.",
+  "O humor tende a melhorar ao longo da semana, mesmo que ela comece mais pesada no início.",
+  "Uma atividade física leve, nem que seja só uma caminhada, ajuda a equilibrar a semana inteira.",
+  "Evite forçar demais a rotina nos primeiros dias — o corpo agradece um ritmo mais tranquilo até o meio da semana.",
+  "Um momento sozinho, sem tela nem barulho, pode render mais clareza do que qualquer conversa essa semana.",
+  "A irritação pode aparecer fácil em algum dia da semana — contar até dez antes de responder evita desgaste à toa.",
+  "Cuidar da alimentação logo no início da semana rende energia extra pros dias mais puxados que vêm depois.",
+  "O sono de uma das noites dessa semana pesa mais do que o normal — vale recolher mais cedo se puder escolher qual.",
+];
+
+const CONSELHOS_SEMANA = [
+  "Comece a semana pelo que é mais chato da lista — o resto dela fica mais leve depois disso.",
+  "Guarde energia pro meio da semana, que tende a pedir mais de você do que o começo ou o fim dela.",
+  "Diga 'não' pro que não é prioridade essa semana — abrir espaço rende tanto quanto aceitar mais uma tarefa.",
+  "Revise o planejamento da semana logo na segunda-feira — evita correria desnecessária depois.",
+  "Confie no que já funcionou antes em vez de testar algo totalmente novo logo nos primeiros dias da semana.",
+  "Reserve um momento de descanso de verdade antes do fim de semana, não só durante ele.",
+  "Escute mais do que fala nas reuniões ou conversas importantes dessa semana — vai aparecer informação valiosa.",
+  "Anote as ideias que vierem à cabeça ao longo da semana, mesmo que pareçam bobas agora — podem fazer sentido depois.",
+];
+
+export interface WeeklyHoroscope {
+  sign: ZodiacSign;
+  weekLabel: string;
+  resumo: string;
+  amor: string;
+  dinheiroTrabalho: string;
+  saudeHumor: string;
+  melhorDia: string;
+  conselho: string;
+  compatibilidade: { sign: ZodiacSign; texto: string };
+  numeroSorte: number;
+  corSorte: string;
+  energiaPercent: number;
+  energiaLabel: string;
+}
+
+export function getWeeklyHoroscope(slug: string, date: Date = new Date()): WeeklyHoroscope | undefined {
+  const sign = getZodiacSign(slug);
+  if (!sign) return undefined;
+
+  const monday = getMondayOfWeek(date);
+  const seed = hashSeed(`${sign.slug}|semana|${dateKey(monday)}`);
+  const rand = mulberry32(seed);
+
+  const energiaPercent = 45 + Math.floor(rand() * 51);
+  const energiaLabel =
+    energiaPercent >= 85 ? "Alta" : energiaPercent >= 65 ? "Boa" : energiaPercent >= 50 ? "Moderada" : "Instável";
+
+  const candidatos = ZODIAC_SIGNS.filter((s) => s.slug !== sign.slug);
+  const matchSign = pick(rand, candidatos);
+  // Dias úteis (segunda a sexta) são o foco do "melhor dia" da semana de
+  // trabalho — sorteado entre índices 1 a 5 de WEEKDAY_NAMES.
+  const melhorDia = WEEKDAY_NAMES[1 + Math.floor(rand() * 5)];
+
+  return {
+    sign,
+    weekLabel: formatWeekRangeLabel(monday),
+    resumo: pickTwo(rand, FRASES_GERAL_SEMANA),
+    amor: pickTwo(rand, FRASES_AMOR_SEMANA),
+    dinheiroTrabalho: pickTwo(rand, FRASES_DINHEIRO_SEMANA),
+    saudeHumor: pickTwo(rand, FRASES_SAUDE_SEMANA),
+    melhorDia,
+    conselho: pick(rand, CONSELHOS_SEMANA),
+    compatibilidade: { sign: matchSign, texto: pick(rand, COMPATIBILIDADE_FRASES) },
+    numeroSorte: 1 + Math.floor(rand() * 99),
+    corSorte: pick(rand, CORES_SORTE),
+    energiaPercent,
+    energiaLabel,
+  };
+}
+
+const FRASES_GERAL_MES = [
+  "O mês começa pedindo organização e ganha tração a partir da segunda semana, quando as coisas tendem a engrenar.",
+  "Uma decisão importante que vinha sendo adiada encontra espaço pra se resolver em algum ponto do mês.",
+  "O clima geral do mês é de reorganização: vale revisar metas e prioridades logo nos primeiros dias.",
+  "Uma notícia ou mudança de planos pode chegar no meio do mês, exigindo mais flexibilidade que o normal.",
+  "Mês favorável pra fechar pendências antigas, em vez de só acumular ideias novas sem terminar as de antes.",
+  "A intuição ajuda bastante nas escolhas desse mês — vale confiar mais no instinto do que na pressa de decidir.",
+  "Uma oportunidade que parece pequena no início do mês pode crescer bem mais do que o esperado até o fim dele.",
+  "O ambiente ao redor pede paciência extra nas primeiras semanas, com melhora nítida perto do fim do mês.",
+];
+
+const FRASES_AMOR_MES = [
+  "No campo afetivo, o mês favorece conversa sincera em vez de deixar um assunto se arrastar por semanas.",
+  "Quem está em um relacionamento pode sentir vontade de retomar algo que ficou pra trás há um tempo.",
+  "Solteiros tendem a receber um sinal de interesse em algum momento do mês, possivelmente vindo de onde menos esperavam.",
+  "A paciência com quem está do seu lado rende mais nesse mês do que insistir em ter razão.",
+  "Um reencontro ou uma lembrança do passado pode mexer com o coração durante o mês.",
+  "Mês bom pra reforçar quem já está por perto, em vez de correr atrás de algo totalmente novo.",
+  "Ciúme ou insegurança podem aparecer sem motivo claro em alguma semana do mês — vale respirar antes de reagir.",
+  "Um elogio sincero pode abrir uma porta que parecia fechada no campo afetivo em algum momento do mês.",
+];
+
+const FRASES_DINHEIRO_MES = [
+  "No trabalho, o mês pede entregar menos coisas mas bem-feitas, em vez de tentar abraçar tudo de uma vez.",
+  "Um gasto que parece pequeno no início do mês pode se somar e pesar no fechamento dele — vale anotar cedo.",
+  "Uma proposta profissional pode surgir ao longo do mês, mas sem pressa pra responder de primeira.",
+  "Bom momento pra organizar as contas ou revisar um planejamento financeiro que estava largado há meses.",
+  "Reconhecimento no trabalho pode vir de forma discreta em algum ponto do mês, sem anúncio grande.",
+  "Um projeto parado pode voltar a andar se você der o primeiro passo logo nas primeiras semanas do mês.",
+  "Boa fase pra negociar um preço ou prazo mais longo — a conversa tende a sair mais fácil do que parece nesse mês.",
+  "Cuidado redobrado com decisão financeira por impulso ao longo do mês, principalmente em compra parcelada.",
+];
+
+const FRASES_SAUDE_MES = [
+  "O corpo pede atenção a hábitos simples esse mês — água, sono regular e pausas de verdade fazem diferença no fim dele.",
+  "O humor tende a melhorar ao longo do mês, mesmo que ele comece mais pesado nas primeiras semanas.",
+  "Uma atividade física leve e constante ao longo do mês ajuda a equilibrar o resto dele.",
+  "Evite forçar demais a rotina nas primeiras semanas — o corpo agradece um ritmo mais tranquilo até engrenar.",
+  "Momentos sozinho, sem tela nem barulho, rendem mais clareza do que qualquer conversa nesse mês.",
+  "A irritação pode aparecer fácil em alguma semana do mês — contar até dez antes de responder evita desgaste à toa.",
+  "Cuidar da alimentação logo nas primeiras semanas rende energia extra pros dias mais puxados do mês.",
+  "Alguma noite de sono mal dormida ao longo do mês pesa mais do que o normal — vale priorizar descanso quando puder escolher.",
+];
+
+const CONSELHOS_MES = [
+  "Comece o mês revisando prioridades por escrito — evita se perder entre tarefas urgentes e as que realmente importam.",
+  "Guarde energia pra segunda quinzena do mês, que tende a pedir mais de você do que a primeira.",
+  "Diga 'não' pro que não é prioridade nesse mês — abrir espaço rende tanto quanto aceitar mais um compromisso.",
+  "Revise metas e gastos logo na primeira semana do mês — evita correria desnecessária no fechamento dele.",
+  "Confie no que já funcionou antes em vez de testar algo totalmente novo logo nas primeiras semanas do mês.",
+  "Reserve pelo menos um fim de semana do mês pra descanso de verdade, sem compromisso nenhum.",
+  "Escute mais do que fala nas decisões importantes desse mês — vai aparecer informação valiosa pelo caminho.",
+  "Anote as ideias que vierem à cabeça ao longo do mês, mesmo que pareçam bobas agora — podem fazer sentido depois.",
+];
+
+export interface MonthlyHoroscope {
+  sign: ZodiacSign;
+  monthLabel: string;
+  resumo: string;
+  amor: string;
+  dinheiroTrabalho: string;
+  saudeHumor: string;
+  melhorSemana: string;
+  conselho: string;
+  compatibilidade: { sign: ZodiacSign; texto: string };
+  numeroSorte: number;
+  corSorte: string;
+  energiaPercent: number;
+  energiaLabel: string;
+}
+
+export function getMonthlyHoroscope(slug: string, date: Date = new Date()): MonthlyHoroscope | undefined {
+  const sign = getZodiacSign(slug);
+  if (!sign) return undefined;
+
+  const seed = hashSeed(`${sign.slug}|mes|${date.getFullYear()}-${date.getMonth() + 1}`);
+  const rand = mulberry32(seed);
+
+  const energiaPercent = 45 + Math.floor(rand() * 51);
+  const energiaLabel =
+    energiaPercent >= 85 ? "Alta" : energiaPercent >= 65 ? "Boa" : energiaPercent >= 50 ? "Moderada" : "Instável";
+
+  const candidatos = ZODIAC_SIGNS.filter((s) => s.slug !== sign.slug);
+  const matchSign = pick(rand, candidatos);
+
+  return {
+    sign,
+    monthLabel: formatMonthLabel(date),
+    resumo: pickTwo(rand, FRASES_GERAL_MES),
+    amor: pickTwo(rand, FRASES_AMOR_MES),
+    dinheiroTrabalho: pickTwo(rand, FRASES_DINHEIRO_MES),
+    saudeHumor: pickTwo(rand, FRASES_SAUDE_MES),
+    melhorSemana: pick(rand, SEMANAS_DO_MES),
+    conselho: pick(rand, CONSELHOS_MES),
+    compatibilidade: { sign: matchSign, texto: pick(rand, COMPATIBILIDADE_FRASES) },
+    numeroSorte: 1 + Math.floor(rand() * 99),
+    corSorte: pick(rand, CORES_SORTE),
+    energiaPercent,
+    energiaLabel,
+  };
+}
+
 export function getDailyHoroscope(slug: string, date: Date = new Date()): DailyHoroscope | undefined {
   const sign = getZodiacSign(slug);
   if (!sign) return undefined;

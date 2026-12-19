@@ -3,25 +3,17 @@ import Link from "next/link";
 import { ZODIAC_SIGNS, formatDateLabelPtBr } from "@/lib/horoscope";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
+import { TopBannerAd, BottomBannerAd, ADSTERRA } from "@/components/HoroscopeAds";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { BrandMarkIcon, StarIcon } from "@/components/icons";
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
-const ADSTERRA = {
-  topDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
-  topMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
-  square: { key: "11cc98364254e7ad3808c8caa67068ad", width: 300, height: 250 },
-  bottomDesktop: { key: "25ff7ca5713150f80d5c6021d2eef1b8", width: 728, height: 90 },
-  bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
-} as const;
-
 export function generateMetadata(): Metadata {
   const hoje = formatDateLabelPtBr(new Date());
   const title = `Horóscopo de Hoje (${hoje}) — Todos os 12 Signos | Clickbaixo`;
-  const description = `Horóscopo grátis atualizado hoje, ${hoje}: amor, dinheiro e trabalho, saúde e humor, conselho do dia e compatibilidade pros 12 signos do zodíaco. Sem cadastro.`;
+  const description = `Horóscopo grátis atualizado hoje, ${hoje}: amor, dinheiro e trabalho, saúde e humor, conselho do dia e compatibilidade pros 12 signos do zodíaco. Veja também a previsão da semana e do mês. Sem cadastro.`;
   return {
     title,
     description,
@@ -30,6 +22,8 @@ export function generateMetadata(): Metadata {
       "horóscopo grátis",
       "signos do zodíaco",
       "previsão do dia",
+      "horóscopo da semana",
+      "horóscopo do mês",
       "horóscopo amor trabalho dinheiro",
     ],
     alternates: { canonical: `${SITE_URL}/horoscopo` },
@@ -69,22 +63,7 @@ export default function HoroscopoIndexPage() {
         </div>
       </nav>
 
-      <div className="hidden sm:flex justify-center pt-4">
-        <AdSlotAdsterra
-          width={ADSTERRA.topDesktop.width}
-          height={ADSTERRA.topDesktop.height}
-          adKey={ADSTERRA.topDesktop.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topDesktop.key}`}
-        />
-      </div>
-      <div className="sm:hidden flex justify-center pt-3">
-        <AdSlotAdsterra
-          width={ADSTERRA.topMobile.width}
-          height={ADSTERRA.topMobile.height}
-          adKey={ADSTERRA.topMobile.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.topMobile.key}`}
-        />
-      </div>
+      <TopBannerAd />
 
       <main className="flex-1 px-4 sm:px-8 pb-16 max-w-6xl mx-auto w-full pt-8">
         <div className="flex items-center gap-2 mb-3">
@@ -99,7 +78,8 @@ export default function HoroscopoIndexPage() {
         </p>
         <p className="text-[#16181b]/70 text-xs sm:text-sm mb-8">
           Escolha o seu signo abaixo pra ver a previsão completa de hoje, com conselho do dia,
-          o que evitar e quem combina mais com você hoje.
+          o que evitar e quem combina mais com você hoje — e também a previsão da semana e do
+          mês inteiros.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-8">
@@ -121,19 +101,24 @@ export default function HoroscopoIndexPage() {
             width={ADSTERRA.square.width}
             height={ADSTERRA.square.height}
             adKey={ADSTERRA.square.key}
-            scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.square.key}`}
+            scriptSrc={`https://bauval.org/22/${ADSTERRA.square.key}`}
           />
         </div>
 
         <div className="max-w-2xl">
           <h2 className="font-bold text-[#16181b] text-base sm:text-lg mb-2">
-            Como funciona o horóscopo do dia
+            Como funciona o horóscopo do dia, da semana e do mês
           </h2>
           <p className="text-[#16181b]/85 text-sm leading-relaxed mb-3">
             Cada signo tem uma previsão própria pra hoje, dividida em amor, dinheiro e trabalho,
             saúde e humor, além de um conselho do dia, o que vale evitar e com qual outro signo a
             combinação tende a funcionar melhor hoje. Tudo isso atualiza sozinho todo dia, sem
             precisar de ninguém mexendo em nada — então vale a pena voltar amanhã e ver o que muda.
+          </p>
+          <p className="text-[#16181b]/85 text-sm leading-relaxed mb-3">
+            Além da previsão diária, cada signo também tem uma versão pra semana inteira (com o
+            melhor dia pra tomar decisões) e uma versão pro mês inteiro (com a melhor semana do
+            mês) — assim dá pra se planejar com mais antecedência, não só olhar o dia de hoje.
           </p>
           <p className="text-[#16181b]/85 text-sm leading-relaxed">
             Não sabe o seu signo de cabeça? Olha a data de nascimento ao lado do nome de cada um
@@ -143,22 +128,7 @@ export default function HoroscopoIndexPage() {
         </div>
       </main>
 
-      <div className="hidden sm:block">
-        <AdSlotAdsterra
-          width={ADSTERRA.bottomDesktop.width}
-          height={ADSTERRA.bottomDesktop.height}
-          adKey={ADSTERRA.bottomDesktop.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomDesktop.key}`}
-        />
-      </div>
-      <div className="sm:hidden">
-        <AdSlotAdsterra
-          width={ADSTERRA.bottomMobile.width}
-          height={ADSTERRA.bottomMobile.height}
-          adKey={ADSTERRA.bottomMobile.key}
-          scriptSrc={`${ADSTERRA_SCRIPT_BASE}${ADSTERRA.bottomMobile.key}`}
-        />
-      </div>
+      <BottomBannerAd />
 
       <SiteFooter />
     </div>
