@@ -61,6 +61,125 @@ export function getZodiacSignByBirthday(month: number, day: number): ZodiacSign 
   return sign ?? ZODIAC_SIGNS[9];
 }
 
+// ---- Perfil fixo de cada signo ("Sobre esse signo") ----
+//
+// Diferente do horóscopo do dia/semana/mês (que muda sozinho), isso aqui é
+// conteúdo fixo sobre a personalidade do signo em si — o tipo de bloco que
+// todo site de astrologia traz ("personalidade de Touro", "pontos fortes
+// de Touro") e que também ajuda bastante o Google a indexar por esses
+// termos, já que não muda com a data.
+
+export interface SignProfile {
+  descricao: string;
+  pontosFortes: string[];
+  pontosFracos: string[];
+  planetaRegente: string;
+  signosCompativeisSlugs: string[];
+}
+
+export const SIGN_PROFILES: Record<string, SignProfile> = {
+  aries: {
+    descricao:
+      "Áries é o primeiro signo do zodíaco e carrega a energia de quem gosta de começar as coisas — direto, impulsivo e corajoso, tende a agir antes de pensar duas vezes. É o tipo de pessoa que prefere tentar e errar a ficar parada esperando o momento perfeito.",
+    pontosFortes: ["Coragem", "Iniciativa", "Sinceridade", "Energia"],
+    pontosFracos: ["Impaciência", "Impulsividade", "Teimosia"],
+    planetaRegente: "Marte",
+    signosCompativeisSlugs: ["leao", "sagitario", "gemeos"],
+  },
+  touro: {
+    descricao:
+      "Touro valoriza estabilidade, conforto e prazer — é o signo que prefere construir algo sólido com calma a arriscar por pressa, e costuma ser leal e persistente em tudo que decide fazer. Mudança não é o forte de Touro, mas constância sim.",
+    pontosFortes: ["Lealdade", "Persistência", "Praticidade", "Paciência"],
+    pontosFracos: ["Teimosia", "Resistência a mudanças", "Possessividade"],
+    planetaRegente: "Vênus",
+    signosCompativeisSlugs: ["virgem", "capricornio", "cancer"],
+  },
+  gemeos: {
+    descricao:
+      "Gêmeos é curioso, comunicativo e adora variedade — tem facilidade pra conversar sobre qualquer assunto e se adapta rápido a situações novas. A mente de Gêmeos funciona rápido, às vezes rápido demais pra conseguir focar numa coisa só.",
+    pontosFortes: ["Comunicação", "Curiosidade", "Adaptabilidade", "Senso de humor"],
+    pontosFracos: ["Inconstância", "Dispersão", "Indecisão"],
+    planetaRegente: "Mercúrio",
+    signosCompativeisSlugs: ["libra", "aquario", "aries"],
+  },
+  cancer: {
+    descricao:
+      "Câncer é profundamente emotivo e protetor — valoriza família, lar e vínculos antigos, e tem uma memória afetiva forte que faz guardar sentimentos por mais tempo do que outros signos costumam guardar.",
+    pontosFortes: ["Empatia", "Lealdade", "Intuição", "Cuidado com quem ama"],
+    pontosFracos: ["Mudanças de humor", "Apego ao passado", "Insegurança"],
+    planetaRegente: "Lua",
+    signosCompativeisSlugs: ["escorpiao", "peixes", "touro"],
+  },
+  leao: {
+    descricao:
+      "Leão gosta de brilhar e ser reconhecido — tem generosidade genuína com quem ama, lidera com confiança e costuma inspirar as pessoas ao redor com sua energia calorosa e expressiva.",
+    pontosFortes: ["Generosidade", "Liderança", "Confiança", "Lealdade"],
+    pontosFracos: ["Orgulho", "Necessidade de atenção", "Teimosia"],
+    planetaRegente: "Sol",
+    signosCompativeisSlugs: ["aries", "sagitario", "libra"],
+  },
+  virgem: {
+    descricao:
+      "Virgem é analítico e detalhista — presta atenção no que passa despercebido pros outros e tem prazer em organizar, melhorar e resolver problemas práticos do dia a dia, sempre buscando fazer as coisas direito.",
+    pontosFortes: ["Organização", "Praticidade", "Senso crítico", "Dedicação"],
+    pontosFracos: ["Perfeccionismo", "Autocrítica excessiva", "Preocupação em excesso"],
+    planetaRegente: "Mercúrio",
+    signosCompativeisSlugs: ["touro", "capricornio", "cancer"],
+  },
+  libra: {
+    descricao:
+      "Libra busca equilíbrio e harmonia nas relações — tem facilidade pra enxergar os dois lados de uma situação, valoriza a estética e costuma evitar conflito sempre que é possível.",
+    pontosFortes: ["Diplomacia", "Senso de justiça", "Charme", "Cooperação"],
+    pontosFracos: ["Indecisão", "Dependência da opinião alheia", "Evitar conflito até demais"],
+    planetaRegente: "Vênus",
+    signosCompativeisSlugs: ["gemeos", "aquario", "leao"],
+  },
+  escorpiao: {
+    descricao:
+      "Escorpião é intenso e observador — não se contenta com superficialidade, gosta de entender o que está por trás das coisas e costuma ser extremamente leal com quem conquista a sua confiança.",
+    pontosFortes: ["Intensidade", "Lealdade", "Determinação", "Intuição"],
+    pontosFracos: ["Ciúme", "Desconfiança", "Dificuldade de perdoar"],
+    planetaRegente: "Plutão",
+    signosCompativeisSlugs: ["cancer", "peixes", "virgem"],
+  },
+  sagitario: {
+    descricao:
+      "Sagitário é otimista e ama liberdade — tem sede de aprender, viajar e experimentar coisas novas, e costuma dizer o que pensa sem rodeios, às vezes sem medir bem as consequências.",
+    pontosFortes: ["Otimismo", "Sinceridade", "Espírito aventureiro", "Generosidade"],
+    pontosFracos: ["Impaciência", "Falta de tato", "Dificuldade com rotina"],
+    planetaRegente: "Júpiter",
+    signosCompativeisSlugs: ["aries", "leao", "aquario"],
+  },
+  capricornio: {
+    descricao:
+      "Capricórnio é disciplinado e ambicioso — tem paciência pra construir algo a longo prazo, leva compromissos a sério e costuma colocar responsabilidade acima de impulso.",
+    pontosFortes: ["Disciplina", "Responsabilidade", "Determinação", "Praticidade"],
+    pontosFracos: ["Rigidez", "Dificuldade de relaxar", "Pessimismo ocasional"],
+    planetaRegente: "Saturno",
+    signosCompativeisSlugs: ["touro", "virgem", "peixes"],
+  },
+  aquario: {
+    descricao:
+      "Aquário valoriza independência e originalidade — pensa fora do padrão, se importa genuinamente com causas coletivas, mas pode parecer distante quando está processando algo por dentro.",
+    pontosFortes: ["Originalidade", "Independência", "Visão de futuro", "Senso de coletividade"],
+    pontosFracos: ["Distanciamento emocional", "Teimosia", "Imprevisibilidade"],
+    planetaRegente: "Urano",
+    signosCompativeisSlugs: ["gemeos", "libra", "sagitario"],
+  },
+  peixes: {
+    descricao:
+      "Peixes é sensível e imaginativo — absorve com facilidade o clima emocional ao redor, tem uma veia criativa forte e costuma se guiar mais pela intuição do que pela lógica fria.",
+    pontosFortes: ["Empatia", "Criatividade", "Intuição", "Compaixão"],
+    pontosFracos: ["Fuga da realidade", "Dificuldade de dizer não", "Instabilidade emocional"],
+    planetaRegente: "Netuno",
+    signosCompativeisSlugs: ["cancer", "escorpiao", "capricornio"],
+  },
+};
+
+export function getSignProfile(slug: string): SignProfile | undefined {
+  return SIGN_PROFILES[slug];
+}
+
 // ---- Gerador determinístico ("sorteio" que dá sempre o mesmo resultado
 // pra mesma data + mesmo signo, mas muda sozinho todo dia) ----
 
@@ -101,74 +220,104 @@ function pickTwo<T extends string>(rand: () => number, pool: readonly T[]): stri
   return `${pool[i]} ${pool[j]}`;
 }
 
+// Mesma ideia, com 3 frases DIFERENTES — usado nos blocos principais
+// (Geral/Resumo) pra dar um parágrafo mais longo e com mais corpo de
+// leitura, já que o pedido foi texto maior.
+function pickThree<T extends string>(rand: () => number, pool: readonly T[]): string {
+  const chosen = new Set<number>();
+  while (chosen.size < Math.min(3, pool.length)) {
+    chosen.add(Math.floor(rand() * pool.length));
+  }
+  return Array.from(chosen)
+    .map((i) => pool[i])
+    .join(" ");
+}
+
 const FRASES_GERAL = [
-  "O dia pede mais calma do que pressa: uma decisão importante fica melhor se esperar algumas horas antes de ser fechada.",
-  "Uma conversa parada pode render um bom avanço hoje, principalmente se você for quem dá o primeiro passo.",
-  "A energia está mais voltada pra dentro — bom dia pra organizar ideias antes de colocar algo novo em prática.",
-  "Pequenos imprevistos podem aparecer, mas nada que uma dose de paciência não resolva até o fim do dia.",
-  "Boa fase pra encerrar o que está pela metade antes de começar outra coisa — o foco rende mais que a pressa hoje.",
-  "Uma notícia ou mensagem inesperada pode mudar os planos do dia — vale manter a agenda mais flexível que o normal.",
-  "O ambiente ao redor pede atenção: gente próxima pode precisar de um ombro ou de um conselho sem nem pedir direto.",
-  "Dia favorável pra resolver pendências burocráticas ou aquele papel que está acumulando há tempo.",
-  "A intuição está mais afiada que o normal — se algo parecer errado antes mesmo de você entender o porquê, vale escutar.",
-  "Boa disposição pra sair da rotina, mas sem exagerar nos compromissos — melhor fazer pouco e bem feito.",
-  "Um reconhecimento por algo que você fez há um tempo pode aparecer hoje, mesmo que em forma de elogio simples.",
-  "Vale desconfiar de promessa fácil demais — checar duas vezes antes de confiar de primeira.",
-  "O humor pode oscilar ao longo do dia; nada que uma pausa de verdade, sem tela, não ajude a equilibrar.",
-  "Boa hora pra se reconectar com alguém que você deixou de lado sem querer — uma mensagem simples já resolve.",
-  "O dia favorece quem organiza antes de agir — rascunhar o plano por escrito evita retrabalho depois.",
-  "Uma oportunidade pode aparecer disfarçada de trabalho chato — vale olhar com mais atenção antes de recusar.",
+  "Pode ser que você sinta que está carregando mais peso do que divide com os outros ao seu redor hoje — perceber isso já é o primeiro passo antes que o cansaço fale mais alto que você.",
+  "Uma conversa que você vem adiando por medo da reação do outro tende a ficar mais leve do que você imagina, se tiver coragem de começar primeiro.",
+  "Você pode estar tentando resolver algo de hoje usando uma solução que funcionou em outro momento da sua vida — e notar que ela já não serve do mesmo jeito.",
+  "Alguém ao seu redor pode estar precisando de atenção sem pedir diretamente, e você é provavelmente a pessoa mais preparada pra perceber isso hoje.",
+  "Talvez você esteja se cobrando por algo que, visto de fora, já está bem mais resolvido do que parece de dentro da sua própria cabeça.",
+  "Uma decisão que parecia urgente ontem pode hoje mostrar que, na verdade, tinha mais tempo do que você imaginava pra ser tomada com calma.",
+  "Você pode notar que está repetindo um padrão antigo numa situação nova — e o simples fato de perceber isso já muda o que vem a seguir.",
+  "Hoje tende a trazer um pequeno sinal de que algo que você vinha duvidando sobre si mesmo não era bem assim.",
+  "Pode ser que você esteja confundindo cansaço com desinteresse — vale checar qual dos dois realmente está pesando antes de desistir de algo.",
+  "Uma notícia ou mensagem que chega de surpresa pode reorganizar sua agenda, mas também abrir um caminho que você não tinha considerado.",
+  "Você talvez perceba hoje que está esperando reconhecimento de alguém que simplesmente não costuma demonstrar isso — e que buscar isso em outro lugar não é desistir.",
+  "Algo que parecia definitivo pode se mostrar mais flexível do que você supunha, principalmente se você for quem pergunta em vez de supor a resposta.",
+  "Pode ser que você esteja carregando uma preocupação que ainda nem aconteceu, gastando hoje uma energia que o problema de verdade ainda nem pediu.",
+  "Você pode sentir vontade de recuar de um compromisso, não porque mudou de ideia, mas porque está mais cansado do que está admitindo pra si mesmo.",
+  "Uma pequena vitória de hoje pode passar despercebida se você já estiver de olho no próximo desafio antes de reconhecer essa.",
+  "Você talvez esteja certo sobre o que precisa mudar, mas o momento de agir pode pedir mais paciência do que pressa.",
 ];
 
 const FRASES_AMOR = [
-  "No campo afetivo, um gesto pequeno pode pesar mais que qualquer palavra bonita hoje.",
-  "Quem está em um relacionamento pode sentir vontade de retomar algo que ficou pra trás — vale a conversa sincera.",
-  "Solteiros podem receber um sinal de interesse vindo de onde menos esperavam.",
-  "A sinceridade rende mais que o silêncio hoje — dizer o que incomoda evita mal-entendido maior depois.",
-  "Dia bom pra reforçar quem já está por perto, em vez de correr atrás de algo novo.",
-  "Ciúme ou insegurança podem aparecer sem motivo claro — vale respirar antes de reagir.",
-  "Uma lembrança do passado pode mexer com o coração, mas sem precisar virar ação nenhuma.",
-  "Afeto em família ganha destaque hoje — um gesto de carinho simples cai bem.",
-  "Quem está sozinho pode sentir mais vontade de companhia que o normal — não há nada de errado nisso.",
-  "Hora de cuidar de quem já está do seu lado, com atenção em vez de cobrança.",
-  "Um elogio sincero pode abrir uma porta que parecia fechada no campo afetivo.",
-  "Evite decisão de relacionamento tomada no calor do momento — o dia de amanhã pensa melhor que o de hoje.",
-  "A paciência com o parceiro ou pretendente rende mais hoje do que insistir em ter razão.",
-  "Um reencontro, mesmo que rápido, pode deixar saudade boa pro resto da semana.",
+  "Você pode estar interpretando o silêncio do outro como desinteresse, quando na verdade pode ser só cansaço ou uma fase difícil que não tem nada a ver com você.",
+  "Uma mágoa pequena que você guardou sem comentar pode pesar mais do que imagina — dizer agora costuma doer menos do que acumular.",
+  "Quem está em um relacionamento pode notar que está cobrando do outro algo que também não está entregando por completo.",
+  "Solteiros podem sentir que estão disponíveis pra alguém novo só quando, no fundo, ainda estão processando algo do passado.",
+  "Você talvez perceba que está testando o outro sem querer — pedindo provas de algo que já foi demonstrado de outras formas.",
+  "Uma conversa que você evita por medo de parecer carente pode, na verdade, aproximar mais do que o silêncio que você está escolhendo.",
+  "Pode ser que você esteja confundindo rotina com desinteresse dentro de uma relação que, no fundo, só precisa de um gesto diferente, não de uma crise.",
+  "Você pode sentir que está dando mais do que recebe, mas vale perguntar se o outro sabe o tamanho do que está sendo oferecido.",
+  "Um ciúme ou desconfiança que aparece sem motivo claro pode ter mais a ver com uma insegurança antiga do que com a pessoa que está do seu lado agora.",
+  "Você talvez esteja adiando uma conversa sobre o futuro por medo da resposta — mas a dúvida sem resposta costuma pesar mais do que ouvir um 'ainda não'.",
+  "Pode ser que alguém do passado volte à cabeça hoje não porque você quer voltar, mas porque um gesto parecido aconteceu agora com outra pessoa.",
+  "Você pode estar certo sobre o que sente, mas talvez não esteja sendo claro o suficiente sobre isso pra quem está do seu lado.",
+  "Uma demonstração de carinho pequena, quase sem querer, pode valer mais hoje do que qualquer declaração pensada com antecedência.",
+  "Você talvez perceba que está mais disponível emocionalmente do que estava há pouco tempo — e isso também merece ser comemorado, mesmo sozinho.",
 ];
 
 const FRASES_DINHEIRO_TRABALHO = [
-  "No trabalho, entregar menos coisas mas bem-feitas pesa mais hoje do que tentar abraçar tudo de uma vez.",
-  "Gasto que parecia pequeno pode se somar e pesar no fim do mês — vale anotar antes de gastar.",
-  "Uma proposta profissional pode surgir, mas sem pressa pra responder — perguntar os detalhes primeiro evita arrependimento.",
-  "Bom dia pra organizar as contas ou revisar um planejamento financeiro que estava largado.",
-  "Reconhecimento no trabalho pode vir de forma discreta, sem anúncio grande — mas ainda assim vale.",
-  "Evite emprestar ou pegar emprestado hoje sem deixar tudo combinado por escrito.",
-  "Um projeto parado pode voltar a andar se você der o primeiro passo em vez de esperar o convite.",
-  "Boa fase pra negociar um preço ou prazo — a conversa tende a sair mais fácil do que parece.",
-  "Cuidado redobrado com decisão financeira por impulso, principalmente em compra parcelada.",
-  "Trabalho em equipe rende mais que tentar resolver tudo sozinho hoje.",
-  "Uma ideia guardada há tempo pode finalmente ganhar espaço pra ser apresentada.",
-  "Vale revisar um contrato ou combinado antigo antes de assumir um compromisso novo.",
-  "Pequena economia feita hoje pode fazer diferença maior do que parece lá na frente.",
-  "Reconhecer um erro no trabalho logo cedo evita problema maior mais pra frente no dia.",
+  "Você pode estar entregando um bom trabalho, mas de um jeito que só quem acompanha de perto consegue perceber — vale tornar isso mais visível hoje.",
+  "Um gasto que parecia pequeno pode estar se repetindo sem que você perceba o quanto já soma no mês.",
+  "Você talvez esteja dizendo sim a mais uma tarefa por medo de decepcionar, quando o cansaço já está pedindo um não.",
+  "Uma proposta pode parecer boa demais pra ser simples — vale perguntar os detalhes antes de se animar ou recusar de primeira.",
+  "Você pode estar certo sobre uma mudança necessária no trabalho, mas talvez ainda não seja a hora de anunciar isso em voz alta.",
+  "Um reconhecimento que você espera de alguém específico pode nunca vir do jeito que você imagina — mas pode já estar vindo de outro lugar que você não notou.",
+  "Você talvez esteja adiando uma conversa sobre dinheiro com alguém próximo por desconforto, quando essa mesma pessoa pode estar esperando você dar o primeiro passo.",
+  "Uma tarefa que te incomoda há dias pode ser mais rápida de resolver do que parece — o peso maior costuma ser o de evitar, não o de fazer.",
+  "Você pode estar comparando seu ritmo de trabalho com o de alguém que está numa fase completamente diferente da sua.",
+  "Um projeto parado pode voltar a andar se você aceitar que o primeiro passo não precisa ser perfeito, só precisa existir.",
+  "Você talvez esteja certo sobre merecer mais reconhecimento, mas talvez também precise ser mais claro sobre o que fez pra que isso chegue até você.",
+  "Uma decisão financeira por impulso hoje pode ter mais a ver com o cansaço do dia do que com a vontade real de comprar algo.",
+  "Você pode estar carregando uma responsabilidade que, se dividida, aliviaria mais do que você imagina pedir ajuda de verdade.",
+  "Um erro recente pode estar pesando mais na sua cabeça do que pesou pra quem realmente percebeu — vale medir o tamanho real do problema.",
 ];
 
 const FRASES_SAUDE_HUMOR = [
-  "O corpo pede atenção a detalhes simples hoje — água, sono e uma pausa de verdade fazem diferença.",
-  "O humor tende a melhorar ao longo do dia, mesmo que comece mais pesado pela manhã.",
-  "Uma dor de cabeça ou cansaço fora do normal pode ser só reflexo de noite maldormida — vale descansar cedo hoje.",
-  "Atividade física leve ajuda a colocar a cabeça no lugar nas próximas horas.",
-  "Evite forçar demais a rotina hoje — o corpo agradece um ritmo mais tranquilo.",
-  "Um momento sozinho, sem tela nem barulho, pode render mais clareza que qualquer conversa.",
-  "A irritação pode vir fácil hoje — contar até dez antes de responder evita desgaste à toa.",
-  "Boa disposição física, mas vale não exagerar — o corpo cobra depois o que a empolgação promete agora.",
-  "Cuidar da alimentação hoje rende energia extra pra encarar o restante da semana.",
-  "O sono de hoje à noite pesa mais do que o normal — vale recolher mais cedo se der.",
-  "Uma risada boa, mesmo que pequena, pode virar o ponto alto do dia.",
-  "Ansiedade por algo que ainda nem aconteceu pode aparecer — vale lembrar que preocupação antecipada raramente ajuda.",
-  "O ar livre faz bem hoje — uma caminhada curta já ajuda a clarear a cabeça.",
-  "Vale ouvir o corpo antes que ele precise gritar mais alto — um descanso simples resolve agora.",
+  "Você pode estar confundindo cansaço físico com desânimo — às vezes o corpo só está pedindo uma noite de sono de verdade, não uma solução grande pra vida.",
+  "Uma irritação que surge do nada pode ter raiz em algo pequeno que se acumulou ao longo da semana sem você perceber.",
+  "Você talvez esteja adiando um descanso porque parece improdutivo, quando na verdade ele é exatamente o que falta pra render melhor depois.",
+  "Um mal-estar leve pode ser só reflexo de dias puxados — vale observar antes de se preocupar além da conta.",
+  "Você pode estar carregando uma ansiedade sobre algo que ainda nem aconteceu, gastando hoje uma energia que talvez nem seja necessária.",
+  "Uma vontade de ficar sozinho hoje não significa afastamento de ninguém — pode ser só o corpo pedindo uma pausa de estímulo.",
+  "Você talvez perceba que está mais sensível do que de costume, e tudo bem que isso apareça sem motivo óbvio.",
+  "Uma risada boa, mesmo pequena, pode fazer mais diferença hoje do que qualquer tentativa de resolver tudo de uma vez.",
+  "Você pode estar adiando uma caminhada ou atividade simples achando que não tem tempo, quando na real é o que mais daria clareza agora.",
+  "Um sono mais pesado essa noite pode ser o corpo cobrando o que a rotina dos últimos dias não deixou descansar direito.",
+  "Você talvez esteja se cobrando por não estar '100%' hoje, quando só estar funcionando já é mais do que suficiente nesse momento.",
+  "Uma alimentação mais cuidada hoje pode render um ânimo que nenhum café a mais vai conseguir repor.",
+  "Você pode notar o corpo pedindo mais água, mais pausa e menos tela do que você costuma dar — vale escutar antes que ele peça mais alto.",
+  "Um momento de silêncio, sem nenhum estímulo, pode trazer mais clareza hoje do que qualquer conversa.",
+];
+
+// Frase curta, no estilo "frase pra compartilhar" que os sites de
+// horóscopo mais lidos sempre trazem no fim — funciona bem sozinha, fora
+// de contexto, e é o texto que vai junto no botão de compartilhar no
+// WhatsApp.
+const FRASES_COMPARTILHAR = [
+  "Nem toda pressa chega mais rápido — algumas respostas só aparecem no tempo certo.",
+  "Dividir o peso com alguém não é fraqueza, é estratégia de quem já carregou demais.",
+  "Ficar por perto, sem precisar resolver nada, já é uma forma de cuidar.",
+  "Um gesto bonito também precisa ser explicado às vezes, senão passa despercebido.",
+  "Descansar sem culpa também é um jeito de produzir mais depois.",
+  "Dizer o que incomoda evita bem mais desgaste do que o silêncio educado.",
+  "Reconhecer um limite a tempo é mais inteligente do que ultrapassá-lo.",
+  "Todo incômodo sem explicação clara tem uma razão — só falta encontrar qual.",
+  "São os gestos pequenos e constantes que seguram uma relação, não as promessas grandes.",
+  "Terminar o que já foi começado rende mais do que abrir mais uma coisa nova.",
 ];
 
 const CONSELHOS_DIA = [
@@ -246,6 +395,7 @@ export interface DailyHoroscope {
   corSorte: string;
   energiaPercent: number;
   energiaLabel: string;
+  fraseCompartilhar: string;
 }
 
 // ---- Horóscopo da semana e do mês ----
@@ -291,47 +441,47 @@ export function formatMonthLabel(date: Date): string {
 }
 
 const FRASES_GERAL_SEMANA = [
-  "A semana começa mais devagar, mas ganha ritmo depois de terça — vale guardar energia pro meio de semana.",
-  "Uma decisão que estava em aberto há dias tende a se resolver antes do fim de semana chegar.",
-  "O clima geral é de reorganização: vale revisar a agenda da semana logo no começo, antes que ela te atropele.",
-  "Uma notícia inesperada pode chegar no meio da semana, mudando um plano que parecia certo.",
-  "Boa fase pra fechar pendências antigas — a semana favorece quem termina em vez de só começar coisas novas.",
-  "O ambiente ao redor pede mais paciência que o normal nos primeiros dias, mas melhora com o passar da semana.",
-  "A intuição ajuda bastante nas escolhas dessa semana — vale confiar no primeiro instinto mais do que de costume.",
-  "Uma oportunidade que parecia pequena no início da semana pode crescer mais do que você esperava até o fim dela.",
+  "Essa semana pode trazer a sensação de estar carregando mais do que divide com os outros — o primeiro passo é notar isso antes que o cansaço fale mais alto que você.",
+  "Uma conversa que você vem adiando há dias tende a ficar mais leve ao longo da semana, se você for quem dá o primeiro passo.",
+  "Você pode perceber, em algum momento da semana, que está usando uma solução antiga pra um problema que já mudou de cara.",
+  "Alguém próximo pode precisar de atenção sem pedir diretamente nos próximos dias, e você tende a ser quem percebe isso primeiro.",
+  "Uma cobrança que você faz consigo mesmo pode, olhando a semana inteira, já estar bem mais resolvida do que parece por dentro.",
+  "Uma decisão que parecia urgente no início da semana pode, com alguns dias de distância, mostrar que havia mais tempo do que você imaginava.",
+  "Você talvez repita um padrão conhecido numa situação nova essa semana — perceber isso já muda o que vem depois.",
+  "Essa semana tende a trazer um pequeno sinal de que algo que você duvidava sobre si mesmo não era bem assim.",
 ];
 
 const FRASES_AMOR_SEMANA = [
-  "No campo afetivo, a semana favorece conversa sincera em vez de deixar o assunto se arrastar mais uns dias.",
-  "Quem está em um relacionamento pode sentir vontade de retomar algo que ficou pra trás nos últimos tempos.",
-  "Solteiros tendem a receber um sinal de interesse ao longo da semana, possivelmente vindo de onde menos esperavam.",
-  "A paciência com quem está do seu lado rende mais essa semana do que insistir em ter razão numa discussão.",
-  "Um reencontro ou uma lembrança do passado pode mexer com o coração no meio da semana.",
-  "Dia bom pra reforçar quem já está por perto, principalmente perto do fim de semana.",
-  "Ciúme ou insegurança podem aparecer sem motivo claro em algum momento da semana — vale respirar antes de reagir.",
-  "Um elogio sincero, vindo de onde menos se espera, pode abrir uma porta que parecia fechada.",
+  "Ao longo da semana, você pode notar que está interpretando o silêncio do outro como desinteresse, quando pode ser só uma fase cansada que não tem a ver com você.",
+  "Uma mágoa pequena guardada sem comentar tende a pesar mais com os dias — dizer algo ainda nessa semana costuma doer menos que acumular.",
+  "Quem está em um relacionamento pode notar, em algum dia da semana, que está cobrando do outro algo que também não entrega por completo.",
+  "Solteiros podem perceber que só estão disponíveis pra algo novo quando, no fundo, ainda processam algo do passado — e essa semana ajuda a enxergar isso.",
+  "Uma conversa evitada por medo de parecer carente pode, se acontecer nessa semana, aproximar mais do que o silêncio escolhido até agora.",
+  "Você pode sentir que está dando mais do que recebe — vale, em algum momento da semana, perguntar se o outro sabe o tamanho do que está sendo oferecido.",
+  "Um ciúme sem motivo claro que aparecer essa semana pode ter mais raiz numa insegurança antiga do que na pessoa que está do seu lado.",
+  "Uma demonstração de carinho pequena, quase sem querer, pode valer mais nessa semana do que qualquer declaração pensada com antecedência.",
 ];
 
 const FRASES_DINHEIRO_SEMANA = [
-  "No trabalho, a semana pede entregar menos coisas mas bem-feitas, em vez de tentar abraçar tudo de uma vez.",
-  "Um gasto que parecia pequeno no início da semana pode se somar e pesar até o fim dela — vale anotar.",
-  "Uma proposta profissional pode surgir ao longo da semana, mas sem pressa pra responder de primeira.",
-  "Bom momento pra organizar as contas ou revisar um planejamento financeiro que estava largado há tempo.",
-  "Reconhecimento no trabalho pode vir de forma discreta em algum dia dessa semana, sem anúncio grande.",
-  "Um projeto parado pode voltar a andar se você der o primeiro passo logo no começo da semana.",
-  "Boa fase pra negociar um preço ou prazo — a conversa tende a sair mais fácil do que parece essa semana.",
-  "Cuidado redobrado com decisão financeira por impulso ao longo da semana, principalmente em compra parcelada.",
+  "Você pode estar entregando um bom trabalho de um jeito que só quem acompanha de perto percebe — vale torná-lo mais visível em algum dia dessa semana.",
+  "Um gasto que parece pequeno pode se repetir ao longo da semana sem que você perceba o quanto já soma até o fim dela.",
+  "Você talvez diga sim a mais uma tarefa por medo de decepcionar nessa semana, quando o cansaço já está pedindo um não.",
+  "Uma proposta que surgir nos próximos dias pode parecer boa demais pra ser simples — vale perguntar os detalhes antes de decidir de primeira.",
+  "Um reconhecimento que você espera de alguém específico pode não vir do jeito esperado essa semana, mas pode já estar vindo de outro lugar que passou despercebido.",
+  "Uma conversa sobre dinheiro que você evita por desconforto pode precisar só do seu primeiro passo em algum momento da semana.",
+  "Uma tarefa que incomoda há dias tende a ser mais rápida de resolver do que parece — o peso maior costuma ser o de evitar, não o de fazer.",
+  "Um projeto parado pode voltar a andar nessa semana se você aceitar que o primeiro passo não precisa ser perfeito, só precisa existir.",
 ];
 
 const FRASES_SAUDE_SEMANA = [
-  "O corpo pede atenção a detalhes simples essa semana — água, sono e pausas de verdade fazem diferença.",
-  "O humor tende a melhorar ao longo da semana, mesmo que ela comece mais pesada no início.",
-  "Uma atividade física leve, nem que seja só uma caminhada, ajuda a equilibrar a semana inteira.",
-  "Evite forçar demais a rotina nos primeiros dias — o corpo agradece um ritmo mais tranquilo até o meio da semana.",
-  "Um momento sozinho, sem tela nem barulho, pode render mais clareza do que qualquer conversa essa semana.",
-  "A irritação pode aparecer fácil em algum dia da semana — contar até dez antes de responder evita desgaste à toa.",
-  "Cuidar da alimentação logo no início da semana rende energia extra pros dias mais puxados que vêm depois.",
-  "O sono de uma das noites dessa semana pesa mais do que o normal — vale recolher mais cedo se puder escolher qual.",
+  "Você pode confundir cansaço físico com desânimo em algum ponto da semana — às vezes o corpo só pede uma noite de sono de verdade.",
+  "Uma irritação que surgir sem motivo claro pode ter raiz em algo pequeno que se acumulou ao longo da semana.",
+  "Você talvez adie um descanso por parecer improdutivo, quando ele é exatamente o que falta pra render melhor no resto da semana.",
+  "Um mal-estar leve em algum dia pode ser só reflexo do ritmo puxado dos dias anteriores — vale observar antes de se preocupar além da conta.",
+  "Uma ansiedade sobre algo que ainda nem aconteceu pode consumir energia extra nessa semana sem necessidade real.",
+  "Uma vontade de ficar mais sozinho em algum momento não significa afastamento de ninguém — pode ser só o corpo pedindo uma pausa de estímulo.",
+  "Uma risada boa, mesmo pequena, pode fazer mais diferença nessa semana do que tentar resolver tudo de uma vez.",
+  "Uma noite de sono mais pesado ao longo da semana pode ser o corpo cobrando o que a rotina não deixou descansar direito.",
 ];
 
 const CONSELHOS_SEMANA = [
@@ -359,6 +509,7 @@ export interface WeeklyHoroscope {
   corSorte: string;
   energiaPercent: number;
   energiaLabel: string;
+  fraseCompartilhar: string;
 }
 
 export function getWeeklyHoroscope(slug: string, date: Date = new Date()): WeeklyHoroscope | undefined {
@@ -382,10 +533,10 @@ export function getWeeklyHoroscope(slug: string, date: Date = new Date()): Weekl
   return {
     sign,
     weekLabel: formatWeekRangeLabel(monday),
-    resumo: pickTwo(rand, FRASES_GERAL_SEMANA),
-    amor: pickTwo(rand, FRASES_AMOR_SEMANA),
-    dinheiroTrabalho: pickTwo(rand, FRASES_DINHEIRO_SEMANA),
-    saudeHumor: pickTwo(rand, FRASES_SAUDE_SEMANA),
+    resumo: pickThree(rand, FRASES_GERAL_SEMANA),
+    amor: pickThree(rand, FRASES_AMOR_SEMANA),
+    dinheiroTrabalho: pickThree(rand, FRASES_DINHEIRO_SEMANA),
+    saudeHumor: pickThree(rand, FRASES_SAUDE_SEMANA),
     melhorDia,
     conselho: pick(rand, CONSELHOS_SEMANA),
     compatibilidade: { sign: matchSign, texto: pick(rand, COMPATIBILIDADE_FRASES) },
@@ -393,51 +544,52 @@ export function getWeeklyHoroscope(slug: string, date: Date = new Date()): Weekl
     corSorte: pick(rand, CORES_SORTE),
     energiaPercent,
     energiaLabel,
+    fraseCompartilhar: pick(rand, FRASES_COMPARTILHAR),
   };
 }
 
 const FRASES_GERAL_MES = [
-  "O mês começa pedindo organização e ganha tração a partir da segunda semana, quando as coisas tendem a engrenar.",
-  "Uma decisão importante que vinha sendo adiada encontra espaço pra se resolver em algum ponto do mês.",
-  "O clima geral do mês é de reorganização: vale revisar metas e prioridades logo nos primeiros dias.",
-  "Uma notícia ou mudança de planos pode chegar no meio do mês, exigindo mais flexibilidade que o normal.",
-  "Mês favorável pra fechar pendências antigas, em vez de só acumular ideias novas sem terminar as de antes.",
-  "A intuição ajuda bastante nas escolhas desse mês — vale confiar mais no instinto do que na pressa de decidir.",
-  "Uma oportunidade que parece pequena no início do mês pode crescer bem mais do que o esperado até o fim dele.",
-  "O ambiente ao redor pede paciência extra nas primeiras semanas, com melhora nítida perto do fim do mês.",
+  "Esse mês pode trazer a sensação de estar carregando mais do que divide com os outros — perceber isso logo nas primeiras semanas já ajuda a aliviar o resto dele.",
+  "Uma conversa adiada há tempo tende a ficar mais leve se você for quem dá o primeiro passo em algum momento do mês.",
+  "Você pode perceber, ao longo do mês, que está usando uma solução antiga pra um problema que já mudou de forma.",
+  "Alguém próximo pode precisar de atenção sem pedir diretamente em algum momento do mês, e você tende a ser quem percebe isso primeiro.",
+  "Uma cobrança que você faz consigo mesmo pode, olhando o mês inteiro, já estar bem mais resolvida do que parece por dentro.",
+  "Uma decisão que parecia urgente no início do mês pode, com o tempo, mostrar que havia mais espaço do que você imaginava pra pensar com calma.",
+  "Você talvez repita um padrão conhecido numa situação nova esse mês — perceber isso já muda o que vem a seguir.",
+  "Esse mês tende a trazer, em algum momento, um pequeno sinal de que algo que você duvidava sobre si mesmo não era bem assim.",
 ];
 
 const FRASES_AMOR_MES = [
-  "No campo afetivo, o mês favorece conversa sincera em vez de deixar um assunto se arrastar por semanas.",
-  "Quem está em um relacionamento pode sentir vontade de retomar algo que ficou pra trás há um tempo.",
-  "Solteiros tendem a receber um sinal de interesse em algum momento do mês, possivelmente vindo de onde menos esperavam.",
-  "A paciência com quem está do seu lado rende mais nesse mês do que insistir em ter razão.",
-  "Um reencontro ou uma lembrança do passado pode mexer com o coração durante o mês.",
-  "Mês bom pra reforçar quem já está por perto, em vez de correr atrás de algo totalmente novo.",
-  "Ciúme ou insegurança podem aparecer sem motivo claro em alguma semana do mês — vale respirar antes de reagir.",
-  "Um elogio sincero pode abrir uma porta que parecia fechada no campo afetivo em algum momento do mês.",
+  "Ao longo do mês, você pode notar que está interpretando o silêncio do outro como desinteresse, quando pode ser só uma fase cansada que não tem a ver com você.",
+  "Uma mágoa pequena guardada sem comentar tende a pesar mais com as semanas — dizer algo ainda nesse mês costuma doer menos que acumular.",
+  "Quem está em um relacionamento pode notar, em algum momento do mês, que está cobrando do outro algo que também não entrega por completo.",
+  "Solteiros podem perceber que só estão disponíveis pra algo novo quando, no fundo, ainda processam algo do passado — e esse mês ajuda a enxergar isso.",
+  "Uma conversa evitada por medo de parecer carente pode, se acontecer esse mês, aproximar mais do que o silêncio escolhido até agora.",
+  "Você pode sentir que está dando mais do que recebe — vale, em algum momento do mês, perguntar se o outro sabe o tamanho do que está sendo oferecido.",
+  "Um ciúme sem motivo claro que aparecer esse mês pode ter mais raiz numa insegurança antiga do que na pessoa que está do seu lado.",
+  "Uma demonstração de carinho pequena, quase sem querer, pode valer mais nesse mês do que qualquer declaração pensada com antecedência.",
 ];
 
 const FRASES_DINHEIRO_MES = [
-  "No trabalho, o mês pede entregar menos coisas mas bem-feitas, em vez de tentar abraçar tudo de uma vez.",
-  "Um gasto que parece pequeno no início do mês pode se somar e pesar no fechamento dele — vale anotar cedo.",
-  "Uma proposta profissional pode surgir ao longo do mês, mas sem pressa pra responder de primeira.",
-  "Bom momento pra organizar as contas ou revisar um planejamento financeiro que estava largado há meses.",
-  "Reconhecimento no trabalho pode vir de forma discreta em algum ponto do mês, sem anúncio grande.",
-  "Um projeto parado pode voltar a andar se você der o primeiro passo logo nas primeiras semanas do mês.",
-  "Boa fase pra negociar um preço ou prazo mais longo — a conversa tende a sair mais fácil do que parece nesse mês.",
-  "Cuidado redobrado com decisão financeira por impulso ao longo do mês, principalmente em compra parcelada.",
+  "Você pode estar entregando um bom trabalho de um jeito que só quem acompanha de perto percebe — vale torná-lo mais visível em algum momento do mês.",
+  "Um gasto que parece pequeno pode se repetir ao longo do mês sem que você perceba o quanto já soma no fechamento dele.",
+  "Você talvez diga sim a mais uma tarefa por medo de decepcionar esse mês, quando o cansaço já está pedindo um não.",
+  "Uma proposta que surgir ao longo do mês pode parecer boa demais pra ser simples — vale perguntar os detalhes antes de decidir de primeira.",
+  "Um reconhecimento que você espera de alguém específico pode não vir do jeito esperado esse mês, mas pode já estar vindo de outro lugar que passou despercebido.",
+  "Uma conversa sobre dinheiro que você evita por desconforto pode precisar só do seu primeiro passo em algum momento do mês.",
+  "Uma tarefa que incomoda há tempo tende a ser mais rápida de resolver do que parece — o peso maior costuma ser o de evitar, não o de fazer.",
+  "Um projeto parado pode voltar a andar esse mês se você aceitar que o primeiro passo não precisa ser perfeito, só precisa existir.",
 ];
 
 const FRASES_SAUDE_MES = [
-  "O corpo pede atenção a hábitos simples esse mês — água, sono regular e pausas de verdade fazem diferença no fim dele.",
-  "O humor tende a melhorar ao longo do mês, mesmo que ele comece mais pesado nas primeiras semanas.",
-  "Uma atividade física leve e constante ao longo do mês ajuda a equilibrar o resto dele.",
-  "Evite forçar demais a rotina nas primeiras semanas — o corpo agradece um ritmo mais tranquilo até engrenar.",
-  "Momentos sozinho, sem tela nem barulho, rendem mais clareza do que qualquer conversa nesse mês.",
-  "A irritação pode aparecer fácil em alguma semana do mês — contar até dez antes de responder evita desgaste à toa.",
-  "Cuidar da alimentação logo nas primeiras semanas rende energia extra pros dias mais puxados do mês.",
-  "Alguma noite de sono mal dormida ao longo do mês pesa mais do que o normal — vale priorizar descanso quando puder escolher.",
+  "Você pode confundir cansaço físico com desânimo em algum momento do mês — às vezes o corpo só pede uma noite de sono de verdade.",
+  "Uma irritação que surgir sem motivo claro pode ter raiz em algo pequeno que se acumulou ao longo do mês.",
+  "Você talvez adie um descanso por parecer improdutivo, quando ele é exatamente o que falta pra render melhor no resto do mês.",
+  "Um mal-estar leve em alguma semana pode ser só reflexo do ritmo puxado dos dias anteriores — vale observar antes de se preocupar além da conta.",
+  "Uma ansiedade sobre algo que ainda nem aconteceu pode consumir energia extra nesse mês sem necessidade real.",
+  "Uma vontade de ficar mais sozinho em algum momento não significa afastamento de ninguém — pode ser só o corpo pedindo uma pausa de estímulo.",
+  "Uma risada boa, mesmo pequena, pode fazer mais diferença nesse mês do que tentar resolver tudo de uma vez.",
+  "Uma noite de sono mais pesado ao longo do mês pode ser o corpo cobrando o que a rotina não deixou descansar direito.",
 ];
 
 const CONSELHOS_MES = [
@@ -465,6 +617,7 @@ export interface MonthlyHoroscope {
   corSorte: string;
   energiaPercent: number;
   energiaLabel: string;
+  fraseCompartilhar: string;
 }
 
 export function getMonthlyHoroscope(slug: string, date: Date = new Date()): MonthlyHoroscope | undefined {
@@ -484,10 +637,10 @@ export function getMonthlyHoroscope(slug: string, date: Date = new Date()): Mont
   return {
     sign,
     monthLabel: formatMonthLabel(date),
-    resumo: pickTwo(rand, FRASES_GERAL_MES),
-    amor: pickTwo(rand, FRASES_AMOR_MES),
-    dinheiroTrabalho: pickTwo(rand, FRASES_DINHEIRO_MES),
-    saudeHumor: pickTwo(rand, FRASES_SAUDE_MES),
+    resumo: pickThree(rand, FRASES_GERAL_MES),
+    amor: pickThree(rand, FRASES_AMOR_MES),
+    dinheiroTrabalho: pickThree(rand, FRASES_DINHEIRO_MES),
+    saudeHumor: pickThree(rand, FRASES_SAUDE_MES),
     melhorSemana: pick(rand, SEMANAS_DO_MES),
     conselho: pick(rand, CONSELHOS_MES),
     compatibilidade: { sign: matchSign, texto: pick(rand, COMPATIBILIDADE_FRASES) },
@@ -495,6 +648,7 @@ export function getMonthlyHoroscope(slug: string, date: Date = new Date()): Mont
     corSorte: pick(rand, CORES_SORTE),
     energiaPercent,
     energiaLabel,
+    fraseCompartilhar: pick(rand, FRASES_COMPARTILHAR),
   };
 }
 
@@ -516,10 +670,10 @@ export function getDailyHoroscope(slug: string, date: Date = new Date()): DailyH
   return {
     sign,
     dateLabel: formatDateLabelPtBr(date),
-    geral: pickTwo(rand, FRASES_GERAL),
-    amor: pickTwo(rand, FRASES_AMOR),
-    dinheiroTrabalho: pickTwo(rand, FRASES_DINHEIRO_TRABALHO),
-    saudeHumor: pickTwo(rand, FRASES_SAUDE_HUMOR),
+    geral: pickThree(rand, FRASES_GERAL),
+    amor: pickThree(rand, FRASES_AMOR),
+    dinheiroTrabalho: pickThree(rand, FRASES_DINHEIRO_TRABALHO),
+    saudeHumor: pickThree(rand, FRASES_SAUDE_HUMOR),
     conselhoDia: pick(rand, CONSELHOS_DIA),
     evitarHoje: pick(rand, EVITAR_HOJE),
     compatibilidade: { sign: matchSign, texto: pick(rand, COMPATIBILIDADE_FRASES) },
@@ -527,5 +681,6 @@ export function getDailyHoroscope(slug: string, date: Date = new Date()): DailyH
     corSorte: pick(rand, CORES_SORTE),
     energiaPercent,
     energiaLabel,
+    fraseCompartilhar: pick(rand, FRASES_COMPARTILHAR),
   };
 }

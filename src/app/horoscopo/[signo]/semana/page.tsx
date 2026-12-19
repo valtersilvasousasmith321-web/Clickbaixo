@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ZODIAC_SIGNS, getZodiacSign, getWeeklyHoroscope } from "@/lib/horoscope";
+import { ZODIAC_SIGNS, getZodiacSign, getWeeklyHoroscope, getSignProfile } from "@/lib/horoscope";
 import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
@@ -58,6 +58,10 @@ export default async function HoroscopoSemanaPage({
   if (!horoscopo) notFound();
 
   const otherSigns = ZODIAC_SIGNS.filter((s) => s.slug !== signo);
+  const profile = getSignProfile(signo);
+  const compatibleSigns = profile
+    ? profile.signosCompativeisSlugs.map((s) => getZodiacSign(s)).filter((s): s is NonNullable<typeof s> => !!s)
+    : [];
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Clickbaixo", url: SITE_URL },
@@ -194,6 +198,58 @@ export default async function HoroscopoSemanaPage({
 
           <InContentAd />
 
+          {profile && (
+            <div className="mb-8">
+              <h2 className="section-label mb-3">Sobre o signo de {sign.name}</h2>
+              <div className="rounded-2xl p-5 sm:p-6 bg-[#16181b]/[0.03] border border-[#16181b]/10">
+                <p className="text-[#16181b]/85 text-sm leading-relaxed mb-4">{profile.descricao}</p>
+                <div className="grid sm:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <p className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-1.5">Pontos fortes</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {profile.pontosFortes.map((trait) => (
+                        <span key={trait} className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--theme-primary)]/10 text-[var(--theme-primary)]">
+                          {trait}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-[#16181b]/70 text-xs font-semibold uppercase tracking-wide mb-1.5">Pontos de atenção</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {profile.pontosFracos.map((trait) => (
+                        <span key={trait} className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#16181b]/[0.06] text-[#16181b]/75">
+                          {trait}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm pt-3 border-t border-[#16181b]/10">
+                  <p className="text-[#16181b]/70">
+                    Planeta regente: <span className="font-bold text-[#16181b]">{profile.planetaRegente}</span>
+                  </p>
+                  <p className="text-[#16181b]/70">
+                    Elemento: <span className="font-bold text-[#16181b]">{sign.element}</span>
+                  </p>
+                  <p className="text-[#16181b]/70 flex items-center gap-1.5 flex-wrap">
+                    Combina bem com:{" "}
+                    {compatibleSigns.map((s, i) => (
+                      <span key={s.slug}>
+                        <Link href={`/horoscopo/${s.slug}`} className="font-bold text-[var(--theme-primary)] hover:underline">
+                          {s.name}
+                        </Link>
+                        {i < compatibleSigns.length - 1 ? ", " : ""}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <InContentAd />
+
           <div className="mb-8">
             <h2 className="section-label mb-3">Perguntas frequentes sobre a semana de {sign.name}</h2>
             <div className="flex flex-col divide-y divide-[#16181b]/10 rounded-2xl border border-[#16181b]/10 overflow-hidden">
@@ -220,9 +276,13 @@ export default async function HoroscopoSemanaPage({
             ))}
           </div>
 
+          <blockquote className="border-l-4 border-[var(--theme-primary)] pl-4 py-1 mb-5 text-[#16181b]/85 text-sm italic leading-relaxed">
+            “{horoscopo.fraseCompartilhar}”
+          </blockquote>
+
           <div className="flex flex-wrap items-center gap-3">
             <ShareWhatsApp
-              text={`Horóscopo de ${sign.name} na semana de ${horoscopo.weekLabel}: ${horoscopo.resumo}\n\nVeja o seu: ${SITE_URL}/horoscopo/${signo}/semana`}
+              text={`Horóscopo de ${sign.name} na semana de ${horoscopo.weekLabel}:\n"${horoscopo.fraseCompartilhar}"\n\nVeja a previsão completa: ${SITE_URL}/horoscopo/${signo}/semana`}
             />
             <Link
               href="/"
