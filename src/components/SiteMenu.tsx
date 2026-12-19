@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MenuIcon, CloseIcon, BagIcon, StarIcon } from "@/components/icons";
+import { MenuIcon, CloseIcon, BagIcon, StarIcon, CalculatorIcon, TargetIcon } from "@/components/icons";
 
 // Menu de "3 barrinhas" na navbar da home — guarda os links que não
 // precisam aparecer toda hora pra todo mundo (ex.: cadastro de vendedor no
@@ -41,6 +41,22 @@ export default function SiteMenu() {
             >
               <StarIcon className="w-4 h-4 text-[var(--theme-primary)]" />
               Horóscopo de hoje
+            </Link>
+            <Link
+              href="/perfil-de-compras"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-[#16181b] hover:bg-[#16181b]/5 border-t border-[#16181b]/10"
+            >
+              <TargetIcon className="w-4 h-4 text-[var(--theme-primary)]" />
+              Qual é o seu perfil de compras?
+            </Link>
+            <Link
+              href="/calculadora"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-[#16181b] hover:bg-[#16181b]/5 border-t border-[#16181b]/10"
+            >
+              <CalculatorIcon className="w-4 h-4 text-[var(--theme-primary)]" />
+              Calculadora de parcelamento
             </Link>
             <Link
               href="/marketplace"

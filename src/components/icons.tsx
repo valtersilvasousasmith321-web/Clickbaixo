@@ -338,6 +338,26 @@ export function BoltIcon({ className }: IconProps) {
   );
 }
 
+export function CalculatorIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="2.5" width="16" height="19" rx="2.2" />
+      <path d="M7 6.5h10" />
+      <path d="M7.3 11.3h.01M12 11.3h.01M16.7 11.3h.01M7.3 15h.01M12 15h.01M16.7 15h.01M7.3 18.6h.01M12 18.6h.01M16.7 18.6h.01" strokeWidth={2.4} />
+    </svg>
+  );
+}
+
+export function TargetIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.8" />
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function SnowflakeIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill={base} className={className} stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
