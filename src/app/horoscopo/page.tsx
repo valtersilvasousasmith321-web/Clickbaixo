@@ -5,10 +5,9 @@ import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { BrandMarkIcon, StarIcon } from "@/components/icons";
+import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-
-const SITE_URL = "https://clickbaixo.com.br";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 const ADSTERRA = {
@@ -19,18 +18,40 @@ const ADSTERRA = {
   bottomMobile: { key: "00be8ac5506cd4aeacb2f917b27d032e", width: 320, height: 50 },
 } as const;
 
-export const metadata: Metadata = {
-  title: "Horóscopo de Hoje — Todos os Signos | Clickbaixo",
-  description:
-    "Horóscopo grátis atualizado todo dia: amor, trabalho, dinheiro e saúde pra todos os 12 signos. Escolha o seu e confira o dia de hoje.",
-  alternates: { canonical: `${SITE_URL}/horoscopo` },
-};
+export function generateMetadata(): Metadata {
+  const hoje = formatDateLabelPtBr(new Date());
+  const title = `Horóscopo de Hoje (${hoje}) — Todos os 12 Signos | Clickbaixo`;
+  const description = `Horóscopo grátis atualizado hoje, ${hoje}: amor, dinheiro e trabalho, saúde e humor, conselho do dia e compatibilidade pros 12 signos do zodíaco. Sem cadastro.`;
+  return {
+    title,
+    description,
+    keywords: [
+      "horóscopo de hoje",
+      "horóscopo grátis",
+      "signos do zodíaco",
+      "previsão do dia",
+      "horóscopo amor trabalho dinheiro",
+    ],
+    alternates: { canonical: `${SITE_URL}/horoscopo` },
+    openGraph: { title, description, url: `${SITE_URL}/horoscopo`, siteName: "Clickbaixo", locale: "pt_BR", type: "website" },
+    twitter: { card: "summary", title, description },
+  };
+}
 
 export default function HoroscopoIndexPage() {
   const hoje = formatDateLabelPtBr(new Date());
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Clickbaixo", url: SITE_URL },
+    { name: "Horóscopo", url: `${SITE_URL}/horoscopo` },
+  ]);
+
   return (
     <div className="flex-1 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <ViewTracker />
 
       <nav className="site-nav sticky top-0 z-40">

@@ -116,3 +116,22 @@ export function buildBreadcrumbJsonLd(crumbs: { name: string; url: string }[]) {
     })),
   };
 }
+
+// FAQPage — usado nas páginas de horóscopo. Ajuda o Google a mostrar a
+// pergunta e resposta direto no resultado de busca (rich snippet) e a
+// aparecer em "As pessoas também perguntam", o que traz clique mesmo sem
+// a pessoa abrir o site.
+export function buildFaqJsonLd(qas: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: qas.map((qa) => ({
+      "@type": "Question",
+      name: qa.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: qa.answer,
+      },
+    })),
+  };
+}

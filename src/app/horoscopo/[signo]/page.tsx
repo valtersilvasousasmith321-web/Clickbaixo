@@ -10,10 +10,9 @@ import SiteFooter from "@/components/SiteFooter";
 import ViewTracker from "@/components/ViewTracker";
 import AdSlotAdsterra from "@/components/AdSlotAdsterra";
 import { ArrowRightIcon, BrandMarkIcon, StarIcon } from "@/components/icons";
+import { SITE_URL, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-
-const SITE_URL = "https://clickbaixo.com.br";
 
 const ADSTERRA_SCRIPT_BASE = "https://bauval.org/22/";
 const ADSTERRA = {
@@ -77,14 +76,33 @@ export async function generateMetadata({
   const sign = getZodiacSign(signo);
   if (!sign) return {};
 
+  const horoscopo = getDailyHoroscope(signo);
+  const hoje = horoscopo?.dateLabel;
+
   const url = `${SITE_URL}/horoscopo/${signo}`;
-  const title = `Horóscopo de ${sign.name} Hoje — Amor, Trabalho e Dinheiro | Clickbaixo`;
-  const description = `Horóscopo de ${sign.name} atualizado hoje: amor, trabalho, dinheiro, saúde, conselho do dia e compatibilidade. Grátis.`;
+  const title = `Horóscopo de ${sign.name} Hoje (${hoje}) — Amor, Dinheiro e Trabalho | Clickbaixo`;
+  const description = `Horóscopo de ${sign.name} atualizado hoje, ${hoje}: amor, dinheiro e trabalho, saúde e humor, conselho do dia, o que evitar e compatibilidade com os outros signos. Previsão grátis, sem cadastro.`;
+  const keywords = [
+    `horóscopo de ${sign.name.toLowerCase()}`,
+    `horóscopo ${sign.name.toLowerCase()} hoje`,
+    `signo de ${sign.name.toLowerCase()}`,
+    `previsão ${sign.name.toLowerCase()}`,
+    "horóscopo do dia",
+    "horóscopo grátis",
+  ];
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: "Clickbaixo", locale: "pt_BR", type: "website" },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Clickbaixo",
+      locale: "pt_BR",
+      type: "article",
+    },
     twitter: { card: "summary", title, description },
   };
 }
@@ -103,8 +121,45 @@ export default async function HoroscopoSignoPage({
 
   const otherSigns = ZODIAC_SIGNS.filter((s) => s.slug !== signo);
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Clickbaixo", url: SITE_URL },
+    { name: "Horóscopo", url: `${SITE_URL}/horoscopo` },
+    { name: sign.name, url: `${SITE_URL}/horoscopo/${signo}` },
+  ]);
+
+  const faqItems = [
+    {
+      pergunta: `O horóscopo de ${sign.name} muda todo dia?`,
+      resposta: `Sim. A previsão de ${sign.name} é recalculada automaticamente todos os dias, cobrindo amor, dinheiro e trabalho, saúde e humor, conselho do dia e compatibilidade — por isso vale voltar amanhã para ver o que muda.`,
+    },
+    {
+      pergunta: `Qual é o período e o elemento do signo de ${sign.name}?`,
+      resposta: `${sign.name} vai de ${sign.dateRangeLabel} e tem o elemento ${sign.element}.`,
+    },
+    {
+      pergunta: `O horóscopo de ${sign.name} é gratuito?`,
+      resposta: `Sim, a previsão diária de ${sign.name} no Clickbaixo é totalmente grátis e não exige cadastro ou login.`,
+    },
+    {
+      pergunta: `Com qual signo ${sign.name} combina mais hoje?`,
+      resposta: `Hoje, ${sign.name} combina mais com ${horoscopo.compatibilidade.sign.name}. Essa combinação muda diariamente, então vale conferir de novo amanhã.`,
+    },
+  ];
+
+  const faqJsonLd = buildFaqJsonLd(
+    faqItems.map((item) => ({ question: item.pergunta, answer: item.resposta }))
+  );
+
   return (
     <div className="flex-1 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <ViewTracker />
 
       <nav className="site-nav sticky top-0 z-40">
@@ -213,6 +268,18 @@ export default async function HoroscopoSignoPage({
             <p className="text-[#16181b]/85 text-sm leading-relaxed">
               Entre {sign.name} e {horoscopo.compatibilidade.sign.name}, {horoscopo.compatibilidade.texto}
             </p>
+          </div>
+
+          <div className="mb-8">
+            <h2 className="section-label mb-3">Perguntas frequentes sobre {sign.name}</h2>
+            <div className="flex flex-col divide-y divide-[#16181b]/10 rounded-2xl border border-[#16181b]/10 overflow-hidden">
+              {faqItems.map((item) => (
+                <div key={item.pergunta} className="p-4 sm:p-5 bg-white">
+                  <p className="font-bold text-[#16181b] text-sm mb-1">{item.pergunta}</p>
+                  <p className="text-[#16181b]/85 text-sm leading-relaxed">{item.resposta}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <InContentAd />
